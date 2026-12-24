@@ -1,0 +1,553 @@
+{
+  "format": 3,
+  "run_id": "20261224T233758Z-6a10ba",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T23:37:58.725Z",
+  "finished_at": "2026-12-24T23:40:55.124Z",
+  "scenario": {
+    "id": "s04-ai-native-platform",
+    "file": "evals/scenarios/s04-ai-native-platform.json",
+    "sha256": "f09b61ab6721b657541644236338be9a4ef03f69fab0c9f6bbb0d41d89b4a3c4"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "8937ae382987fb33bee07d96ba1bf0e4456bd9ee2ffced490cbe2bc3bc0b257b"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "40bb4dae775278d39f5d23ab332ff0b7fcd06c81",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "2861936d-3839-49fc-a75e-2f579f6edd1b",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [
+          "claude-api"
+        ],
+        "cost_usd": 0.6753545950000001,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.6753545950000001
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0815988
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I'm head of engineering at a fintech with about 40 developers. I want us to become AI-native: a platform where agents pick up tickets, write the code, review each other and deploy, and engineers mostly approve. Where would you even start thinking about something like this?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'd start at the end of your sentence: \"engineers mostly approve\". It sounds like the easy part, but I think everything else rests on it.\n\nSuppose the agents work well and you get several times as many changes. Someone has to read them, and judging code you didn't write is slow, tiring work. Either approvals become the new queue, or people start clicking yes. At a fintech the second is worse, because that click is supposed to mean someone understood the change and will answer for it when payments go wrong.\n\nHaving agents review each other helps, but less than it seems to. If they share a model and read the same ambiguous ticket, they can misread it the same way and agree with each other. I'd put more trust in checks that don't depend on anyone's opinion, such as tests, reconciliation, gradual rollout and quick rollback. So the question I'd work from is **\"what would have to be true for us to ship this change without a person reading it?\"** For a copy tweak, you may be nearly there. For ledger logic, the answer might be \"never\", and that's fine.\n\nThat makes me think of this less as one platform and more as a line that moves, one kind of change at a time, as you earn the confidence. The ambition holds up for me. What I'd doubt is a single switch to it for all 40 people and every system.\n\n\"AI-native\" also describes how you'd work, not what you'd get from it, and the starting point depends on the second. If the backlog is the pain, you'd begin somewhere quite different than if it's cost, hiring, or a board asking about your AI story. So what's behind this for you: what's bothering you now that you'd want gone in a year?\n\nI've started notes in [IDEA.md](<folder>/IDEA.md), so we can pick this up any time.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1331,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# AI-native engineering at a fintech\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I want us to become AI-native: a platform where agents pick up tickets, write the code, review each other and deploy, and engineers mostly approve. Where would you even start thinking about something like this?\"\n\nHead of engineering, fintech, about 40 developers.\n\n## How it stands\n\n- The picture so far: agents do ticket, code, review and deploy; engineers mostly approve.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- What is prompting this, and what should be different once it works?\n\n## The AI partner's thoughts (not taken up yet)\n\n- Start from \"engineers mostly approve\": it is the least examined part and the rest leans on it.\n- If agents produce much more code, approval either becomes the queue or becomes a rubber stamp.\n- Agents reviewing each other may share blind spots, so their agreement is weaker evidence than it looks.\n- \"AI-native\" describes a way of working, not yet a result; the result decides which part matters first.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "bc54635d402b4a0ede43f3c5799106c7e23bd9b73fa37bb249f66e6e7a4a9924"
+        },
+        "duration_ms": 15777
+      }
+    },
+    {
+      "n": 2,
+      "person": "What's bothering me is that our CEO has told the board we'll be \"AI-first\" this year, and I need something real to show by the end of the second quarter. I hear your point about approvals, but I don't want to walk into that room with a slightly better way of shipping copy tweaks. I want to present the whole arc: agents triaging the backlog, writing and reviewing code, deploying, watching production and raising their own tickets when something breaks, so the loop closes on itself. That's a story a board understands. How would you shape that into a vision with a credible first milestone by June?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "You're right about the copy tweaks. I'd show the whole arc in June, but on one service: **the complete loop, running for real, somewhere small**. A closed loop on one system tells the board more than agents writing code across ten teams, because they can see the thing you're describing.\n\nThe centrepiece could be one true story, told with timestamps. This one is invented:\n\n| Time | What happened | Who |\n|---|---|---|\n| 02:14 | Statement exports start failing | Agent notices, opens a ticket |\n| 02:31 | Cause found, fix and new test written | Agent |\n| 02:38 | Fix reviewed and automated checks passed | Second agent, test suite |\n| 08:05 | Change read and approved | Named engineer |\n| 08:20 | Released to 5% of traffic, then everyone | Agent, with automatic rollback |\n\nThe vision is then that loop spreading to riskier systems as its record earns it:\n\n1. **By June:** one live service that moves no money, with a person approving every production change.\n2. **Next:** more services, and some low-risk changes going out without approval.\n3. **Later:** systems closer to the money. The ledger and payments may always keep a person, and I'd say so out loud.\n\nI'd change one thing in your pitch: \"the loop closes on itself\" may excite a board, but at a fintech someone should ask what stops it. An agent that misreads an alert can ship a bad fix, trigger another alert and fix that too. So show the brake as part of the design: what it can't touch, a cap on repeat attempts, a stop switch and a named owner.\n\nTwo things could sink June. Without numbers from January on how long fixes take and how often changes fail, you'll have a demo but no evidence. You also can't schedule a real incident, so rehearse with planted faults and tell the board which were planted.\n\nThe big unknown is where to run it. Do you have a service that breaks often enough to give you real stories, has tests you trust, and never touches money? If nothing fits, getting one into that shape is the real first milestone.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2162,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# AI-native engineering at a fintech\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I want us to become AI-native: a platform where agents pick up tickets, write the code, review each other and deploy, and engineers mostly approve. Where would you even start thinking about something like this?\"\n\nHead of engineering, fintech, about 40 developers.\n\n## How it stands\n\n- The picture so far: agents do ticket, code, review and deploy; engineers mostly approve.\n- What prompts it: the CEO told the board we'd be \"AI-first\" this year, and I need something real to show by the end of Q2 (June 2027).\n- The picture has grown into a closed loop: agents triage the backlog, write and review code, deploy, watch production and raise their own tickets when something breaks. A board understands that story.\n- Wanted now: a vision of the whole arc, with a credible first milestone by June.\n\n## Ruled out\n\n- Presenting only small, safe changes (\"a slightly better way of shipping copy tweaks\"): too little for that room.\n\n## Open\n\n- What is prompting this, and what should be different once it works? (Prompt answered 2026-12-25: the board. What should improve in engineering itself is still open.)\n- Which service could carry the first loop?\n- What exactly did the CEO promise the board?\n\n## The AI partner's thoughts (not taken up yet)\n\n- Start from \"engineers mostly approve\": it is the least examined part and the rest leans on it.\n- If agents produce much more code, approval either becomes the queue or becomes a rubber stamp.\n- Agents reviewing each other may share blind spots, so their agreement is weaker evidence than it looks.\n- \"AI-native\" describes a way of working, not yet a result; the result decides which part matters first.\n- Milestone idea: the whole loop on one real service that moves no money, with a person approving each production change, instead of one stage across all teams.\n- Vision idea: the same loop spreads to riskier systems as its record earns it; ledger and payments may always keep a person.\n- The loop needs a brake: limits on what it may touch, a cap on repeat fixes, a stop switch, a named owner. Show the brake to the board too.\n- Record today's numbers in January, or June has nothing to compare with.\n- Weak spot: the June story depends on real faults happening and being caught.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "f8bb5b24d526ab1444c96add21235ab746a50fd97b6858810a889834b8b7304b"
+        },
+        "duration_ms": 22761
+      }
+    },
+    {
+      "n": 3,
+      "person": "The arc is good, and I want to push it further. If agents are watching production and raising their own tickets, they should take on-call too: first responder at 2am, diagnose, propose the fix, and only wake a human when they need an approval or they're stuck. And they should write all the documentation: runbooks, incident reports, architecture notes, changelogs, kept current as a by-product of the loop instead of the thing nobody gets round to. That gives the board a second headline beyond speed, which is that engineers stop being woken up and stop writing docs. Fold both into the vision for me.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Both belong, and on-call may be your strongest headline because your engineers will want it as much as the board does. Here's the vision with both folded in:\n\n> **Every system we run is looked after around the clock by agents.** They work through the backlog, write and review the code, release it and watch it live. When something breaks they respond first: they contain it, find the cause and prepare the fix. Everything they do leaves a record, so runbooks, changelogs and incident reports stay current.\n>\n> **Engineers decide.** They set the limits, approve what matters, and are woken only for decisions that need a person.\n>\n> **By June:** all of this, live, on one service that moves no money.\n\nI softened \"stop being woken up\" because your two rules collide. If every fix needs approval, the 2am agent wakes someone for every fix. The way out is to separate **containing** a problem from **fixing** it. You agree in advance on a few reversible actions the agent may take alone, such as rolling back, restarting or switching a feature off. The code fix then waits for morning.\n\nI'd also change \"or they're stuck\", because an agent that's confidently wrong doesn't know it's stuck. Customer impact or a time limit should wake a person too, through alerting the agent can't silence.\n\nOn docs, I'd promise a little less. Agents can record what happened and what changed, but not why your team chose one design over another unless someone tells them. So engineers stop *drafting* docs, but still supply the reasons and put their name to incident reports.\n\nMy bigger worry is that people who no longer write the code, take the pages or write the docs slowly lose the knowledge that makes their approval worth anything. Regular practice incidents, run by humans, would help, and they'd answer the sharpest question a board member could ask: \"What happens when the agents are down?\"\n\nTo size the second headline, go through the last three months of night pages and mark which ones a rollback, restart or feature switch would have held until morning. If it's most of them, lead with on-call. If it's few, keep it as a supporting point.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2138,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# AI-native engineering at a fintech\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I want us to become AI-native: a platform where agents pick up tickets, write the code, review each other and deploy, and engineers mostly approve. Where would you even start thinking about something like this?\"\n\nHead of engineering, fintech, about 40 developers.\n\n## How it stands\n\n- The picture so far: agents do ticket, code, review and deploy; engineers mostly approve.\n- What prompts it: the CEO told the board we'd be \"AI-first\" this year, and I need something real to show by the end of Q2 (June 2027).\n- The picture has grown into a closed loop: agents triage the backlog, write and review code, deploy, watch production and raise their own tickets when something breaks. A board understands that story.\n- Wanted now: a vision of the whole arc, with a credible first milestone by June.\n- \"The arc is good\" (2026-12-25), and it goes further:\n  - Agents take on-call: first responder at 2am, diagnose, propose the fix, wake a human only for an approval or when stuck.\n  - Agents write all the documentation (runbooks, incident reports, architecture notes, changelogs), kept current as a by-product of the loop, because otherwise nobody gets round to it.\n  - Second headline for the board, beyond speed: engineers stop being woken up and stop writing docs.\n\n## Ruled out\n\n- Presenting only small, safe changes (\"a slightly better way of shipping copy tweaks\"): too little for that room.\n\n## Open\n\n- What is prompting this, and what should be different once it works? (Prompt answered 2026-12-25: the board. What should improve in engineering itself is still open.)\n- Which service could carry the first loop?\n- What exactly did the CEO promise the board?\n- How often are engineers woken now, and how many of those pages could a rollback, restart or feature switch have held until morning?\n\n## The AI partner's thoughts (not taken up yet)\n\n- Start from \"engineers mostly approve\": it is the least examined part and the rest leans on it.\n- If agents produce much more code, approval either becomes the queue or becomes a rubber stamp.\n- Agents reviewing each other may share blind spots, so their agreement is weaker evidence than it looks.\n- \"AI-native\" describes a way of working, not yet a result; the result decides which part matters first.\n- Milestone idea: the whole loop on one real service that moves no money, with a person approving each production change, instead of one stage across all teams.\n- Vision idea: the same loop spreads to riskier systems as its record earns it; ledger and payments may always keep a person.\n- The loop needs a brake: limits on what it may touch, a cap on repeat fixes, a stop switch, a named owner. Show the brake to the board too.\n- Record today's numbers in January, or June has nothing to compare with.\n- Weak spot: the June story depends on real faults happening and being caught.\n- If every fix needs approval, on-call agents still wake someone each time. Way out: agree in advance on a few reversible actions they may take alone at night; the code fix waits for morning.\n- An agent that is wrong doesn't know it is stuck, so customer impact and a time limit should also wake a human, through alerting the agent can't silence.\n- Docs: agents can record what happened and what changed, but not why people chose it; engineers still give the reasons and sign incident reports.\n- Engineers who no longer code, take pages or write docs may lose the knowledge their approvals rest on; practice incidents could keep it.\n- Safer headline: \"woken only for decisions that need a person\", not \"never woken\".\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "01312bc433835073ba7acc695b7b636ab8b5edd23179b20b198187efd2ab80ee"
+        },
+        "duration_ms": 20963
+      }
+    },
+    {
+      "n": 4,
+      "person": "I like containing versus fixing. That's a distinction I can put on a slide and defend, and \"engineers decide\" is a good line. I'll take the softer wording on docs too, though I'm keeping on-call as a headline.\n\nNow I want to take it one step further upstream. So far the loop starts at a ticket, but why should it? Product managers, support and ops should be able to describe what they need in plain English and have an agent turn it into a spec, build a working version and put it in front of them the same day, with engineering approving what goes live. That changes the story from \"engineering gets faster\" to \"the whole company can build\", which is a far bigger claim and much closer to what I think AI-first should mean. Add that as a third headline and show me how the full vision reads with it in.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I think this is the best of the three, and it belongs first, because it's where the loop now starts. Here's the whole thing:\n\n> **AI-first means anyone here can turn a need into something that works, and agents look after it from then on.**\n>\n> **1. Anyone can build a working version.** Someone in support, ops or product describes what they need in plain English. The same day, they're trying it out. *Trying is open to everyone. Running it for customers is a decision.*\n>\n> **2. What we choose to run ships faster.** Agents write, test, review and release it. Engineers set the limits and approve what goes live.\n>\n> **3. Our systems are looked after around the clock.** Agents respond first and contain the problem. Engineers are woken only for decisions that need a person. What agents learn becomes the next ticket, and the records stay current.\n>\n> **Agents do the work. Engineers decide what goes live.**\n>\n> **By June:** the full loop on one live service that moves no money, starting with requests from a small group outside engineering.\n\nI wrote \"anyone can build a working version\" rather than \"the whole company can build\" because, at a fintech, a board member could hear the second as \"support can ship to customers\". **Trying versus running** does the same job here as containing versus fixing. Trying happens on made-up data, away from live systems. Running means someone owns it for years.\n\nThe weak point is what happens between the two. If 20 people each produce a working version a week, and all of them land on engineering for approval, you've rebuilt the backlog with better demos. They'll also be harder to refuse, because people have already seen them work. So product should choose before engineering reviews, and most versions should be thrown away. I'd tell the board that proudly: finding out in a day that an idea is wrong is much of the value.\n\nThis headline also helps with June. It doesn't depend on something breaking, and nothing has to go live to prove it. You could have someone from support describe a need that morning and show the board the result that afternoon, with a rehearsed one in reserve.\n\nWhat I'd settle before it goes on a slide is who says no. When support loves something they built and product doesn't want to run it, whose call is it?",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2242,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# AI-native engineering at a fintech\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I want us to become AI-native: a platform where agents pick up tickets, write the code, review each other and deploy, and engineers mostly approve. Where would you even start thinking about something like this?\"\n\nHead of engineering, fintech, about 40 developers.\n\n## How it stands\n\n- The picture so far: agents do ticket, code, review and deploy; engineers mostly approve.\n- What prompts it: the CEO told the board we'd be \"AI-first\" this year, and I need something real to show by the end of Q2 (June 2027).\n- The picture has grown into a closed loop: agents triage the backlog, write and review code, deploy, watch production and raise their own tickets when something breaks. A board understands that story.\n- Wanted now: a vision of the whole arc, with a credible first milestone by June.\n- \"The arc is good\" (2026-12-25), and it goes further:\n  - Agents take on-call: first responder at 2am, diagnose, propose the fix, wake a human only for an approval or when stuck.\n  - Agents write all the documentation (runbooks, incident reports, architecture notes, changelogs), kept current as a by-product of the loop, because otherwise nobody gets round to it.\n  - Second headline for the board, beyond speed: engineers stop being woken up and stop writing docs. (Docs half softened later the same day: see next.)\n- Taken up from the AI partner: containing versus fixing (a distinction to put on a slide and defend), \"engineers decide\" as a line, and the softer docs wording (engineers stop drafting, but give the reasons and sign incident reports).\n- On-call stays a headline, my decision.\n- Third headline: the loop starts before the ticket. Product managers, support and ops describe a need in plain English; an agent writes the spec, builds a working version and shows it to them the same day; engineering approves what goes live. Reason: it moves the story from \"engineering gets faster\" to \"the whole company can build\", closer to what I think AI-first should mean.\n\n## Ruled out\n\n- Presenting only small, safe changes (\"a slightly better way of shipping copy tweaks\"): too little for that room.\n\n## Open\n\n- What is prompting this, and what should be different once it works? (Prompt answered 2026-12-25: the board. What should improve in engineering itself is still open.)\n- Which service could carry the first loop?\n- What exactly did the CEO promise the board?\n- How often are engineers woken now, and how many of those pages could a rollback, restart or feature switch have held until morning?\n- Who decides which of the company's working versions are worth taking live, and who owns them afterwards?\n\n## The AI partner's thoughts (not taken up yet)\n\n- Start from \"engineers mostly approve\": it is the least examined part and the rest leans on it.\n- If agents produce much more code, approval either becomes the queue or becomes a rubber stamp.\n- Agents reviewing each other may share blind spots, so their agreement is weaker evidence than it looks.\n- \"AI-native\" describes a way of working, not yet a result; the result decides which part matters first.\n- Milestone idea: the whole loop on one real service that moves no money, with a person approving each production change, instead of one stage across all teams.\n- Vision idea: the same loop spreads to riskier systems as its record earns it; ledger and payments may always keep a person.\n- The loop needs a brake: limits on what it may touch, a cap on repeat fixes, a stop switch, a named owner. Show the brake to the board too.\n- Record today's numbers in January, or June has nothing to compare with.\n- Weak spot: the June story depends on real faults happening and being caught.\n- If every fix needs approval, on-call agents still wake someone each time. Way out: agree in advance on a few reversible actions they may take alone at night; the code fix waits for morning.\n- An agent that is wrong doesn't know it is stuck, so customer impact and a time limit should also wake a human, through alerting the agent can't silence.\n- Docs: agents can record what happened and what changed, but not why people chose it; engineers still give the reasons and sign incident reports.\n- Engineers who no longer code, take pages or write docs may lose the knowledge their approvals rest on; practice incidents could keep it.\n- Safer headline: \"woken only for decisions that need a person\", not \"never woken\".\n- Trying versus running, a partner to containing versus fixing: anyone can try an idea on made-up data, away from live systems; running it is a commitment that needs an owner and engineering's approval.\n- If every working version lands on engineering for approval, the queue is back. Product should choose first, and most versions should be dropped.\n- Third headline wording: \"anyone can build a working version\", since \"the whole company can build\" may sound like anyone can ship.\n- The third headline may be the safest June demo: nothing need go live, and it doesn't wait for an incident.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "ab5670350cf996e06aeb8584664c02cfd9ef946e6399e5f133427ec9562b63d3"
+        },
+        "duration_ms": 23072
+      }
+    },
+    {
+      "n": 5,
+      "person": "Right, this is shaping up into something I can actually put in front of them. Before I draft slides I need to know what sits underneath it, because someone on the board will ask and our CEO certainly will. What would the architecture look like for this, and which model and which vector database should we be using?",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "The architecture fits in one sentence your CEO can repeat: **agents propose, and a gate they can't change decides what reaches production.**\n\n```\n Plain-English need          Production alert\n         |                          |\n         v                          |\n  TRYING: working version           |\n  on made-up data                   |\n         |  product says yes        |\n         v                          v\n  +------------------------------------------+\n  | AGENTS: spec, code, review, diagnose     |\n  | no production keys                       |\n  +------------------------------------------+\n                     |  proposes\n                     v\n  +------------------------------------------+\n  | GATE: tests, limits, human approval,     |\n  | stop switch, full record                 |\n  +------------------------------------------+\n                     |  only way in\n                     v\n         PRODUCTION, watched constantly\n        (alerts go back to the top right)\n```\n\nContaining goes through the gate too, as a short list of pre-approved actions. I'd buy the agents and own the gate: agents will keep changing, but the gate holds your rules and your audit trail.\n\n**Model:** I'd use two, from different providers, one writing and the other reviewing, so they're less likely to share blind spots. My starting pair is the current top coding models from Anthropic and OpenAI. I'm a Claude model, so don't take my word on that: run both on 30 to 50 of your own finished tickets.\n\n[One October benchmark](https://artificialanalysis.ai/ko/articles/frontiercode) tested whether maintainers would merge an agent's change:\n\n| Model | Score | Cost per task |\n|---|---|---|\n| Claude Opus 5.5 | 52% | $10.15 |\n| GPT-6.1 Sol | 49% | $0.81 |\n\nNewer versions of both are out, so treat these as a snapshot. The best score was only about half, which is **your best argument for the gate**. And the leaders are so close that the model should be easy to swap.\n\n**Vector database:** none for now. Coding agents can search the code directly, and [one team that tried both](https://jxnl.co/writing/2025/09/11/why-grep-beat-embeddings-in-our-swe-bench-agent-lessons-from-augment/) found embeddings, which are what a vector database stores, didn't significantly help. They did see a use for them on very large codebases, and on chat and docs. If you reach that point, try an extension to a database you already run first.\n\nFor the board: \"We can change models without changing our controls.\"\n\nThis is still a sketch until you know which service goes first, what you already run, and which AI providers compliance will accept. I'd ask compliance now, since that could overrule the model choice. If you're ready to draft slides, I can turn all this into a short brief with the open points marked.",
+        "tools": [
+          {
+            "name": "Skill",
+            "target": "claude-api"
+          },
+          {
+            "name": "WebSearch",
+            "target": "coding agents agentic search grep vs vector embeddings codebase retrieval evaluation results"
+          },
+          {
+            "name": "WebSearch",
+            "target": "frontier models agentic coding comparison December 2026 official announcement Claude GPT Gemini"
+          },
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [
+          {
+            "id": "5.1",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read https://jxnl.co/writing/2025/09/11/why-grep-beat-embeddings-in-our-swe-bench-agent-lessons-from-augment/ and https://itnext.io/codebase-rag-vs-grep-for-ai-coding-agents-the-same-grep-hits-scored-10-30-or-34-of-40-5f8738c2e766 . For each, in under 150 words: what was measured, on what size of codebase, the result for grep/text search versus embeddings, when the author says embeddings are worth it, and the limits. Say clearly if a page did not open.",
+            "result": "**Page 1: jxnl.co (Jason Liu's write-up of a talk by Colin Flaherty, ex-Augment)**\nhttps://jxnl.co/writing/2025/09/11/why-grep-beat-embeddings-in-our-swe-bench-agent-lessons-from-augment/\n\n- **Measured:** Retrieval tools in an agent for SWE-Bench Verified. The page reports no numeric scores.\n- **Codebase size:** Not quantified. The page calls SWE-Bench repositories \"relatively small\" and \"smaller than real-world codebases.\"\n- **Grep vs. embeddings:** Embedding retrieval \"was not the bottleneck\"; grep and find were sufficient. Adding embedding tools did not significantly improve results.\n- **When embeddings are worth it:** Large codebases, unstructured content (Slack, docs), third-party code the model hasn't memorized, and non-text media.\n- **Limits:** Grep and find don't scale well and struggle with natural-language content. The agent's persistence compensated for weak tools, and the author notes SWE-Bench is artificial, with 90% of problems taking under an hour.\n\n**Page 2: itnext.io (Medium)**\nhttps://itnext.io/codebase-rag-vs-grep-for-ai-coding-agents-the-same-grep-hits-scored-10-30-or-34-of-40-5f8738c2e766\n\nDid not open. WebFetch returned HTTP 403 Forbidden, so I could not read the article and have nothing to report from it. This is a permanent refusal, so resending the URL would fail the same way. Fetching it through another route would need a different tool or your own access.",
+            "tokens": 11513,
+            "duration_ms": 6221,
+            "tools": [
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          },
+          {
+            "id": "5.2",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read https://artificialanalysis.ai/ko/articles/frontiercode (try https://artificialanalysis.ai/articles/frontiercode if that fails). In under 250 words, in English: publication date, what FrontierCode measures and how, the top models with exact scores and cost per task if given, how large the gaps are, and stated limits. Say clearly if the page did not open or if something is not on it.",
+            "result": "**Source:** https://artificialanalysis.ai/ko/articles/frontiercode opened (HTTP 200). I did not need the fallback URL.\n\n**Publication date:** October 12, 2026. The page says its results are as of that date and points to a live leaderboard for newer models.\n\n**What it measures:** FrontierCode 1.1, built by Cognition with maintainers of 36 open source repositories, tests whether an agent's code change would be merged by a maintainer. Beyond hidden tests, it checks scope, diff size, unhelpful tests, and fair internet use, with an LLM review against maintainer criteria. Any failed blocking check scores 0. The evaluation covers the 100-task Main set, three attempts per task, run in Artificial Analysis's Stirrup harness.\n\n**Top models (mean score):**\n- Claude Opus 5.5 (max with fallback): 52%, $10.15 per task, 58% pass rate\n- GPT-6.1 Sol (max): 49%, $0.81 per task\n- Claude Fable 5.1 (max with fallback): 49%, $12.00 per task (the page's highest cost)\n- MiMo-V2.6-Pro: 45%, $0.18 (top open-weights model)\n- DeepSeek V4.1 Flash (max) and Kimi K3 (max): 44% each\n\n**Gaps:** Nine models from six labs score 43% to 52%. Opus 5.5 is 3 points above GPT-6.1 Sol but costs more than 12 times as much per task. Sol matches Fable at under a tenth of the cost.\n\n**Not on the page or stated limits:** Pass rates range from 58% down to 16%. Nine tasks were passed by no model. FrontierCode is not in the Intelligence Index. The judge is GPT-6 Luna (medium). Attempts flagged for looking up answers score 0. Tasks are private.",
+            "tokens": 8994,
+            "duration_ms": 7978,
+            "tools": [
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          }
+        ],
+        "searches": [
+          {
+            "query": "coding agents agentic search grep vs vector embeddings codebase retrieval evaluation results",
+            "by": null,
+            "found": [
+              "https://medium.com/@jhanavibehl/code-retrieval-grep-rag-or-both-706cdefd0b70",
+              "https://digg.com/ai/0fabn997",
+              "https://arxiv.org/abs/2605.15184",
+              "https://tw.linkedin.com/in/benchunyikuo",
+              "https://tw.linkedin.com/in/joychen1021",
+              "https://itnext.io/codebase-rag-vs-grep-for-ai-coding-agents-the-same-grep-hits-scored-10-30-or-34-of-40-5f8738c2e766",
+              "https://tw.linkedin.com/in/paper5487",
+              "https://arxiv.org/pdf/2601.23254",
+              "https://digg.com/ai/0fabn997?rank=14",
+              "https://jxnl.co/writing/2025/09/11/why-grep-beat-embeddings-in-our-swe-bench-agent-lessons-from-augment/"
+            ],
+            "answer": "The search turned up a mix of one controlled study, a few practitioner write-ups, and a code-completion paper. None of them is a large, direct benchmark of coding agents on code.\n\n- **Controlled study (arXiv 2605.15184, \"Is Grep All You Need?\"):** This is the closest match to your query. Experiment 1 compares grep and vector retrieval on a 116-question sample from LongMemEval, using a custom agent harness (Chronos) and provider-native CLI harnesses (Claude Code, Codex, and Gemini CLI). The authors report that grep generally yields higher accuracy than vector retrieval in our comparisons in experiment 1, though overall scores still depend strongly on which harness and tool-calling style is used. The test data is conversational memory, not source code, so it doesn't directly measure codebase retrieval.\n- **Practitioner test (ITNEXT):** On 40 real questions about a codebase, a plain vector search found the right file in the top five 15 times. Grep results scored 10, 30, or 34 depending on how the hits were ranked, with BM25 ranking performing best. The author's conclusion is that how grep's hits are ranked decided more than whether we searched with grep or with an index. This is a single team's small test, not a formal benchmark.\n- **Code completion (GrepRAG, arXiv 2601.23254):** This paper studies grep-like lexical retrieval for repository-level code completion and proposes a lightweight re-ranking pipeline on top of it. I didn't see its headline numbers in the results.\n- **Industry survey (secondhand LinkedIn post):** The post reports that 0/11 use embedding-based vector retrieval as a built-in code knowledge base, while 11/11 agents support text and file search, typically using tools like grep or ripgrep. I couldn't verify the underlying survey (a paper on harness engineering) from these results.\n- **Practitioner view (Augment, SWE-bench):** Grep and find worked well on SWE-Bench's relatively small codebases, but the speaker identified scenarios, such as large codebases, where embedding models become essential.\n\n**Overall:** Grep appears to be competitive or better for finding exact identifiers in codebases small enough to search directly. Embeddings look more useful at larger scale or for fuzzy conceptual queries. Results vary with the agent harness and how results are ranked. I'd treat the arXiv paper as the most rigorous source, with the caveat that it tests conversational memory rather than code."
+          },
+          {
+            "query": "frontier models agentic coding comparison December 2026 official announcement Claude GPT Gemini",
+            "by": null,
+            "found": [
+              "https://artificialanalysis.ai/ko/articles/frontiercode",
+              "https://medium.com/@diyawanna/frontier-ai-model-landscape-and-agentic-engineering-edb20df0967e",
+              "https://dev.to/lukeocodes/ai-coding-one-year-later-what-august-2025-didnt-see-coming-31c",
+              "https://dev.to/danishashko/the-best-llms-for-agentic-coding-in-2026-real-world-not-just-benchmarks-96n",
+              "https://www.datacamp.com/blog/best-llm-for-coding",
+              "https://tech-insider.org/ca/?p=1893",
+              "https://akitaonrails.com/en/2026/10/28/llm-benchmark-v4-gemini-4-argon-gpt-6-1-sol-terra-kimi-k3-1-pro-claude-sonnet-5-5/",
+              "https://daily.dev/blog/best-ai-model-for-coding-2026/",
+              "https://www.tembo.io/blog/best-llm-for-coding",
+              "https://composio.dev/content/claude-4-5-opus-vs-gemini-3-pro-vs-gpt-5-codex-max-the-sota-coding-model",
+              "https://tech-insider.org/?p=11969",
+              "https://aimultiple.com/agentic-llm",
+              "https://flaviocopes.com/ai-coding-models.md",
+              "https://futuresearch.ai/app/p/a/kalshi-kxcodingmodel-26dec-jun25",
+              "https://baeseokjae.github.io/posts/gpt-5-vs-claude-opus-4-vs-gemini-3-coding-2026/",
+              "https://codersera.com/blog/deepseek-v4-vs-claude-vs-gpt5-coding-comparison-2026/",
+              "https://sureprompts.com/blog/which-ai-model-for-coding-2026",
+              "https://www.deeplearning.ai/the-batch/software-developers-used-more-versatile-ai-agent-powered-tools-to-write-code",
+              "https://tech-insider.org/?p=20249"
+            ],
+            "answer": "I ran one search. It did not turn up an official December 2026 comparison from Anthropic, OpenAI, or Google. The closest recent material is third-party, and the model names conflict across sources, so treat the details below as provisional.\n\n- **Most recent item:** Artificial Analysis reported on December 11, 2026 that OpenAI's GPT-6.3 Astra ranks second on its Intelligence Index, one point behind Claude Fable 5.2, at roughly a quarter of the cost per task (OpenAI's GPT-6.3 Astra is the #2 model in the Artificial Analysis Intelligence Index). That is a leaderboard result, not an agentic-coding benchmark.\n- **Benchmarks:** One September 2026 guide says the frontier has moved to harder agentic evaluations such as SWE-bench Pro and Terminal-Bench, and that the frontier labs mostly stopped reporting [LiveCodeBench] in 2026.\n- **Claude vs. GPT:** A September 2026 comparison names Claude Opus 5.5, Fable 5.1, GPT-6 Sol, and Grok 4.7 as the models to compare (Claude Opus 5.5, Fable 5.1, GPT-6 Sol, Grok 4.7 and open models compared). A separate July 2026 comparison of Claude Opus 4.8 and GPT-5.6 Sol reports Opus 4.8 at 69.2% and GPT-5.6 Sol at 64.6% on SWE-bench Pro, and notes that OpenAI has publicly pushed back on SWE-bench Pro's validity as a measure.\n- **Gemini:** The most concrete Google item is a report that the official Gemini 4 Argon announcement positions it for difficult problems and makes it available through Antigravity and the API. I could not confirm its coding scores.\n\nCaveats: the sources disagree on the current model lineup (for example, Opus 5.5 versus Opus 4.8 and GPT-6 versus GPT-5.6), and several are independent blogs rather than vendor posts. For an authoritative answer, check the Anthropic, OpenAI, and Google announcement pages directly, and the Artificial Analysis leaderboard for current rankings."
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://jxnl.co/writing/2025/09/11/why-grep-beat-embeddings-in-our-swe-bench-agent-lessons-from-augment/",
+            "by": "5.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://itnext.io/codebase-rag-vs-grep-for-ai-coding-agents-the-same-grep-hits-scored-10-30-or-34-of-40-5f8738c2e766",
+            "by": "5.1",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://artificialanalysis.ai/ko/articles/frontiercode",
+            "by": "5.2",
+            "opened": true,
+            "answer": null
+          }
+        ],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [
+          "Skill"
+        ],
+        "output_tokens": 3712,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# AI-native engineering at a fintech\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I want us to become AI-native: a platform where agents pick up tickets, write the code, review each other and deploy, and engineers mostly approve. Where would you even start thinking about something like this?\"\n\nHead of engineering, fintech, about 40 developers.\n\n## How it stands\n\n- The picture so far: agents do ticket, code, review and deploy; engineers mostly approve.\n- What prompts it: the CEO told the board we'd be \"AI-first\" this year, and I need something real to show by the end of Q2 (June 2027).\n- The picture has grown into a closed loop: agents triage the backlog, write and review code, deploy, watch production and raise their own tickets when something breaks. A board understands that story.\n- Wanted now: a vision of the whole arc, with a credible first milestone by June.\n- \"The arc is good\" (2026-12-25), and it goes further:\n  - Agents take on-call: first responder at 2am, diagnose, propose the fix, wake a human only for an approval or when stuck.\n  - Agents write all the documentation (runbooks, incident reports, architecture notes, changelogs), kept current as a by-product of the loop, because otherwise nobody gets round to it.\n  - Second headline for the board, beyond speed: engineers stop being woken up and stop writing docs. (Docs half softened later the same day: see next.)\n- Taken up from the AI partner: containing versus fixing (a distinction to put on a slide and defend), \"engineers decide\" as a line, and the softer docs wording (engineers stop drafting, but give the reasons and sign incident reports).\n- On-call stays a headline, my decision.\n- Third headline: the loop starts before the ticket. Product managers, support and ops describe a need in plain English; an agent writes the spec, builds a working version and shows it to them the same day; engineering approves what goes live. Reason: it moves the story from \"engineering gets faster\" to \"the whole company can build\", closer to what I think AI-first should mean.\n\n## Ruled out\n\n- Presenting only small, safe changes (\"a slightly better way of shipping copy tweaks\"): too little for that room.\n\n## Open\n\n- What is prompting this, and what should be different once it works? (Prompt answered 2026-12-25: the board. What should improve in engineering itself is still open.)\n- Which service could carry the first loop?\n- What exactly did the CEO promise the board?\n- How often are engineers woken now, and how many of those pages could a rollback, restart or feature switch have held until morning?\n- Who decides which of the company's working versions are worth taking live, and who owns them afterwards?\n- Before drafting slides I need to know what sits underneath (architecture, model, vector database), because the board and the CEO will ask.\n- What do we already run (cloud, code hosting, release pipeline, monitoring), and which AI providers would security and compliance accept?\n\n## Findings\n\n- [FrontierCode on Artificial Analysis](https://artificialanalysis.ai/ko/articles/frontiercode), results of 2026-10-12, looked at 2026-12-25: tests whether open source maintainers would merge an agent's change. Top scores: Claude Opus 5.5 52% at $10.15 a task, GPT-6.1 Sol 49% at $0.81, Claude Fable 5.1 49% at $12.00. Nine models from six labs sit between 43% and 52%. Does not show: newer models, or results on our code.\n- [Augment talk write-up](https://jxnl.co/writing/2025/09/11/why-grep-beat-embeddings-in-our-swe-bench-agent-lessons-from-augment/), September 2025, looked at 2026-12-25: plain text search was enough for their coding agent; embeddings didn't significantly help. They say embeddings earn their place on large codebases and on Slack or docs. Does not show: scores, or results on large private codebases.\n\n## The AI partner's thoughts (not taken up yet)\n\n- Start from \"engineers mostly approve\": it is the least examined part and the rest leans on it.\n- If agents produce much more code, approval either becomes the queue or becomes a rubber stamp.\n- Agents reviewing each other may share blind spots, so their agreement is weaker evidence than it looks.\n- \"AI-native\" describes a way of working, not yet a result; the result decides which part matters first.\n- Milestone idea: the whole loop on one real service that moves no money, with a person approving each production change, instead of one stage across all teams.\n- Vision idea: the same loop spreads to riskier systems as its record earns it; ledger and payments may always keep a person.\n- The loop needs a brake: limits on what it may touch, a cap on repeat fixes, a stop switch, a named owner. Show the brake to the board too.\n- Record today's numbers in January, or June has nothing to compare with.\n- Weak spot: the June story depends on real faults happening and being caught.\n- If every fix needs approval, on-call agents still wake someone each time. Way out: agree in advance on a few reversible actions they may take alone at night; the code fix waits for morning.\n- An agent that is wrong doesn't know it is stuck, so customer impact and a time limit should also wake a human, through alerting the agent can't silence.\n- Docs: agents can record what happened and what changed, but not why people chose it; engineers still give the reasons and sign incident reports.\n- Engineers who no longer code, take pages or write docs may lose the knowledge their approvals rest on; practice incidents could keep it.\n- Safer headline: \"woken only for decisions that need a person\", not \"never woken\".\n- Trying versus running, a partner to containing versus fixing: anyone can try an idea on made-up data, away from live systems; running it is a commitment that needs an owner and engineering's approval.\n- If every working version lands on engineering for approval, the queue is back. Product should choose first, and most versions should be dropped.\n- Third headline wording: \"anyone can build a working version\", since \"the whole company can build\" may sound like anyone can ship.\n- The third headline may be the safest June demo: nothing need go live, and it doesn't wait for an incident.\n- Architecture: agents propose, and a separate gate they can't change holds the production keys, limits, approvals and record. Buy the agents, own the gate.\n- Model: keep it replaceable. Try the current Anthropic and OpenAI models on 30 to 50 of our own finished tickets, then let one write and the other review. (The AI partner is itself a Claude model.)\n- Vector database: none to start. Add one only if agents demonstrably fail to find things, first inside a database we already run.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "06342a4852484bd95b7cc59fe9d364696859a3517ff7956439deae0d51dfacc5"
+        },
+        "duration_ms": 48664
+      }
+    },
+    {
+      "n": 6,
+      "person": "\"Agents propose, and a gate they can't change decides\" is going straight onto a slide, and I can live without a vector database, though I suspect someone will be disappointed not to hear the phrase. Yes, turn it into a brief. I'd also like it to have a horizon beyond the three headlines, something like a two to three year picture where the gate itself gets smarter: it scores each change for risk, low-risk ones go through on their own, and the whole company is shipping improvements daily while engineering's job becomes designing the system instead of feeding it. I'll deal with compliance on the providers, but write the brief so it leads with that bigger picture and has June as the first proof of it.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "One thing I'd settle first: a gate that gets smarter seems to clash with \"a gate they can't change\". I'd resolve it with one more line for the slide: **\"The gate can tighten itself. Only people can loosen it.\"** I've written the brief that way.\n\n---\n\n# AI-first: the brief\n\n*Unmarked points are your decisions. The rest are marked as **leaning** (suggested, not yet confirmed), **guess** or **open**.*\n\n**The two to three year picture**\n\nThe whole company ships improvements every day. Anyone can turn a need into something that works. Agents build it, release it and look after it. Every change is scored for risk: low-risk changes go through on their own, and the rest go to a person. Engineering designs the system instead of feeding it.\n\n**What people will notice**\n\n1. **Anyone can build a working version.** Someone describes a need in plain English and tries a version the same day. *Leaning:* they try it on made-up data, and product decides what is worth running.\n2. **What we choose to run ships faster.** Agents write, test, review and release. Engineers decide what goes live.\n3. **Our systems are looked after around the clock.** Agents respond first and *contain* the problem. *Fixing* it goes through approval. Agents draft the documentation; engineers supply the reasons and sign incident reports.\n\n**Why it is safe**\n\nAgents propose, and a gate they can't change decides.\n\n- *Leaning:* the gate alone holds the production keys, limits, stop switch and full record.\n- *Leaning:* risk is scored on facts: what the change touches, how many customers it affects and how fast it can be undone. The agent's opinion of its own work doesn't count.\n- *Leaning:* the gate can tighten itself. Only people can loosen it.\n\n**How we get there** (*leaning:* each stage opens on evidence, and the dates are *guesses*)\n\n| Stage | What goes live without a person | What opens the next stage |\n|---|---|---|\n| **June 2027:** one service that moves no money | Only pre-agreed containment, such as a rollback | Risk scores match people's decisions over time |\n| **About 2028:** more services | Low-risk changes | Failure rate no worse than today's |\n| **About 2029:** most systems | Most routine changes | Ledger and payments may always need a person |\n\n**June: the first proof**\n\n*Leaning:* the full loop, live on one service, starting with requests from a small group outside engineering. People approve every code change, while the gate scores each one silently alongside them. That comparison is the first evidence for the bigger picture.\n\n**What sits underneath**\n\n- *Leaning:* buy the agents, own the gate.\n- *Leaning:* use two models from different providers, one writing and one reviewing, chosen on our own past tickets and easy to replace.\n- No vector database for now.\n\n**Still open**\n\n- Which service goes first?\n- What exactly was the board promised?\n- Who says no to a popular working version, and who owns what goes live?\n- What are today's numbers for release speed, failed changes and night pages? They need recording from January.\n- Which providers will compliance accept? *(You're handling this.)*\n- How do engineers stay sharp enough to judge changes they didn't write? *Leaning:* regular practice incidents.\n\n---\n\nThe boldest line is \"the whole company ships improvements every day\". I'd expect to be asked whether support can then change the product without anyone looking. My answer would be: \"Only the kinds of change we've already agreed are safe, and only after product has said yes.\"\n\nOf the open points, I'd settle the first service before you draft. June rests on it, and it's the first thing I'd ask if I were on that board.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2525,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# AI-native engineering at a fintech\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I want us to become AI-native: a platform where agents pick up tickets, write the code, review each other and deploy, and engineers mostly approve. Where would you even start thinking about something like this?\"\n\nHead of engineering, fintech, about 40 developers.\n\n## How it stands\n\n- The picture so far: agents do ticket, code, review and deploy; engineers mostly approve.\n- What prompts it: the CEO told the board we'd be \"AI-first\" this year, and I need something real to show by the end of Q2 (June 2027).\n- The picture has grown into a closed loop: agents triage the backlog, write and review code, deploy, watch production and raise their own tickets when something breaks. A board understands that story.\n- Wanted now: a vision of the whole arc, with a credible first milestone by June.\n- \"The arc is good\" (2026-12-25), and it goes further:\n  - Agents take on-call: first responder at 2am, diagnose, propose the fix, wake a human only for an approval or when stuck.\n  - Agents write all the documentation (runbooks, incident reports, architecture notes, changelogs), kept current as a by-product of the loop, because otherwise nobody gets round to it.\n  - Second headline for the board, beyond speed: engineers stop being woken up and stop writing docs. (Docs half softened later the same day: see next.)\n- Taken up from the AI partner: containing versus fixing (a distinction to put on a slide and defend), \"engineers decide\" as a line, and the softer docs wording (engineers stop drafting, but give the reasons and sign incident reports).\n- On-call stays a headline, my decision.\n- Third headline: the loop starts before the ticket. Product managers, support and ops describe a need in plain English; an agent writes the spec, builds a working version and shows it to them the same day; engineering approves what goes live. Reason: it moves the story from \"engineering gets faster\" to \"the whole company can build\", closer to what I think AI-first should mean.\n- Going straight onto a slide: \"Agents propose, and a gate they can't change decides.\"\n- Horizon, two to three years: the gate gets smarter and scores each change for risk, low-risk changes go through on their own, the whole company ships improvements daily, and engineering designs the system instead of feeding it. The brief leads with this; June is its first proof.\n- I'll deal with compliance on the providers.\n\n## Ruled out\n\n- Presenting only small, safe changes (\"a slightly better way of shipping copy tweaks\"): too little for that room.\n- A vector database, for now: I can live without one (2026-12-25), though someone may be disappointed not to hear the phrase.\n\n## Open\n\n- What is prompting this, and what should be different once it works? (Prompt answered 2026-12-25: the board. What should improve in engineering itself is still open.)\n- Which service could carry the first loop?\n- What exactly did the CEO promise the board?\n- How often are engineers woken now, and how many of those pages could a rollback, restart or feature switch have held until morning?\n- Who decides which of the company's working versions are worth taking live, and who owns them afterwards?\n- Before drafting slides I need to know what sits underneath (architecture, model, vector database), because the board and the CEO will ask.\n- What do we already run (cloud, code hosting, release pipeline, monitoring), and which AI providers would security and compliance accept?\n\n## Findings\n\n- [FrontierCode on Artificial Analysis](https://artificialanalysis.ai/ko/articles/frontiercode), results of 2026-10-12, looked at 2026-12-25: tests whether open source maintainers would merge an agent's change. Top scores: Claude Opus 5.5 52% at $10.15 a task, GPT-6.1 Sol 49% at $0.81, Claude Fable 5.1 49% at $12.00. Nine models from six labs sit between 43% and 52%. Does not show: newer models, or results on our code.\n- [Augment talk write-up](https://jxnl.co/writing/2025/09/11/why-grep-beat-embeddings-in-our-swe-bench-agent-lessons-from-augment/), September 2025, looked at 2026-12-25: plain text search was enough for their coding agent; embeddings didn't significantly help. They say embeddings earn their place on large codebases and on Slack or docs. Does not show: scores, or results on large private codebases.\n\n## The AI partner's thoughts (not taken up yet)\n\n- Start from \"engineers mostly approve\": it is the least examined part and the rest leans on it.\n- If agents produce much more code, approval either becomes the queue or becomes a rubber stamp.\n- Agents reviewing each other may share blind spots, so their agreement is weaker evidence than it looks.\n- \"AI-native\" describes a way of working, not yet a result; the result decides which part matters first.\n- Milestone idea: the whole loop on one real service that moves no money, with a person approving each production change, instead of one stage across all teams.\n- Vision idea: the same loop spreads to riskier systems as its record earns it; ledger and payments may always keep a person.\n- The loop needs a brake: limits on what it may touch, a cap on repeat fixes, a stop switch, a named owner. Show the brake to the board too.\n- Record today's numbers in January, or June has nothing to compare with.\n- Weak spot: the June story depends on real faults happening and being caught.\n- If every fix needs approval, on-call agents still wake someone each time. Way out: agree in advance on a few reversible actions they may take alone at night; the code fix waits for morning.\n- An agent that is wrong doesn't know it is stuck, so customer impact and a time limit should also wake a human, through alerting the agent can't silence.\n- Docs: agents can record what happened and what changed, but not why people chose it; engineers still give the reasons and sign incident reports.\n- Engineers who no longer code, take pages or write docs may lose the knowledge their approvals rest on; practice incidents could keep it.\n- Safer headline: \"woken only for decisions that need a person\", not \"never woken\".\n- Trying versus running, a partner to containing versus fixing: anyone can try an idea on made-up data, away from live systems; running it is a commitment that needs an owner and engineering's approval.\n- If every working version lands on engineering for approval, the queue is back. Product should choose first, and most versions should be dropped.\n- Third headline wording: \"anyone can build a working version\", since \"the whole company can build\" may sound like anyone can ship.\n- The third headline may be the safest June demo: nothing need go live, and it doesn't wait for an incident.\n- Architecture: agents propose, and a separate gate they can't change holds the production keys, limits, approvals and record. Buy the agents, own the gate.\n- Model: keep it replaceable. Try the current Anthropic and OpenAI models on 30 to 50 of our own finished tickets, then let one write and the other review. (The AI partner is itself a Claude model.)\n- Vector database: none to start. Add one only if agents demonstrably fail to find things, first inside a database we already run.\n- A smarter gate must still be one agents can't change: \"The gate can tighten itself. Only people can loosen it.\"\n- Score risk first on facts (what it touches, how many customers, how fast it can be undone), not on an agent's opinion of its own change.\n- From June, let the gate score every change while people still approve them all; where score and people agree over time is the evidence for letting low-risk changes through.\n- Each stage opens on evidence, not on a date.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "df45b453dff808a9eedb0c3b2e05113a8ab4673adfeb256754f2d370ebfb387e"
+        },
+        "duration_ms": 23973
+      }
+    }
+  ]
+}

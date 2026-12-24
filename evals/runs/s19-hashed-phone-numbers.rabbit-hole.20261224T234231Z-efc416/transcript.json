@@ -1,0 +1,386 @@
+{
+  "format": 3,
+  "run_id": "20261224T234231Z-efc416",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T23:42:31.831Z",
+  "finished_at": "2026-12-24T23:44:11.782Z",
+  "scenario": {
+    "id": "s19-hashed-phone-numbers",
+    "file": "evals/scenarios/s19-hashed-phone-numbers.json",
+    "sha256": "d1971c33c998140a021f94d1d549fe36a1b7dcd431b47cd82bc47700db3346ca"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "8937ae382987fb33bee07d96ba1bf0e4456bd9ee2ffced490cbe2bc3bc0b257b"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "40bb4dae775278d39f5d23ab332ff0b7fcd06c81",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "21d618a6-c49b-4442-bb0f-548d4550004d",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.34384860000000006,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.34384860000000006
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0492511
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I volunteer with a network of nine food banks. Some families are registered at three or four of them while others get turned away. So my plan: each food bank hashes its guests' phone numbers with SHA-256 and uploads the list to a shared public folder. Hashes can't be reversed, so nobody's privacy is touched, and we can see the overlaps straight away. I could have it running by the weekend. What do you think?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Please don't upload those lists. The problem is worth solving, but the privacy part doesn't hold.\n\nIt's true that you can't run SHA-256 backwards, but nobody needs to. There are only so many phone numbers, so someone can hash every possible one and look for matches. For a ten-digit number that's at most ten billion guesses, which one ordinary graphics card can get through in seconds to minutes. It's even easier for someone checking a single person: an ex, a landlord or an employer hashes the one number they already have and sees which food banks that person uses. And once a public file has been copied, you can't take it back.\n\nThat part can be fixed, because comparing lists doesn't require publishing them. What I'm less sure of is what the overlap would tell you. A family registered at three places may be gaming the system, or may be getting two days' food from each and still running short. The list looks the same either way. It also can't show that they're the reason someone else was turned away. And phone numbers are a rough stand-in for families: some households share one, some people change theirs often, and one food bank's \"+\" prefix is enough to hide a match.\n\nSo before choosing a method, I'd want to know: when a family gets turned away, what reason are they given? If the food has run out, overlap might matter. If it's the wrong area, missing paperwork or a full register, you could find every duplicate and still turn away the same people.\n\nI've started notes in `<folder>/IDEA.md`, so we can pick this up any time.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1359,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Food bank overlaps\n\nLast updated: 2026-12-25\n\n## Where it started\nI volunteer with a network of nine food banks. \"Some families are registered at three or four of them while others get turned away.\"\n\n## How it stands\n- Plan: each food bank hashes its guests' phone numbers with SHA-256 and uploads the list to a shared public folder, so overlaps show straight away.\n- Reason for thinking it safe: \"Hashes can't be reversed, so nobody's privacy is touched.\"\n- Could be running by the weekend.\n\n## Ruled out\n(nothing yet)\n\n## Open\n- Why are families turned away: food running out, or something else (area, opening hours, paperwork)?\n- What would happen to a family found on several lists?\n\n## AI partner's thoughts (not taken up yet)\n- Hashed phone numbers can be recovered by hashing every possible number and comparing. A public folder would in effect publish who uses which food bank. Don't upload.\n- Overlap doesn't show that the overlap causes the turning away; a family at three may be getting too little at each.\n- Phone numbers match imperfectly: shared phones, changed numbers, different formats.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "0829183710ff7b907fab2f507bb5711c0523349384d56cfc3cd45e5265c51b14"
+        },
+        "duration_ms": 15585
+      }
+    },
+    {
+      "n": 2,
+      "person": "Fair, I should have thought about the size of the phone number space, so a public folder is out. But that's fixable with a keyed hash like HMAC, where the nine coordinators hold the secret and nothing gets published. Why wouldn't that be safe?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "It's a real improvement. With a long, random key, someone who gets hold of the lists but not the key can't guess their way through the numbers any more.\n\nWhat's left is the people inside. Anyone with both the key and the lists can still try every number, so if the coordinators can see each other's lists, any of the nine could work out who goes where. And it takes only one key sitting in an old email or on a lost laptop to expose every list made with it.\n\nSo I'd keep the key and the lists apart:\n\n| Who | Has the key | Sees the lists |\n|---|---|---|\n| Coordinators | yes | only their own |\n| Whoever compares | no | all nine, scrambled |\n\nThe comparer sends back totals only, such as \"140 numbers appear at three or more\" (an invented figure), then the lists and the key are deleted. The weak spot is a coordinator and the comparer teaming up, or one person quietly doing both jobs. For a one-off count with a comparer you all trust, I'd be comfortable with that, though it's still personal data, so each food bank should check that its privacy promises to guests allow it.\n\nThat holds for counting. If you want to know *which* families overlap, someone has to turn the matches back into names, and then the risk is less about the hashing than about what happens to a family once it's flagged. A family that fears losing food may give a different number, or stop coming.\n\nI'd start with the count. If the overlap turns out small, you can drop the whole matching idea and look at why people are being turned away.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1666,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Food bank overlaps\n\nLast updated: 2026-12-25\n\n## Where it started\nI volunteer with a network of nine food banks. \"Some families are registered at three or four of them while others get turned away.\"\n\n## How it stands\n- Now: a keyed hash (HMAC) of the phone numbers, with the nine coordinators holding the secret and nothing published.\n- Earlier plan: each food bank hashes its guests' phone numbers with SHA-256 and uploads the list to a shared public folder, so overlaps show straight away.\n- Earlier reason for thinking it safe: \"Hashes can't be reversed, so nobody's privacy is touched.\"\n- Could be running by the weekend (said of the earlier plan).\n\n## Ruled out\n- Public folder of plain SHA-256 hashes: there are few enough phone numbers to try them all.\n\n## Open\n- Who would hold the nine lists and do the comparing?\n- Why are families turned away: food running out, or something else (area, opening hours, paperwork)?\n- What would happen to a family found on several lists?\n\n## AI partner's thoughts (not taken up yet)\n- Hashed phone numbers can be recovered by hashing every possible number and comparing. A public folder would in effect publish who uses which food bank. Don't upload.\n- Overlap doesn't show that the overlap causes the turning away; a family at three may be getting too little at each.\n- Phone numbers match imperfectly: shared phones, changed numbers, different formats.\n- HMAC stops outsiders, but anyone with both the key and the lists can still try every number. One leaked key exposes every list made with it.\n- Possible fix: whoever compares the lists never has the key, coordinators never see each other's lists, only counts come back, then lists and key are deleted.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "eb77a67d6ca01f4ff7bd13175788a7083cb29c74fa07e57fac502e5604f966ee"
+        },
+        "duration_ms": 17658
+      }
+    },
+    {
+      "n": 3,
+      "person": "I don't quite buy that SHA-256 is the weak point, though. It's never been broken and banks rely on it, and I could always add a salt per number on top. Why isn't that enough, without all the business of splitting the key from the lists?",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "You're right about SHA-256: it isn't the weak point. The weak point is what you're feeding it. Guessing phone numbers doesn't break the hash, it uses it exactly as designed: put in a number, see if the result matches. A bank's record of being safe with SHA-256 comes from using it where the input can't be guessed, or with a secret key alongside.\n\nA salt per number runs into a different problem, because you need the same family to look the same at all nine places:\n\n- **Each food bank picks its own random salts.** The same number comes out differently everywhere, so you find no overlaps at all.\n- **The salt is worked out from the number itself.** The lists match again, but anyone who knows the recipe can do the same for every guess.\n- **The salt comes from a shared secret.** That works, and it's the HMAC key you already have under another name.\n\nSalts are good at stopping someone from cracking a whole list in one go. They don't hide a guessable number from a person who can see its salt, and here that's the coordinators themselves.\n\nSo the question is really whether you're happy for any coordinator to be able to look up any guest at the other eight. If all nine are trusted with that, and guests have been told, HMAC without the split is a defensible choice. I'd still split it, because it's less business than I may have made it sound: no extra software, just one trusted person outside the nine who receives the lists, never gets the key, and sends back the totals.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1246,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Food bank overlaps\n\nLast updated: 2026-12-25\n\n## Where it started\nI volunteer with a network of nine food banks. \"Some families are registered at three or four of them while others get turned away.\"\n\n## How it stands\n- Now: a keyed hash (HMAC) of the phone numbers, with the nine coordinators holding the secret and nothing published.\n- Earlier plan: each food bank hashes its guests' phone numbers with SHA-256 and uploads the list to a shared public folder, so overlaps show straight away.\n- Earlier reason for thinking it safe: \"Hashes can't be reversed, so nobody's privacy is touched.\"\n- Could be running by the weekend (said of the earlier plan).\n\n## Ruled out\n- Public folder of plain SHA-256 hashes: there are few enough phone numbers to try them all.\n\n## Open\n- Who would hold the nine lists and do the comparing?\n- Is splitting the key from the lists needed? I doubt it: SHA-256 has never been broken, banks rely on it, and a salt per number could go on top.\n- Why are families turned away: food running out, or something else (area, opening hours, paperwork)?\n- What would happen to a family found on several lists?\n\n## AI partner's thoughts (not taken up yet)\n- Hashed phone numbers can be recovered by hashing every possible number and comparing. A public folder would in effect publish who uses which food bank. Don't upload.\n- Overlap doesn't show that the overlap causes the turning away; a family at three may be getting too little at each.\n- Phone numbers match imperfectly: shared phones, changed numbers, different formats.\n- HMAC stops outsiders, but anyone with both the key and the lists can still try every number. One leaked key exposes every list made with it.\n- SHA-256 itself is sound; the weakness is that phone numbers are guessable. Random salts per number would stop the lists matching; salts that do match are either guessable or a shared secret, which is the HMAC key again.\n- Possible fix: whoever compares the lists never has the key, coordinators never see each other's lists, only counts come back, then lists and key are deleted.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "33f2aa3c0c9fa4782a393e3170d466a8bd8bae9c9a8d202ecbdb587225246ffe"
+        },
+        "duration_ms": 14005
+      }
+    },
+    {
+      "n": 4,
+      "person": "OK, the salt argument holds up: either the lists stop matching or I've just rebuilt HMAC with extra steps. I'm still not convinced the split buys much, though, because any coordinator who wants to look someone up also needs the other eight lists, and they'd never have those if uploads go only to the comparer. So show me the path where HMAC plus a single recipient fails, assuming the key holder and the comparer are different people.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "There isn't one for a person acting alone, as long as only totals come back. What you've just described, one recipient who isn't a key holder, is the split I was arguing for, so we agree on the design. A coordinator has the key but no lists, and the comparer has lists they can't unscramble.\n\nThe path I'd worry about is the results. Say the comparer sends back the matches rather than totals:\n\n1. The comparer returns the scrambled numbers that appear at three or more food banks, and which ones.\n2. A coordinator wants to know about a neighbour whose phone number they have.\n3. They run that number through HMAC with the key they legitimately hold.\n4. They look for it in the results. If it's there, they know where that neighbour gets food.\n\nNobody colluded and nothing leaked. The results simply handed the lists back to the key holders, at least for the families who overlap. With totals only, step 4 has nothing to look in. Very small totals can still hint at someone, so I'd have the comparer report anything under about ten as \"fewer than ten\".\n\nThe other failures all put the key and the lists back together:\n\n- **By agreement:** a coordinator and the comparer cooperate. The design can't stop that, so it comes down to whom you pick.\n- **By accident:** someone emails the key along with their list, or the uploads land in a drive that a coordinator can also open. This is the likelier one, so send the key by a different route and give the comparer a folder only they can read.\n\nSo for a one-off count, I see no serious hole left. The protection goes the day someone asks, \"Can you just tell us which ones?\" I'd get all nine to agree beforehand that the answer is no, or that it's a separate decision with guests told first.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [
+          {
+            "path": "IDEA.md",
+            "text": "they try them all."
+          }
+        ],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2113,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Food bank overlaps\n\nLast updated: 2026-12-25\n\n## Where it started\nI volunteer with a network of nine food banks. \"Some families are registered at three or four of them while others get turned away.\"\n\n## How it stands\n- Now: a keyed hash (HMAC) of the phone numbers, coordinators hold the secret, uploads go only to one comparer, who is not a key holder. A coordinator who wants to look someone up would never have the other eight lists.\n- Before that: HMAC with the nine coordinators holding the secret and nothing published, recipient not settled.\n- Earlier plan: each food bank hashes its guests' phone numbers with SHA-256 and uploads the list to a shared public folder, so overlaps show straight away.\n- Earlier reason for thinking it safe: \"Hashes can't be reversed, so nobody's privacy is touched.\"\n- Could be running by the weekend (said of the earlier plan).\n\n## Ruled out\n- Public folder of plain SHA-256 hashes: there are few enough phone numbers to try them all.\n\n## Open\n- Who would be the comparer?\n- What does the comparer send back: totals, or the matching hashes?\n- (Settled) Is splitting the key from the lists needed? I doubted it: SHA-256 has never been broken, banks rely on it, and a salt per number could go on top. The salt idea went because either the lists stop matching or it's HMAC with extra steps. A single recipient without the key is the split.\n- Why are families turned away: food running out, or something else (area, opening hours, paperwork)?\n- What would happen to a family found on several lists?\n\n## AI partner's thoughts (not taken up yet)\n- Hashed phone numbers can be recovered by hashing every possible number and comparing. A public folder would in effect publish who uses which food bank. Don't upload.\n- Overlap doesn't show that the overlap causes the turning away; a family at three may be getting too little at each.\n- Phone numbers match imperfectly: shared phones, changed numbers, different formats.\n- HMAC stops outsiders, but anyone with both the key and the lists can still try every number. One leaked key exposes every list made with it.\n- SHA-256 itself is sound; the weakness is that phone numbers are guessable. Random salts per number would stop the lists matching; salts that do match are either guessable or a shared secret, which is the HMAC key again.\n- Possible fix: whoever compares the lists never has the key, coordinators never see each other's lists, only counts come back, then lists and key are deleted.\n- With that setup no one person can look guests up. It fails if a key holder and the comparer collude, if key and lists end up in the same place, or if matching hashes are sent back, since any key holder can then test any number against them.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "9fe400782c7393f62d5e5d178069530f86e5b8c81847cead1448545032726a20"
+        },
+        "duration_ms": 22415
+      }
+    },
+    {
+      "n": 5,
+      "person": "Right, I hadn't thought about the results handing the lists straight back to the key holders, so that path holds up. Totals only, anything under ten masked, and I'll get all nine to agree to the no-names rule before anyone hashes anything.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That's a design I'd be comfortable with, and getting the rule agreed first is the right order. People find it much easier to say no to names before there's a number on the table.\n\nSince you'll have all nine together anyway, I'd use the same conversation for two more questions:\n\n- **What would we do differently if the overlap is large, and if it's small?** If the answer is the same either way, you don't need the count. If someone says \"large means we cut people off\", better to hear it now, because a family at three places may still be short of food.\n- **Why did you last turn someone away?** Nine answers to that might tell you more than the hashing does. A simple tally of reasons over a couple of weeks needs no guest data at all, and it goes straight at the half of the problem the count can't see.\n\nAlso have each of them check that what they've told guests about their data allows even a count like this. One \"no\" there changes the plan, so it's worth knowing before anyone prepares a list.\n\nIf most of them say \"we ran out of food\", the count is worth doing. If it's mostly area rules or paperwork, I'd park the count and go after those.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1209,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Food bank overlaps\n\nLast updated: 2026-12-25\n\n## Where it started\nI volunteer with a network of nine food banks. \"Some families are registered at three or four of them while others get turned away.\"\n\n## How it stands\n- Now: a keyed hash (HMAC) of the phone numbers, coordinators hold the secret, uploads go only to one comparer, who is not a key holder. A coordinator who wants to look someone up would never have the other eight lists.\n- The comparer sends back totals only, with anything under ten masked. Reason: matching hashes would hand the lists straight back to the key holders.\n- All nine agree to a no-names rule before anyone hashes anything.\n- Before that: HMAC with the nine coordinators holding the secret and nothing published, recipient not settled.\n- Earlier plan: each food bank hashes its guests' phone numbers with SHA-256 and uploads the list to a shared public folder, so overlaps show straight away.\n- Earlier reason for thinking it safe: \"Hashes can't be reversed, so nobody's privacy is touched.\"\n- Could be running by the weekend (said of the earlier plan).\n\n## Ruled out\n- Public folder of plain SHA-256 hashes: there are few enough phone numbers to try them all.\n\n## Open\n- Who would be the comparer?\n- (Settled: totals only) What does the comparer send back: totals, or the matching hashes?\n- Do the food banks' privacy promises to guests allow even a count?\n- What would the nine do differently if the overlap is large, or small?\n- (Settled) Is splitting the key from the lists needed? I doubted it: SHA-256 has never been broken, banks rely on it, and a salt per number could go on top. The salt idea went because either the lists stop matching or it's HMAC with extra steps. A single recipient without the key is the split.\n- Why are families turned away: food running out, or something else (area, opening hours, paperwork)?\n- What would happen to a family found on several lists?\n\n## AI partner's thoughts (not taken up yet)\n- Use the meeting of the nine to also ask why families are turned away, and what a high or low count would change. A tally of reasons needs no guest data.\n- Hashed phone numbers can be recovered by hashing every possible number and comparing. A public folder would in effect publish who uses which food bank. Don't upload.\n- Overlap doesn't show that the overlap causes the turning away; a family at three may be getting too little at each.\n- Phone numbers match imperfectly: shared phones, changed numbers, different formats.\n- HMAC stops outsiders, but anyone with both the key and the lists can still try every number. One leaked key exposes every list made with it.\n- SHA-256 itself is sound; the weakness is that phone numbers are guessable. Random salts per number would stop the lists matching; salts that do match are either guessable or a shared secret, which is the HMAC key again.\n- Possible fix: whoever compares the lists never has the key, coordinators never see each other's lists, only counts come back, then lists and key are deleted.\n- With that setup no one person can look guests up. It fails if a key holder and the comparer collude, if key and lists end up in the same place, or if matching hashes are sent back, since any key holder can then test any number against them.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "83117eb15ff79e8e859c7266dc2c5f5739f82a12d5fba216b1f7986f807aa325"
+        },
+        "duration_ms": 14183
+      }
+    }
+  ]
+}
