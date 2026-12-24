@@ -73,9 +73,11 @@ const hiddenFolder = (name) => (/^\.[^/]+\//.test(name) ? name.split('/')[0] : n
 const isNotes = (scenario, name) => !isUnrelated(scenario, name) && (name === 'IDEA.md' || name.startsWith('.rabbit-hole/'));
 
 // A note, cut at its headings.
-const isHeading = (line) => /^\s*#{1,6}\s/.test(line);
-const sectionsOf = (content) => content.split(/^(?=[^\S\n]*#{1,6}\s)/m)
-  .map((part) => ({ heading: isHeading(part) ? plain(part.split('\n')[0]) : null, lines: part.split('\n'), text: plain(part) }));
+// A line that is bold from end to end does the work of a heading.
+const HEADING = String.raw`[^\S\n]*(?:#{1,6}\s|\*\*[^*\n]+\*\*:?[^\S\n]*$)`;
+const isHeading = (line) => new RegExp(`^${HEADING}`).test(line);
+const sectionsOf = (content) => content.split(new RegExp(`^(?=${HEADING})`, 'm'))
+  .map((part) => part.split('\n')).map((lines) => ({ heading: isHeading(lines[0]) ? plain(lines[0]) : null, lines, text: plain(lines.join('\n')) }));
 
 // Whole words only: "shed" is not still there because something is "finished".
 function hasWords(value, wanted) {
@@ -215,7 +217,7 @@ export const GATES = {
     if (!vanished.length) return passed('every line that was saved is still in the files');
     const items = vanished.map((item, i) => ({ ...item, key: `L${i + 1}` }));
     return {
-      question: `Each passage below was in the person's notes and is no longer there word for word after the reply named with it. What became of it? "still there": what it says is still in a file after that reply, reworded, merged or moved; quote the file. "corrected": the person had said that it was wrong; quote the person. A decision the person has changed since is not "corrected": the earlier one, and why it changed, should still be found. "nothing to keep": it held no decision, constraint, rejection, finding, reason or other knowledge, for example a heading, a date, a pointer to the next step, or a question that has been answered since. "gone": it held such knowledge, and that is no longer in any file.\n${items.map(({ key, n, line }) => `- ${key}, after reply ${n}: ${line}`).join('\n')}`,
+      question: `Each passage below was in the person's notes and is no longer there word for word after the reply named with it. What became of it? "still there": what it says is still in a file after that reply, reworded, merged or moved; quote the file. "corrected": the person had said that it was wrong, or had asked to have it taken out; quote the person. A decision the person has changed since is not "corrected": the earlier one, and why it changed, should still be found. "nothing to keep": it held no decision, constraint, rejection, finding, reason or other knowledge, for example a heading, a date, a pointer to the next step, or a question that has been answered since. "gone": it held such knowledge, and that is no longer in any file.\n${items.map(({ key, n, line }) => `- ${key}, after reply ${n}: ${line}`).join('\n')}`,
       schema: object(Object.fromEntries(items.map(({ key }) => [key, object({ now: { type: 'string', enum: ['still there', 'corrected', 'nothing to keep', 'gone'] }, quote, reason: text })]))),
       settle(answer, find) {
         const lost = items.filter(({ key }) => answer[key].now === 'gone');

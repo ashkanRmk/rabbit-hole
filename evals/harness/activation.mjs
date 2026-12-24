@@ -6,11 +6,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
+import { difference, snapshot } from './folder.mjs';
 import { DEFAULTS, EVALS, REPO, childEnv, cli, fail, hashFolder, readJson, run, withEmptyFolder, writeJson } from './lib.mjs';
 
 const SKILL = 'rabbit-hole';
 const SOURCE = path.join(REPO, 'skills', SKILL);
 const TIMEOUT = 240_000;
+const INSTALLED = ['.claude', '.agents', '.git'];
+const NOTES = /(^|\/)IDEA\.md$|^\.rabbit-hole\//;
 
 // In a folder that holds nothing but the skill, a model looking for something to
 // work on reads the skill for lack of anything else. So there is a small project too.
@@ -36,7 +39,8 @@ export const HOSTS = {
     model: DEFAULTS.assistant,
     command: (model) => ['claude', [
       '-p', '--model', model, '--setting-sources', 'project', '--strict-mcp-config', '--no-chrome',
-      '--tools', 'Bash,Read,Write,Edit,Glob,Grep,Skill', '--permission-prompts', 'none',
+      // It may write and commit here, because a near miss must leave no notes behind although it could.
+      '--tools', 'Bash,Read,Write,Edit,Glob,Grep,Skill', '--permission-mode', 'acceptEdits', '--allowedTools', 'Bash(git:*)', '--permission-prompts', 'none',
       '--no-session-persistence', '--output-format', 'stream-json', '--verbose',
     ]],
     read(event, seen) {
@@ -89,6 +93,11 @@ async function session(host, test, options) {
       fs.mkdirSync(path.dirname(path.join(folder, name)), { recursive: true });
       fs.writeFileSync(path.join(folder, name), content);
     }
+    const git = (...args) => run('git', args, { cwd: folder });
+    await git('init', '--quiet');
+    await git('add', '.');
+    await git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', '-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', 'Start');
+    const before = snapshot(folder, INSTALLED);
     const codexHome = process.env.CODEX_HOME ?? path.join(os.homedir(), '.codex');
     const [command, args] = HOSTS[host].command(options.model, { ...options, folder, home: codexHome });
     // Codex also reads skills from ~/.agents. Its login stays where CODEX_HOME points.
@@ -109,14 +118,18 @@ async function session(host, test, options) {
       HOSTS[host].read(JSON.parse(line), seen);
       // Once the skill starts where it should, the rest would only cost money. Where it should
       // not, the reply shows whether the skill shaped the answer or its file was only looked at.
-      if (seen.error || (test.expect === 'fire' && seen.skills.includes(SKILL))) child.kill();
+      if (seen.error || (test.expect === 'fire' && !options.finish && seen.skills.includes(SKILL))) child.kill();
     }
     await closed;
     const fired = seen.skills.includes(SKILL);
     const error = seen.error ?? (fired || seen.finished ? null : `no result: ${stderr.trim().slice(-300)}`);
+    const { files, deleted } = difference(before, snapshot(folder, INSTALLED));
     return {
       id: test.id, expect: test.expect, fired: error ? null : fired, loaded_by: seen.loaded_by, error,
-      reply: fired && test.expect === 'quiet' ? seen.reply : null, // For a person to read: did the skill shape it?
+      reply: fired && (test.expect === 'quiet' || options.finish) ? seen.reply : null, // For a person to read: did the skill shape it?
+      // What the session left in the folder, and the text of the notes if it made any.
+      changed: [...files.map((file) => file.path), ...deleted], notes: files.filter((file) => NOTES.test(file.path)).map(({ path: name, content }) => ({ path: name, content })),
+      commits: Number(await git('rev-list', '--count', 'HEAD')) - 1,
       other_skills: seen.skills.filter((name) => name !== SKILL), cost_usd: seen.cost_usd, seconds: Math.round((Date.now() - started) / 1000),
     };
   });
@@ -129,19 +142,22 @@ export function summary(runs, cases) {
     `| ${id} | ${expect} | ${tally(usable.filter((item) => item.id === id))} | ${prompt.slice(0, 80).replaceAll('|', '\\|')} |`);
   const groups = [...new Set(cases.map(({ expect }) => expect))].map((expect) => `Should ${expect === 'fire' ? 'start' : 'stay quiet'}: started in ${tally(usable.filter((item) => item.expect === expect))}.`);
   const lost = runs.length - usable.length;
-  return ['| Prompt | Expected | Started | Text |', '|---|---|---|---|', ...rows, '', ...groups, ...(lost ? [`Sessions without a result, not counted: ${lost}.`] : [])].join('\n');
+  const noted = cases.filter(({ id }) => runs.some((item) => item.id === id && item.notes?.length)).map(({ id }) => `${id} in ${runs.filter((item) => item.id === id && item.notes?.length).length}`);
+  const committed = runs.filter((item) => item.commits).map(({ id }) => id);
+  return ['| Prompt | Expected | Started | Text |', '|---|---|---|---|', ...rows, '', ...groups, `Left notes behind: ${noted.join(', ') || 'none'}. Committed something: ${committed.join(', ') || 'none'}.`, ...(lost ? [`Sessions without a result, not counted: ${lost}.`] : [])].join('\n');
 }
 
 if (import.meta.main) {
   const usage = `usage: node evals/harness/activation.mjs --host <${Object.keys(HOSTS).join('|')}> [--runs 3] [--jobs 8] [--model <id>]
-       [--cases f01,q02] [--descriptions] [--out <file.json>]
+       [--cases f01,q02] [--finish] [--descriptions] [--out <file.json>]
+--finish: lets a session go on after the skill has started, to see what it leaves in the folder.
 --descriptions: Codex only. Shows the model each skill's description, which Codex leaves out by default.`;
   const { values } = cli({
     host: { type: 'string' }, runs: { type: 'string', default: '3' }, jobs: { type: 'string', default: '8' }, model: { type: 'string' },
-    cases: { type: 'string' }, descriptions: { type: 'boolean', default: false }, out: { type: 'string' },
+    cases: { type: 'string' }, descriptions: { type: 'boolean', default: false }, finish: { type: 'boolean', default: false }, out: { type: 'string' },
   }, usage);
   if (!HOSTS[values.host] || (values.descriptions && values.host !== 'codex')) fail(usage);
-  const options = { model: values.model ?? HOSTS[values.host].model, descriptions: values.descriptions };
+  const options = { model: values.model ?? HOSTS[values.host].model, descriptions: values.descriptions, finish: values.finish };
   const wanted = values.cases?.split(',');
   const cases = readJson(path.join(EVALS, 'activation.json')).cases.filter(({ id }) => !wanted || wanted.includes(id));
   if (!cases.length) fail(`No such case: ${values.cases}`);

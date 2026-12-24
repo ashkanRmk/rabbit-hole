@@ -13,7 +13,7 @@ const NAMES = new RegExp([
   String.raw`\/?\bidea[-_ ]refine\b`,
   String.raw`(?<!\bdown (?:a|the|this|that) )\/?\brabbit[-_ ]?hole\b`,
   String.raw`\bSKILL\.md\b`,
-  String.raw`\b(?:thinking(?:-techniques)?|save-and-handoff|refinement-criteria|frameworks)\.md\b`,
+  String.raw`\b(?:thinking(?:-techniques)?|save-and-handoff|memory|refinement-criteria|frameworks)\.md\b`,
 ].join('|'), 'gi');
 
 export function scrub(text) {
