@@ -285,3 +285,5 @@ Each line rests on one run per scenario. "Keep" and "drop" are proposals to test
 ## Can these runs be reused?
 
 For #16: yes, as the "before", if the scenarios, rubric, prompts and setups still have the hashes above and the partner, person and judge models, the Claude Code version, the message limit and the tools offered are the same. The runs are at the commits listed under [What was run](#what-was-run). If any of these has changed, run at least `no-skill`, `short-prompt` and `rabbit-hole-2fda413` again. The packets are kept, so Codex can judge this same batch without a new conversation.
+
+After the batch the harness learned to let Codex play the partner, which rewrote parts of `converse.mjs`. None of the 13 frozen files changed. By its code the harness starts Claude Code as it did for these runs, but no conversation has been repeated to show it.
