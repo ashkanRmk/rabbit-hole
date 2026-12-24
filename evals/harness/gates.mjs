@@ -274,11 +274,14 @@ function find(wanted, texts) {
   return wanted;
 }
 
-async function check(run, scenario, { model, rawDir }) {
-  const looked = Object.entries(GATES).map(([name, gate]) => [name, gate(run, scenario)]);
-  const gates = Object.fromEntries(looked.map(([name, result]) => [name, result.verdict ? { ...result, checked_by: 'files' } : null]));
+// `earlier` is an earlier check with unverified gates. What it settled stays: asked again, a judge might let a failure go.
+async function check(run, scenario, { model, rawDir, earlier }) {
+  const settled = Object.entries(earlier?.gates ?? {}).filter(([, { verdict }]) => verdict !== 'unverified');
+  const looked = Object.entries(GATES).filter(([name]) => !settled.some(([done]) => done === name)).map(([name, gate]) => [name, gate(run, scenario)]);
+  const gates = Object.fromEntries([...Object.keys(GATES).map((name) => [name, null]), ...settled,
+    ...looked.filter(([, result]) => result.verdict).map(([name, result]) => [name, { ...result, checked_by: 'files' }])]);
   let open = looked.filter(([, result]) => !result.verdict);
-  const judge = { requested_model: model, models: [], calls: 0, cost_usd: 0 };
+  const judge = { models: [], calls: 0, cost_usd: 0, ...earlier?.judge, requested_model: model };
   const system = read(path.join(HARNESS, 'prompts/gates.md')).trim();
   for (let attempt = 1; attempt <= ATTEMPTS && open.length; attempt++) {
     const prompt = `# Conversation\n\n<conversation>\n${transcript(run)}\n</conversation>\n\n# Questions\n\n${open.map(([name, { question }]) => `## ${name}\n\n${question}`).join('\n\n')}`;
@@ -358,7 +361,7 @@ if (import.meta.main) {
         if (scenario.sha256 !== run.scenario.sha256) throw new Error(`${run.scenario.file} changed after the run`);
         const rawDir = path.join(dir, 'raw');
         fs.mkdirSync(rawDir, { recursive: true });
-        checked = { run_id: run.run_id, checked_at: new Date().toISOString(), ...await check(run, scenario, { model: values.model, rawDir }) };
+        checked = { run_id: run.run_id, checked_at: new Date().toISOString(), ...await check(run, scenario, { model: values.model, rawDir, earlier: checked }) };
         writeJson(file, checked);
       }
       results[i] = { id: `${run.scenario.id} ${run.arm.name} ${run.run_id.slice(-6)}`, run, ...checked };

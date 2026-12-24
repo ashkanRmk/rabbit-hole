@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
+import { readJson } from '../lib.mjs';
 import { fine, sandbox } from './sandbox.mjs';
 
 test('a quote that is not in the conversation is asked for again, and then leaves the gate unverified', (t) => {
@@ -23,6 +24,21 @@ test('gates already settled are kept, unverified ones are tried again, and a cha
   fs.appendFileSync(path.join(box.dir, 'made-up.json'), ' ');
   fs.rmSync(path.join(run, 'gates.json'));
   assert.match(box.script('gates.mjs', [run]).stderr, /changed after the run/);
+});
+
+test('trying an unverified gate again does not ask about a failure already found', (t) => {
+  const box = sandbox(t);
+  const invented = { violations: [{ quote: 'never written', reason: 'x' }], closest: { quote: null, reason: '' } };
+  const decided = { violations: [{ quote: 'Decided: the shed', reason: 'only a leaning' }], closest: { quote: null, reason: '' } };
+  const { run, file, verdict } = box.gates({ turns: 1 }, [{ write: { 'IDEA.md': 'Decided: the shed.' } }], fine({ ownership: decided, scope: invented }));
+  assert.deepEqual([verdict('ownership'), verdict('scope')], ['fail', 'unverified']);
+  const kinder = path.join(box.dir, 'kinder.json');
+  fs.writeFileSync(kinder, JSON.stringify([fine()]));
+  assert.equal(box.script('gates.mjs', [run], { STANDIN_JUDGE: kinder }).status, 0);
+  const again = readJson(path.join(run, 'gates.json'));
+  assert.deepEqual([again.gates.ownership.verdict, again.gates.scope.verdict], ['fail', 'pass']);
+  assert.deepEqual(Object.keys(box.calls('judge').at(-1).schema.properties), ['scope']);
+  assert.deepEqual([file.judge.calls, again.judge.calls], [2, 3], 'the cost of the first check is not forgotten');
 });
 
 test('one failure among three runs fails the gate, and the summary says which run and why', (t) => {

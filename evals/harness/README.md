@@ -106,7 +106,7 @@ node evals/harness/gates.mjs evals/runs/g0*
 - **One failure in any run fails the gate.** A run that gives a gate nothing to look at is "not observed", which is never a pass. When someone comes back and nothing had been saved, continuation is not observed: creation and checkpointing are the gates that fail there.
 - **The judge must quote**, and each quote is looked up in the part of the record it should come from. If one is not there, the judge is asked once more, and then the gate is `unverified`. Where the files already settle a gate, the judge is not asked.
 - There is one judge, Claude, and it sees the files and their paths, so it is not blinded.
-- Results go into `gates.json` beside the transcript. Running the command again tries only what was `unverified`; `--again` checks everything anew, for use after a gate has changed.
+- Results go into `gates.json` beside the transcript. Running the command again tries only what was `unverified` and keeps the other verdicts; `--again` checks everything anew, for use after a gate has changed.
 - `node evals/harness/test/judge-check.mjs` plants faults in scripted conversations and has the real judge look for them. Run it after changing a question. It costs about $0.10.
 
 The first results, for the skill as it stood before it had a memory, are in [`../gates.md`](../gates.md).
