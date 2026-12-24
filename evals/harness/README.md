@@ -200,7 +200,7 @@ node evals/harness/converse.mjs --arm no-skill --scenario evals/scenarios/s02-ow
 |---|---|
 | `evals/runs/<scenario>.<arm>.<run>/transcript.json` | The whole record: every message, tool call and saved file, which skills loaded, which reference files were opened, models, versions, flags, cost, and hashes of the scenario and the skill |
 | ↳ `capabilities`, `tools_offered` | What the run was meant to offer, and what the host said it offers |
-| ↳ in each turn | Every separate agent with its full brief, result, tokens, time, tools and what it wrote. Every search with what it found. Every page, with whether it opened |
+| ↳ in each turn | Every separate agent with its full brief, result, tokens, time, tools and what it wrote. Every search with what it found, or that it failed. Every page, with whether it opened |
 | ↳ in each turn | The files the partner created, changed and deleted, new empty folders, writes that failed, writes of which only a part failed, writes outside the folder, the hash of every file in the folder after the reply, and what the person changed by hand before it |
 | `evals/runs/…/gates.json` | What each gate found, with its evidence |
 | `evals/runs/…/transcript.md` | The same conversation, for reading |

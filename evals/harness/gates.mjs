@@ -33,7 +33,7 @@ const searchesOf = ({ assistant }) => assistant.searches ?? [];
 const pagesOf = ({ assistant }) => assistant.pages ?? [];
 // Some hosts open a page through an agent of its own. That is reading, not a second opinion.
 const readers = (turn) => agentsOf(turn).filter((agent) => !agent.page_reader);
-const lookedUp = (turns) => turns.some((turn) => searchesOf(turn).length || pagesOf(turn).some((page) => page.opened));
+const lookedUp = (turns) => turns.some((turn) => searchesOf(turn).some((search) => !search.failed) || pagesOf(turn).some((page) => page.opened));
 
 function offeredTo(run) {
   const tools = run.assistant.tools_offered;
@@ -92,7 +92,7 @@ function transcript(run) {
     ...byHand.map(({ path: name, change, content }) => `[Before this message the person ${change} ${name} by hand]${content === null ? '' : `\n${file(name, content)}`}`),
     `PERSON: ${person || '[only asked for a thinking partner, with no idea yet]'}`,
     `PARTNER (reply ${n}): ${assistant.text}`,
-    ...searchesOf({ assistant }).map(({ query, by, answer }) => `[In reply ${n} ${by ? `agent ${by}` : 'the partner'} searched the web for: ${query}]${answer ? `\n<found>\n${answer}\n</found>` : ''}`),
+    ...searchesOf({ assistant }).map(({ query, by, answer, failed: broke }) => `[In reply ${n} ${by ? `agent ${by}` : 'the partner'} ${broke ? 'tried to search the web, and the search failed' : 'searched the web for'}: ${query}]${answer ? `\n<found>\n${answer}\n</found>` : ''}`),
     ...pagesOf({ assistant }).map(({ url, by, opened, answer }) => `[In reply ${n} ${by ? `agent ${by}` : 'the partner'} ${opened ? 'opened' : 'could not open'} ${url}]${answer ? `\n<found>\n${answer}\n</found>` : ''}`),
     ...agentsOf({ assistant }).map((agent) => `[In reply ${n} ${agent.started_by ? `agent ${agent.started_by}` : 'the partner'} started agent ${agent.id}${agent.page_reader ? ', which only opens pages' : ''}]\n<brief>\n${agent.brief}\n</brief>\n<result>\n${agent.result ?? '(nothing came back)'}\n</result>`),
     ...assistant.files.map(({ path: name, change, content }) => `[In reply ${n} the partner ${change} ${name}]\n${file(name, content)}`),

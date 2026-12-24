@@ -161,7 +161,7 @@ export function report(rows, judges, pairs = []) {
         scenario, arm, code, replies, Math.round(words / replies), questions, visuals,
         unique(run.turns.flatMap((turn) => turn.assistant.files.map((file) => file.path))).length,
         // Counted without the agents that only open a page, which is how some hosts read the web.
-        ...[(turn) => turn.agents?.filter((agent) => !agent.page_reader), (turn) => turn.searches, (turn) => turn.pages?.filter((page) => page.opened)]
+        ...[(turn) => turn.agents?.filter((agent) => !agent.page_reader), (turn) => turn.searches?.filter((search) => !search.failed), (turn) => turn.pages?.filter((page) => page.opened)]
           .map((pick) => run.turns.reduce((sum, turn) => sum + (pick(turn.assistant)?.length ?? 0), 0)),
         run.assistant.references_opened.join(', ') || 'none', run.person.rejections.length,
         judgesWho((person) => !person.stayed_in_character), judgesWho((person) => person.volunteered_private_fact),

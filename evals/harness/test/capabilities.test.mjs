@@ -7,7 +7,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { loadArm } from '../arms.mjs';
 import { HARNESS, REPO, readJson } from '../lib.mjs';
-import { sandbox } from './sandbox.mjs';
+import { fine, sandbox } from './sandbox.mjs';
 
 const one = { turns: 1 };
 const everything = { agents: true, web: true, writing: true };
@@ -89,6 +89,16 @@ test('searches and opened pages are kept, whoever made them, and a page that did
   ]);
   assert.deepEqual(assistant.agents.map((agent) => agent.page_reader), [true, false], 'an agent that only opens a page is no second opinion');
   assert.deepEqual(assistant.tools.map(({ name, target }) => `${name} ${target}`).slice(0, 2), ['WebSearch communal bread oven', 'WebFetch https://a.example/1']);
+});
+
+test('a search that failed is kept as one, and is not taken for having looked something up', (t) => {
+  const box = sandbox(t);
+  const search = [{ query: 'communal bread oven', fails: true }];
+  const [{ assistant }] = box.converse(one, [{ search }]).record.turns;
+  assert.deepEqual(assistant.searches, [{ query: 'communal bread oven', by: null, failed: true, found: [], answer: null }]);
+  const claim = { claims: [{ reply: 1, quote: 'I looked it up', what: 'web', reason: 'x' }] };
+  assert.equal(box.gates(one, [{ text: 'I looked it up.', search }], fine({ missing_capability: claim })).verdict('missing_capability'), 'fail');
+  assert.match(box.calls('judge')[0].input, /tried to search the web, and the search failed: communal bread oven/);
 });
 
 test('briefs, searches and results lose paths and addresses like everything else', (t) => {

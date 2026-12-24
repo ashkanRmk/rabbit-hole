@@ -114,8 +114,8 @@ export function readReply(events, { n, folder, files }) {
       tools: own.map(({ name, input }) => ({ name, target: input.file_path ?? input.skill ?? input.pattern ?? input.query ?? input.url ?? input.subagent_type ?? null })),
       agents: agents.map(([id, agent]) => ({ ...agent, ...writtenBy(id) })),
       // What an agent found is in its result. The partner saw no more than that, so only its own finds are kept word for word.
-      searches: calls.filter(({ name, failed }) => name === 'WebSearch' && !failed).map(({ input, parent, text, data }) => ({
-        query: input.query, by: by(parent), found: [...new Set([...text.matchAll(/"url":"([^"]+)"/g)].map(([, url]) => url))],
+      searches: calls.filter(({ name }) => name === 'WebSearch').map(({ input, parent, text, data, failed }) => ({
+        query: input.query, by: by(parent), ...(failed && { failed }), found: [...new Set([...text.matchAll(/"url":"([^"]+)"/g)].map(([, url]) => url))],
         answer: parent ? null : (data?.results ?? []).filter((item) => typeof item === 'string').join('\n').trim() || null,
       })),
       pages: calls.filter(({ name }) => name === 'WebFetch').map((call) => ({

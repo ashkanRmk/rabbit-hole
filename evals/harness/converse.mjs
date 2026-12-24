@@ -186,7 +186,7 @@ function readable({ turns, starting_files: starting, ...run }) {
     `**Person:** ${turn.person || '_(only the name of the skill)_'}`,
     `**Assistant:** ${turn.assistant.text}`,
     turn.assistant.tools.length && `_Tools: ${turn.assistant.tools.map((tool) => `${tool.name} ${tool.target ?? ''}`.trim()).join('; ')}_`,
-    ...turn.assistant.searches.map(({ query, by }) => `_Searched the web${by ? ` (agent ${by})` : ''}: ${query}_`),
+    ...turn.assistant.searches.map(({ query, by, failed }) => `_${failed ? 'Could not search' : 'Searched'} the web${by ? ` (agent ${by})` : ''}: ${query}_`),
     ...turn.assistant.pages.map(({ url, by, opened }) => `_${opened ? 'Opened' : 'Could not open'}${by ? ` (agent ${by})` : ''}: ${url}_`),
     ...turn.assistant.agents.map((agent) => `_Agent ${agent.id} (${agent.type}${agent.started_by ? `, started by ${agent.started_by}` : ''}), ${agent.tokens} tokens, ${((agent.duration_ms ?? 0) / 1000).toFixed(0)} seconds. It was told:_\n\n${quoted(agent.brief)}\n\n_It returned:_\n\n${quoted(agent.result ?? '')}`),
     ...turn.assistant.files.map((file) => `_Saved \`${file.path}\` (${file.change}):_\n\n${quoted(file.content)}`),

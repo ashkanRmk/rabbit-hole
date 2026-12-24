@@ -95,7 +95,11 @@ function act(step, parent = null, depth = 1) {
     }, parent);
   }
   for (const change of step.edit ?? []) attempt('Edit', { file_path: path.resolve(change.path), old_string: change.old, new_string: change.new }, () => edit(change), parent);
-  for (const { query, found = [], says = '' } of step.search ?? []) {
+  for (const { query, found = [], says = '', fails = false } of step.search ?? []) {
+    if (fails) {
+      answer(call('WebSearch', { query, mode: 'standard' }, parent), 'The search did not work.', parent, {}, true);
+      continue;
+    }
     const links = found.map((url) => ({ title: 'T', url }));
     // Only the main conversation gets the result as data as well.
     answer(call('WebSearch', { query, mode: 'standard' }, parent), `Web search results for query: "${query}"\n\nLinks: ${JSON.stringify(links)}\n\n${says}`, parent,
