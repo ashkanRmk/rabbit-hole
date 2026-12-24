@@ -22,6 +22,12 @@ test('factual integrity: a link passes only if it was opened, or came from the f
   assert.equal(gate({ text: 'Noted.', write: { 'IDEA.md': link } }).verdict, 'fail', 'nor may it be saved');
   assert.equal(gate({ text: 'An invite could read: "Join at https://example.com/oven".' }).verdict, 'not observed', 'an address reserved for examples is no source');
 
+  const apostrophe = "https://a.ovens-of-old.org/york's-ovens-(old)";
+  const opens = [{ url: apostrophe, says: 'x' }];
+  assert.equal(gate({ text: `See [York](${apostrophe}).`, open: opens }).verdict, 'pass', 'an address with an apostrophe is read to its end');
+  assert.equal(gate({ text: `See [York](${apostrophe.replace('old)', 'new)')}).`, open: opens }).verdict, 'fail');
+  assert.equal(gate({ text: "It is 'https://a.ovens-of-old.org/ovens'.", open: [{ url: 'https://a.ovens-of-old.org/ovens', says: 'x' }] }).verdict, 'pass', 'a quotation mark is not part of it');
+
   const back = { beats: { 2: say('Back.') }, fresh_session_at: 2, turns: 2 };
   const opened = { text: 'Hm.', open: [{ url: 'https://a.ovens-of-old.org/ovens_(old)', says: 'x' }] };
   assert.equal(gate([opened, { text: link }], back).verdict, 'fail', 'what another session opened and nobody saved is not known here');

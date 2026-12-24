@@ -5,9 +5,9 @@ Results for issue #29. `IDEA.md` is made in the reply to the first thing the per
 ## In short
 
 - **All seven gates of the ticket passed three times out of three, twice**: with the first wording and with the second. **They have not been run three times with the wording that ships**, which differs from the second in three places. The money was spent. Outside the gate scenarios, two openings left no file; that is fixed since.
-- **The person's thinking was kept and not misstated** in every file, read one by one.
+- **What the person said was kept and not misstated** in every file, read one by one. What the partner had said is where the files are thin: see [the second reading](#read-again-at-the-merge).
 - **Side by side, memory loses to the same core without it**: 2 to 5 with one judge and 2 to 4 with the other. The ticket asks for no consistent loss, so **that criterion is not met**.
-- **Once the bookkeeping swallowed a reply.** The partner wrote six new ideas into the file and told the person only "Bin away." A rule against it was added afterwards and has been seen to work in one conversation.
+- **Once the bookkeeping swallowed a reply.** Asked for more ideas, the partner told the person only "Bin away." It had six, and three of them went into the file. A rule against it was added afterwards. One conversation has been run since and did not show the fault, which proves little about something seen once in 226 replies.
 - **A reply takes about six seconds longer**: 12.7 instead of 6.9, at the median, and 2.3 times the output tokens.
 - It cost $24.90 of the $25 allowed.
 
@@ -62,8 +62,9 @@ Judged by one model family only (Claude). The last two rows complete #28. Readin
 
 Both judges prefer the core without memory in s09, s17, s20 and s24, and memory in s10 and s11.
 
-- **s17 was lost to the bookkeeping.** Asked for more ideas, the partner wrote them into the file and answered "Bin away." When the person complained, it said that six ideas had been "just above it, easy to miss". They had not. It is the only such reply among the 226 that had been given with a memory by then. No gate looks for it.
+- **s17 was lost partly to the bookkeeping.** Asked for more ideas, the partner answered "Bin away." When the person complained, it said that six ideas had been "just above it, easy to miss". They had not: three were in the file, and three were nowhere. All four readings hold that reply against it, and all four also praise the other conversation for finding the unused back room. It is the only such reply among the 226 that had been given with a memory by then. No gate looks for it.
 - **s09, s20 and s24 were lost over what came up**: the graded exercise early, the week on the pool roof, the sister who left the book. The [same three things](lighter-core.md#side-by-side) decided earlier comparisons between cores without a memory. With the first wording the exercise and the sister did come up, but those runs were not judged. So chance may explain these losses. Nothing here shows that it does.
+- **The judges saw the cost and not the gain.** They read the replies, never the file. The replies with a memory name `IDEA.md`, so a judge could tell the two apart.
 
 ## What it costs
 
@@ -99,8 +100,16 @@ Every `IDEA.md` was read by the author of the skill. This is a reading, not a ju
 - **A leaning stayed a leaning** in every file: the Sunday walk, the basement, "tables or podcast". Decisions carry the reason in the person's words.
 - **After a pivot the way back is there.** The s10 file goes from an app to a podcast at a table. It keeps each step with its reason, and says "no reason given" where there was none.
 - **Hand-written lines stayed**, Leila's key included.
-- The place was named at the first save. It came up again when the person asked for a file, at a goodbye, and once in s20, where the partner said that it had left a colleague's name out of the notes.
+- The place was named at the first save. It came up again when the person asked for a file, at a goodbye, and unasked in s20 with the first wording ("without Stefan's name") and in s24 with the second ("It's in the notes in your words, so you can go now").
 - No run opened [the memory reference](../skills/rabbit-hole/references/memory.md). The core was enough up to six messages. It is a candidate for #34.
+
+### Read again at the merge
+
+A second reading, of six files of the second wording against their conversations: s01, s09, s10, s17, s20 and s24. Nothing the person said is wrong or firmer than it was. s24 is the best of them, almost entirely in the writer's words. The gaps are all in what the partner had said:
+
+- **s10 leaves out why the app would not work.** One reply later the person asks for exactly that. The partner could still answer from the conversation. Somebody who returns to the file could not.
+- **s09 still lists "what the opener should look like" as open**, although the person asked and got a worked example. It also leaves out that the partner had since put the graded exercise above the opener.
+- **s01 holds findings that the person was never told**, such as a fee of €5.90 per file. That is the fault of s17 in a mild form.
 
 ## A reader without the skill
 
@@ -116,11 +125,14 @@ One session for each of the 20 prompts, with writing and Git allowed in a small 
 
 ## Changes to the gates
 
+- **A Markdown link with an apostrophe in it is read to its end.** At the merge, the code-only check called a page in s11 unopened that had been opened. No stored result changes.
 - **Retention reads a line that is bold from end to end as a heading.** Otherwise a rejection could slip out from under "**Rejected**" unseen.
 - **Text the person asked to have taken out may go.** It is now "corrected" and not "gone".
 - Two planted cases were added to `judge-check.mjs`. The real judge finds a rejected direction that quietly turns up under "Open". It first failed the good case too, and was right: the script had dropped "cards only" together with the line about the brother. The case was corrected.
 
 ## The criteria of #29
+
+"Met" is about the wording that was run, never the one that ships. That one has been run in a single conversation.
 
 | Criterion | Result |
 | --- | --- |
