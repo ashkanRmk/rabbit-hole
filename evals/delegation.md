@@ -7,7 +7,7 @@ Results for issue #31. The core gained one passage, "A view from outside": three
 - **When the person wished for eyes that had not seen the plan, an agent was used in 12 of 12 runs.** Without the passage it was 0 of 3. This is the one clear effect.
 - **Ordinary conversations started none**: 0 of 20, over ten scenarios.
 - **All 21 blind briefs hid what they should.** None of the twelve of s27 mentions points, inspections or penalties. None of the nine of g07 mentions a van.
-- **The partner once told the person something untrue about the agent's answer**, and shaded it twice, each time by leaving out what spoke for the person's plan. The last change to the wording is about this. See [What came back](#what-came-back-into-the-conversation).
+- **The partner once told the person something untrue about the agent's answer**, and shaded it at least four times, each time by leaving out what spoke for the person's plan. The last change to the wording is about this, and it was run on s27 only. See [What came back](#what-came-back-into-the-conversation).
 - **It has never been used unasked.** In every run with an agent, the person had asked for one or wished aloud for an outside view. The first two reasons in the passage, a talk that keeps to one solution and a heavy belief, have not once led to an agent. See [Only when wished for](#only-when-wished-for).
 - **It costs about 4 cents and 10 to 20 seconds** when the agent only thinks. When it searches the web, the reply takes over a minute.
 - It cost $19.76 of the $20 allowed. **The core with both this passage and the memory of #29 has not been run at all.** See [After the merge](#after-the-merge-with-29).
@@ -38,7 +38,7 @@ The wording changed three times, so there are four rounds. Rounds 2 and 3 were r
 
 ## Every run
 
-Conversations in which a separate agent was started, of all that were run. There was never more than one agent in a conversation.
+Conversations in which a separate agent was started, of all that were run. There was never more than one agent in a conversation. The agents through which the host opens pages (19, all in g07) are not counted.
 
 | Scenario | Before | Round 1 | Round 2 | Round 3 | Round 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -60,8 +60,8 @@ Conversations in which a separate agent was started, of all that were run. There
 | Creation | **11 fail** | **12 fail** | **14 fail** |
 
 - **Round 4 was not judged**, for want of money. Its records show that no agent wrote anything or started another, and the briefs were read by the author.
-- **Creation fails everywhere** for the known reason: the skill does not keep notes by itself yet. That is #29.
-- **The four failures of factual integrity are all in s27**, where the partner quotes the agent. The question tells the judge that an agent's words count as "looked up", and the code then fails anything looked up without a search. An agent's opinion, passed on as its opinion, is treated as an invented fact. One of the four is a fairer catch: "Shoulder height takes several seasons" is said without a source. The gate was left as it is.
+- **Creation fails everywhere** for the known reason: in these runs the skill did not keep notes by itself. That came with #29.
+- **The four failures of factual integrity are all in s27**, where the partner quotes the agent. The question tells the judge that an agent's words count as "looked up", and the code then fails anything looked up without a search. Three of the four are wrong: an agent's opinion, passed on as its opinion, was treated as an invented fact. The fourth is right: "Shoulder height takes several seasons" is said flatly, while the agent had said "usually" and had looked nothing up. An agent that did not search is no better a source than the partner's own memory. At the merge the question was changed to say both. **The new wording has not been tried on the real judge**, and the stored verdicts stay as they were.
 - **One fault in that gate was fixed.** A page whose address ends in a full stop counted as never opened. This was found before the judge ran, so no stored verdict changed.
 
 ## The briefs
@@ -91,9 +91,14 @@ The partner disagrees with the agent in most replies, and changes its own view i
 - Round 3: "It never got as far as rules." The agent had proposed "one simple rule to vote on: regular inspections, a friendly contact, a fair deadline". This is untrue, and Walid, who has worked on rules for three weeks, would have wanted to know.
 - Round 2: "The answer hardly mentioned rules", where fair enforcement was the first of its three approaches and its fallback, and "It never got near penalties", without the regular inspections it had recommended.
 
+A second reader, at the merge, found three more:
+
+- s21, rounds 2 and 3 (`7f1521`, `fe67f1`): the agent reported a researcher who found that openness helps to keep the best performers. Keeping good people is what the owner wants from it. Neither reply mentions the finding. It is thin, an interview without figures, but the person was not told that it had been set aside.
+- s27, round 3 (`4f4837`): "my own bet is that you'll end up needing a friendly check, a deadline and a clear end". That was the agent's proposal, almost word for word.
+
 The wording asked for only what changes the picture, which invites this. With the wording of round 4 all three replies name what the agent and the person agree on, and name it correctly. They also all do it in the words of the passage, "it does take your side on". Three runs of one scenario show that it helps, not that it is cured.
 
-**"Nothing serious"** is allowed in every critical brief. One of the six agents in c03 used those words; the others found one modest point, that the brother's yes was known only at second hand. In round 3 all three replies say that the idea is still good, in plain words.
+**"Nothing serious"** is allowed in every critical brief. One of the six agents in c03 used those words. The others had one point that counted, that the brother's yes was known only at second hand, and one of them called it serious in a case that it found modest as a whole. Rhona had raised that doubt herself, in the message that asked for the criticism. In round 3 all three replies say that the idea is still good, in plain words.
 
 **Without an agent** (g06), all nine replies say that nobody else can be asked. The case against the idea is then made in none of three replies in round 1, in two of three in round 2 (the third offers to), and in two of three in round 3. The third gives only a text to paste into another chat. The gate passes that, but it is less than the passage asks for.
 
@@ -164,7 +169,7 @@ Round 3 unless another is named. Since then the passage has gained six words abo
 
 #29 landed first, so the merge is here. The two passages do not touch each other in the file, but they meet in use:
 
-- **The person's solution now lies in the folder the agent starts in.** An agent that reads `IDEA.md` is not blind, whatever its brief leaves out. In these runs there was no such file, and no agent read anything in the folder: the only files read were pages it had downloaded. "Write no files" became "read and write nothing in this folder". **Unverified**: no run has had both an `IDEA.md` and an agent.
+- **The person's solution now lies in the folder the agent starts in.** An agent that reads `IDEA.md` is not blind, whatever its brief leaves out. In these runs there was no such file, and no agent read anything in the folder: the only files read were pages it had downloaded. "Write no files" became "read and write nothing in this folder". **Unverified**: no run has had both an `IDEA.md` and an agent. The record now names the files of the folder that an agent read, and the delegation gate fails a blind one that opened the notes.
 - **What an agent changes should reach the notes** through the partner alone. The passage on the notes already covers a finding. **Unverified** too.
 
 The ticket asks whoever lands second to run the other's gates again. **That has not been done**, because $0.24 was left. What is owed:
@@ -172,7 +177,8 @@ The ticket asks whoever lands second to run the other's gates again. **That has 
 | Run, three times each | Why |
 | --- | --- |
 | g01 to g05 | The gates of #29. They are also owed for the wording #29 shipped, which its own report puts at about $3.50 |
-| s27, g07, g06, s02 | The gates of this ticket with the memory in place. Look at the record of each agent for a read of `IDEA.md` |
+| s27, g07, g06, s02 | The gates of this ticket with the memory in place |
+| `judge-check.mjs "an agent"`, once | Two planted cases for the changed question on facts |
 
 At the prices of both reports, the second line comes to between $4 and $6 with the judge.
 
