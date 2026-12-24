@@ -89,7 +89,8 @@ keep('session_meta', { id: thread, cwd: process.cwd(), cli_version: '0.0.0' });
 if (!(resumed && env.STANDIN_QUIET)) keep('turn_context', { cwd: process.cwd(), model: value('-m'), approval_policy: 'never',
   permission_profile: env.STANDIN_POLICY ? JSON.parse(env.STANDIN_POLICY) : { type: 'managed', file_system: { type: 'restricted', entries: [everywhere, ...(mode === 'workspace-write' ? [folderAccess] : [])] }, network: 'restricted' } });
 const skills = listed('.agents/skills');
-if (!resumed) message('developer', `<skills_instructions>\n## Skills\n### Available skills\n${[...skills, ...(env.STANDIN_OTHER_SKILL ? [env.STANDIN_OTHER_SKILL] : [])].map((name) => `- ${name} [r0]`).join('\n')}\n### How to use skills\n- Discovery: read them.\n</skills_instructions>`);
+// With STANDIN_NO_CATALOG the skills are not listed in the way the harness knows.
+if (!resumed && !env.STANDIN_NO_CATALOG) message('developer', `<skills_instructions>\n## Skills\n### Available skills\n${[...skills, ...(env.STANDIN_OTHER_SKILL ? [env.STANDIN_OTHER_SKILL] : [])].map((name) => `- ${name} [r0]`).join('\n')}\n### How to use skills\n- Discovery: read them.\n</skills_instructions>`);
 if (env.STANDIN_LEAK) message('user', env.STANDIN_LEAK);
 message('user', input);
 const named = input.match(/^\$([\w-]+)/)?.[1];

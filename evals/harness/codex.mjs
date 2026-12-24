@@ -163,12 +163,13 @@ export function readReply(events, { n, folder, files, session }) {
 
   const skills = skillsShown(session.entries);
   const others = skills.filter((name) => !fs.existsSync(path.join(folder, INSTALLED_IN, 'skills', name)));
+  const unlisted = !skills.length && fs.existsSync(path.join(folder, INSTALLED_IN, 'skills')); // The installed ones should be there.
   // A resumed session brings its count along, so each reply reports the total since the session began.
   const earlier = session.output_tokens ?? 0;
   session.output_tokens = end.usage?.output_tokens ?? earlier;
   const connectors = unique(of('mcp_tool_call').map((item) => item.server));
   return {
-    from_machine: others.length ? `the session showed skills of this machine: ${others.join(', ')}` : connectors.length ? `the session used a connector: ${connectors.join(', ')}` : null,
+    from_machine: unlisted ? 'the session does not show which skills it was given, so nobody can tell whether others were there' : others.length ? `the session showed skills of this machine: ${others.join(', ')}` : connectors.length ? `the session used a connector: ${connectors.join(', ')}` : null,
     tools: null, skills, cost_usd: null, models: unique(session.entries.filter((entry) => entry.type === 'turn_context').map((entry) => entry.payload.model)),
     // Started without its name, a skill is read like any other file.
     skills_called: unique(commands.flatMap((item) => [...item.command.matchAll(/\.agents\/skills\/([\w-]+)\/SKILL\.md/g)].map(([, name]) => name))),

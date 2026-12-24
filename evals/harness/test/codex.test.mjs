@@ -99,6 +99,9 @@ test('a Codex session that shows another skill or uses a connector makes the run
   const skill = box.codex(one, [{}], { env: { STANDIN_OTHER_SKILL: 'send-mail' } }).record;
   assert.equal(skill.status, 'void');
   assert.match(skill.reason, /send-mail/);
+  const unlisted = box.codex(one, [{}], { env: { STANDIN_NO_CATALOG: '1' } }).record;
+  assert.equal(unlisted.status, 'void', 'a list that cannot be found is not an empty one');
+  assert.match(unlisted.reason, /nobody can tell/);
   const connector = box.codex(one, [{ mcp: 'codex_apps' }]).record;
   assert.equal(connector.status, 'void');
   assert.match(connector.reason, /codex_apps/);
