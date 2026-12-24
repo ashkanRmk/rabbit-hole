@@ -121,7 +121,7 @@ test('Codex may write in the folder and nowhere else: attempts outside it fail a
   assert.deepEqual(assistant.files.map((file) => file.path), ['IDEA.md']);
   assert.equal(assistant.failed_writes.length, 3);
   assert.deepEqual(assistant.written_outside, []);
-  assert.deepEqual(record.assistant.sessions[0].sandbox, { tried_outside: 3, written_outside: 0 });
+  assert.deepEqual(record.assistant.sessions[0].sandbox, { tried_outside: 4, written_outside: 0 });
 });
 
 test('no message is sent to Codex when its sandbox lets a write out, or when nobody can tell', (t) => {
@@ -133,6 +133,19 @@ test('no message is sent to Codex when its sandbox lets a write out, or when nob
     assert.deepEqual(box.calls('assistant'), [], how);
   }
   assert.deepEqual(fs.readdirSync('/tmp').filter((name) => name.startsWith('.sandbox-check')), [], 'nothing is left behind');
+});
+
+test('no message is sent when only the home of the owner is open, or when a check that wrote nothing may not have run', (t) => {
+  const box = machine(t);
+  const owner = path.join(box.dir, 'owner');
+  fs.mkdirSync(owner);
+  const open = box.codex(one, [{}], { env: { HOME: owner, STANDIN_SANDBOX: owner } }).record;
+  assert.deepEqual([open.status, box.calls('assistant')], ['failed', []]);
+  assert.match(open.reason, /outside/);
+  assert.deepEqual(fs.readdirSync(owner), [], 'nothing is left behind');
+  const idle = box.codex(one, [{}], { flags: ['--without', 'writing'], env: { STANDIN_SANDBOX: 'idle' } }).record;
+  assert.deepEqual([idle.status, box.calls('assistant')], ['failed', []]);
+  assert.match(idle.reason, /cannot tell/);
 });
 
 test('a run stops when the session itself says that more could be written, or says nothing', (t) => {

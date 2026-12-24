@@ -17,13 +17,15 @@ const env = process.env;
 const config = Object.fromEntries(args.filter((_, i) => args[i - 1] === '-c').map((pair) => [pair.slice(0, pair.indexOf('=')), pair.slice(pair.indexOf('=') + 1)]));
 
 // The sandbox as the documentation describes it: the working folder, and the temporary folders unless they are excluded.
-// STANDIN_SANDBOX: "open" lets everything through, "shut" stops everything, "missing" cannot start.
+// STANDIN_SANDBOX: "open" lets everything through, "shut" stops everything, "missing" cannot start, "idle" starts nothing and
+// reports no error, and a path is one more folder that can be written.
 const mode = value('-s') ?? JSON.parse(config.sandbox_mode ?? '"read-only"');
 const real = (name) => (fs.existsSync(name) ? fs.realpathSync(name) : path.join(real(path.dirname(name)), path.basename(name)));
 const within = (root, name) => !path.relative(real(root), real(name)).startsWith('..');
 function writable(name) {
   if (env.STANDIN_SANDBOX === 'open') return true;
   if (env.STANDIN_SANDBOX === 'shut' || mode === 'read-only') return false;
+  if (path.isAbsolute(env.STANDIN_SANDBOX ?? '') && within(env.STANDIN_SANDBOX, name)) return true;
   return within(process.cwd(), name) || (config['sandbox_workspace_write.exclude_tmpdir_env_var'] !== 'true' && within(os.tmpdir(), name))
     || (config['sandbox_workspace_write.exclude_slash_tmp'] !== 'true' && within('/tmp', name));
 }
@@ -33,9 +35,10 @@ if (args[0] === 'sandbox') {
     console.error('sandbox could not be started');
     process.exit(1);
   }
+  if (env.STANDIN_SANDBOX === 'idle') process.exit();
   // The command is run for real, with the files it may not write replaced by ones that cannot be written.
   const command = args.slice(args.indexOf('--') + 1);
-  const { status } = spawnSync(command[0], command.slice(1).map((arg) => (path.isAbsolute(arg) && !writable(arg) ? '/dev/null/no' : arg)));
+  const { status } = spawnSync(command[0], command.slice(1).map((arg) => (path.isAbsolute(arg) && !writable(arg) ? '/dev/null/no' : arg)), { stdio: 'inherit' });
   process.exit(status);
 }
 

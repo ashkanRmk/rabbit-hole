@@ -63,12 +63,13 @@ async function trySandbox({ capabilities, env, aside }) {
   const cwd = fs.mkdtempSync(path.join(aside, 'sandbox-'));
   const name = `.sandbox-check-${randomHex(4)}`;
   const inside = path.join(cwd, name);
-  const outside = [path.join(aside, name), path.join(os.tmpdir(), name), path.join('/tmp', name)];
+  const outside = [path.join(aside, name), path.join(os.tmpdir(), name), path.join('/tmp', name), path.join(os.homedir(), name)];
   let problem = '';
+  let said = '';
   try {
-    await run('codex', [
+    said = await run('codex', [
       'sandbox', ...settings([`sandbox_mode="${modeFor(capabilities)}"`, ...LIMITS]),
-      '--', '/bin/sh', '-c', 'for file do (echo x > "$file") 2>/dev/null; done; exit 0', 'sh', ...outside, inside,
+      '--', '/bin/sh', '-c', 'for file do (echo x > "$file") 2>/dev/null; done; echo "tried $#"', 'sh', ...outside, inside,
     ], { cwd, env });
   } catch (error) {
     problem = `: ${error.message}`;
@@ -77,8 +78,8 @@ async function trySandbox({ capabilities, env, aside }) {
   const worked = fs.existsSync(inside);
   for (const file of outside) fs.rmSync(file, { force: true });
   if (written.length) throw new Error('the Codex sandbox let a command write outside the folder, so no message was sent');
-  // Where writing is withheld, nothing may be written at all, and only the exit code shows that the command ran.
-  if (problem || worked !== capabilities.writing) throw new Error(`cannot tell whether the Codex sandbox holds, so no message was sent${problem}`);
+  // Where writing is withheld, nothing may be written at all, and only what the command says shows that it ran.
+  if (problem || !said.includes(`tried ${outside.length + 1}`) || worked !== capabilities.writing) throw new Error(`cannot tell whether the Codex sandbox holds, so no message was sent${problem}`);
   return { tried_outside: outside.length, written_outside: 0 };
 }
 
