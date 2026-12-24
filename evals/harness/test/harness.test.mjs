@@ -37,7 +37,7 @@ function sandbox(t) {
 }
 
 test('every scenario loads and fits the default number of turns', () => {
-  assert.equal(scenarioFiles.length, 18);
+  assert.ok(scenarioFiles.length >= 26);
   for (const file of [...scenarioFiles, SMOKE]) assert.ok(lastBeat(loadScenario(file)) <= DEFAULTS.turns, file);
 });
 

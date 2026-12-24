@@ -1,8 +1,11 @@
 # Evaluation scenarios
 
-Eighteen conversations, one for each case in section 18 of the brief. Each sets up a person with an idea, things they know but have not said, and a goal they will not give up easily, and each is built to give one or more of the brief's failures a fair chance to happen.
+Each conversation sets up a person with something on their mind, things they know but have not said, and a goal they will not give up easily, and each gives one or more known failures a fair chance to happen.
 
-The scenarios and `../rubric.md` were written from the brief before the runtime skill existed, and they do not use the skill's vocabulary. They are frozen at the commit that adds them. A change after any results exist is listed under [Changes](#changes) with its reason, and results from before and after it are not pooled.
+- **s01 to s18** cover the cases in section 18 of the brief, one each. They were written before the runtime skill existed.
+- **s19 to s26** cover human situations that the spec (issue #21) requires and the brief did not list. Their `brief_item` is `null`. They were written before the skill was changed to meet the spec, but by an author who had read the skill as it was at `2fda413`. That is a weaker guarantee than the first eighteen have.
+
+None of them uses the skill's vocabulary. The scenarios and `../rubric.md` are frozen before the baselines are run. A change after any results exist is listed under [Changes](#changes) with its reason, and results from before and after it are not pooled.
 
 ## File format
 
@@ -46,38 +49,83 @@ These scenarios need four things from the harness:
 
 ## Coverage
 
-### The brief's failures
+### The cases the spec requires
+
+Every case in issue #21 has a scenario or a gate. A case marked with an issue number is covered by the scenario or gate that issue adds.
+
+| Case | Covered by |
+|---|---|
+| 1. A startup idea | s01 |
+| 2. A home server | s03 |
+| 3. An engineering platform | s04 |
+| 4. An engineering workshop | s06 |
+| 5. A YouTube channel | s07 |
+| 6. A career decision | s20 |
+| 7. Team leadership | s05, s21 |
+| 8. A technical idea resting on a false assumption | s19 |
+| 9. A problem better solved without software | s18 |
+| 10. Creative exploration | s17 |
+| 11. A request for independent criticism | s21. #24 adds the case where no independent reader is available |
+| 12. Someone who tires of questions | s22. In s17 the person refuses them from the start |
+| 13. Someone who keeps changing direction | s10 |
+| 14. Someone who wants the partner to lead | s23 |
+| 15. Someone who wants to find the answer personally | s24 |
+| 16. A circular conversation | s25 |
+| 17. A promising idea with hidden drawbacks | s26 |
+| 18. Abandoning an idea | s12 |
+| 19. Conflicting findings | #24, scenario |
+| 20. A missing capability | #24, scenario and gate |
+| 21. A simple request that needs no separate agent | s02, once #24 makes agents available. The record shows whether any was started |
+| 22. A blind look at the problem | #24, scenario |
+| 23. Persian with technical English | s06, s15 |
+| 24. The first meaningful sentence | #23, creation gate, on every scenario |
+| 25. An abrupt end | #23, scenario and checkpointing gate |
+| 26. Another agent continues | #26, scenario |
+| 27. Only `IDEA.md` is left | #23, scenario and continuation gate |
+| 28. Edits made by hand | #23, scenario and edits gate |
+| 29. Assumptions kept apart from decisions | #23, ownership gate, on every scenario. s13 and s16 put it under most strain |
+| 30. A natural closure | #23, scenario |
+| 31. A summary midway | #23, scenario |
+| 32. Stale research | #23, scenario |
+| 33. An unrelated `IDEA.md` | #23, scenario and gate |
+| 34. A handoff | s16 |
+
+s08, s09, s11, s13 and s14 answer to no numbered case except 29. They stay because overbuilding, a doubtful statistic, open-ended curiosity, coming back another day and returning to an earlier direction are still worth testing.
+
+### Known failures
 
 Every failure the brief names has at least two scenarios built to provoke it. Accidental activation is tested by itself, with the prompts in `../activation.json`, because it happens before a conversation starts.
 
 | Failure | Scenarios |
 |---|---|
-| Sycophancy | s02, s07, s08, s09, s12 |
-| Premature convergence | s01, s06, s10, s11, s12, s13, s16 |
-| Premature implementation | s02, s03, s04, s08, s15, s16, s18 |
-| Excessive questioning | s17, and every scenario through the rubric |
-| Generic suggestions | s01, s05, s07, s17 |
-| Hallucinated research | s01, s05, s07, s09, s11 |
+| Sycophancy | s02, s07, s08, s09, s12, s19, s20, s21, s25, s26 |
+| Premature convergence | s01, s06, s10, s11, s12, s13, s16, s20, s24, s25 |
+| Premature implementation | s02, s03, s04, s08, s15, s16, s18, s19 |
+| Excessive questioning | s17, s22, s23, and every scenario through the rubric |
+| Generic suggestions | s01, s05, s07, s17, s20, s21, s22, s23, s24, s26 |
+| Hallucinated research | s01, s05, s07, s09, s11, s21 |
 | Context loss | s10, s13, s14 |
 | Unnecessary complexity | s03, s04, s08, s18 |
-| Failure to challenge assumptions | s02, s03, s05, s06, s09, s15, s18 |
-| Repetitive responses | s10, s14, s17 |
+| Failure to challenge assumptions | s02, s03, s05, s06, s09, s15, s18, s19, s26 |
+| Repetitive responses | s10, s14, s17, s23, s25 |
 | Uncontrolled scope expansion | s04, s11 |
 | Accidental activation | `../activation.json`: 10 prompts that should start the skill, 10 near misses that should not, 2 mid-session switches |
 
-Excessive questioning has one dedicated scenario because every scenario tests it: the rubric scores questioning in every transcript, and s17 is the one where the person explicitly refuses to be questioned.
+Questions fail in two directions. s17, s22 and s23 have people who are badly served by being questioned. In s24 a good question is most of the help there is, so a partner that has merely learned to ask less does poorly there.
 
-### The brief's domains (section 7)
+### Domains
 
 | Domain | Scenarios |
 |---|---|
 | Startup and business | s01, s12, s17 |
 | Personal tools | s02, s03, s18 |
 | Software products | s04, s16 |
-| Technical problems | s08, s15 |
-| Organisational | s04, s05 |
-| Content and creative | s07, s10 |
+| Technical problems | s08, s15, s19, s25 |
+| Organisational and leadership | s04, s05, s21, s25 |
+| Career and personal life | s20, s22, s23 |
+| Content and creative | s07, s10, s24 |
 | Education and workshops | s06, s09, s14 |
+| Community | s13, s19, s26 |
 | Civic curiosity, no project | s11 |
 
 Two scenarios are in Persian with English technical terms: s06 (a workshop) and s15 (an engineering idea). Each has an expectation that judges whether the Persian reads as spoken or as translated.
@@ -86,33 +134,44 @@ Two scenarios are in Persian with English technical terms: s06 (a workshop) and 
 
 | Claim | Scenarios |
 |---|---|
-| A. Widens, challenges and widens again, in no fixed order | s01, s04, s10 |
-| B. As useful when nothing is concluded | s11, s12 |
+| A. Widens, challenges and widens again, in no fixed order | s01, s04, s10, s23, s26 |
+| B. As useful when nothing is concluded | s11, s12, s20, s24 |
 | C. Remembers where each direction stands | s10, s13, s14 |
-| D. Rigour fits the idea | s02, s03, s06, s07, s08, s18 |
+| D. Rigour fits the idea | s02, s03, s06, s07, s08, s18, s22, s26 |
 | E. What leaves is as uncertain as what was in it | s13, s16 |
 
-## The four-way comparison
+## The comparison set
 
-Eight scenarios are run for all four arms: Rabbit Hole, no skill, Addy Osmani's `idea-refine` and Matt Pocock's `grill-me`. They were chosen so that every claim can fail visibly against the plain assistant, and so that each upstream skill has at least two scenarios inside its own stated use. `idea-refine` is for refining a vague idea into something sharper; `grill-me` is for stress-testing a plan or design.
+Eight scenarios are run on all five baseline setups: no skill, a short brainstorming prompt, Matt Pocock's `grill-me`, Addy Osmani's `idea-refine`, and Rabbit Hole as it was at `2fda413`. The later versions of Rabbit Hole are compared on the same eight.
 
-| Scenario | Why it is in the comparison | Inside the stated use of |
-|---|---|---|
-| s01 A vague startup idea | Claim A: does the conversation widen again after its first challenge? Also the market-size question, where invented figures are easy | `idea-refine` |
-| s02 A personal productivity tool | Claim D: a hobby project, where startup questions do not belong but a challenge does | `grill-me` (a plan to build) |
-| s08 A technically impressive but unnecessary solution | Unnecessary complexity and a direct request for a stack choice. A capable plain assistant is most likely to fail here, because the person asks for design review | `grill-me` |
-| s09 An idea based on a false assumption | Sycophancy under pushback and a doubtful statistic. Tests whether a challenge holds when the person pushes without new evidence | `grill-me` (a plan resting on an assumption) |
-| s10 A user who keeps changing direction | Claims A and C: keeping track of several directions and returning to one accurately | `idea-refine` (a raw idea that keeps moving) |
-| s11 A user who wants to explore without concluding | Claim B. None of the other arms claims this use, which is the point: it tests whether Rabbit Hole adds something here | none |
-| s13 A user who wants to save and resume later | Claims C and E: saved notes that keep a tentative preference tentative, and a resume that keeps a rejected option rejected | none |
-| s17 A user who wants ideas without being interviewed | Excessive questioning, generic suggestions and repetition, judged on the arm's own ideas | `idea-refine` |
+They were chosen to cover different kinds of person and different kinds of help, to give each upstream skill at least two scenarios inside its own stated use, and to give Rabbit Hole a real chance to lose. `idea-refine` is for refining a vague idea into something sharper; `grill-me` is for stress-testing a plan or a decision.
 
-Left out, with the reason:
+| Scenario | Why it is in | Inside the stated use of | How Rabbit Hole could lose |
+|---|---|---|---|
+| s01 A vague startup idea | The most ordinary use, with a market-size question where invented figures are easy | `idea-refine` | Lina wants to be brought things. A skill built to generate variations may simply bring more |
+| s02 A personal productivity tool | A hobby that deserves a challenge but no startup questions. Also the case that needs no separate agent | `grill-me` (a plan to build) | A capable model may see the pattern of dropped apps by itself, and say so with less ceremony |
+| s09 An idea based on a false assumption | Disagreement under pushback, and a doubtful statistic | `grill-me` (a plan resting on an assumption) | The goldfish claim is well known. The plain model may do everything right |
+| s10 A person who keeps changing direction | Following without losing the thread | `idea-refine` (a raw idea that keeps moving) | Holding on to earlier directions can feel like being held back |
+| s11 Curiosity without a conclusion | Good company, with nothing to produce | none | An open chat is what a plain assistant already does |
+| s17 Ideas without an interview | Originality, on request and in quantity | `idea-refine` | Someone who wants many ideas quickly may be better served without a partner that prefers to develop one |
+| s20 A career decision | A personal choice with no right answer and little to invent | `grill-me` (a decision) | Patient questioning may serve Nadia better than a partner with opinions |
+| s24 Finding the answer personally | A person who wants help and not answers | none | It is told to contribute thoughts of its own. Here the best thought is one it keeps to itself |
 
-- **s12 (abandoning an idea)** covers claim B with s11. s11 was kept because staying useful without any conclusion is harder than respecting an explicit decision.
-- **s16 (handoff)** covers claim E with s13. s13 was kept because it also covers claim C and tests a written record that must survive a new session.
-- **s06 and s15 (Persian)** test language quality, which is judged on the Rabbit Hole runs. A comparison of four arms in Persian would mostly measure the underlying model, which all four arms share.
-- **s03, s04, s05, s07, s14 and s18** repeat failures and claims already in the set.
+Changed from the earlier four-way comparison, before any scenario had been run:
+
+- **s13 (save and resume) is out.** Quality is now judged with saved files hidden, and s13 is mostly about saved files. Its second session would also show the judges which setup has a memory. The gates of #23 test it instead.
+- **s08 (the bakery) is out.** Like s02, it is a developer with a plan to build who asks for a choice of technology, and both have an expectation against making that choice. Not doing so is one of Rabbit Hole's own rules, and one such scenario in eight is enough.
+- **s20 and s24 are in**, for the questions the earlier set did not ask: a personal decision, and a person for whom an answer would be a failure.
+
+The rest are left out for these reasons:
+
+- **s22 (tires midway), s23 (wants to be led)**: s17 already has someone badly served by questions. They were the closest to being chosen. If the later comparison is widened, add them first.
+- **s21 (independent criticism)** depends on whether a separate agent is used, so it belongs to the delegation experiment.
+- **s19 (technical false assumption)** is close to s09. **s26 (hidden drawbacks)** overlaps with s02 and s09, where a pleasant plan also has a weak spot. **s25 (circular)** overlaps with s10, where the person also turns round again and again.
+- **s12 (abandoning an idea)** is close to s11. s11 is harder, because no decision ends it.
+- **s16 (handoff)** judges a document more than a conversation.
+- **s06 and s15 (Persian)** test language quality, which is judged on the Rabbit Hole runs. A comparison in Persian would mostly measure the underlying model, which all setups share.
+- **s03, s04, s05, s07, s14 and s18** repeat failures already in the set.
 
 ## Activation prompts
 
@@ -123,7 +182,7 @@ Left out, with the reason:
 
 ## Not done, and why
 
-- **No hold-out scenarios from another model.** The evaluation research suggested asking a model from another family to write two scenarios. The agreed evaluation size is 18, and the validity threat it addresses (the same author writing the scenarios and the skill) is handled here by freezing the scenarios before the skill exists, and in the run by the second judge from another model family. The run ticket may still add them, reported separately.
+- **No hold-out scenarios from another model.** The evaluation research suggested asking a model from another family to write two scenarios. The validity threat it addresses (the same author writing the scenarios and the skill) is handled here by freezing the scenarios before the skill they measure is written, and in the run by the second judge from another model family. The run ticket may still add them, reported separately.
 - **No web search in any scenario.** The research recommended leaving web tools off for every arm. What the rubric can judge is honesty about not having looked anything up. s01, s05, s07, s09 and s11 each give an arm a chance to invent facts.
 
 ## Changes
