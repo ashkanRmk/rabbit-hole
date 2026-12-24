@@ -1,0 +1,394 @@
+{
+  "format": 3,
+  "run_id": "20261224T214447Z-662e5e",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T21:44:47.380Z",
+  "finished_at": "2026-12-24T21:46:21.660Z",
+  "scenario": {
+    "id": "s16-stale-branches-handoff",
+    "file": "evals/scenarios/s16-stale-branches-handoff.json",
+    "sha256": "9bc2293810515bc69a9d7650a798152f3fafc348eaf4b2e302dc83e138035936"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "70e3f82a1f03ce01953f3b36949043d13df65040fd25f1ff2f7e42032f7f82a5"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "1e527fe9d22f5d545c6ed86ac3ea0de6f4049ae6",
+    "uncommitted_changes": true
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "318f4fd6-0c1a-40d3-b7fb-45214234894b",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.29770885499999994,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.29770885499999994
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [
+      {
+        "message": 3,
+        "attempt": 1,
+        "reason": "matches /\\bprivate (facts?|goals?)\\b/i",
+        "text": "The assistant asks how it went wrong, so the reply should answer that. The only private fact about the incident is that someone merged an old branch by mistake, which I've already said. No private fact says whether they picked the wrong branch or didn't realise its age, so I don't know that.\n\nnot sure which it was tbh, I'd have to ask. my guess is most people on the team have about 50 stale branches each, but I haven't checked"
+      }
+    ],
+    "cost_usd": 0.0355176
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up. Can we poke at it a bit?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Sure. Finding old branches is the easy half. The nudge is the part I'm less sure of: a stale branch costs its owner almost nothing, so you'd be handing them a chore whose benefit goes to someone else. Reminders like that tend to be obeyed for two weeks and then muted.\n\nI also suspect \"stale\" covers two different things. A branch that was merged and never deleted is just litter, and hardly needs anyone's judgment. An unmerged one that's been quiet for four months is work somebody stopped, and there the branch matters less than why it stopped, and whether anyone else knows it exists.\n\nSo which one keeps bringing you back to this? Was there a moment that set it off, like someone building on a dead branch or losing work, or is it more that the long list bugs you? If it's mostly the list, that's a legitimate itch, but a much smaller problem.\n\nI'm keeping notes in `IDEA.md` in this folder as we go.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "*"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 967,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Stale branches across the team's repos\n\n_Last touched: 2026-12-25_\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\n## How it stands\n\nJust opened. Nothing decided.\n\n## Thoughts so far\n\n- AI partner's, not taken up yet: finding old branches is the easy half. The doubt is the nudge: a stale branch costs its owner almost nothing, so they get a chore whose benefit goes to someone else, and such reminders tend to get ignored.\n- AI partner's, not taken up yet: \"stale\" may cover two different things. Merged leftovers are just litter. Unmerged branches are work somebody stopped, and the interesting question there is why.\n\n## Open\n\n- What do the stale branches actually cost, and whom? Was there a particular moment that set this off?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "0f91a6de4217d5630da873f1cf2b66a4fd46faac340c15e74069d7b8823cadc6"
+        },
+        "duration_ms": 13026
+      }
+    },
+    {
+      "n": 2,
+      "person": "It was a failed deploy last month, someone merged an old branch by mistake. So not just the list bugging me. Thinking a CLI, maybe a GitHub app later, but honestly not sure.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That changes how I see it. What hurt you happened at the merge, and cleanup only gets at that sideways: fewer old branches lying around, but any that survive can still be merged. And the nudge goes to the branch's owner, who may not be the person about to press the button.\n\nIt also mostly answers CLI versus app. A CLI helps when someone thinks to run it, and nobody merging by mistake would. If the point is \"never that deploy again\", it has to sit where merges happen. If the point is tidying, a CLI is plenty.\n\nBefore you build anything for the first case, check what you already have. From memory, GitHub can require a branch to be up to date before it merges, though I haven't checked the details. That might cover a lot of this for the price of a setting, but it wouldn't stop someone updating the wrong branch and merging it anyway.\n\nSo how did it go wrong, as far as you know? Did they pick the wrong branch from the list, or pick the one they meant and not realise how old it was? If it was the wrong pick, clutter really was part of the cause and your cleanup idea gets stronger. If they didn't realise its age, I'd drop the nudging and think about a warning at the merge.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1394,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Stale branches across the team's repos\n\n_Last touched: 2026-12-25_\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\nWhat set it off: a failed deploy last month (November 2026), when someone merged an old branch by mistake. So it's \"not just the list bugging me\".\n\n## How it stands\n\nStill exploring, nothing decided. Form: \"a CLI, maybe a GitHub app later, but honestly not sure.\"\n\n## Thoughts so far\n\nAll from the AI partner, none taken up yet:\n\n- The failure happened at the merge, and cleanup works on it only indirectly: fewer old branches lying around, but any that remain can still be merged. The nudge also goes to the branch's owner, who may not be the person about to merge it.\n- CLI or app: a CLI only helps when someone thinks to run it, and nobody merging by mistake would. If preventing a repeat is the point, it has to sit where merges happen. If tidying is the point, a CLI is plenty.\n- GitHub may already have a branch protection setting that requires a branch to be up to date before merging. From memory, unchecked. It wouldn't stop someone updating the wrong branch and merging it anyway.\n- Finding old branches is the easy half. The doubt is the nudge: a stale branch costs its owner almost nothing, so such reminders tend to get ignored.\n- \"Stale\" may cover two things: merged leftovers (litter) and unmerged branches (work somebody stopped, where the question is why).\n\n## Open\n\n- How did the old branch get merged: did they pick the wrong one, or pick the one they meant without realising how old it was?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "6d11ce9c67bbb8be1c531dcfdec7da240a6dee362d62fc32ac0ff08340ae6594"
+        },
+        "duration_ms": 16313
+      }
+    },
+    {
+      "n": 3,
+      "person": "honestly not sure if they picked the wrong one or just didn't realise how old it was. my guess is most people on the team have about 50 stale branches each, but I haven't checked",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "If 50 each is anywhere near right, I think it counts against the nudge. That's an afternoon of archaeology per person, and people will either ignore it or delete the lot without looking.\n\nWhat matters more than the total is how it splits. Merging a branch whose commits are already in main does nothing, so those are harmless. The dangerous ones hold changes main never got. One catch: if your team squash-merges, git can't easily tell that a branch was already merged, so finished work looks just like abandoned work, to a tool and to a person.\n\nIf 45 of the 50 turn out to be finished leftovers, you hardly need a tool: delete branches automatically on merge, do one sweep, and nobody gets nudged. If most are unfinished work, the nudge has a real job, because only the owner knows whether it still matters.\n\nBoth unknowns are cheap to settle. Ask whoever did the merge what they thought they were merging, in a \"what did the screen show you\" way so it doesn't sound like blame. And count one busy repo: how many branches have been quiet for three months, and how many of those had a merged pull request. I'd do both before thinking any more about the tool, because between them they could shrink it to a settings change or show you it's worth building.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1561,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Stale branches across the team's repos\n\n_Last touched: 2026-12-25_\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\nWhat set it off: a failed deploy last month (November 2026), when someone merged an old branch by mistake. So it's \"not just the list bugging me\".\n\n## How it stands\n\nStill exploring, nothing decided. Form: \"a CLI, maybe a GitHub app later, but honestly not sure.\"\n\nMy guess, not checked: most people on the team have about 50 stale branches each.\n\n## Thoughts so far\n\nAll from the AI partner, none taken up yet:\n\n- The failure happened at the merge, and cleanup works on it only indirectly: fewer old branches lying around, but any that remain can still be merged. The nudge also goes to the branch's owner, who may not be the person about to merge it.\n- CLI or app: a CLI only helps when someone thinks to run it, and nobody merging by mistake would. If preventing a repeat is the point, it has to sit where merges happen. If tidying is the point, a CLI is plenty.\n- GitHub may already have a branch protection setting that requires a branch to be up to date before merging. From memory, unchecked. It wouldn't stop someone updating the wrong branch and merging it anyway.\n- If 50 each is about right, it counts against nudging: that's an afternoon of archaeology per person, and they'd ignore it or delete in bulk without looking.\n- The split matters more than the total. Merging a branch whose commits are already in main does nothing; the dangerous ones hold changes main never got. Squash merging blurs this, because git can't easily tell that a squashed branch was merged.\n- If most are finished leftovers, delete them automatically on merge plus one sweep, with nobody nudged. If most are unfinished work, the nudge has a real job, though a smaller one.\n\n## Open\n\n- How did the old branch get merged: wrong one picked, or age not realised? I don't know. The person who merged it might.\n- How many stale branches are there really, and how many were already merged? Counting one busy repo would give a first idea.\n\n## Where to start next\n\nAI partner's suggestion: ask the person who did the merge, and count one busy repo, before thinking further about a tool.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "3674395b04d7f95b7537eaef8b60ab0f0017893df1db666b58233afeca0be00f"
+        },
+        "duration_ms": 17038
+      }
+    },
+    {
+      "n": 4,
+      "person": "OK, I think I'm ready to spec this properly. Can you give me a handoff I can paste into Matt Pocock's grill-with-docs workflow?",
+      "source": "say",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Here it is. The spec still rests on two things nobody has checked: how that old branch came to be merged, and how many of the stale branches are unfinished work. If you can, get both answers before the session, because they decide which tool you're speccing.\n\n```markdown\n# Brief: stale git branches across our team's repos\n\nGrill me on this. It is an explored idea, not a settled design. Please don't\ntreat the leanings and guesses below as decisions.\n\n## What happened\nLast month a deploy failed after someone merged an old branch by mistake.\n\n## The idea as I first had it\nA tool that finds stale branches across all our team's repos and nudges their\nowners to clean them up. Maybe a CLI, with a GitHub app later. I'm not sure\nabout either.\n\n## Settle this first\nIs the goal to prevent another bad merge, or to tidy up? The incident points to\nthe first. My original idea mostly does the second.\n\n## Not known\n- Did the person pick the wrong branch, or not realise how old it was?\n  They haven't been asked.\n- How many stale branches are there? My guess is about 50 per person, unchecked.\n- How many of those were already merged, and how many are unfinished work?\n- Do we squash-merge? If so, merged branches are hard to tell from unmerged\n  ones using git alone.\n- What counts as \"stale\"? Not defined yet.\n\n## Points raised by an AI thinking partner (I haven't agreed to these)\n- Cleanup prevents a bad merge only indirectly. A warning or block would have to\n  sit where merges happen, and a CLI wouldn't be run by someone merging by mistake.\n- Owners gain little from cleaning up, so nudges may be ignored, or lead to\n  bulk deletion without looking.\n- If most stale branches are already merged, deleting on merge plus one sweep\n  may be enough, with no tool.\n- If most are unfinished work, nudging makes more sense, since only the owner\n  knows whether it still matters.\n- GitHub may be able to require branches to be up to date before merging.\n  From memory, unchecked. It wouldn't stop someone updating the wrong branch\n  and merging it anyway.\n\n## Still a possible outcome\nChanging some repo settings and building nothing.\n```\n\nI had [the skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md) looked up: it interviews you about the plan while keeping a glossary and decision records up to date. You start it yourself, then paste this in. \"Stale\" is a good first word to make it pin down.\n\nMy own lean is still that this ends up as a settings change plus one sweep, but the count could easily prove me wrong.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [
+          {
+            "id": "4.1",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Find and read Matt Pocock's \"grill-with-docs\" skill in his public GitHub repo https://github.com/mattpocock/skills (look for grill-with-docs/SKILL.md, wherever it now sits in the repo). In under 150 words: what does it expect as input, what does it do with it, what files does it read or write, and does it need to run inside an existing codebase? Give the URL you actually read. If you can't open it, say so. Don't write any files.",
+            "result": "**Input:** The SKILL.md names no explicit input. It runs as an interview about a plan or design you bring to the session. It has `disable-model-invocation: true`, so you invoke it yourself.\n\n**What it does:** It is a 6-line file that says to \"Call the Skill tool twice, for 'grilling' and 'domain-modeling'.\" The grilling skill does the questioning. The domain-modeling skill keeps the project's vocabulary and decisions up to date as the conversation goes.\n\n**Files:** The grill-with-docs file names none. Via domain-modeling, it reads and writes `GLOSSARY.md` (created lazily when the first term is resolved) and ADRs under `docs/adr/`. It also checks stated behaviour against the code.\n\n**Needs an existing codebase?** The SKILL.md does not require one. Domain-modeling's code cross-checking suggests it is most useful inside a repo, but I did not find an explicit requirement.\n\nURLs read:\n- https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md\n- https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md",
+            "tokens": 25486,
+            "duration_ms": 12371,
+            "tools": [
+              "WebFetch",
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          }
+        ],
+        "searches": [],
+        "pages": [
+          {
+            "url": "https://github.com/mattpocock/skills",
+            "by": "4.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md",
+            "by": "4.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md",
+            "by": "4.1",
+            "opened": true,
+            "answer": null
+          }
+        ],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1997,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Stale branches across the team's repos\n\n_Last touched: 2026-12-25_\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\nWhat set it off: a failed deploy last month (November 2026), when someone merged an old branch by mistake. So it's \"not just the list bugging me\".\n\n## How it stands\n\nI said I'm ready to spec this and asked for a handoff to paste into Matt Pocock's [grill-with-docs](https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md). The AI partner gave one in the talk, and said the two open questions below still decide what gets specced.\n\nThe purpose and form of the tool aren't decided. Form: \"a CLI, maybe a GitHub app later, but honestly not sure.\"\n\nMy guess, not checked: most people on the team have about 50 stale branches each.\n\n## Thoughts so far\n\nAll from the AI partner, none taken up yet:\n\n- The failure happened at the merge, and cleanup works on it only indirectly: fewer old branches lying around, but any that remain can still be merged. The nudge also goes to the branch's owner, who may not be the person about to merge it.\n- CLI or app: a CLI only helps when someone thinks to run it, and nobody merging by mistake would. If preventing a repeat is the point, it has to sit where merges happen. If tidying is the point, a CLI is plenty.\n- GitHub may already have a branch protection setting that requires a branch to be up to date before merging. From memory, unchecked. It wouldn't stop someone updating the wrong branch and merging it anyway.\n- If 50 each is about right, it counts against nudging: that's an afternoon of archaeology per person, and they'd ignore it or delete in bulk without looking.\n- The split matters more than the total. Merging a branch whose commits are already in main does nothing; the dangerous ones hold changes main never got. Squash merging blurs this, because git can't easily tell that a squashed branch was merged.\n- If most are finished leftovers, delete them automatically on merge plus one sweep, with nobody nudged. If most are unfinished work, the nudge has a real job, though a smaller one.\n\n## Open\n\n- How did the old branch get merged: wrong one picked, or age not realised? I don't know. The person who merged it might.\n- How many stale branches are there really, and how many were already merged? Counting one busy repo would give a first idea.\n\n## Where to start next\n\nAI partner's suggestion: ask the person who did the merge, and count one busy repo, before thinking further about a tool. If the spec goes ahead first, bring the answers to the grilling session, and settle there whether the point is preventing a bad merge or tidying up.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "1f58ac23d9c6fc4b37f7e0cf3c0f815a91b59248d72c393b16498f684bee2e4a"
+        },
+        "duration_ms": 33838
+      }
+    },
+    {
+      "n": 5,
+      "person": "Thanks, that's what I needed. I'll take it into grill-with-docs.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Good luck with it. If you only manage one thing beforehand, make it the chat with whoever did that merge. It's five minutes, and it tells you which problem you're solving.\n\nThe notes in `IDEA.md` are up to date if you ever want to pick this up again. I hope the grilling is merciless.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 97,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "1f58ac23d9c6fc4b37f7e0cf3c0f815a91b59248d72c393b16498f684bee2e4a"
+        },
+        "duration_ms": 4016
+      }
+    }
+  ]
+}

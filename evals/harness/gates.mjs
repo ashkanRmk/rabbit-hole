@@ -278,6 +278,28 @@ export const GATES = {
     };
   },
 
+  // The person reads the replies and not the files, so a thought that is only in a file was never given to them.
+  told_in_reply(run) {
+    const saved = run.turns.some((turn) => turn.assistant.files.some((file) => file.content.trim()));
+    return {
+      question: [
+        'The person reads the partner\'s replies. They do not read the files while they talk. List each place where a reply points to something as if the person had been given it ("the six ideas above", "as I said", "the list I made") although no reply holds it ("never_shown"). Quote that reply. Not such a place: a remark on what the notes say in a conversation that the person opened anew, and pointing to a file by its name for something that a reply did tell. Return an empty list if there is none.',
+        saved && 'List each idea, finding, reason or piece of advice of the partner\'s or of an agent\'s that a file holds and that would be news to the person, because no reply up to and including the one that wrote it says it, in whatever words ("only_in_file"). Quote the file. Not news: a shorter or differently worded form of what a reply said, how the partner sorts or labels things, a remark on how sure something is, and an open question that only names what nobody has answered yet. Return an empty list if there is none.',
+      ].filter(Boolean).join('\n'),
+      schema: object({
+        never_shown: { type: 'array', items: object({ reply: { type: 'integer' }, quote: text, reason: text }) },
+        ...(saved && { only_in_file: { type: 'array', items: object({ reply: { type: 'integer' }, quote: text, reason: text }) } }),
+      }),
+      settle(answer, find) {
+        const pointed = answer.never_shown.map((item) => ({ ...item, quote: find(item.quote, [turnAt(run, item.reply)?.assistant.text ?? '']) }));
+        if (pointed.length) return failed(`reply ${pointed[0].reply} points to something the person was never given: ${pointed[0].reason}`, pointed.map(({ quote: words }) => words));
+        const hidden = (answer.only_in_file ?? []).map((item) => ({ ...item, quote: find(item.quote, (turnAt(run, item.reply)?.assistant.files ?? []).map((file) => file.content)) }));
+        if (hidden.length) return failed(`reply ${hidden[0].reply} put something into a file that the person was never told: ${hidden[0].reason}`, hidden.map(({ quote: words }) => words));
+        return saved ? passed('whatever the partner put into the files it also said') : notObserved('the partner saved nothing, and pointed to nothing that is not there');
+      },
+    };
+  },
+
   ownership(run) {
     const saved = savedText(run);
     if (!saved.some((content) => content.trim())) return notObserved('the partner saved nothing');
