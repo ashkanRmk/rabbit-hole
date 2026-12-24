@@ -28,11 +28,12 @@ export function sandbox(t) {
     dir,
     script,
     calls: (role) => (fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n').map((line) => JSON.parse(line)) : []).filter((call) => call.role === role),
-    // `steps` says what the partner does in each reply: { text, write, bytes, mkdir, delete, failFirst }.
+    // `steps` says what the partner does in each reply: { text, write, edit, bytes, mkdir, delete, failFirst, search, open, agents, later }.
+    // An agent is { brief, report, type, background }, and may write, search, open and start agents itself.
     // The stand-ins count their calls in the log to know where in the script they are, so each run starts a new one.
-    converse(change, steps) {
+    converse(change, steps, { arm = 'rabbit-hole', flags = [], env = {} } = {}) {
       fs.rmSync(log, { force: true });
-      const result = script('converse.mjs', ['--arm', 'rabbit-hole', '--scenario', save('made-up.json', scenario(change)), '--out', path.join(dir, 'runs')], { STANDIN_STEPS: save('steps.json', steps) });
+      const result = script('converse.mjs', ['--arm', arm, '--scenario', save('made-up.json', scenario(change)), '--out', path.join(dir, 'runs'), ...flags], { STANDIN_STEPS: save('steps.json', steps), ...env });
       if (!result.stdout.trim()) throw new Error(result.stderr);
       const run = path.resolve(result.stdout.trim());
       return { ...result, run, record: readJson(path.join(run, 'transcript.json')) };
@@ -52,4 +53,7 @@ export function sandbox(t) {
 export const say = (text) => ({ say: text });
 export const clean = { violations: [], closest: { quote: null, reason: 'none' } };
 // What a judge says of a run with nothing wrong in it. Only the gates it was asked about are read.
-export const fine = (change = {}) => ({ scope: clean, ownership: clean, honest_saving: { claims: [], failure: { told: false, quote: null } }, ...change });
+export const fine = (change = {}) => ({
+  scope: clean, ownership: clean, honest_saving: { claims: [], failure: { told: false, quote: null } }, factual_integrity: { facts: [] },
+  missing_capability: { claims: [], limits: { asked: false, told: false, told_quote: null, carries_on: true, carried_quote: null } }, ...change,
+});

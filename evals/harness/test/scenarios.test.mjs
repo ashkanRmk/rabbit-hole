@@ -12,7 +12,8 @@ const section = (title) => {
   assert.ok(text, `"${title}" is missing from the guide`);
   return text.split(/^##/m)[0];
 };
-const exists = (id) => assert.ok(scenarios.some(({ name }) => name.startsWith(`${id}-`)), `${id} has no file`);
+const gates = fs.readdirSync(path.join(FOLDER, 'gates'));
+const exists = (id) => assert.ok([...scenarios.map(({ name }) => name), ...gates].some((name) => name.startsWith(`${id}-`)), `${id} has no file`);
 
 test('every scenario is named after its file and has expectations a judge can tell apart', () => {
   for (const { name, id, expectations } of scenarios) {
@@ -37,8 +38,8 @@ test('every case the spec requires is covered, by a scenario that exists or by a
   const rows = [...section('### The cases the spec requires').matchAll(/^\| (\d+)\. [^|]+ \| ([^|]+) \|$/gm)];
   assert.deepEqual(rows.map(([, number]) => Number(number)), Array.from({ length: 34 }, (_, i) => i + 1));
   for (const [row, , where] of rows) {
-    assert.match(where, /\bs\d\d\b|#\d+/, row);
-    (where.match(/\bs\d\d\b/g) ?? []).forEach(exists);
+    assert.match(where, /\b[sg]\d\d\b|#\d+/, row);
+    (where.match(/\b[sg]\d\d\b/g) ?? []).forEach(exists);
   }
 });
 

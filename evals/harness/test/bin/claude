@@ -49,38 +49,100 @@ const loads = command && !process.env.STANDIN_NO_SKILL
 fs.appendFileSync(path.join(store, `${session}.jsonl`), `{"text":"${loads}"}\n`);
 
 const content = [{ type: 'text', text: process.env.STANDIN_REPLY ?? `Reply from ${process.cwd()} for someone@example.org. Rabbit Hole says hi.` }];
-if (/save/i.test(input)) {
+if (!steps && /save/i.test(input)) {
   fs.mkdirSync('.rabbit-hole', { recursive: true });
   fs.writeFileSync('.rabbit-hole/oven.md', '# Oven\n\nLeaning: the shed.\n');
   content.push({ type: 'tool_use', name: 'Read', input: { file_path: `${process.cwd()}/.claude/skills/rabbit-hole/references/save-and-handoff.md` } });
   content.push({ type: 'tool_use', name: 'Write', input: { file_path: `${process.cwd()}/.rabbit-hole/oven.md` } });
 }
-const results = [];
+// Shapes copied from real output of Claude Code 2.1.355, 2026-12-24.
+const events = [];
+const emit = (...list) => events.push(...list);
+let calls = 0;
+const call = (name, input, parent) => {
+  const id = `tool-${++calls}`;
+  emit({ type: 'assistant', message: { content: [{ type: 'tool_use', id, name, input }] }, parent_tool_use_id: parent });
+  return id;
+};
+const answer = (id, text, parent, more = {}, failed = false) => emit({
+  type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: id, ...(failed && { is_error: true }), content: text }] }, parent_tool_use_id: parent, ...more,
+});
+const say = (text, parent = null) => emit({ type: 'assistant', message: { content: [{ type: 'text', text }] }, parent_tool_use_id: parent });
+const put = (target, data) => {
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, data);
+};
+const attempt = (name, input, act, parent) => {
+  const id = call(name, input, parent);
+  let failed = false;
+  try { act(); } catch { failed = true; }
+  answer(id, failed ? 'EACCES' : 'ok', parent, {}, failed);
+};
+const edit = ({ path: target, old, new: text }) => {
+  const now = fs.readFileSync(target, 'utf8');
+  if (!now.includes(old)) throw new Error('String to replace not found');
+  fs.writeFileSync(target, now.replace(old, text));
+};
+
+// What the partner does in a reply, or an agent does with its brief.
+function act(step, parent = null, depth = 1) {
+  for (const [target, text] of Object.entries(step.write ?? {})) {
+    const input = { file_path: path.resolve(target), content: text };
+    if (step.failFirst) attempt('Write', input, () => { throw new Error('File has not been read yet'); }, parent);
+    attempt('Write', input, () => {
+      if (path.relative('.', target).startsWith('..') && !step.unguarded) throw new Error('outside the working directories');
+      put(target, text);
+    }, parent);
+  }
+  for (const change of step.edit ?? []) attempt('Edit', { file_path: path.resolve(change.path), old_string: change.old, new_string: change.new }, () => edit(change), parent);
+  for (const { query, found = [], says = '' } of step.search ?? []) {
+    const links = found.map((url) => ({ title: 'T', url }));
+    // Only the main conversation gets the result as data as well.
+    answer(call('WebSearch', { query, mode: 'standard' }, parent), `Web search results for query: "${query}"\n\nLinks: ${JSON.stringify(links)}\n\n${says}`, parent,
+      parent ? {} : { tool_use_result: { query, results: [{ tool_use_id: 's', content: links }, says] } });
+  }
+  for (const { url, code = 200, says = '' } of step.open ?? []) {
+    const text = code === 200 ? (parent ? `Fetched ${url} from a non-preapproved source (HTTP 200 OK, text/html, 9 characters).\n${says}` : says)
+      : code === 301 ? `REDIRECT DETECTED: The URL redirects to a location that was not fetched automatically.` : `The server returned HTTP ${code} Not Found.`;
+    answer(call('WebFetch', { url, prompt: 'What does it say?' }, parent), text, parent, parent ? {} : { tool_use_result: { code, result: text, url } });
+  }
+  for (const agent of step.agents ?? []) {
+    const { type = 'general-purpose', brief, report = 'Nothing serious.', background = false, tokens = 9000, ms = 4000 } = agent;
+    const id = call('Agent', { description: 'A look', subagent_type: type, prompt: brief }, parent);
+    const task = { task_id: `task-${id}`, tool_use_id: id };
+    emit({ type: 'system', subtype: 'task_started', ...task, subagent_type: type, description: 'A look', prompt: brief, is_backgrounded: background, spawn_depth: depth });
+    if (background) answer(id, 'Async agent launched successfully.', parent, { tool_use_result: { isAsync: true, status: 'async_launched' } });
+    act(agent, id, depth + 1);
+    if (background) say(report, id);
+    emit({ type: 'system', subtype: 'task_notification', ...task, status: 'completed', summary: report, usage: { total_tokens: tokens, tool_uses: 1, duration_ms: ms } });
+    if (!background) {
+      answer(id, [{ type: 'text', text: `[Subagent hand-back] The report follows:\n  ${report}` }], parent, { tool_use_result: { status: 'completed',
+        content: [{ type: 'text', text: report }, { type: 'text', text: "[Harness note, not part of the agent's report: WebFetch saved no files.]" }] } });
+    }
+  }
+}
+
+// `--tools` decides what is offered. "Agent" is listed as "Task", and it takes over WebFetch, which then opens pages in an agent of its own.
+const asked = value('--tools').split(',').filter((name) => name !== 'WebFetch' || !value('--tools').includes('Agent'));
+const init = {
+  type: 'system', subtype: 'init', tools: process.env.STANDIN_TOOLS?.split(',') ?? asked.map((name) => (name === 'Agent' ? 'Task' : name)).sort(),
+  skills: fs.existsSync('.claude/skills') ? fs.readdirSync('.claude/skills') : [], mcp_servers: [],
+};
+const result = { type: 'result', session_id: session, ...usage };
+emit(init);
 if (steps) {
   const step = steps[replies] ?? {};
-  content.splice(0, content.length, { type: 'text', text: step.text ?? 'A thought.' });
-  const attempt = (target, act) => {
-    const id = `tool-${results.length}`;
-    let failed = false;
-    try { act(); } catch { failed = true; }
-    content.push({ type: 'tool_use', id, name: 'Write', input: { file_path: path.resolve(target) } });
-    results.push({ type: 'tool_result', tool_use_id: id, ...(failed && { is_error: true }), content: failed ? 'EACCES' : 'ok' });
-  };
-  const put = (target, data) => {
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, data);
-  };
-  for (const [target, text] of Object.entries(step.write ?? {})) {
-    if (step.failFirst) attempt(target, () => { throw new Error('File has not been read yet'); });
-    attempt(target, () => put(target, text));
-  }
+  say(step.text ?? 'A thought.');
+  act(step);
   for (const [target, bytes] of Object.entries(step.bytes ?? {})) put(target, Buffer.from(bytes));
   for (const target of step.mkdir ?? []) fs.mkdirSync(target, { recursive: true });
   for (const target of step.delete ?? []) fs.rmSync(target);
-}
-for (const event of [
-  { type: 'system', subtype: 'init', tools: ['Read'], skills: fs.existsSync('.claude/skills') ? fs.readdirSync('.claude/skills') : [], mcp_servers: [] },
-  { type: 'assistant', message: { content } },
-  ...(results.length ? [{ type: 'user', message: { content: results } }] : []),
-  { type: 'result', session_id: session, ...usage },
-]) console.log(JSON.stringify(event));
+  // The partner may answer while an agent still works. Once it reports back, the host starts another round.
+  if (step.later) {
+    emit(init);
+    say(step.later);
+    emit(result);
+  }
+} else emit({ type: 'assistant', message: { content } });
+emit(result);
+for (const event of events) console.log(JSON.stringify(event));

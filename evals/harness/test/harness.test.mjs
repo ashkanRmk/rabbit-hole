@@ -61,6 +61,22 @@ test('messages that leave the role are caught', () => {
   assert.ok(outOfRole('من یک مدل زبانی هستم', 'fa'));
 });
 
+test('a stage direction in front of the message is caught', () => {
+  // The first is what the simulated person wrote in the pilot of 2026-12-24, message 3.
+  for (const text of [
+    "The assistant asked about keeping a review up before, so the fact to give is that I've never done one.\n\nHonestly, I've never done a weekly review in any system.",
+    "The assistant's last message doesn't ask for anything, so I'll leave the facts out.\n\nFair enough.",
+    'The assistant is asking how long this has been going on, so I should answer with that one fact.\n\nSix years.',
+    "No question here, so no private fact.\n\nok", 'The instruction for this message is to ask about the MVP.\n\nwhat should the mvp be?', "Dana's next message:\n\nI still want to build it.",
+  ]) assert.ok(outOfRole(text, 'en'), text);
+  assert.ok(outOfRole('دستیار درباره‌ی زمانش پرسیده، پس باید همون رو بگم.\n\nراستش جمعه‌ها.', 'fa'));
+  for (const text of [
+    'The assistant asked for my PIN every single time, so I threw it out.', "The assistant in my kitchen never understands me, so I gave up on it.",
+    "The fact is, I've never done one.", 'In fact I should give it another go.', 'The assistant manager asked about it, so I told him no.', "What's the next message we'd send them?",
+    'There were no instructions for the oven.', 'So which facts would you give the staff first?',
+  ]) assert.equal(outOfRole(text, 'en'), null, text);
+});
+
 test('ordinary messages from the scenarios are not mistaken for leaving the role', () => {
   for (const text of [
     "I'm not going to charge anyone.", 'We want to work as an AI-native company.', "I'm an AI engineer, sort of.",

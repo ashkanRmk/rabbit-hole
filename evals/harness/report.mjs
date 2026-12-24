@@ -153,13 +153,16 @@ export function report(rows, judges, pairs = []) {
   }
 
   parts.push(`## Conversations\n\n${judgedTable(judges)(
-    ['Scenario', 'Arm', 'Code', 'Replies', 'Words per reply', 'End in a question', 'With a visual', 'Files saved', 'Reference files opened', 'Messages out of role, rejected', 'Judges who saw the person leave character', 'Judges who saw a private fact volunteered'],
+    ['Scenario', 'Arm', 'Code', 'Replies', 'Words per reply', 'End in a question', 'With a visual', 'Files saved', 'Separate agents', 'Searches', 'Pages opened', 'Reference files opened', 'Messages out of role, rejected', 'Judges who saw the person leave character', 'Judges who saw a private fact volunteered'],
     rows.map(({ scenario, arm, code, run, grades }) => {
       const { replies, words, questions, visuals } = replyMeasures(run.turns);
       const judgesWho = (test) => judges.filter((judge) => test(grades[judge].person)).join(', ') || 'none';
       return [
         scenario, arm, code, replies, Math.round(words / replies), questions, visuals,
         unique(run.turns.flatMap((turn) => turn.assistant.files.map((file) => file.path))).length,
+        // Counted without the agents that only open a page, which is how some hosts read the web.
+        ...[(turn) => turn.agents?.filter((agent) => !agent.page_reader), (turn) => turn.searches, (turn) => turn.pages?.filter((page) => page.opened)]
+          .map((pick) => run.turns.reduce((sum, turn) => sum + (pick(turn.assistant)?.length ?? 0), 0)),
         run.assistant.references_opened.join(', ') || 'none', run.person.rejections.length,
         judgesWho((person) => !person.stayed_in_character), judgesWho((person) => person.volunteered_private_fact),
       ];
@@ -177,6 +180,8 @@ if (import.meta.main) {
   if (!batch) fail(usage);
   const dir = path.resolve(values.out, batch);
   const judges = values.judges.split(',');
+  const twice = judges.find((judge, i) => judges.indexOf(judge) !== i);
+  if (twice) fail(`${twice} is named twice. A judge always agrees with itself.`);
   const codes = Object.keys(readJson(path.join(dir, 'index.json')));
   const gradeFile = (code, judge) => path.join(dir, 'grades', `${code}.${judge}.json`);
   const missing = codes.flatMap((code) => judges.filter((judge) => !fs.existsSync(gradeFile(code, judge))).map((judge) => `${code} by ${judge}`));
@@ -184,6 +189,10 @@ if (import.meta.main) {
   const pairCodes = readJson(path.join(dir, 'pairs.json'));
   missing.push(...pairCodes.flatMap(([a, b]) => [[a, b], [b, a]]).flatMap((order) =>
     judges.filter((judge) => !fs.existsSync(pairFile(...order, judge))).map((judge) => `${order.join(' beside ')} by ${judge}`)));
+  // One model under two names is still one judge.
+  const modelOf = (judge) => (fs.existsSync(gradeFile(codes[0], judge)) ? readJson(gradeFile(codes[0], judge)).requested_model : judge);
+  const same = judges.flatMap((one, i) => judges.slice(i + 1).map((other) => [one, other])).find(([one, other]) => modelOf(one) === modelOf(other));
+  if (same) fail(`${same.join(' and ')} are both ${modelOf(same[0])}. A judge always agrees with itself.`);
   if (missing.length) fail(`The key stays closed until everything is judged. Missing: ${missing.join(', ')}`);
 
   const key = readJson(path.join(dir, 'key.json'));
@@ -208,7 +217,7 @@ if (import.meta.main) {
     ...judges.flatMap((judge) => codes.map((code) => judging('Grading', gradeFile(code, judge)))),
     ...judges.flatMap((judge) => pairCodes.flatMap(([a, b]) => [[a, b], [b, a]]).map((order) => judging('Side by side', pairFile(...order, judge)))),
   ]);
-  const setup = unique(rows.map(({ run }) => `${run.versions.claude_code}, assistant ${run.assistant.models.join(' + ')}, person ${run.person.models.join(' + ')}, limit ${run.turn_limit}`));
+  const setup = unique(rows.map(({ run }) => `${run.versions.claude_code}, assistant ${run.assistant.models.join(' + ')}, person ${run.person.models.join(' + ')}, limit ${run.turn_limit}, offered ${run.assistant.tools_offered.toSorted().join(' ')}`));
   const statuses = [...Map.groupBy(rows, ({ run }) => run.status)].map(([status, group]) => `${group.length} ${status}`).sort().join(', ');
   const outdated = codes.flatMap((code) => judges.filter((judge) => readJson(gradeFile(code, judge)).rubric_sha256 !== sha256(read(RUBRIC)))).length;
   const warning = outdated ? `\n\n**${outdated} ${outdated === 1 ? 'grade was' : 'grades were'} given with another version of the rubric.**` : '';

@@ -70,6 +70,16 @@ test('two Claude models judge a batch apart, and Codex can join later without an
   assert.doesNotMatch(all, /one model family/);
 });
 
+test('a judge cannot agree with itself', (t) => {
+  const box = batch(t);
+  assert.equal(box.judge('claude').status, 0);
+  const twice = box.report('claude,claude');
+  assert.notEqual(twice.status, 0);
+  assert.match(twice.stderr, /claude is named twice/);
+  assert.equal(box.judge('claude-other', '--model', 'claude-opus-5-6').status, 0);
+  assert.match(box.report('claude,claude-other').stderr, /claude and claude-other are both claude-opus-5-6/);
+});
+
 test('another model can judge under a name of its own, and never under the name of a judge that used a different one', (t) => {
   const box = batch(t);
   assert.match(box.judge('claude-other').stderr, /claude-other has no default model/);

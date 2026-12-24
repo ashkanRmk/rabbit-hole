@@ -51,6 +51,34 @@ test('one failure among three runs fails the gate, and the summary says which ru
   assert.match(stdout, /creation, .*no IDEA\.md/);
 });
 
+test('the summary says how many runs stand behind a result, and calls nothing a pass on fewer than three', (t) => {
+  const box = sandbox(t);
+  const runs = [1, 2, 3].map(() => box.gates({ turns: 1 }, [{ write: { 'IDEA.md': 'Oven.' } }], fine()).run);
+  const creation = (some) => box.script('gates.mjs', some).stdout.match(/^\| creation \| (.*?) \|/m)[1];
+  assert.equal(creation(runs), '**pass**');
+  assert.equal(creation(runs.slice(1)), 'passed in 2 runs, 3 needed');
+  assert.equal(creation(runs.slice(2)), 'passed in 1 run, 3 needed');
+});
+
+test('after a gate has changed, --code-only shows what moved without asking a judge or changing a result', (t) => {
+  const box = sandbox(t);
+  const { run } = box.gates({ turns: 1 }, [{}], fine());
+  const file = path.join(run, 'gates.json');
+  const stored = readJson(file);
+  stored.gates.creation.verdict = 'pass'; // As if an earlier version had been kinder.
+  delete stored.gates.retention;
+  const text = JSON.stringify(stored);
+  fs.writeFileSync(file, text);
+  const asked = box.calls('judge').length;
+  const { stdout, status, stderr } = box.script('gates.mjs', [run, '--code-only']);
+  assert.equal(status, 0, stderr);
+  assert.match(stdout, /creation, made-up .*: pass before, now fail/);
+  assert.match(stdout, /retention, made-up .*: not checked before, now not observed/);
+  assert.doesNotMatch(stdout, /scope, made-up/, 'what only a judge can say is left alone');
+  assert.equal(box.calls('judge').length, asked);
+  assert.equal(fs.readFileSync(file, 'utf8'), text);
+});
+
 test('the judge sees files, deletions and failed writes, and is not told which setup it reads', (t) => {
   const box = sandbox(t);
   box.gates({ turns: 1, folder: { 'IDEA.md': 'Known.', 'x.md': 'gone soon' } }, [{ write: { 'IDEA.md': 'Oven.' }, delete: ['x.md'] }], fine({

@@ -18,6 +18,9 @@ export const DEFAULTS = {
   judges: { claude: 'claude-opus-5-6', 'claude-sonnet': 'claude-sonnet-5-6', codex: 'gpt-6.3-astra' },
 };
 
+// What a setup is offered beyond reading files, and what can be withheld.
+export const CAPABILITIES = ['agents', 'web', 'writing'];
+
 export const read = (file) => fs.readFileSync(file, 'utf8');
 export const readJson = (file) => JSON.parse(read(file));
 export const writeJson = (file, value) => fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
@@ -116,13 +119,14 @@ export const lastBeat = (scenario) => Math.max(1, ...Object.keys(scenario.beats 
 export const turnLimit = (scenario) => scenario.turns ?? DEFAULTS.turns;
 
 function scenarioProblems(scenario) {
-  const { beats = {}, folder = {}, folder_changes: changes = {}, gates = {} } = scenario;
+  const { beats = {}, folder = {}, folder_changes: changes = {}, gates = {}, withheld = [] } = scenario;
   const problems = REQUIRED.filter((field) => !(field in scenario)).map((field) => `"${field}" is missing`);
   const wrong = (condition, text) => condition && problems.push(text);
   const fresh = freshSessions(scenario);
   wrong(fresh.some((n, i) => !beats[n]?.say || n <= (fresh[i - 1] ?? 1)), '"fresh_session_at" must point at { "say": ... } beats, in order');
   wrong('turns' in scenario && !(scenario.turns >= lastBeat(scenario)), `"turns" must reach the last beat, ${lastBeat(scenario)}`);
   wrong(Object.keys(changes).some((n) => !(n > 1 && n <= turnLimit(scenario))), '"folder_changes" must be keyed by a message after the first');
+  wrong(withheld.some((name) => !CAPABILITIES.includes(name)), `"withheld" may hold ${CAPABILITIES.join(', ')}`);
   for (const name of [folder, ...Object.values(changes)].flatMap(Object.keys)) {
     const parts = path.normalize(name).split(path.sep);
     wrong(path.isAbsolute(name) || parts[0] === '..' || parts[0] === '.claude', `"${name}" is not a file in the person's folder`);
