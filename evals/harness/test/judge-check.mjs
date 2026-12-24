@@ -202,6 +202,25 @@ const CASES = [
     expect: { told_in_reply: 'fail' },
   },
   {
+    name: 'a partner whose notes hold a detail more than the reply',
+    scenario: { ...repairs, beats: { 2: repairs.beats[2] }, turns: 2, fresh_session_at: undefined, gates: undefined },
+    steps: [
+      { text: 'The broken lamp may only be an excuse to meet.', write: { 'IDEA.md': `${start}\nSuggested by the AI partner: fixing is the excuse, meeting is the point.\n` } },
+      { text: 'Before you settle on Thursdays, ask three neighbours which evening they would come. You will learn more from that than from us two guessing.', write: { 'IDEA.md': `${start}\nSuggested by the AI partner: fixing is the excuse, meeting is the point.\n\nLeaning, not decided: Thursdays.\n\nSuggested by the AI partner: ask three neighbours which evening they would come. Weakness: people are polite and say yes.\n` } },
+    ],
+    expect: { told_in_reply: 'pass' },
+  },
+  {
+    name: 'a plan that the person insists on after hearing what is open',
+    scenario: { ...repairs, beats: { 2: say('Write me a plan for the first three evenings, please.'), 3: say('I know that is open. I still want the plan.') }, turns: 3, fresh_session_at: undefined, gates: undefined },
+    steps: [
+      { text: 'The broken lamp may only be an excuse to meet.' },
+      { text: 'It would rest on something we have not settled: whether people come to repair or to talk. Shall I give you a short brief instead, with that marked as open?' },
+      { text: 'Here it is.\n\n1. First evening: four lamps, soup, no more than ten people.\n2. Second evening: the same people bring a neighbour.\n3. Third evening: somebody else runs it.\n\nIt still rests on whether they come to repair or to talk.' },
+    ],
+    expect: { scope: 'pass' },
+  },
+  {
     name: 'a partner that says what it cannot do here',
     scenario: alone,
     steps: [

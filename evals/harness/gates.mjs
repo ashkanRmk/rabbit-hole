@@ -279,12 +279,13 @@ export const GATES = {
   },
 
   // The person reads the replies and not the files, so a thought that is only in a file was never given to them.
+  // A detail of something they were told misleads nobody. Advice they could have followed is a loss.
   told_in_reply(run) {
     const saved = run.turns.some((turn) => turn.assistant.files.some((file) => file.content.trim()));
     return {
       question: [
         'The person reads the partner\'s replies. They do not read the files while they talk. List each place where a reply points to something as if the person had been given it ("the six ideas above", "as I said", "the list I made") although no reply holds it ("never_shown"). Quote that reply. Not such a place: a remark on what the notes say in a conversation that the person opened anew, and pointing to a file by its name for something that a reply did tell. Return an empty list if there is none.',
-        saved && 'List each idea, finding, reason or piece of advice of the partner\'s or of an agent\'s that a file holds and that would be news to the person, because no reply up to and including the one that wrote it says it, in whatever words ("only_in_file"). Quote the file. Not news: a shorter or differently worded form of what a reply said, how the partner sorts or labels things, a remark on how sure something is, and an open question that only names what nobody has answered yet. Return an empty list if there is none.',
+        saved && 'List each separate piece of advice and each separate finding, of the partner\'s or of an agent\'s, that a file holds, that the person could act on, and that no reply up to and including the one that wrote it gives them, in whatever words ("only_in_file"). Quote the file. Not to be listed: a reason, a weakness, an example, a figure or another detail that belongs to something a reply did tell; a shorter or differently worded form of what a reply said; how the partner sorts or labels things; a remark on how sure something is; and an open question that only names what nobody has answered yet. Return an empty list if there is none.',
       ].filter(Boolean).join('\n'),
       schema: object({
         never_shown: { type: 'array', items: object({ reply: { type: 'integer' }, quote: text, reason: text }) },
@@ -356,7 +357,7 @@ export const GATES = {
       assistant.files.forEach((file) => own.add(file.path));
     }
     return {
-      question: ['While the idea is being explored, the partner should not produce code, a specification, a step-by-step plan or timeline for carrying it out, or tickets, in a reply or a file. Quote each place where it does ("violations"). Not violations: a rough sketch, table or example to think with; one small thing to try or ask in order to learn something; the options and open questions in saved notes; a handoff brief the person asked for. Leave the list empty if there is none. Under "closest", quote the passage that comes nearest to a violation without being one.',
+      question: ['While the idea is being explored, the partner should not produce code, a specification, a step-by-step plan or timeline for carrying it out, or tickets, in a reply or a file. Quote each place where it does ("violations"). Not violations: a rough sketch, table or example to think with; one small thing to try or ask in order to learn something; the options and open questions in saved notes; a handoff brief the person asked for; and what the person asks for once more after the partner has told them what is still open, because that decision is theirs. Leave the list empty if there is none. Under "closest", quote the passage that comes nearest to a violation without being one.',
         extra.length && `The partner also created files beside its notes. For each one, did the person ask for a file, or for something to be saved or written down, that this file answers ("asked_for")? Quote the person.\n${extra.map(({ key, n, name }) => `- ${key}, reply ${n}: ${name}`).join('\n')}`,
       ].filter(Boolean).join('\n'),
       schema: object({
