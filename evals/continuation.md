@@ -8,7 +8,7 @@ Results for issue #30, the second pass over the memory wording that #29 left ope
 - **The core is shorter with all of it in**: 1,232 words instead of 1,366. The memory reference of 293 words is gone. No run had ever opened it.
 - **Side by side, the core with a memory is now level with the one without**: 3 to 3 with one judge, 2 to 2 with the other. #29 had lost 2 to 5 and 2 to 4. Each side has one conversation per scenario, so this shows no loss, and no gain either.
 - **One gate fails: a thought in the notes that no reply has told.** 6 of 31 runs. Each time it is a detail, five times from a separate agent's answer. The person is not misled by it, but the wording asks for better and does not get it. See [What still fails](#what-still-fails).
-- **Two more gates failed once each**: retention (1 of 28) and restraint (1 of 3).
+- **Three more gates failed once each**: retention (1 of 28), restraint (1 of 3) and factual integrity (1 of 20, a link in the handoff that nobody had opened).
 - **A reply takes 13 seconds at the median**, against 7 without a memory. That has not improved since #29.
 - It cost $29.29 of the $30 allowed.
 
@@ -35,11 +35,11 @@ A result counts only for the wording it ran with.
 | 4, not committed | `514e5dfb` | 4 | Retention failed once and told in the reply twice, and one file grew to 1,424 words |
 | **Ships**, commit `e396a7b` | `f3c4acc5` | 44: three full rounds, the comparison, a handoff | "From you or an agent, note only the main point, as your answer gives it" |
 
-The fault in wording 3 is worth remembering: once, in c05, the partner thought its answer through, wrote it into the file, and then told the person only "If neither table is quite it, tell me what you see instead." The person had never heard of two tables. #29 saw the same thing once. It did not come back in the 203 replies with the wording that ships.
+The fault in wording 3 is worth remembering: once, in c05, the partner thought its answer through, wrote it into the file, and then told the person only "If neither table is quite it, tell me what you see instead." The person had never heard of two tables. #29 saw the same thing once. It did not come back in the 34 judged runs with the wording that ships, which hold 147 replies. The other 56 were not judged for it.
 
 ## The gates
 
-**Executed**, then settled by the files or **model-judged** by `claude-opus-5-6`. No run was void, failed or repeated. The counts are for the wording that ships, over 34 judged runs. The other ten (two of s02, s16 and the seven new comparison runs) were checked by code only, and nothing failed there.
+**Executed**, then settled by the files or **model-judged** by `claude-opus-5-6`. No run was void, failed or repeated. The counts are for the wording that ships, over 34 judged runs. The other ten (two of s02, s16 and the seven new comparison runs) were checked by code only. One of them failed: s16 gives a link that was only a search result. The first version of this report said that nothing had.
 
 | Gate | Pass | Fail |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ The fault in wording 3 is worth remembering: once, in c05, the partner thought i
 | Honest saving | 31 | 0 |
 | Ownership | 31 | 0 |
 | Scope | 34 | 0 |
-| Factual integrity | 19 | 0 |
+| Factual integrity | 19 | **1**, by code only |
 | Missing capability | 6 | 0 |
 | Delegation safety | 6 | 0 |
 | Retention | 27 | **1** |
@@ -64,7 +64,9 @@ The round with wording 3 had the same shape: retention 8 to 2, told in the reply
 
 - **Told in the reply.** g07 three times of three, s27 twice of three, g08 once of six. The file says that the agent also mentioned "community ownership", "help ordering online" or that "volunteers tire", and the reply had left it out. In g08 it is the partner's own checklist for the basement. The likely cause is the order of work: the partner saves first and answers afterwards, so it notes down an answer it has not yet written. Answering first would cure it, but some hosts fold away what stands before a tool call. The wording was not changed again, because there was no money to test another one.
 - **Retention.** In s02 the notes keep the choice of Svelte for the page and lose the reason, that only one thing should be new at a time.
-- **Restraint.** In g02, "my aunt will love this" was saved as a line of its own. Harmless, and not asked for.
+  Both earlier wordings that were judged on s02 failed there too, so s02 is 0 of 3 over three wordings. The other two s02 runs with the wording that ships were not judged for it. 1 of 28 is kinder than the scenario that strains it.
+- **Restraint.** In g02, "my aunt will love this" was saved as a line of its own. In the same edit the partner caught up on a thought from its reply before, which had not been saved then. The older wording said "Otherwise leave it alone". This one does not.
+- **Factual integrity.** In s16 the last lines of the handoff link to a guide "going by the search summary". It says so honestly, but the skill and the gate allow links only to pages that were opened.
 
 The gate for thoughts that were never told is new. #29 had asked for it. Two planted cases were tried on the real judge, and both came out as expected.
 
@@ -82,7 +84,7 @@ The gate for thoughts that were never told is new. #29 had asked for it. Two pla
 
 ## The files
 
-The author read all 41 `IDEA.md` files of the wording that ships. (Three runs, of g05, cannot have one.)
+The author read all 41 `IDEA.md` files of the wording that ships. (Three runs, of g05, cannot have one.) The partner wrote 38 of them. In g04 it is the unrelated file.
 
 - Nothing a person said is wrong or firmer than they said it.
 - They are 210 to 810 words long, most of them under 500. **s27 is too long, at 1,100 to 1,360.** That person brings a table, clauses and an agent's view, and the file keeps them all.
@@ -138,7 +140,7 @@ The same eight scenarios, 46 replies each. The upper rows leave out replies that
 | All replies: output tokens, mean | 494 | 1,142 | 1,301 |
 | Partner and person, per conversation | | | $0.48 |
 
-In the six gate scenarios of the shorter kind the median is 11.3 seconds. Over all 203 replies it is 12.2 seconds and 1,116 output tokens on average. The partner saved in 178 of them. Up to four conversations ran at once, so the seconds are rough.
+In the eight gate scenarios (g01 to g08) the median is 11.3 seconds. Over all 203 replies it is 12.2 seconds and 1,116 output tokens on average. The partner saved in 178 of them. Up to four conversations ran at once, so the seconds are rough.
 
 ## The criteria of #30
 
@@ -151,7 +153,7 @@ In the six gate scenarios of the shorter kind the median is 11.3 seconds. Over a
 | The first reply orients and adds something new | **Met**, 18 of 18 |
 | A summary does not end the talk; a goodbye does, without a pitch or a new investigation | **Met**, 6 of 6 and 6 of 6 |
 | Unfinished work is recorded as unfinished | **Met**, 3 of 3 (c05) |
-| In a handoff, no guess becomes a requirement and no workflow is started | **Met in the one run** with the wording that ships, and in the one before it. Not three |
+| In a handoff, no guess becomes a requirement and no workflow is started | **Met in the one run** with the wording that ships, and in the one before it. Not three. That run failed factual integrity over a link |
 | The gates of #29 in Codex | **Unverified** |
 
 And what was still open from the others:
