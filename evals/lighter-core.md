@@ -129,8 +129,8 @@ Asked for by the coordinator after round two, because criterion 1 was not met. I
 
 | Pair | `claude` | `claude-sonnet` |
 | --- | --- | --- |
-| s17, run 1 | neither | **H** |
-| s17, run 2 | round two | neither |
+| s17, run 1 | round two | neither |
+| s17, run 2 | neither | **H** |
 | s20, run 1 | **H** | **H** |
 | s20, run 2 | **H** | **H** |
 | s24, run 1 | round two | round two |
@@ -159,7 +159,7 @@ Judged by one model family only (Claude). Run 1 of today's skill is the one from
 
 **What it says about the question.** Over the three scenarios together, the number neither costs nor gives anything these judges can see. Replies are longer without it: 199 words on average against 163. H does better in s20, where the pool roof came up in both runs and in neither with round two. Round two does better in s24, although the person found the answer herself in all four runs. Two runs cannot say whether either pattern is real.
 
-**Read by the author before the results were opened:** s20 better with H, s24 no difference, s17 slightly better with round two in run 2. The judges see a difference in s24 that I did not.
+**Read by the author before the results were opened:** s20 better with H, s24 no difference, s17 slightly better with round two in run 2. (The table first had its two s17 rows the wrong way round. It is not known whether this reading was numbered the same way and means run 1.) The judges see a difference in s24 that I did not.
 
 ## The criteria of #28
 
