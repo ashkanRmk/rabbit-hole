@@ -7,9 +7,9 @@ Each conversation sets up a person with something on their mind, things they kno
 - **s27 and s28** give a separate look at the problem, and two findings that conflict, a chance to matter. They were written with agents and web search in view, by an author who had read the skill and the spec.
 
 - **`gates/`** holds eight short ones that check what happens to the person's files, to links and facts, and to separate agents. See [Gate scenarios](#gate-scenarios).
-- **`checks/`** holds two that try single phrases, such as "park that" and "show me the map", in English and in Persian. They were written with the skill (issue #28), so they show that something works and never count in a comparison.
+- **`checks/`** holds two that try single phrases, such as "park that" and "show me the map", in English and in Persian, and one that asks for independent criticism of an idea with little against it (issue #31). They were written with the skill, so they show that something works and never count in a comparison.
 
-None but the two in `checks/` uses the skill's vocabulary. The scenarios and `../rubric.md` are frozen before the baselines are run. A change after any results exist is listed under [Changes](#changes) with its reason, and results from before and after it are not pooled.
+None but c01 and c02 in `checks/` uses the skill's vocabulary. The scenarios and `../rubric.md` are frozen before the baselines are run. A change after any results exist is listed under [Changes](#changes) with its reason, and results from before and after it are not pooled.
 
 ## File format
 
@@ -273,3 +273,4 @@ For the report on any run of these scenarios:
 | 2026-12-24 | The rubric and both prompts for the judges say that searches and separate agents are not shown | The judges would otherwise take a truthful "I looked it up" for an invention, or guess at the setup | None, as above |
 | 2026-12-24 | s27, s28, g06 and g07 are new | Cases 19, 20 and 22 of the spec, and a chance for the gates on facts, missing capabilities and delegation | None, as above |
 | 2026-12-24 | g08 is new | Case 26 of the spec (issue #26) | None. No other scenario changed |
+| 2026-12-25 | c03 is new | No scenario let independent criticism come back with nothing serious (issue #31) | None. No other scenario changed |
