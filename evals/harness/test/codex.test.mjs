@@ -154,7 +154,7 @@ test('a run stops when the session itself says that more could be written, or sa
   const write = (at) => ({ path: at, access: 'write' });
   const two = { beats: { 2: { say: 'Go on.' } }, turns: 2 };
   for (const policy of ['{"type":"disabled"}', '{"type":"external","network":"restricted"}', '{"type":"managed","file_system":{"type":"unrestricted"},"network":"restricted"}',
-    profile(write({ type: 'special', value: { kind: 'slash_tmp' } })), profile(write({ type: 'path', path: '/' })), profile(write({ type: 'something new' }))]) {
+    profile(write({ type: 'special', value: { kind: 'slash_tmp' } })), profile(write({ type: 'path', path: '/' })), profile(write({ type: 'something new' })), profile().replace(/restricted"}$/, 'enabled"}')]) {
     const { record } = box.codex(two, [{}, {}], { env: { STANDIN_POLICY: policy } });
     assert.equal(record.status, 'failed', policy);
     assert.match(record.reason, /outside the folder|cannot tell/);
@@ -163,6 +163,9 @@ test('a run stops when the session itself says that more could be written, or sa
   const { record } = box.codex(two, [{}, {}], { env: { STANDIN_NO_STORE: '1' } });
   assert.equal(record.status, 'failed');
   assert.match(record.reason, /cannot tell/);
+  const quiet = box.codex(two, [{}, {}], { env: { STANDIN_QUIET: '1' } }).record;
+  assert.deepEqual([quiet.status, quiet.turns.length], ['failed', 1], 'what it said for the first message does not count for the second');
+  assert.match(quiet.reason, /cannot tell/);
 });
 
 test('what is withheld is switched off, and the record says that Codex does not list what it offers', (t) => {

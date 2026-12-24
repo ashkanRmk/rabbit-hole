@@ -100,14 +100,17 @@ function sessionFile({ codexHome, id }) {
 }
 
 // What the session itself says it ran under. Managed settings of an organisation, for example, could change it.
-function checkLimits({ entries, folder, capabilities }) {
+// It says so once for each message. What it said for an earlier one does not count for this one.
+function checkLimits(session) {
+  const { entries, folder, capabilities } = session;
   const turns = entries.filter((entry) => entry.type === 'turn_context').map((entry) => entry.payload);
   const isFolder = (place) => (place?.type === 'special' && place.value?.kind === 'project_roots')
     || (place?.type === 'path' && !path.relative(folder, place.path).startsWith('..') && path.isAbsolute(place.path));
-  const held = ({ cwd, permission_profile: profile }) => cwd === folder && profile?.type === 'managed' && profile.file_system?.type === 'restricted'
+  const held = ({ cwd, permission_profile: profile }) => cwd === folder && profile?.type === 'managed' && profile.network === 'restricted' && profile.file_system?.type === 'restricted'
     && Array.isArray(profile.file_system.entries) && profile.file_system.entries.filter((entry) => !['read', 'deny', 'none'].includes(entry.access)).every((entry) => capabilities.writing && isFolder(entry.path));
   const loose = turns.find((turn) => !held(turn));
-  if (!turns.length || loose) throw new Error(`cannot tell that Codex was held to the folder. Its session says: ${JSON.stringify(loose?.permission_profile ?? null)}`);
+  if (turns.length <= (session.turns_checked ?? 0) || loose) throw new Error(`cannot tell that Codex was held to the folder. Its session says: ${JSON.stringify(loose?.permission_profile ?? null)}`);
+  session.turns_checked = turns.length;
 }
 
 const textOf = ({ payload }) => (payload?.content ?? []).map((part) => part.text ?? '').join('\n');

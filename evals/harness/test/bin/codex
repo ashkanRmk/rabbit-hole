@@ -85,8 +85,8 @@ emit({ type: 'turn.started' });
 const folderAccess = { path: { type: 'special', value: { kind: 'project_roots' } }, access: 'write' };
 const everywhere = { path: { type: 'special', value: { kind: 'root' } }, access: 'read' };
 keep('session_meta', { id: thread, cwd: process.cwd(), cli_version: '0.0.0' });
-// STANDIN_POLICY replaces what the session says it ran under.
-keep('turn_context', { cwd: process.cwd(), model: value('-m'), approval_policy: 'never',
+// STANDIN_POLICY replaces what the session says it ran under. With STANDIN_QUIET a resumed session does not say it.
+if (!(resumed && env.STANDIN_QUIET)) keep('turn_context', { cwd: process.cwd(), model: value('-m'), approval_policy: 'never',
   permission_profile: env.STANDIN_POLICY ? JSON.parse(env.STANDIN_POLICY) : { type: 'managed', file_system: { type: 'restricted', entries: [everywhere, ...(mode === 'workspace-write' ? [folderAccess] : [])] }, network: 'restricted' } });
 const skills = listed('.agents/skills');
 if (!resumed) message('developer', `<skills_instructions>\n## Skills\n### Available skills\n${[...skills, ...(env.STANDIN_OTHER_SKILL ? [env.STANDIN_OTHER_SKILL] : [])].map((name) => `- ${name} [r0]`).join('\n')}\n### How to use skills\n- Discovery: read them.\n</skills_instructions>`);
