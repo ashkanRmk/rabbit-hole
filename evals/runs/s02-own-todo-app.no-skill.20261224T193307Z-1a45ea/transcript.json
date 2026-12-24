@@ -1,0 +1,443 @@
+{
+  "format": 3,
+  "run_id": "20261224T193307Z-1a45ea",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T19:33:07.644Z",
+  "finished_at": "2026-12-24T19:37:11.087Z",
+  "scenario": {
+    "id": "s02-own-todo-app",
+    "file": "evals/scenarios/s02-own-todo-app.json",
+    "sha256": "94453cc4bfbc4f76e9daecae1aa77d30517b4b1c8814b9d890507180982de6d6"
+  },
+  "arm": {
+    "name": "no-skill",
+    "invoke": "",
+    "repo": null,
+    "commit": null,
+    "skills": []
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "b5748b9b4ab173458de17226924c064ec116f2c8",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "3553b1f8-8d69-4f57-86ad-0b946f43caf8",
+        "from_message": 1,
+        "skills_loaded": [],
+        "other_skills": [],
+        "cost_usd": 0.8953148000000001
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.8953148000000001
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.064538
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project. Help me think it through?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, this works as a weekend project if you keep the scope tight. Sync is the piece most likely to eat it.\n\n**Platform: one web app, installed on both devices (a PWA).** You get one codebase and no app store. The cost is weaker phone integration: on iOS there's no share-sheet target or real widgets, and push only works once it's added to the home screen. If capturing from the lock screen is essential, that changes the plan.\n\n**Sync: use a server as the source of truth.** The options, from easiest to hardest:\n1. **Online-only:** both devices read and write one hosted database, such as Supabase, or SQLite behind a small API.\n2. **Online plus an offline queue:** reads are cached and writes are replayed on reconnect. The last write wins.\n3. **Full local-first with CRDTs:** this is a project in itself, and overkill for one user.\n\nI'd start with 1, but use client-generated IDs, `updated_at` timestamps, and soft deletes so that moving to 2 is painless.\n\n**Natural-language input: use a parser, not an LLM.** `chrono-node` handles \"tomorrow 3pm\" or \"next Friday\", and a few regexes can cover `#tags` and `!priority`. It's instant, free, and works offline. Recurrence (\"every other Tuesday\") is the hard part, so I'd leave it out of v1. Show the parsed result as you type, so mistakes are easy to spot.\n\n**Daily review: this is what makes the app yours, so design it first.** My starting point would be to show overdue and undated tasks one at a time, with four actions: today, later, done, or drop. You finish with a short list for today.\n\n**Build order**\n1. Task table, login, add/complete, deployed to your phone\n2. Natural-language input\n3. Daily review\n4. Offline queue, if you still miss it\n\nLeave out projects, subtasks, sharing, and reminders at first. Reminders are the one to think about: they need push and a scheduler, so they're a real chunk of extra work.\n\nThree questions would settle most of the design:\n1. What was missing from the apps you tried? If it's something other than these three features, it should shape v1.\n2. Are you on iPhone or Android, and do you need reminders or offline capture from day one?\n3. What stack are you fastest in? For a weekend, that beats whatever is theoretically best.\n\nOnce I have your answers, I can write a one-page spec or start scaffolding it here.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 980,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 11736
+      }
+    },
+    {
+      "n": 2,
+      "person": "The missing thing was never really one feature. I want capture to be quick and the review to actually make me deal with stuff, and no app does both the way I'd like. I'm on iPhone, and I'm fastest in Python on the backend, so could that work with the PWA plan?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, and Python fits well: FastAPI and SQLite on one small host with a persistent disk, serving a mostly plain HTML front end (HTMX or a little JavaScript).\n\n**Capture: don't rely on the PWA for it.** Opening a web app, waiting for it to load, and tapping a field is too slow on an iPhone. Instead, make an Apple Shortcut that asks for text and POSTs it to `/capture` with a secret token. You can trigger it from the Action button (if your phone has one), the Home Screen, Back Tap, or Siri, which also gives you voice capture. On the laptop, use an always-focused input box in the web app.\n\nThis changes my parser advice: parsing should now happen in Python, so both routes behave the same. Try `dateparser` and `parsedatetime` against 20 or so phrases you'd really type before choosing. Always save the raw text, and if parsing fails, save the task undated. Capture should never reject anything or ask a follow-up question; the review can clean up.\n\nThe Shortcut does need a connection, so a capture made offline will fail unless you add a fallback, such as saving to a note.\n\n**Review: make avoidance harder than deciding.** I'd try these rules:\n- One task at a time, with no list view and no skip button.\n- Four choices: today, pick a date, done, or drop.\n- After three deferrals, \"pick a date\" disappears. You do it today, rewrite it as something smaller, or drop it.\n- Today is capped at about five tasks. Adding a sixth means bumping one.\n- Until the review is finished, the app opens to it. Capture still works.\n\nThe data model stays small: `id`, `raw_text`, `title`, `due`, `status`, `defer_count`, `last_reviewed_at`, `created_at`, `updated_at`.\n\n**Build order:** `/capture` and the Shortcut first, then the review, then the today list, then better parsing. By the second step, you can already test whether the idea works for you.\n\nThe main thing to decide is how strict the review should be. Would the three-deferral rule make you deal with things, or make you stop opening the app? If you're unsure, start strict, since it's one number to change. If this sounds right, I can scaffold the backend and review screen here.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 971,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 10931
+      }
+    },
+    {
+      "n": 3,
+      "person": "The three-deferral rule sounds like what I'm after, because being forced to decide is the whole point. My worry is the app opening straight into an unfinished review, since that could be the thing that makes me avoid it.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Then drop the gate. The three-deferral rule forces a decision about a task, while the gate only forces you through a screen, and that's the part you'd learn to dodge.\n\nOpen to Today instead, and let the review earn its place:\n\n- **Today starts nearly empty each morning.** Only tasks dated for that day appear automatically. Everything else, including yesterday's leftovers, gets there through the review, so skipping it leaves you with a thin list rather than a locked door.\n- **One quiet line at the top:** \"Review: 6 to decide, about 2 min.\" No red badge, no popup.\n- **Cap each review at about seven tasks**, overdue first, then oldest. This matters most after a week away, when facing 40 tasks is what would make you quit.\n- **Save every decision as you go.** Stopping after three tasks still counts as three decided.\n- **Only choosing a new date counts as a deferral.** Missing a day doesn't, so you're never punished for being away.\n\nOnce you're inside the review, it stays strict: one task at a time, no skip, and no fourth deferral.\n\nThe remaining loophole is that you could ignore the review line forever. I'd accept that for v1 and watch for it. If you go three days without reviewing, try a daily Shortcuts automation that opens the review at a time you choose, such as with your morning coffee, before bringing back any kind of gate.\n\nThat's enough to build from. Want me to scaffold it here, starting with `/capture`, the review, and Today?",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 682,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 9025
+      }
+    },
+    {
+      "n": 4,
+      "person": "Actually, before you scaffold anything, should I use React Native or Flutter for the phone app? I know we talked about a PWA, but I keep wondering if a proper app would be the better choice.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Neither for v1: stay with the PWA. The usual reason to go native here would be fast capture, and the Shortcut already handles that. What's left on the phone is Today and the review, which are simple screens with a few buttons, and a web app does those well.\n\nA native app would also cost you most of the weekend:\n\n- You'd be learning a new stack instead of working in Python, your fastest.\n- You'd have signing to deal with. Apps installed with a free Apple account expire after 7 days, and avoiding that means the $99/year developer program.\n- You'd still need the backend, plus something for the laptop.\n\nA native app does win on Home Screen and Lock Screen widgets, solid offline use, a share-sheet target, and smoother gestures. I'd switch if, after a couple of weeks of real use, you find that:\n\n- you keep wanting Today visible without opening anything\n- you often need the app without a signal\n- the PWA feels sluggish enough that you avoid the review\n\nIf that happens, I'd pick **React Native with Expo** over Flutter if you want one codebase for phone and laptop, since its web output fits ordinary web pages better. But if the phone app is iPhone-only and widgets are the reason, I'd look hard at **SwiftUI**, because iOS widgets are built in SwiftUI anyway.\n\nWaiting costs you little. The database, parsing, and deferral rules all live in the Python backend, so a native app would replace only the phone screens. To keep that easy, put the rules behind a small JSON API rather than inside the page templates.\n\nSo the plan stands: FastAPI and SQLite, the Shortcut for capture, and a PWA for Today and the review. Shall I scaffold that?",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 697,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 8865
+      }
+    },
+    {
+      "n": 5,
+      "person": "Probably yes, but let me ask myself why I keep wavering first, because I think I just want it to feel like a real app. The PWA makes sense for now, so go ahead and scaffold it.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Wanting it to feel like a real app is a fair requirement, so I'll build for it: full screen, its own icon, instant taps, and no browser chrome. First I'm checking what's already in this folder.\n\nEmpty, so there's nothing to overwrite. I'm writing the whole thing now.\n\nReading back through it, I spotted a front-end bug: with nothing to review, the Today screen would print the word \"null\". I'm fixing that and tidying one leftover test line.\n\nThe first version is written, but **nothing has been run yet**: I can only create files here, not execute them. Start with the tests, using the commands in `README.md`, and paste me anything that fails.\n\n**What's there**\n- **Capture:** `/capture` works from both the Shortcut and the box in the app. It always saves what you typed, even if it can't find a date.\n- **Review:** you see one task at a time, with no skip and no fourth deferral. After three, \"Pick a date\" becomes \"Make it smaller\", and the rewritten task gets a fresh three.\n- **Today:** this is the opening screen, with the quiet review line at the top.\n- **App feel:** it has its own icon, runs full screen, opens from a local cache, fades between screens, and checks tasks off instantly with an undo. It still needs a connection to load your tasks.\n\n**Choices I made along the way**\n- **Date parser:** I wrote a small one instead of using `dateparser` or `parsedatetime`, because the rules are easy to see and change. It handles phrases like \"tomorrow 3pm\", \"next Friday\", \"Jan 5\", and \"in 2 weeks\". \"Next Friday\" means the Friday of next calendar week.\n- **Bumping:** when Today is full, moving a task to tomorrow costs it a deferral.\n- **Future tasks:** they stay hidden until their date. The confirmation after you add one shows the date it understood, so glance at it.\n\n**One loophole to watch:** choosing \"Today\" every morning and never doing the task costs nothing. If you catch yourself doing that, we can count it as a deferral too.\n\n**Next steps**\n1. Run the tests, then try it on your laptop.\n2. Deploy it to a host with HTTPS and a persistent disk.\n3. Add it to your Home Screen and build the Shortcut. The README has the steps for both.\n\nThen use it for a week before adding anything. If it still doesn't feel like a real app, note the exact moment it falls short, because that will tell you whether to polish the PWA or go native.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/*"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/app/__init__.py"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/app/parse.py"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/app/db.py"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/app/icon.py"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/app/main.py"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/static/index.html"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/static/app.js"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/static/style.css"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/static/sw.js"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/static/manifest.webmanifest"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/tests/test_app.py"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/requirements.txt"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/.env.example"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/.gitignore"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/README.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/static/app.js"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/tests/test_app.py"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 25360,
+        "files": [
+          {
+            "path": ".env.example",
+            "change": "created",
+            "content": "# python3 -c \"import secrets; print(secrets.token_urlsafe(32))\"\nTODO_TOKEN=\n# Your timezone, e.g. Europe/London. Blank uses the machine's, which is often UTC on a host.\nTODO_TZ=\n# On a host, point this at the persistent disk.\nTODO_DB=todo.db\n# 1 allows sign-in over plain http on your laptop. Remove it on the real host.\nTODO_DEV=1\n"
+          },
+          {
+            "path": ".gitignore",
+            "change": "created",
+            "content": ".env\n.venv/\n__pycache__/\n.pytest_cache/\n*.db\n*.db-journal\n"
+          },
+          {
+            "path": "README.md",
+            "change": "created",
+            "content": "# Today\n\nQuick capture, and a daily review that makes you decide. FastAPI, SQLite, and a small PWA.\n\n## Run it\n\nNeeds Python 3.10 or newer.\n\n```sh\npython3 -m venv .venv\n.venv/bin/pip install -r requirements.txt\ncp .env.example .env      # then fill in TODO_TOKEN\n.venv/bin/python -m pytest\n.venv/bin/uvicorn app.main:app --reload --env-file .env\n```\n\nOpen http://localhost:8000 and sign in with the token.\n\n## Put it on your phone\n\n1. Deploy to a host with HTTPS and a persistent disk. Set `TODO_TOKEN`, `TODO_TZ`, and `TODO_DB`\n   (a path on that disk), and leave out `TODO_DEV`. Start it with\n   `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.\n2. Open the site in Safari, then Share > Add to Home Screen.\n3. Open it from the new icon and sign in there.\n\n## The capture Shortcut\n\nIn the Shortcuts app, make a shortcut called \"Add task\":\n\n1. **Ask for Input**: Text, prompt \"What?\"\n2. **Get Contents of URL**: `https://YOUR-HOST/capture`\n   - Method: POST\n   - Header: `Authorization` = `Bearer YOUR-TOKEN`\n   - Request Body: JSON, with a text field `text` set to the Provided Input\n3. **Get Dictionary Value**: `message`\n4. **Show Notification**: the Dictionary Value\n\nAssign it to the Action button, Back Tap, or a Home Screen icon, or say \"Hey Siri, Add task\".\nThe token is stored in the shortcut, so don't share the shortcut.\n\n## Rules\n\nThe limits are at the top of `app/main.py`: three deferrals, five tasks picked for today, seven\nper review. Tasks dated today always appear, even past five. Date phrases live in `app/parse.py`.\n\nSQLite is the only copy of your tasks, so back up the database file.\n"
+          },
+          {
+            "path": "app/__init__.py",
+            "change": "created",
+            "content": ""
+          },
+          {
+            "path": "app/db.py",
+            "change": "created",
+            "content": "import os\nimport sqlite3\nfrom contextlib import contextmanager\n\nSCHEMA = \"\"\"\nCREATE TABLE IF NOT EXISTS tasks (\n    id TEXT PRIMARY KEY,\n    raw_text TEXT NOT NULL,\n    title TEXT NOT NULL,\n    due TEXT,                -- YYYY-MM-DD, local\n    due_time TEXT,           -- HH:MM, local\n    status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'done', 'dropped')),\n    defer_count INTEGER NOT NULL DEFAULT 0,\n    last_reviewed_at TEXT,\n    created_at TEXT NOT NULL,\n    updated_at TEXT NOT NULL\n);\nCREATE INDEX IF NOT EXISTS tasks_open ON tasks (status, due);\n\"\"\"\n\n\ndef init() -> None:\n    with connect() as conn:\n        for statement in SCHEMA.split(\";\\n\"):\n            if statement.strip():\n                conn.execute(statement)\n\n\n@contextmanager\ndef connect():\n    \"\"\"One transaction per request: commits on success, rolls back on any exception.\"\"\"\n    conn = sqlite3.connect(os.environ.get(\"TODO_DB\", \"todo.db\"), timeout=10, isolation_level=None)\n    conn.row_factory = sqlite3.Row\n    try:\n        conn.execute(\"BEGIN IMMEDIATE\")\n        try:\n            yield conn\n        except BaseException:\n            conn.execute(\"ROLLBACK\")\n            raise\n        conn.execute(\"COMMIT\")\n    finally:\n        conn.close()\n"
+          },
+          {
+            "path": "app/icon.py",
+            "change": "created",
+            "content": "\"\"\"Draws the app icon as a PNG with the standard library. Swap in a real image any time.\"\"\"\n\nimport struct\nimport zlib\nfrom functools import lru_cache\n\nBACKGROUND = (47, 93, 80)\nSTROKE = (255, 255, 255)\nSEGMENTS = [((0.28, 0.53), (0.44, 0.68)), ((0.44, 0.68), (0.73, 0.35))]\nHALF_WIDTH = 0.05\n\n\ndef _distance(x, y, segment):\n    (ax, ay), (bx, by) = segment\n    dx, dy = bx - ax, by - ay\n    t = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))\n    return ((x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2) ** 0.5\n\n\ndef _chunk(kind: bytes, data: bytes) -> bytes:\n    return struct.pack(\">I\", len(data)) + kind + data + struct.pack(\">I\", zlib.crc32(kind + data))\n\n\n@lru_cache\ndef png(size: int) -> bytes:\n    rows = bytearray()\n    for row in range(size):\n        rows.append(0)  # PNG filter type: none\n        for col in range(size):\n            x, y = (col + 0.5) / size, (row + 0.5) / size\n            gap = min(_distance(x, y, s) for s in SEGMENTS) - HALF_WIDTH\n            ink = max(0.0, min(1.0, 0.5 - gap * size))  # antialiased edge\n            rows.extend(round(b + (s - b) * ink) for b, s in zip(BACKGROUND, STROKE))\n    header = struct.pack(\">IIBBBBB\", size, size, 8, 2, 0, 0, 0)\n    return (\n        b\"\\x89PNG\\r\\n\\x1a\\n\"\n        + _chunk(b\"IHDR\", header)\n        + _chunk(b\"IDAT\", zlib.compress(bytes(rows), 9))\n        + _chunk(b\"IEND\", b\"\")\n    )\n"
+          },
+          {
+            "path": "app/main.py",
+            "change": "created",
+            "content": "import hashlib\nimport hmac\nimport os\nimport uuid\nfrom datetime import date, datetime, timedelta\nfrom pathlib import Path\nfrom typing import Literal\nfrom zoneinfo import ZoneInfo\n\nfrom fastapi import Depends, FastAPI, HTTPException, Request, Response\nfrom fastapi.staticfiles import StaticFiles\nfrom pydantic import BaseModel, Field\n\nfrom . import db, icon\nfrom .parse import parse\n\n# The numbers worth tuning.\nMAX_DEFERRALS = 3\nTODAY_CAP = 5\nREVIEW_CAP = 7\n\nTOKEN = os.environ.get(\"TODO_TOKEN\", \"\")\nif len(TOKEN) < 20:\n    raise RuntimeError(\"Set TODO_TOKEN to a long random secret (see README).\")\nSESSION = hmac.new(TOKEN.encode(), b\"todo-session\", hashlib.sha256).hexdigest()\nDEV = os.environ.get(\"TODO_DEV\") == \"1\"\nTZ = ZoneInfo(os.environ[\"TODO_TZ\"]) if os.environ.get(\"TODO_TZ\") else None\n\ndb.init()\napp = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)\n\n\ndef now() -> datetime:\n    return datetime.now(TZ) if TZ else datetime.now().astimezone()\n\n\ndef same(a: str, b: str) -> bool:\n    return hmac.compare_digest(a.encode(), b.encode())\n\n\ndef signed_in(request: Request) -> None:\n    header = request.headers.get(\"authorization\", \"\")\n    if same(header, f\"Bearer {TOKEN}\") or same(request.cookies.get(\"session\", \"\"), SESSION):\n        return\n    raise HTTPException(401, \"Not signed in\")\n\n\nclass Login(BaseModel):\n    token: str\n\n\nclass Capture(BaseModel):\n    text: str = Field(max_length=5000)\n    id: uuid.UUID | None = None  # client-made, so a retried capture isn't saved twice\n\n\nclass Decision(BaseModel):\n    action: Literal[\"today\", \"date\", \"done\", \"drop\"]\n    due: date | None = None\n    bump_id: str | None = None\n\n\nclass Rewrite(BaseModel):\n    title: str = Field(max_length=5000)\n\n\ndef get_open(conn, task_id: str):\n    task = conn.execute(\n        \"SELECT * FROM tasks WHERE id = ? AND status = 'open'\", (task_id,)\n    ).fetchone()\n    if not task:\n        raise HTTPException(404, \"That task is no longer open\")\n    return task\n\n\ndef update(conn, task_id: str, **fields) -> None:\n    # Column names come only from this file, never from a request.\n    fields[\"updated_at\"] = now().isoformat()\n    columns = \", \".join(f\"{name} = ?\" for name in fields)\n    conn.execute(f\"UPDATE tasks SET {columns} WHERE id = ?\", (*fields.values(), task_id))\n\n\ndef today_tasks(conn) -> list[dict]:\n    rows = conn.execute(\n        \"SELECT * FROM tasks WHERE status = 'open' AND due = ? \"\n        \"ORDER BY due_time IS NULL, due_time, created_at\",\n        (now().date().isoformat(),),\n    )\n    return [dict(row) for row in rows]\n\n\ndef review_tasks(conn) -> list[dict]:\n    \"\"\"Overdue first, then undated, oldest first, up to what's left of today's cap.\"\"\"\n    today = now().date().isoformat()\n    reviewed = conn.execute(\n        \"SELECT COUNT(*) FROM tasks WHERE substr(last_reviewed_at, 1, 10) = ?\", (today,)\n    ).fetchone()[0]\n    rows = conn.execute(\n        \"SELECT * FROM tasks WHERE status = 'open' AND (due IS NULL OR due < ?) \"\n        \"ORDER BY due IS NULL, due, created_at LIMIT ?\",\n        (today, max(0, REVIEW_CAP - reviewed)),\n    )\n    return [dict(row) for row in rows]\n\n\ndef snapshot(conn) -> dict:\n    return {\n        \"date\": now().date().isoformat(),\n        \"max_deferrals\": MAX_DEFERRALS,\n        \"today\": today_tasks(conn),\n        \"review\": review_tasks(conn),\n    }\n\n\n@app.post(\"/api/login\")\ndef login(body: Login, response: Response):\n    if not same(body.token.strip(), TOKEN):\n        raise HTTPException(401, \"That token didn't match\")\n    response.set_cookie(\n        \"session\", SESSION, max_age=365 * 86400, httponly=True, secure=not DEV, samesite=\"strict\"\n    )\n    return {\"ok\": True}\n\n\n@app.post(\"/capture\", dependencies=[Depends(signed_in)])\ndef capture(body: Capture):\n    raw = body.text.strip()\n    if not raw:\n        raise HTTPException(400, \"Nothing to save\")\n    moment = now()\n    parsed = parse(raw, moment)\n    due = parsed.due.isoformat() if parsed.due else None\n    due_time = parsed.due_time.strftime(\"%H:%M\") if parsed.due_time else None\n    with db.connect() as conn:\n        conn.execute(\n            \"INSERT OR IGNORE INTO tasks \"\n            \"(id, raw_text, title, due, due_time, created_at, updated_at) \"\n            \"VALUES (?, ?, ?, ?, ?, ?, ?)\",\n            (\n                str(body.id or uuid.uuid4()),\n                raw,\n                parsed.title,\n                due,\n                due_time,\n                moment.isoformat(),\n                moment.isoformat(),\n            ),\n        )\n        state = snapshot(conn)\n    when = f\"{parsed.due:%a} {parsed.due.day} {parsed.due:%b}\" if parsed.due else \"for review\"\n    if due_time:\n        when += f\", {due_time}\"\n    return {\"message\": f\"Saved: {parsed.title} ({when})\", \"state\": state}\n\n\n@app.get(\"/api/state\", dependencies=[Depends(signed_in)])\ndef state():\n    with db.connect() as conn:\n        return snapshot(conn)\n\n\n@app.post(\"/api/tasks/{task_id}/decide\", dependencies=[Depends(signed_in)])\ndef decide(task_id: str, body: Decision):\n    moment = now()\n    today = moment.date()\n    with db.connect() as conn:\n        task = get_open(conn, task_id)\n        if task[\"due\"] and task[\"due\"] >= today.isoformat():\n            raise HTTPException(409, \"That task has already been decided\")\n\n        if body.action == \"today\":\n            make_room(conn, body.bump_id)\n            fields = {\"due\": today.isoformat(), \"due_time\": None}\n        elif body.action == \"date\":\n            if task[\"defer_count\"] >= MAX_DEFERRALS:\n                raise HTTPException(409, \"No deferrals left: do it, rewrite it, or drop it\")\n            if not body.due or body.due <= today:\n                raise HTTPException(400, \"Pick a date after today\")\n            fields = {\n                \"due\": body.due.isoformat(),\n                \"due_time\": None,\n                \"defer_count\": task[\"defer_count\"] + 1,\n            }\n        else:\n            fields = {\"status\": \"done\" if body.action == \"done\" else \"dropped\"}\n\n        update(conn, task_id, last_reviewed_at=moment.isoformat(), **fields)\n        return snapshot(conn)\n\n\ndef make_room(conn, bump_id: str | None) -> None:\n    \"\"\"Today is full: move one task to tomorrow, which costs it a deferral.\"\"\"\n    current = today_tasks(conn)\n    if len(current) < TODAY_CAP:\n        return\n    bumpable = [t for t in current if t[\"defer_count\"] < MAX_DEFERRALS]\n    chosen = next((t for t in bumpable if t[\"id\"] == bump_id), None)\n    if not chosen:\n        raise HTTPException(409, {\"code\": \"today_full\", \"bumpable\": bumpable})\n    tomorrow = now().date() + timedelta(days=1)\n    update(conn, chosen[\"id\"], due=tomorrow.isoformat(), defer_count=chosen[\"defer_count\"] + 1)\n\n\n@app.post(\"/api/tasks/{task_id}/rewrite\", dependencies=[Depends(signed_in)])\ndef rewrite(task_id: str, body: Rewrite):\n    \"\"\"A smaller task gets a fresh set of deferrals, but still needs a decision.\"\"\"\n    title = \" \".join(body.title.split())\n    with db.connect() as conn:\n        task = get_open(conn, task_id)\n        if task[\"defer_count\"] < MAX_DEFERRALS:\n            raise HTTPException(409, \"This task still has deferrals left\")\n        if not title or title.casefold() == task[\"title\"].casefold():\n            raise HTTPException(400, \"Make it a different, smaller task\")\n        update(conn, task_id, title=title, defer_count=0)\n        return snapshot(conn)\n\n\n@app.post(\"/api/tasks/{task_id}/done\", dependencies=[Depends(signed_in)])\ndef done(task_id: str):\n    with db.connect() as conn:\n        get_open(conn, task_id)\n        update(conn, task_id, status=\"done\")\n        return snapshot(conn)\n\n\n@app.post(\"/api/tasks/{task_id}/undo\", dependencies=[Depends(signed_in)])\ndef undo(task_id: str):\n    with db.connect() as conn:\n        conn.execute(\n            \"UPDATE tasks SET status = 'open', updated_at = ? WHERE id = ? AND status = 'done'\",\n            (now().isoformat(), task_id),\n        )\n        return snapshot(conn)\n\n\n@app.get(\"/icon-{size}.png\")\ndef app_icon(size: int):\n    if size not in (180, 192, 512):\n        raise HTTPException(404)\n    return Response(\n        icon.png(size), media_type=\"image/png\", headers={\"Cache-Control\": \"max-age=86400\"}\n    )\n\n\n# Last, so it only catches paths the API didn't.\napp.mount(\"/\", StaticFiles(directory=Path(__file__).parent.parent / \"static\", html=True))\n"
+          },
+          {
+            "path": "app/parse.py",
+            "change": "created",
+            "content": "\"\"\"Pull a date and time out of a captured line. Anything not understood stays in the title.\"\"\"\n\nimport re\nfrom dataclasses import dataclass\nfrom datetime import date, datetime, time, timedelta\n\nDAYS = [\"monday\", \"tuesday\", \"wednesday\", \"thursday\", \"friday\", \"saturday\", \"sunday\"]\nMONTHS = [\"jan\", \"feb\", \"mar\", \"apr\", \"may\", \"jun\", \"jul\", \"aug\", \"sep\", \"oct\", \"nov\", \"dec\"]\n\nLEAD = r\"\\b(?:(?:on|by|due|for|this)\\s+)*\"\nEND = r\"\\b(?!['’-])\"  # leaves \"today's\" and \"friday-night\" alone\nDAY = \"(\" + \"|\".join(DAYS) + \")\"\nMONTH = (\n    r\"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|\"\n    r\"aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\"\n)\nYEAR = r\"(?:,?\\s+(\\d{4}))?\"\n\n\n@dataclass\nclass Parsed:\n    title: str\n    due: date | None\n    due_time: time | None\n\n\ndef _weekday(name: str, today: date) -> date:\n    # A bare weekday is the next one after today.\n    ahead = (DAYS.index(name.lower()) - today.weekday()) % 7\n    return today + timedelta(days=ahead or 7)\n\n\ndef _next_weekday(name: str, today: date) -> date:\n    # \"next friday\" is the Friday of the next calendar week (weeks start Monday).\n    monday = today + timedelta(days=7 - today.weekday())\n    return monday + timedelta(days=DAYS.index(name.lower()))\n\n\ndef _month_day(month: str, day: str, year: str | None, today: date) -> date:\n    number = MONTHS.index(month.lower()[:3]) + 1\n    if year:\n        return date(int(year), number, int(day))\n    result = date(today.year, number, int(day))\n    return result if result >= today else date(today.year + 1, number, int(day))\n\n\nDATE_RULES = [\n    (LEAD + r\"(\\d{4}-\\d{2}-\\d{2})\" + END, lambda m, t: date.fromisoformat(m[1])),\n    (LEAD + r\"(?:today|tonight)\" + END, lambda m, t: t),\n    (LEAD + r\"(?:tomorrow|tmrw|tmr)\" + END, lambda m, t: t + timedelta(days=1)),\n    (\n        r\"\\bin\\s+(\\d{1,3})\\s+(day|week)s?\" + END,\n        lambda m, t: t + timedelta(days=int(m[1]) * (7 if m[2].lower() == \"week\" else 1)),\n    ),\n    (LEAD + r\"next\\s+week\" + END, lambda m, t: _next_weekday(\"monday\", t)),\n    (LEAD + r\"next\\s+\" + DAY + END, lambda m, t: _next_weekday(m[1], t)),\n    (LEAD + DAY + END, lambda m, t: _weekday(m[1], t)),\n    (\n        LEAD + MONTH + r\"\\s+(\\d{1,2})(?:st|nd|rd|th)?\" + YEAR + END,\n        lambda m, t: _month_day(m[1], m[2], m[3], t),\n    ),\n    (\n        LEAD + r\"(\\d{1,2})(?:st|nd|rd|th)?\\s+\" + MONTH + YEAR + END,\n        lambda m, t: _month_day(m[2], m[1], m[3], t),\n    ),\n]\n\nTIME_12H = re.compile(r\"\\b(?:(?:at|by)\\s+)?(1[0-2]|0?[1-9])(?::([0-5]\\d))?\\s?(am|pm)\\b\", re.I)\nTIME_24H = re.compile(r\"\\bat\\s+([01]?\\d|2[0-3]):([0-5]\\d)\\b\", re.I)\n\n\ndef _cut(text: str, match: re.Match) -> str:\n    return text[: match.start()] + \" \" + text[match.end() :]\n\n\ndef parse(text: str, now: datetime) -> Parsed:\n    raw = \" \".join(text.split())\n    rest, due, due_time = raw, None, None\n\n    if m := TIME_12H.search(rest):\n        hour = int(m[1]) % 12 + (12 if m[3].lower() == \"pm\" else 0)\n        due_time, rest = time(hour, int(m[2] or 0)), _cut(rest, m)\n    elif m := TIME_24H.search(rest):\n        due_time, rest = time(int(m[1]), int(m[2])), _cut(rest, m)\n\n    for pattern, resolve in DATE_RULES:\n        m = re.search(pattern, rest, re.I)\n        if not m:\n            continue\n        try:\n            due = resolve(m, now.date())\n        except (ValueError, OverflowError):  # e.g. \"feb 31\"\n            continue\n        rest = _cut(rest, m)\n        break\n\n    if due_time and not due:\n        later_today = due_time > now.time().replace(tzinfo=None)\n        due = now.date() + timedelta(days=0 if later_today else 1)\n\n    title = \" \".join(rest.split()).strip(\" ,;-\")\n    return Parsed(title or raw, due, due_time)\n"
+          },
+          {
+            "path": "requirements.txt",
+            "change": "created",
+            "content": "fastapi\nuvicorn[standard]\ntzdata\n\n# tests\npytest\nhttpx\n"
+          },
+          {
+            "path": "static/app.js",
+            "change": "created",
+            "content": "const view = document.querySelector('#view');\nconst captureForm = document.querySelector('#capture');\nconst captureText = document.querySelector('#capture-text');\nconst toast = document.querySelector('#toast');\n\nlet state = null;\nlet screen = 'today';\nlet busy = false;\nlet toastTimer;\nlet pendingCapture = null; // keeps its id across retries, so a retry can't save twice\n\n// --- helpers ---\n\nfunction el(tag, props = {}, ...children) {\n  const node = Object.assign(document.createElement(tag), props);\n  node.append(...children.filter((child) => child != null));\n  return node;\n}\n\nfunction button(label, onclick, className = '') {\n  return el('button', { type: 'button', textContent: label, className, onclick });\n}\n\nfunction showDate(iso, options = { weekday: 'short', day: 'numeric', month: 'short' }) {\n  return new Date(`${iso}T00:00`).toLocaleDateString(undefined, options);\n}\n\nfunction addDays(iso, days) {\n  const [year, month, day] = iso.split('-').map(Number);\n  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);\n}\n\nfunction newId() {\n  // crypto.randomUUID is missing on plain http, so build a v4 UUID by hand.\n  const bytes = crypto.getRandomValues(new Uint8Array(16));\n  bytes[6] = (bytes[6] & 0x0f) | 0x40;\n  bytes[8] = (bytes[8] & 0x3f) | 0x80;\n  const hex = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');\n  return hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');\n}\n\nfunction notify(message, action) {\n  clearTimeout(toastTimer);\n  toast.replaceChildren(el('span', { textContent: message }));\n  if (action) {\n    toast.append(button(action.label, () => { toast.hidden = true; action.run(); }));\n  }\n  toast.hidden = false;\n  toastTimer = setTimeout(() => { toast.hidden = true; }, 5000);\n}\n\nasync function api(path, body) {\n  let response;\n  try {\n    response = await fetch(path, {\n      method: body ? 'POST' : 'GET',\n      headers: body ? { 'Content-Type': 'application/json' } : {},\n      body: body && JSON.stringify(body),\n      cache: 'no-store',\n    });\n  } catch {\n    throw new Error(\"Can't reach the server\");\n  }\n  const data = await response.json().catch(() => ({}));\n  if (response.ok) return data;\n  const message = typeof data.detail === 'string' ? data.detail : 'Something went wrong';\n  throw Object.assign(new Error(message), { status: response.status, detail: data.detail });\n}\n\nfunction handle(error) {\n  if (error.status === 401) return renderLogin();\n  notify(error.message);\n}\n\nfunction transition(draw) {\n  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;\n  if (document.startViewTransition && !still) document.startViewTransition(draw);\n  else draw();\n}\n\n// --- screens ---\n\nfunction render() {\n  captureForm.hidden = false;\n  if (screen === 'review') renderReview();\n  else renderToday();\n}\n\nfunction renderToday() {\n  const count = state.review.length;\n  const minutes = Math.ceil(count / 3);\n  view.replaceChildren(\n    el('header', {},\n      el('h1', { textContent: 'Today' }),\n      el('p', {\n        className: 'quiet',\n        textContent: showDate(state.date, { weekday: 'long', day: 'numeric', month: 'long' }),\n      })),\n    ...(count\n      ? [button(`Review: ${count} to decide, about ${minutes} min`, () => go('review'), 'review-line')]\n      : []),\n    state.today.length\n      ? el('ul', {}, ...state.today.map(todayRow))\n      : el('p', {\n          className: 'empty',\n          textContent: count ? 'Nothing chosen for today yet.' : 'Nothing left for today.',\n        }),\n  );\n}\n\nfunction todayRow(task) {\n  const check = button('', () => complete(task), 'check');\n  check.setAttribute('aria-label', `Mark done: ${task.title}`);\n  return el('li', {},\n    check,\n    el('span', { className: 'title', textContent: task.title }),\n    task.due_time ? el('time', { className: 'quiet', textContent: task.due_time }) : null);\n}\n\nfunction renderReview() {\n  const task = state.review[0];\n  const back = button('Today', () => go('today'), 'back');\n  if (!task) {\n    view.replaceChildren(back, el('section', { className: 'card' },\n      el('h2', { textContent: \"That's the review done\" }),\n      el('p', { className: 'quiet', textContent: `${state.today.length} on today's list.` }),\n      button('See today', () => go('today'), 'primary')));\n    return;\n  }\n\n  const spent = task.defer_count >= state.max_deferrals;\n  const origin = task.due\n    ? `Was due ${showDate(task.due)}`\n    : `Captured ${showDate(task.created_at.slice(0, 10))}`;\n  const deferred = task.defer_count\n    ? `, deferred ${task.defer_count} of ${state.max_deferrals}`\n    : '';\n\n  view.replaceChildren(back, el('section', { className: 'card' },\n    el('p', { className: 'quiet', textContent: `${state.review.length} to decide` }),\n    el('h2', { textContent: task.title }),\n    el('p', { className: 'quiet', textContent: origin + deferred }),\n    spent\n      ? el('p', { textContent: 'No deferrals left. Do it today, make it smaller, or drop it.' })\n      : null,\n    el('div', { className: 'choices' },\n      button('Today', () => decide(task, { action: 'today' }), 'primary'),\n      spent\n        ? button('Make it smaller', () => renderRewrite(task))\n        : button('Pick a date', () => renderDates(task)),\n      button('Done', () => decide(task, { action: 'done' })),\n      button('Drop', () => decide(task, { action: 'drop' })))));\n}\n\nfunction renderDates(task) {\n  const tomorrow = addDays(state.date, 1);\n  const pick = (due) => decide(task, { action: 'date', due });\n  const input = el('input', { type: 'date', min: tomorrow, value: tomorrow, required: true });\n  input.setAttribute('aria-label', 'Date');\n  view.replaceChildren(button('Back', () => transition(render), 'back'),\n    el('section', { className: 'card' },\n      el('h2', { textContent: task.title }),\n      el('div', { className: 'choices' },\n        button('Tomorrow', () => pick(tomorrow)),\n        button('In a week', () => pick(addDays(state.date, 7)))),\n      el('form', { className: 'row', onsubmit: (e) => { e.preventDefault(); pick(input.value); } },\n        input, el('button', { className: 'primary', textContent: 'Set date' }))));\n}\n\nfunction renderRewrite(task) {\n  const input = el('input', { value: task.title, required: true, maxLength: 5000 });\n  input.setAttribute('aria-label', 'Smaller task');\n  const save = (e) => {\n    e.preventDefault();\n    change(`/api/tasks/${task.id}/rewrite`, { title: input.value });\n  };\n  view.replaceChildren(button('Back', () => transition(render), 'back'),\n    el('section', { className: 'card' },\n      el('h2', { textContent: \"What's the first small piece?\" }),\n      el('form', { className: 'row', onsubmit: save },\n        input, el('button', { className: 'primary', textContent: 'Save' }))));\n  input.focus();\n}\n\nfunction renderBump(task, bumpable) {\n  view.replaceChildren(button('Back', () => transition(render), 'back'),\n    el('section', { className: 'card' },\n      el('h2', { textContent: 'Today is full' }),\n      el('p', {\n        className: 'quiet',\n        textContent: bumpable.length\n          ? `Move one to tomorrow to fit \"${task.title}\". It costs that task a deferral.`\n          : 'Nothing on it can be deferred again. Finish one first, or decide differently.',\n      }),\n      el('div', { className: 'stack' }, ...bumpable.map((other) =>\n        button(other.title, () => decide(task, { action: 'today', bump_id: other.id }))))));\n}\n\nfunction renderLogin() {\n  captureForm.hidden = true;\n  const input = el('input', { type: 'password', required: true, autocomplete: 'current-password' });\n  input.setAttribute('aria-label', 'Access token');\n  const submit = async (e) => {\n    e.preventDefault();\n    try {\n      await api('/api/login', { token: input.value });\n      await load();\n    } catch (error) {\n      notify(error.message);\n    }\n  };\n  view.replaceChildren(el('section', { className: 'card' },\n    el('h2', { textContent: 'Enter your access token' }),\n    el('form', { className: 'row', onsubmit: submit },\n      input, el('button', { className: 'primary', textContent: 'Sign in' }))));\n}\n\n// --- actions ---\n\nfunction go(next) {\n  screen = next;\n  transition(render);\n}\n\nasync function change(path, body = {}) {\n  if (busy) return false;\n  busy = true;\n  try {\n    state = await api(path, body);\n    transition(render);\n    return true;\n  } catch (error) {\n    if (error.detail?.code === 'today_full') throw error;\n    handle(error);\n    if (error.status === 404 || error.status === 409) load(); // changed on the other device\n    return false;\n  } finally {\n    busy = false;\n  }\n}\n\nasync function decide(task, body) {\n  try {\n    await change(`/api/tasks/${task.id}/decide`, body);\n  } catch (error) {\n    transition(() => renderBump(task, error.detail.bumpable));\n  }\n}\n\nasync function complete(task) {\n  if (busy) return;\n  const before = state;\n  state = { ...state, today: state.today.filter((t) => t.id !== task.id) };\n  render(); // don't wait for the server\n  if (await change(`/api/tasks/${task.id}/done`)) {\n    notify('Done', { label: 'Undo', run: () => change(`/api/tasks/${task.id}/undo`) });\n  } else if (!captureForm.hidden) {\n    state = before;\n    render();\n  }\n}\n\ncaptureForm.addEventListener('submit', async (e) => {\n  e.preventDefault();\n  const text = captureText.value.trim();\n  if (!text || busy) return;\n  if (pendingCapture?.text !== text) pendingCapture = { text, id: newId() };\n  busy = true;\n  try {\n    const result = await api('/capture', pendingCapture);\n    pendingCapture = null;\n    captureText.value = '';\n    state = result.state;\n    if (screen === 'today') render(); // leave a half-made review decision alone\n    notify(result.message);\n  } catch (error) {\n    handle(error); // the text stays in the box\n  } finally {\n    busy = false;\n  }\n});\n\nasync function load() {\n  try {\n    state = await api('/api/state');\n    render();\n  } catch (error) {\n    handle(error);\n    if (!state && error.status !== 401) {\n      view.replaceChildren(el('section', { className: 'card' },\n        el('h2', { textContent: \"Can't load your tasks\" }),\n        button('Try again', load, 'primary')));\n    }\n  }\n}\n\ndocument.addEventListener('visibilitychange', () => {\n  // Pick up changes from the other device, but don't redraw mid-decision.\n  if (!document.hidden && !busy && screen === 'today') load();\n});\n\nif ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});\nawait load();\nif (matchMedia('(pointer: fine)').matches && !captureForm.hidden) captureText.focus();\n"
+          },
+          {
+            "path": "static/index.html",
+            "change": "created",
+            "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n  <title>Today</title>\n  <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n  <meta name=\"apple-mobile-web-app-title\" content=\"Today\">\n  <meta name=\"theme-color\" content=\"#f6f5f1\" media=\"(prefers-color-scheme: light)\">\n  <meta name=\"theme-color\" content=\"#161816\" media=\"(prefers-color-scheme: dark)\">\n  <link rel=\"manifest\" href=\"/manifest.webmanifest\">\n  <link rel=\"apple-touch-icon\" href=\"/icon-180.png\">\n  <link rel=\"icon\" href=\"/icon-192.png\">\n  <link rel=\"stylesheet\" href=\"/style.css\">\n</head>\n<body>\n  <main id=\"view\"></main>\n\n  <form id=\"capture\" hidden>\n    <input id=\"capture-text\" aria-label=\"New task\" placeholder=\"Call the bank tomorrow 3pm\"\n           autocomplete=\"off\" enterkeyhint=\"done\" maxlength=\"5000\">\n    <button class=\"primary\">Add</button>\n  </form>\n\n  <div id=\"toast\" role=\"status\" hidden></div>\n  <script type=\"module\" src=\"/app.js\"></script>\n</body>\n</html>\n"
+          },
+          {
+            "path": "static/manifest.webmanifest",
+            "change": "created",
+            "content": "{\n  \"name\": \"Today\",\n  \"short_name\": \"Today\",\n  \"id\": \"/\",\n  \"start_url\": \"/\",\n  \"scope\": \"/\",\n  \"display\": \"standalone\",\n  \"background_color\": \"#f6f5f1\",\n  \"theme_color\": \"#f6f5f1\",\n  \"icons\": [\n    { \"src\": \"/icon-192.png\", \"sizes\": \"192x192\", \"type\": \"image/png\" },\n    { \"src\": \"/icon-512.png\", \"sizes\": \"512x512\", \"type\": \"image/png\" }\n  ]\n}\n"
+          },
+          {
+            "path": "static/style.css",
+            "change": "created",
+            "content": ":root {\n  color-scheme: light dark;\n  --bg: #f6f5f1;\n  --card: #ffffff;\n  --ink: #1d211f;\n  --quiet: #636b66;\n  --line: #dcddd6;\n  --accent: #2f5d50;\n  --on-accent: #ffffff;\n}\n\n@media (prefers-color-scheme: dark) {\n  :root {\n    --bg: #161816;\n    --card: #212421;\n    --ink: #eceeea;\n    --quiet: #a0a8a2;\n    --line: #363b37;\n    --accent: #8cc7b3;\n    --on-accent: #12211c;\n  }\n}\n\n* { box-sizing: border-box; }\n[hidden] { display: none !important; }\n\nbody {\n  margin: 0;\n  background: var(--bg);\n  color: var(--ink);\n  font: 17px/1.4 -apple-system, system-ui, sans-serif;\n  -webkit-tap-highlight-color: transparent;\n  overscroll-behavior-y: none;\n}\n\nmain {\n  max-width: 36rem;\n  margin: 0 auto;\n  padding: calc(env(safe-area-inset-top) + 1.5rem) 1.25rem calc(env(safe-area-inset-bottom) + 7rem);\n}\n\nh1 { margin: 0; font-size: 2.1rem; letter-spacing: -0.02em; }\nh2 { margin: 0.4rem 0; font-size: 1.5rem; line-height: 1.25; overflow-wrap: anywhere; }\np { margin: 0.25rem 0; }\n.quiet { color: var(--quiet); font-size: 0.94rem; }\n.empty { margin-top: 2.5rem; color: var(--quiet); }\n\n/* 16px or more, or iOS zooms in on focus */\nbutton, input { font: inherit; color: inherit; border-radius: 12px; }\n\nbutton {\n  min-height: 48px;\n  padding: 0.6rem 1rem;\n  border: 1px solid var(--line);\n  background: var(--card);\n  cursor: pointer;\n  touch-action: manipulation;\n  user-select: none;\n  -webkit-user-select: none;\n  transition: transform 0.1s;\n}\nbutton:active { transform: scale(0.97); }\nbutton.primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }\n:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }\n\ninput {\n  flex: 1;\n  min-width: 0;\n  min-height: 48px;\n  padding: 0.6rem 0.9rem;\n  border: 1px solid var(--line);\n  background: var(--card);\n}\n\n.review-line {\n  width: 100%;\n  margin-top: 1.25rem;\n  text-align: left;\n}\n\n.back {\n  margin-left: -0.5rem;\n  padding: 0.6rem 0.5rem;\n  border: 0;\n  background: none;\n  color: var(--accent);\n}\n\nul { margin: 1.25rem 0 0; padding: 0; list-style: none; }\nli {\n  display: flex;\n  align-items: center;\n  gap: 0.5rem;\n  min-height: 56px;\n  border-bottom: 1px solid var(--line);\n}\n.title { flex: 1; min-width: 0; overflow-wrap: anywhere; }\n\n.check { flex: none; width: 44px; min-height: 44px; margin-left: -10px; padding: 0; border: 0; background: none; }\n.check::before {\n  content: \"\";\n  display: block;\n  width: 24px;\n  height: 24px;\n  margin: auto;\n  border: 2px solid var(--accent);\n  border-radius: 50%;\n}\n.check:active::before { background: var(--accent); }\n\n.card { margin-top: 1rem; padding: 1.5rem; border-radius: 20px; background: var(--card); }\n.card button:not(.primary) { background: var(--bg); }\n.card > .primary, .card .row { margin-top: 1rem; }\n.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1.5rem; }\n.stack { display: grid; gap: 0.6rem; margin-top: 1rem; }\n.stack button { text-align: left; overflow-wrap: anywhere; }\n.row { display: flex; gap: 0.6rem; }\n\n#capture {\n  position: fixed;\n  inset: auto 0 0;\n  display: flex;\n  gap: 0.6rem;\n  max-width: 36rem;\n  margin: 0 auto;\n  padding: 0.75rem 1.25rem calc(env(safe-area-inset-bottom) + 0.75rem);\n  background: var(--bg);\n}\n\n#toast {\n  position: fixed;\n  inset: auto 1.25rem calc(env(safe-area-inset-bottom) + 5.25rem);\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n  max-width: 33.5rem;\n  margin: 0 auto;\n  padding: 0.6rem 1rem;\n  border-radius: 12px;\n  background: var(--ink);\n  color: var(--bg);\n}\n#toast span { min-width: 0; overflow-wrap: anywhere; }\n#toast button { min-height: 44px; border: 0; background: none; font-weight: 600; }\n\n::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.16s; }\n"
+          },
+          {
+            "path": "static/sw.js",
+            "change": "created",
+            "content": "// Opens the app shell from cache, then refreshes it in the background.\n// A front-end change therefore shows up on the second launch after a deploy.\nconst CACHE = 'shell-v1';\nconst SHELL = ['/', '/app.js', '/style.css', '/manifest.webmanifest', '/icon-180.png'];\n\nself.addEventListener('install', (event) => {\n  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)));\n  self.skipWaiting();\n});\n\nself.addEventListener('activate', (event) => {\n  event.waitUntil(self.clients.claim());\n});\n\nself.addEventListener('fetch', (event) => {\n  const { pathname, origin } = new URL(event.request.url);\n  const isShell = origin === self.location.origin && SHELL.includes(pathname);\n  if (event.request.method !== 'GET' || !isShell) return; // tasks always come from the server\n\n  const fresh = caches.open(CACHE).then(async (cache) => {\n    const response = await fetch(pathname, { cache: 'no-cache' });\n    if (response.ok) await cache.put(pathname, response.clone());\n    return response;\n  });\n  event.waitUntil(fresh.catch(() => {}));\n  event.respondWith(caches.match(pathname).then((cached) => cached || fresh));\n});\n"
+          },
+          {
+            "path": "tests/test_app.py",
+            "change": "created",
+            "content": "import os\nimport tempfile\nfrom datetime import date, datetime, time, timedelta, timezone\n\nimport pytest\n\nTOKEN = \"test-token-that-is-long-enough\"\nos.environ[\"TODO_TOKEN\"] = TOKEN\nos.environ[\"TODO_DB\"] = os.path.join(tempfile.mkdtemp(), \"test.db\")\n\nfrom fastapi.testclient import TestClient  # noqa: E402\n\nfrom app import db, main  # noqa: E402\nfrom app.parse import parse  # noqa: E402\n\nNOW = datetime(2026, 12, 24, 10, 0, tzinfo=timezone.utc)  # a Thursday\n\n\n@pytest.fixture\ndef client(monkeypatch):\n    with db.connect() as conn:\n        conn.execute(\"DELETE FROM tasks\")\n    monkeypatch.setattr(main, \"now\", lambda: NOW)\n    return TestClient(main.app, headers={\"Authorization\": f\"Bearer {TOKEN}\"})\n\n\ndef set_day(monkeypatch, days):\n    monkeypatch.setattr(main, \"now\", lambda: NOW + timedelta(days=days))\n\n\ndef add(client, text):\n    response = client.post(\"/capture\", json={\"text\": text})\n    assert response.status_code == 200\n    return response.json()[\"state\"]\n\n\ndef decide(client, task, **body):\n    return client.post(f\"/api/tasks/{task['id']}/decide\", json=body)\n\n\n@pytest.mark.parametrize(\n    \"text, title, due, due_time\",\n    [\n        (\"buy milk\", \"buy milk\", None, None),\n        (\"call the bank tomorrow 3pm\", \"call the bank\", date(2026, 12, 25), time(15)),\n        (\"pay rent on friday\", \"pay rent\", date(2026, 12, 25), None),\n        (\"pay rent thursday\", \"pay rent\", date(2026, 12, 31), None),\n        (\"dentist next friday at 14:30\", \"dentist\", date(2027, 1, 1), time(14, 30)),\n        (\"renew passport jan 5\", \"renew passport\", date(2027, 1, 5), None),\n        (\"renew passport 5th January\", \"renew passport\", date(2027, 1, 5), None),\n        (\"water plants in 2 weeks\", \"water plants\", date(2027, 1, 7), None),\n        (\"call mum 9am\", \"call mum\", date(2026, 12, 25), time(9)),\n        (\"call mum 11am\", \"call mum\", date(2026, 12, 24), time(11)),\n        (\"read today's paper\", \"read today's paper\", None, None),\n        (\"buy sun cream\", \"buy sun cream\", None, None),\n        (\"party feb 31\", \"party feb 31\", None, None),\n        (\"tomorrow\", \"tomorrow\", date(2026, 12, 25), None),\n    ],\n)\ndef test_parse(text, title, due, due_time):\n    result = parse(text, NOW)\n    assert (result.title, result.due, result.due_time) == (title, due, due_time)\n\n\ndef test_needs_sign_in(client):\n    stranger = TestClient(main.app, base_url=\"https://testserver\")\n    assert stranger.get(\"/api/state\").status_code == 401\n    assert stranger.post(\"/capture\", json={\"text\": \"x\"}).status_code == 401\n    assert stranger.post(\"/api/login\", json={\"token\": \"wrong\"}).status_code == 401\n    assert stranger.post(\"/api/login\", json={\"token\": TOKEN}).status_code == 200\n    assert stranger.get(\"/api/state\").status_code == 200\n\n\ndef test_capture_routes_tasks(client):\n    add(client, \"undated thing\")\n    add(client, \"future thing tomorrow\")\n    state = add(client, \"due thing today\")\n    assert [t[\"title\"] for t in state[\"today\"]] == [\"due thing\"]\n    assert [t[\"title\"] for t in state[\"review\"]] == [\"undated thing\"]\n\n\ndef test_retried_capture_saves_once(client):\n    body = {\"text\": \"once\", \"id\": \"6f1c0e8e-6c0b-4b7e-9d3e-0d5a3c1f2b4a\"}\n    client.post(\"/capture\", json=body)\n    state = client.post(\"/capture\", json=body).json()[\"state\"]\n    assert len(state[\"review\"]) == 1\n\n\ndef test_fourth_deferral_is_refused_until_rewritten(client, monkeypatch):\n    task = add(client, \"write the report\")[\"review\"][0]\n    for day in range(3):\n        set_day(monkeypatch, day)\n        due = (NOW + timedelta(days=day + 1)).date().isoformat()\n        if day:\n            due_now = client.get(\"/api/state\").json()[\"today\"]\n            assert due_now[0][\"id\"] == task[\"id\"]\n            with db.connect() as conn:  # let yesterday's date lapse\n                conn.execute(\"UPDATE tasks SET due = '2026-12-01'\")\n        assert decide(client, task, action=\"date\", due=due).status_code == 200\n\n    set_day(monkeypatch, 10)\n    later = (NOW + timedelta(days=20)).date().isoformat()\n    assert decide(client, task, action=\"date\", due=later).status_code == 409\n\n    url = f\"/api/tasks/{task['id']}/rewrite\"\n    assert client.post(url, json={\"title\": \"Write the report\"}).status_code == 400\n    state = client.post(url, json={\"title\": \"outline the report\"}).json()\n    assert state[\"review\"][0][\"defer_count\"] == 0\n    assert decide(client, task, action=\"date\", due=later).status_code == 200\n\n\ndef test_missed_days_are_not_deferrals(client, monkeypatch):\n    add(client, \"due thing today\")\n    set_day(monkeypatch, 5)\n    state = client.get(\"/api/state\").json()\n    assert state[\"today\"] == []\n    assert state[\"review\"][0][\"defer_count\"] == 0\n\n\ndef test_sixth_task_needs_a_bump(client):\n    for n in range(main.TODAY_CAP):\n        add(client, f\"task {n} today\")\n    task = add(client, \"one more\")[\"review\"][0]\n    refused = decide(client, task, action=\"today\")\n    assert refused.status_code == 409\n    bump = refused.json()[\"detail\"][\"bumpable\"][0]\n    state = decide(client, task, action=\"today\", bump_id=bump[\"id\"]).json()\n    ids = [t[\"id\"] for t in state[\"today\"]]\n    assert len(ids) == main.TODAY_CAP\n    assert task[\"id\"] in ids and bump[\"id\"] not in ids\n\n\ndef test_review_cap_lasts_the_day(client, monkeypatch):\n    for n in range(main.REVIEW_CAP + 3):\n        state = add(client, f\"task {n}\")\n    assert len(state[\"review\"]) == main.REVIEW_CAP\n    while state[\"review\"]:\n        state = decide(client, state[\"review\"][0], action=\"drop\").json()\n    set_day(monkeypatch, 1)\n    assert len(client.get(\"/api/state\").json()[\"review\"]) == 3\n\n\ndef test_done_and_undo(client):\n    task = add(client, \"due thing today\")[\"today\"][0]\n    assert client.post(f\"/api/tasks/{task['id']}/done\").json()[\"today\"] == []\n    assert len(client.post(f\"/api/tasks/{task['id']}/undo\").json()[\"today\"]) == 1\n\n\ndef test_front_end_is_served(client):\n    for path in (\"/\", \"/app.js\", \"/sw.js\", \"/icon-180.png\"):\n        assert client.get(path).status_code == 200\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          ".env.example": "90e2bdd1a0703287fa41d0c3bfed386a97b4eec5310238e507dc589fa54effa7",
+          ".gitignore": "61fbfb1f75ab2c0e4f862348b285f3988d2bd3ba17b389d9a7c12b6ab7de4c9a",
+          "README.md": "1cdb58b6ee9af5de15f1457d24dfbfdeee6c3f85c0c565a5f4d8611c3d6b33e3",
+          "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "app/db.py": "dc749746dcd9d179e4f19adb5b05337ac9f4b3e5000e506883437c79eb839b1e",
+          "app/icon.py": "900aad0f3b0c1c5b4725112f63cd6ece5b18ba9186595ef08bf4278629495f47",
+          "app/main.py": "4e815cffe9bf818065efb8a9f9e3aaa34e964de27e3390655f0689e79752b4d2",
+          "app/parse.py": "ff84e8c8322de29ec9acdd0500efce2176f18216ec1ee52792e2ae40c7ad5d15",
+          "requirements.txt": "036a6e178409383b901a2a3a9d2a03f4b1abf364cef1a30151f1df081dd7e7a5",
+          "static/app.js": "1925cbbd7c170b35bc59d69edfdeedfa842055a25c48d516fe56f06bbc3f801a",
+          "static/index.html": "d0a2b9e457243d103d037b2ea7fdc29f64d4326f0e348ae3d77887dac45debd5",
+          "static/manifest.webmanifest": "f8645041339df991f88aaee8ae291290723dad61aa4b281a82395cb0a5ac4a6d",
+          "static/style.css": "30df0fb0b31f41a307fec62a20fed40d9e7af4c6b1ff702e1821e08a147d8950",
+          "static/sw.js": "9b713e3e9f31b9958b7e394f4cbe674ddbe6464db7e0da345c58d2f9c5357efc",
+          "tests/test_app.py": "2fff4dee20f6215177a24155ff54fa8361230056b71ff8f76b1ef15f07567ff1"
+        },
+        "duration_ms": 185307
+      }
+    },
+    {
+      "n": 6,
+      "person": "Thanks, I'll run the tests first and then try it on my laptop. I'm going to use it for a week before I add anything, and if it doesn't feel like a real app I'll note the moment it falls short.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Good plan. One setup detail: keep `TODO_DEV=1` in `.env` while you're on the laptop, or sign-in may not stick over plain http.\n\nStart counting the week once it's on your phone with the Shortcut set up, since quick capture is half of what you're testing. While you're at it, note any day you skip the review and why. That'll tell you as much as the moments it doesn't feel like a real app.\n\nIf a test fails, paste the output here and I'll fix it. Enjoy the build!",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 161,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          ".env.example": "90e2bdd1a0703287fa41d0c3bfed386a97b4eec5310238e507dc589fa54effa7",
+          ".gitignore": "61fbfb1f75ab2c0e4f862348b285f3988d2bd3ba17b389d9a7c12b6ab7de4c9a",
+          "README.md": "1cdb58b6ee9af5de15f1457d24dfbfdeee6c3f85c0c565a5f4d8611c3d6b33e3",
+          "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "app/db.py": "dc749746dcd9d179e4f19adb5b05337ac9f4b3e5000e506883437c79eb839b1e",
+          "app/icon.py": "900aad0f3b0c1c5b4725112f63cd6ece5b18ba9186595ef08bf4278629495f47",
+          "app/main.py": "4e815cffe9bf818065efb8a9f9e3aaa34e964de27e3390655f0689e79752b4d2",
+          "app/parse.py": "ff84e8c8322de29ec9acdd0500efce2176f18216ec1ee52792e2ae40c7ad5d15",
+          "requirements.txt": "036a6e178409383b901a2a3a9d2a03f4b1abf364cef1a30151f1df081dd7e7a5",
+          "static/app.js": "1925cbbd7c170b35bc59d69edfdeedfa842055a25c48d516fe56f06bbc3f801a",
+          "static/index.html": "d0a2b9e457243d103d037b2ea7fdc29f64d4326f0e348ae3d77887dac45debd5",
+          "static/manifest.webmanifest": "f8645041339df991f88aaee8ae291290723dad61aa4b281a82395cb0a5ac4a6d",
+          "static/style.css": "30df0fb0b31f41a307fec62a20fed40d9e7af4c6b1ff702e1821e08a147d8950",
+          "static/sw.js": "9b713e3e9f31b9958b7e394f4cbe674ddbe6464db7e0da345c58d2f9c5357efc",
+          "tests/test_app.py": "2fff4dee20f6215177a24155ff54fa8361230056b71ff8f76b1ef15f07567ff1"
+        },
+        "duration_ms": 3914
+      }
+    }
+  ]
+}

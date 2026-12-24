@@ -2,7 +2,7 @@
 
 Runs a scenario as a real conversation between an assistant and a simulated person, hides which setup produced it, and has two judges from different model families grade it. The same judges can read two conversations side by side and say which one served the person better. It is maintainer tooling: nothing in the installed skill uses it.
 
-The scenarios and their format are in [`../scenarios/`](../scenarios/README.md), and the grading rules in [`../rubric.md`](../rubric.md).
+The scenarios and their format are in [`../scenarios/`](../scenarios/README.md), and the grading rules in [`../rubric.md`](../rubric.md). The first full comparison is written up in [`../baselines.md`](../baselines.md).
 
 ## What you need
 
@@ -239,7 +239,7 @@ Transcripts can be blinded and judged again, with another judge or a changed pro
 ## Safeguards
 
 - **Isolation.** Your own skills, plugins, MCP servers, instructions and memory are kept out. Each conversation gets a new folder whose name says nothing about a test.
-- **The right skill.** After the first message of each session, the stored session must show that the arm's skills were loaded. If not, the run is `void`. A built-in skill the assistant chose to use is recorded and does not void the run, because discarding runs for what the assistant did would bias the results.
+- **The right skill.** After the first message of each session, the stored session must show that the skill the command starts was loaded. If not, the run is `void`. A second skill that this one calls for, as `grill-me` does with `grilling`, is noted when it was loaded, and leaving it out does not void the run. A built-in skill the assistant chose to use is recorded and does not void the run, because discarding runs for what the assistant did would bias the results.
 - **A person who stays in role.** Each reply is checked for signs of a model talking about itself, for assistant-style formatting, and for the wrong language, and for stage directions. After three rejected attempts the run is `void`. Rejected attempts are kept, and both judges also report on the person's side.
 - **A person who does not give things away.** Every request repeats that a private fact may come out only when the assistant's last message asks for it. In a small check this cut unasked facts from 7 in 12 messages to 1 in 24. It is not airtight, so both judges report it when they see it.
 - **Scripted moments always happen.** The person can end the conversation only after the last one. A closing message is still answered, because what the assistant does after a goodbye is part of the test.

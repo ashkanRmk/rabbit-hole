@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { armNames, loadArm } from './arms.mjs';
+import { armNames, loadArm, mustLoad } from './arms.mjs';
 import * as claude from './claude-code.mjs';
 import * as codex from './codex.mjs';
 import { changeByHand, difference, hashes, setWritable, snapshot } from './folder.mjs';
@@ -177,7 +177,7 @@ async function converse(folder, aside) {
       if (noted.received?.earlier_messages) return ['void', `the session from message ${n} already held an earlier message`];
       const loaded = [...new Set([...stored.skills, ...out.skills_called])];
       noted.skills_loaded = loaded.filter((name) => expected.includes(name));
-      const missing = expected.filter((name) => !loaded.includes(name));
+      const missing = mustLoad(arm).filter((name) => !loaded.includes(name));
       if (missing.length) return ['void', `the session from message ${n} did not load ${missing.join(', ')}`];
     }
     // Built-in skills are part of Claude Code for every arm, so using one is noted and not a void run.
@@ -201,7 +201,8 @@ function redact(value, folder, aside) {
   const text = both(both(JSON.stringify(value), folder, '<folder>'), aside, '<beside the folder>')
     .replace(/(?:\/private)?\/tmp\/claude-[^\s"'`)\\]*/g, '<temporary file>')
     .replaceAll(os.homedir(), '~').replaceAll(hyphens(os.homedir()), '~')
-    .replace(/[\w.+-]+(?:@|%40)[\w-]+(\.[\w-]+)+/g, '[e-mail removed]');
+    // An escape such as \n is stepped over whole. Its letter would otherwise pass for the start of an address, as in "\n@app.post".
+    .replace(/\\(?:u[\da-f]{4}|.)|[\w.+-]+(?:@|%40)[\w-]+(?:\.[\w-]+)+/g, (match) => (match.startsWith('\\') ? match : '[e-mail removed]'));
   return JSON.parse(text);
 }
 
