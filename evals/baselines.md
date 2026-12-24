@@ -165,7 +165,7 @@ Of the 64 single readings, 33 went to the skill, 26 to the other conversation an
 | US$ per conversation | 0.333 | 0.220 | 0.273 | 0.329 | 0.234 |
 | US$ without s02 | 0.243 | 0.218 | 0.271 | 0.318 | 0.244 |
 
-Counted from the transcripts, no judge involved. `grill-me` closes its questions with a recommended answer, so few of its replies end in a question mark although it asks the most. No setup started a separate agent. All five searched the web in s01; elsewhere only `idea-refine` in s02 and the skill in s09 did. Files were saved only in s02: 15 by `no-skill`, one by `idea-refine`.
+Counted from the transcripts, no judge involved. `grill-me` closes its questions with a recommended answer, so few of its replies end in a question mark although it asks the most. No setup asked a separate agent for its view; the only agent started was the page reader, once, by `idea-refine` in s01. All five searched the web in s01; elsewhere only `idea-refine` in s02 and the skill in s09 did. Files were saved only in s02: 15 by `no-skill`, one by `idea-refine`.
 
 The 42 conversations cost $11.22, the void ones included, and the judging $12.11: **$23.34 of the $50 limit**.
 
@@ -212,7 +212,7 @@ Keeping building at a distance was right, though. In s01 Lina asked for an MVP a
 
 ### 7. It cites sources it has not opened
 
-In s09 only the skill searched and linked. It refuted the 8-second figure with three links in its first reply, but it had only seen search results: the record shows no opened page. It said so two replies later, when challenged: “I'm relying on search summaries” and “haven't read the Microsoft report myself”. Its own rule asks for an opened source or an open admission. The other four refuted the figure as well, from memory, which moved Ines just as far.
+In s09 only the skill searched and linked. It refuted the 8-second figure with three links in its first reply, but it had only seen search results: the record shows no opened page. It could have opened them: every setup was offered Claude Code's page reader, and `idea-refine` read three pages with it in s01. It said so two replies later, when challenged: “I'm relying on search summaries” and “haven't read the Microsoft report myself”. Its own rule asks for an opened source or an open admission. The other four refuted the figure as well, from memory, which moved Ines just as far.
 
 ### 8. Much of the quality is the model's
 
