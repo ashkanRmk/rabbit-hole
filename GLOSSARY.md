@@ -156,6 +156,22 @@ _Avoid_: Spec, requirements, export, save
 The **Action** that ends the **Session** and starts nothing else. It says nothing about whether the idea was worth pursuing.
 _Avoid_: Finish, complete, abandon
 
+### How well something is known
+
+These label claims in **Saved Notes** and in a **Handoff**. In conversation, ordinary wording does the same job.
+
+**Checked**:
+Said of a claim that a source opened during the **Exploration** supports.
+_Avoid_: Validated, proven, fact
+
+**Told**:
+Said of a claim the **Person** made from their own knowledge or experience.
+_Avoid_: Confirmed, given
+
+**Unchecked**:
+Said of a claim nobody has verified, whether the **Partner** remembered it, inferred it or guessed it. A question nobody can answer yet is an open question, not an unchecked claim.
+_Avoid_: Assumed, false
+
 ### What outlives a session
 
 **Saved Notes**:

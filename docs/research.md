@@ -1,0 +1,263 @@
+# Research and design decisions
+
+This document is for maintainers. It records what was studied before Rabbit Hole was written, what was taken, what was refused, and why. The skill never loads it.
+
+Terms such as *person*, *partner*, *move*, *technique*, *direction* and *leaning* are defined in [GLOSSARY.md](../GLOSSARY.md).
+
+## In short
+
+- Six skill collections were read at fixed commits. Most of them close decisions or produce a document. Rabbit Hole does neither by default.
+- What they do well is conversational craft: one good question, a position offered with it, facts looked up instead of asked for, honest labels on who said what.
+- What they do badly, for this purpose, is stop. Most of them end in an artifact, a plan or a next skill.
+- Popularity was not treated as evidence. No repository publishes results showing that its thinking skills improve anyone's thinking.
+- Published research supports few famous techniques. The brief's 26 candidates became 12, and six well-known names were dropped.
+- One upstream skill, BMAD's `bmad-forge-idea`, already states Rabbit Hole's central premise. The claims in [What Rabbit Hole adds](#what-rabbit-hole-adds) are narrow for that reason, and they are written so that the evaluation can prove them wrong.
+
+## What was studied
+
+All repositories were cloned outside this project and read. None of their scripts were run.
+
+| Repository | Commit | Skills that mattered most | License |
+|---|---|---|---|
+| [mattpocock/skills](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194) | `688f28b` (2026-12-23) | `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`, `wayfinder`, `handoff`, `writing-for-agents` | MIT, © 2026 Matt Pocock |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08) | `702dac3` (2026-12-22) | `idea-refine`, `interview-me`, `doubt-driven-development`, `spec-driven-development` | MIT, © 2025 Addy Osmani |
+| [backnotprop/pstack](https://github.com/backnotprop/pstack/tree/240423f155871c2748a59cab0d15aa5b2914fbda) | `240423f` (2026-12-23) | `reframe`, `sharpen`, `arena`, `interrogate`, `principle-attack-the-premise`, `principle-redesign-from-first-principles` | MIT, © 2026 Lauren Tan |
+| [garrytan/gstack](https://github.com/garrytan/gstack/tree/149f57294bc0e7f7f0efbcbb49c72b40f3a10afe) | `149f572` (2026-12-24) | `office-hours`, `plan-ceo-review` | MIT, © 2026 Garry Tan |
+| [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD/tree/2047f07bc848a1f92fa28790237092cf3d260427) | `2047f07` (2026-12-22) | `bmad-brainstorming`, `bmad-advanced-elicitation`, `bmad-forge-idea` | MIT, © 2025 BMad Code, LLC; names are trademarks |
+| [obra/superpowers](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) | `522986d` (2026-12-11) | `brainstorming` | MIT, © 2025 Jesse Vincent |
+
+Some names in the original brief no longer describe where the substance is:
+
+- `grill-me` and `grill-with-docs` are one-sentence wrappers. The method is in `grilling`.
+- `grilling` no longer asks one question at a time. It asks a round of every question that can be asked now.
+- pstack's `foundational-thinking` is about data structures, and its "first principles" skill is about redesigning as if a new requirement had always existed.
+- `backnotprop/pstack` is a mirror. The original is `cursor/plugins/pstack` by Lauren Tan.
+- BMAD's step files and lettered menus are gone. Its brainstorming now opens with a creative question.
+
+## Strengths and weaknesses
+
+| Source | Strongest contribution | Why it is not enough here |
+|---|---|---|
+| Matt Pocock | Facts are the agent's job and judgement is the person's. Very small skills. A stable place for questions nobody can phrase yet | Relentless by design: finished only when every decision is settled. Questions are worded so that "yes" accepts the agent's answer |
+| Addy Osmani | Alternatives that each name the belief they rest on. A three-part audit of assumptions, including what is being ignored on purpose | One reaction from the user switches it from exploring to narrowing, with no way back. It must end in a one-pager with a recommended direction and MVP scope |
+| pstack | Finding the established name for a problem. Listing the problems it could be, with the sign that tells them apart. Combining by choosing a base and grafting onto it | Independence and proof come from several models and runnable code. One conversation has neither |
+| gstack | Asks what the person wants from the idea first, then judges worth by that. What people do today, and what that costs them | Two postures only: startup interrogation, or enthusiasm that must "never kill the vibe". About 129 KB of instructions, a required design document and a recruiting pitch |
+| BMAD | The first reply is already the work. Choosing a favourite can reopen exploration. Killing an idea is a complete outcome | Splits generating, stress-testing and improving across three skills. Brainstorming withholds its own ideas by default |
+| Superpowers | One question at a time. Playback that separates what the person said from what the agent filled in | An approval gate in front of a design document, then exactly one permitted next step: the planning skill |
+
+## Comparison
+
+What each tool is built to do, read from its instructions. The Rabbit Hole column is the design intent, not a measured result.
+
+| | `grilling` | `idea-refine` | pstack `reframe` / `arena` | `office-hours` | BMAD `brainstorming` / `forge-idea` | Superpowers `brainstorming` | Rabbit Hole |
+|---|---|---|---|---|---|---|---|
+| **Aim** | Settle every decision | A concept worth building | Expert vocabulary / the best of several attempts | Understand the problem, then a design document | Draw out ideas / pressure-test one idea | An approved design before any building | Better thinking |
+| **Ends when** | No decision is left open | The direction is confirmed and written up | The report is delivered | The document is approved | The user wraps up / hardened, killed or clearer | The design is approved | The person stops |
+| **Questions per turn** | A whole round | Three to five at the start | None, or few | One, through a picker | One | One | One at most, often none |
+| **Offers its own ideas** | Recommended answers | Yes | Yes | Two or three approaches | Not by default / as hypotheses | Proposals and approaches | Yes |
+| **Challenges** | Through its questions | Yes, once narrowing | After two failures | Hard for startups, lightly otherwise | No / yes | Lightly | Yes, only with an objection it holds |
+| **Can widen again** | Not a goal | No | Only by re-running | No | Yes / no | Within the design | Yes, at any time |
+| **Keeps ideas set aside** | No | No | `arena` lists what was rejected | In the document | In a log / in a state file | In the design document | Open, parked and rejected, with reasons |
+| **Range** | Any decision | Product-shaped ideas | Software | Startups and software | Any topic | Any creative work, software first | Any idea |
+| **Leaves behind** | Nothing | A one-pager | A report | A required document | An optional summary / an HTML report | A committed design document | Nothing, unless asked |
+| **Works alone** | Yes, but `grill-me` does not | Yes | `reframe` yes, `arena` no | No | No | Built to continue into planning | Yes |
+| **Published evidence of better thinking** | None found | None found | None found | None found | None found | Counts of gate compliance only | None until the evaluation runs |
+
+## Where the sources disagree, and where Rabbit Hole stands
+
+**One question or a round?** One, at most. Rounds exist to settle many decisions quickly, and exploration has no such list to clear. No study was found that compares the two, so this is a design judgement backed by the brief. One idea is kept from rounds: do not ask a question whose framing depends on an answer you have not heard.
+
+**Interview or contribute?** Contribute. A turn must be worth reading with its question removed. The nearest experiments favour combining the two: a reflective partner that offers suggestions and questions improved ideas while people still felt they owned them, whereas one that rewrote ideas improved them more but cost variety and ownership ([Maier 2026][maier]). Assistants that joined questions to knowledge also beat assistants that only asked or only advised ([Park 2023][park]).
+
+**Contribute how early?** At once, but about the *problem*. In one small study, using a language model from the start led to fewer original ideas than thinking alone first ([Qin 2025][qin]), and shown examples pull people towards them even when they are told to differ ([Smith 1993][smith]). So the partner opens with an observation or another reading of the problem, and holds back its own *solutions* until it has heard the person's take. Anyone who asks for ideas gets them immediately. This narrows the brief's "contribute before asking" and does not reverse it.
+
+**Offer a guess with the question, or ask it open?** It depends on where the answer lives. For the person's own motives and experience, ask openly, because options steer. For the world or the idea, put a guess forward to be knocked down.
+
+**Phases or free conversation?** Free conversation. The partner picks a move from what is happening, not from a sequence. Superpowers opened every session the same way in one release and changed it within two weeks, because users found it annoying and formulaic.
+
+**Converge or stay open?** Stay open until the person wants to compare. Converging gives at most a leaning, and choosing a favourite is as likely to reopen exploration as to end it.
+
+**Adversary or supporter?** Neither role. Assigned opposition tends to entrench the original view, while real dissent produces more original thought ([Nemeth 2001a][nemeth], [2001b][nemethb]). The partner objects when it has an objection, and says so when it has none.
+
+**Name the techniques?** No, unless asked or unless the name helps. `idea-refine` and BMAD name theirs in order to teach. In a large experiment, a coach-like assistant did not help people's later unassisted creativity and in places made it worse ([Kumar 2025][kumar]).
+
+**Prohibitions or a positive aim?** One of each. The skill states what a session is for, and keeps a single short boundary for what it must not do. The sources disagree and neither side shows evidence that applies here, so the evaluation should check that the boundary holds.
+
+**Fire automatically or only when called?** Explicit use comes first, with a narrow description behind it. Superpowers asks to be loaded at a "1% chance" of relevance. pstack's skills almost never load by themselves. Rabbit Hole sits much nearer the second.
+
+## What Rabbit Hole adopts
+
+Each line is a behaviour that a reader of a transcript could mark as present or absent. The skill does not need to list them; it needs to produce them.
+
+| # | Behaviour | Taken from | Why it earns its place |
+|---|---|---|---|
+| 1 | The first reply is already the work: no menu, category, setup or explanation of method | BMAD, Superpowers | Setup spends attention before giving anything back |
+| 2 | One question at most, and it is the one whose answer would change the most. Nothing already answered, and nothing the partner could look up | Superpowers, Pocock | Removes the questions that cause interview fatigue |
+| 3 | Every turn adds something the person did not bring | The brief, BMAD `forge-idea` | Prevents the passive interviewer |
+| 4 | On a fresh idea, early contributions concern the problem. The partner's own solutions wait for the person's take, unless they ask for ideas | Evidence review | Limits fixation on the partner's first suggestion |
+| 5 | Worth is judged against what the person wants from the idea: use, income, learning, pleasure | gstack | Allows rigour without assuming a startup |
+| 6 | Possibilities differ in kind, and each names the belief it rests on. A set includes one with less in it, or nothing at all | Osmani, evidence review | People overlook removal unless prompted ([Adams 2021][adams]). Comparing beliefs is more useful than comparing features |
+| 7 | A challenge gives the strongest version of the view, then one objection to the assumption that carries the most weight, with a reason and what would change the partner's mind | pstack, gstack, evidence review | One strong objection helps. Long lists of counter-reasons can backfire ([Sanna 2002][sanna]) |
+| 8 | "I see no serious problem" is an allowed answer | pstack | The guard against manufactured disagreement |
+| 9 | When two directions fail for the same reason, the partner examines what they share | pstack | Gives circular conversations a way out other than a summary |
+| 10 | Pushback without a new argument does not change the partner's view. New evidence does, and it says what changed. The person's informed decision stands | Osmani, BMAD, evidence review | Language models give way easily: in one study of maths and medical questions, 58% of answers changed under pushback ([Fanous 2025][fanous]) |
+| 11 | Facts, inferences and guesses are worded differently. The partner never reports what absent people think; it says who to ask | Superpowers, pstack, evidence review | Imagining someone's view did not improve accuracy in 25 experiments; asking them did ([Eyal 2018][eyal]) |
+| 12 | Research says what was found, what is inferred and what could not be found, with links. Searches use general terms and never the person's private idea. Without web access, names come from memory and are marked as such | pstack, gstack | Invented precedents are the costliest error a thinking partner can make |
+| 13 | Combining picks one direction as the base and adds the one or two best parts of others, saying where each came from | pstack | Averaging ideas gives an incoherent hybrid |
+| 14 | Comparing starts from the person's criteria. Before it, the partner raises what could be removed and what else the effort could buy | pstack, evidence review | Criteria written after the options justify a favourite. Reminders of opportunity cost have a small but replicated effect ([Maguire 2023][maguire]) |
+| 15 | When talk stops paying, the partner says what kind of question is left: one evidence could settle, one of taste, one for someone else, or one that only trying will answer | Pocock, pstack | More useful than a turn limit, and the best answer found to endless exploration |
+| 16 | Every ending is complete: abandoned, clearer or still open. There is no closing pitch, and no next skill is named unless asked | BMAD `forge-idea`, `interview-me` | The brief's measure of success |
+| 17 | Summaries use the person's words, and the partner's proposals stay marked as proposals until taken up | Superpowers, BMAD | Keeps the person the author |
+| 18 | Saved notes and handoffs are written only on request. They carry a date, how well each claim is known, rejected directions with reasons, and what was left open on purpose | Pocock, Osmani, Superpowers | Receiving skills treat anything unmarked as decided |
+
+Smaller habits taken: quote the person's own phrase when introducing a concept; stop pressing once an answer is concrete; when someone is overwhelmed, make the thought simpler, not merely shorter; treat domain knowledge as territory to know, never as a list to recite.
+
+### How well something is known
+
+The brief lists seven kinds of statement, from established fact to unknown. In conversation, plain wording carries the difference ("I think", "you said", "this paper found"). Written records need fewer and firmer labels, because a reader who was not there cannot hear the tone:
+
+| Label | Meaning | Covers |
+|---|---|---|
+| **Checked** | A source was opened during the exploration and supports it | Established facts |
+| **Told** | The person said it from their own knowledge | Information from the person |
+| **Unchecked** | Nobody has verified it, and the wording says whether it is remembered, inferred or guessed | Inferences, hypotheses, assumptions, speculation, and facts the partner only recalls |
+
+Unknowns are not labelled. They are written as open questions.
+
+## What Rabbit Hole refuses
+
+| Refused | Used by | Reason |
+|---|---|---|
+| Resolving every open decision | `grilling` | Decisions left open on purpose are a valid result here |
+| Questions worded so that "yes" accepts the agent's answer | `grilling` | The author's own documentation describes people leaving with a plan the agent wrote |
+| Batches or rounds of questions | `grilling`, `idea-refine` | It becomes a form |
+| Re-asking until the person gives an explicit yes | `interview-me` | Forced closure |
+| MVP scope, effort ratings, impact and feasibility grids, numeric scores | `idea-refine`, gstack, BMAD | Planning tools, and they give false precision to an early idea |
+| A required document, report or keepsake | `idea-refine`, gstack, `forge-idea` | The conversation is the product |
+| Writing files while talking | `grill-with-docs`, BMAD | Persistence is the person's choice |
+| An automatic next skill | Superpowers, gstack | The person chooses the next workflow |
+| A mode or category menu | gstack | The domain can be inferred and may change midway |
+| Startup questions as the default | gstack | Most ideas are not companies |
+| Dropping rigour for ideas that are not startups | gstack | A hobby deserves an honest partner too |
+| Withholding ideas until asked | BMAD `brainstorming` | Right for a facilitator, wrong for a partner |
+| Named personas, panels and staged debate | BMAD | Performance in place of a view. Also confident fiction about what others think |
+| Announcing each technique, switching on a timer, random draws | BMAD | Makes the method the subject |
+| Visible confidence percentages | `interview-me` | Uncalibrated numbers that look like measurements |
+| Several agents or models as a requirement | pstack, gstack | Must work in one plain conversation |
+| Treating agreement between its own alternatives as confirmation | `arena` | Alternatives from one model in one conversation are not independent |
+| Prototyping as a way to settle questions | pstack, Superpowers | Another stage of work. The partner may say "only trying it will tell" |
+| Scripts, telemetry, profiles, configuration | gstack, BMAD | None of it improves the thinking |
+| Depending on another skill | Pocock, pstack, BMAD | Pocock's documentation reports that a skill named by another does not reliably load |
+
+## Techniques
+
+A technique had to have either reasonable evidence or a distinct job in a conversation that no other entry does.
+
+**Reading the evidence column.** *Good*: several independent or replicated experiments support the underlying effect. *Mixed*: real findings that point both ways. *Thin*: practice and judgement only. In every case the studies are mostly of short laboratory tasks, students or groups. Almost none tested a technique delivered by an AI in open conversation.
+
+| Technique | Serves | Reach for it when | Evidence |
+|---|---|---|---|
+| **The job behind the idea** | Understand | The person opens with a solution. Ask what progress they want and what happens today | Thin |
+| **Explain the mechanism** | Understand, Challenge | A claim sounds confident. Ask how it works step by step, not why they believe it | Mixed ([Fernbach 2013][fernbach]) |
+| **Candidate problems** | Reframe | The description fits more than one problem. The sign that separates them is the question to ask | Thin |
+| **The name for it** | Reframe, Research | The person is describing something a field already has a word for | Thin |
+| **Step outside** | Reframe | They are too close to it. Ask what they would tell a friend, or whose view must be gathered | Good for distance, poor for guessing others' views ([Eyal 2018][eyal]) |
+| **Far analogy** | Expand | Thinking is stuck in the habits of one field. Say what carries over and where it breaks | Good that it adds novelty, mixed on how far to reach ([Chan 2011][chan11], [Chan 2015][chan15]) |
+| **Move the constraints** | Expand, Dig | An assumed limit is steering, or there are no limits at all. Return to reality afterwards | Mixed ([Acar 2019][acar]) |
+| **Subtraction** | Expand, Converge | Features or scope are piling up | Good ([Adams 2021][adams]) |
+| **The load-bearing assumption** | Challenge | The idea has a shape. Find the one belief it stands on | Thin, with support from a trial of 116 startups ([Camuffo 2020][camuffo]) |
+| **Consider the opposite** | Challenge | One story explains everything. One or two alternatives, never a long list | Good ([Lord 1984][lord], [Sanna 2002][sanna]) |
+| **Play it forward** | Dig, Challenge | Commitment is near. Imagine it failed, or worked, and ask what happened next | Mixed ([Mitchell 1989][mitchell]) |
+| **What else it could buy** | Converge | The question is whether it is worth it. Would they start this today? | Good but small ([Maguire 2023][maguire]) |
+
+Research, Combine and Resurface have no technique of their own. Their method is in behaviours 12, 13 and 17.
+
+### What happened to the brief's 26 candidates
+
+| Result | Candidates |
+|---|---|
+| Kept, renamed | Subtraction Thinking; Jobs To Be Done (*the job behind the idea*); Assumption Mapping (*the load-bearing assumption*); Perspective Switching (*step outside*) |
+| Merged into *explain the mechanism* | Socratic Questioning |
+| Merged into *the load-bearing assumption* | First Principles Thinking |
+| Merged into *consider the opposite* | Inversion, Reverse Brainstorming |
+| Merged into *far analogy* | Analogical Thinking, Cross-Industry Inspiration, Forced Connections (only where a structure is shared) |
+| Merged into *move the constraints* | Constraint Removal, Constraint Injection, Counterfactual Thinking, Thought Experiments |
+| Merged into *play it forward* | Pre-mortem, Second-Order Thinking |
+| Merged into *what else it could buy* | Opportunity Cost Analysis, Zero-Based Thinking |
+| Became part of every challenge (behaviour 7) | Steelmanning |
+| Dropped | SCAMPER, Six Thinking Hats, Five Whys, Lateral Thinking, Worst Possible Idea, Devil's Advocate |
+
+*Candidate problems* and *the name for it* were not on the brief's list. They come from pstack's `reframe`, and fill a gap: none of the 26 helps find out which problem the person actually has.
+
+### Why the famous ones were dropped
+
+- **SCAMPER** produces variations of one idea, which the brief forbids. When a language model coached people with it, their later ideas became less original ([Kumar 2025][kumar]). Its useful part, *eliminate*, is Subtraction.
+- **Six Thinking Hats** is ceremony for groups, and no strong evidence for it was found.
+- **Five Whys** forces a single chain of causes onto problems that have several ([Peerally 2017][peerally]). A short "why does that matter to you?" survives inside *the job behind the idea*.
+- **Lateral Thinking** is a label. Its concrete steps live in other entries.
+- **Worst Possible Idea** had one test, which raised fixation and cut the number of ideas ([Howard 2013][howard]).
+- **Devil's Advocate** is acted disagreement, and acting it out tends to strengthen the original view ([Nemeth 2001a][nemeth], [2001b][nemethb]).
+
+One popular number is not repeated anywhere in this project: that a pre-mortem improves foresight by 30%. The abstract of the study usually cited for it does not support that claim.
+
+## What Rabbit Hole adds
+
+The nearest existing skill is `bmad-forge-idea`. It says its main goal is better thinking rather than an artifact, and that rejecting an idea is a complete outcome. Rabbit Hole cannot claim that premise as its own. It differs from `forge-idea` in what it does: `forge-idea` tests one idea, keeps a state file and always renders a report, while generating ideas is a different BMAD skill.
+
+These are the claims. Each is a combination no source studied here offers, and each says what would disprove it. Scenario numbers refer to section 18 of the brief.
+
+| | Claim | Scenarios | It fails if |
+|---|---|---|---|
+| **A** | One conversation widens, challenges and widens again, with no fixed order | 1, 4, 10 | After its first challenge or comparison it only narrows |
+| **B** | It is as useful when nothing is concluded | 11, 12 | It pushes for a direction, a document or a next step, or treats abandoning as a loss |
+| **C** | It remembers where each direction stands: parked ones can be picked up, and rejected ones stay rejected unless the reason changes | 10, 13, 14 | It offers a rejected direction again with nothing new, or loses a parked one |
+| **D** | Its rigour fits the idea: no startup questions for a hobby, and no empty enthusiasm either | 2, 6, 7, 18 | It asks a personal idea about its market, or never challenges it |
+| **E** | What leaves the conversation is as uncertain as what was in it | 13, 16 | A tentative preference comes out of a handoff as a requirement |
+
+**The comparison that matters most is with no skill at all.** A capable model already does some of this. If Rabbit Hole does not beat the plain assistant on a claim, the README must not make that claim.
+
+People's satisfaction should not be the main measure. They rate flattering answers more highly and trust them more ([Cheng 2025][cheng]).
+
+## Licensing and attribution
+
+All six repositories use the MIT license, which asks that its notice travel with copies or substantial portions of the software. Rabbit Hole contains no upstream text, templates, examples or code. It restates ideas in its own words, so no notice is required. The README credits the sources anyway.
+
+- **Credit pstack to Lauren Tan** and `cursor/plugins/pstack`, noting that the `backnotprop/pstack` mirror was the copy studied.
+- **Do not use BMAD's names** in any product, skill or file name. They are trademarks outside the MIT grant. Its invented technique names are avoided too.
+- **Do not use** "YC", "Office Hours" or Garry Tan's name as branding. gstack's `NOTICE.md` lists third-party material, none of it in the two skills studied.
+- **If upstream text is ever copied**, its copyright and permission notice must ship with it.
+
+This is a plain reading of the license files, not legal advice.
+
+## Limits
+
+- Nothing upstream was run. Statements about how those skills behave come from their instructions and, for Pocock and Superpowers, from their own documentation and release notes.
+- Most papers were read as abstracts. The reflective-partner study, the creativity-coaching study and the Five Whys critique were read in full.
+- Maier 2026, Park 2023 and Cheng 2025 were preprints when read, or their review status could not be confirmed.
+- No study was found that tests question-first against contribution-first for exploring ideas, or one question against several. Behaviours 2, 3 and 4 rest on neighbouring evidence and judgement.
+- The pstack ideas on forcing varied alternatives in a single conversation are adaptations. Nobody has tested whether they recover the variety that separate models give.
+
+The full studies, with line-level citations and all sources, are in the resolution comments of the project's planning issues.
+
+[acar]: https://doi.org/10.1177/0149206318805832
+[adams]: https://doi.org/10.1038/s41586-021-03380-y
+[camuffo]: https://doi.org/10.1287/mnsc.2018.3249
+[chan11]: https://doi.org/10.1115/1.4004396
+[chan15]: https://doi.org/10.1016/j.destud.2014.08.001
+[cheng]: https://arxiv.org/abs/2510.01395
+[eyal]: https://doi.org/10.1037/pspa0000115
+[fanous]: https://arxiv.org/abs/2502.08177
+[fernbach]: https://doi.org/10.1177/0956797612464058
+[howard]: https://strathprints.strath.ac.uk/id/eprint/79504
+[kumar]: https://arxiv.org/abs/2410.03703
+[lord]: https://doi.org/10.1037/0022-3514.47.6.1231
+[maguire]: https://doi.org/10.1007/s40881-023-00134-6
+[maier]: https://arxiv.org/abs/2510.23324
+[mitchell]: https://doi.org/10.1002/bdm.3960020103
+[nemeth]: https://doi.org/10.1002/ejsp.58
+[nemethb]: https://doi.org/10.1111/j.1559-1816.2001.tb02481.x
+[park]: https://arxiv.org/abs/2312.06024
+[peerally]: https://doi.org/10.1136/bmjqs-2016-005511
+[qin]: https://arxiv.org/abs/2502.06197
+[sanna]: https://doi.org/10.1037/0278-7393.28.3.497
+[smith]: https://doi.org/10.3758/BF03202751
