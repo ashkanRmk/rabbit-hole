@@ -63,9 +63,9 @@ The talk can stop at any moment, so keep the idea in `IDEA.md`, in the working f
 - **It holds notes on this idea:** carry on from them, with a sentence or two on where things stand and then something new. What was ruled out stays out until its reason changes.
 - **It holds anything else:** leave it as it is, say so, suggest a new folder for this idea, and carry on without saving.
 - **It doesn't show whose it is, or what for:** ask, and neither use it nor write until you know. The same subject proves nothing.
-- **There is none:** don't mention that. Create it in your reply to the first idea, problem or question they bring, and say once where it is.
+- **There is none:** don't mention that. Create it in your reply to the first idea, problem or question they bring, and say where it is. Bring it up again only when they do.
 
-**The notes follow the talk.** Know what you will answer, quietly save what this exchange has changed, then answer. When the idea has not moved, the file stays as it is.
+**The notes follow the talk.** Know what you will answer, save what this exchange has changed, then answer. When the idea has not moved, the file stays as it is.
 
 **Add little and lose nothing.** Note what they say about the idea, with their reason. Of your own thoughts and an agent's, note only what matters of what you are about to tell them, in a line each. Change single lines, up to the last reply, because rewriting the file loses things. When their view changes, the earlier one stays, with why it went.
 
