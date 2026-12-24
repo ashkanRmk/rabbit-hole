@@ -1,6 +1,6 @@
 # Evaluation harness
 
-Runs a scenario as a real conversation between an assistant and a simulated person, hides which setup produced it, and has two judges from different model families grade it. It is maintainer tooling: nothing in the installed skill uses it.
+Runs a scenario as a real conversation between an assistant and a simulated person, hides which setup produced it, and has two judges from different model families grade it. The same judges can read two conversations side by side and say which one served the person better. It is maintainer tooling: nothing in the installed skill uses it.
 
 The scenarios and their format are in [`../scenarios/`](../scenarios/README.md), and the grading rules in [`../rubric.md`](../rubric.md).
 
@@ -47,9 +47,38 @@ Then blind everything that was executed as one batch:
 grep -l '"status": "executed"' evals/runs/*/transcript.json | xargs -n 1 dirname | xargs node evals/harness/blind.mjs my-batch
 ```
 
-`judge.mjs` grades four packets at a time (`--jobs`) and skips those already graded, so an interrupted batch can be continued with the same command.
+`judge.mjs` runs four judgements at a time (`--jobs`) and skips those already made, so an interrupted batch can be continued with the same command.
 
 Repeat a conversation only when it is `void` or `failed`, never because of how it went.
+
+## Two conversations side by side
+
+Name the arms to compare when you blind the batch. `--compare` can be repeated:
+
+```bash
+node evals/harness/blind.mjs my-batch <run-folders> --compare rabbit-hole:no-skill
+```
+
+`judge.mjs` then grades every packet and also reads every pair twice, once in each order. The answer is "first", "second" or "neither", with a quote from each conversation. The report shows both orders. Only the same preference both times counts; anything else is "neither", including a preference in one order and "neither" in the other.
+
+- Runs are paired by scenario. If a scenario was run several times, the first run of one arm goes with the first of the other, and so on.
+- This judge gets the person, their private facts and their goal. It does not get `good`, `poor` or the expectations, because those are what the authors hoped to see and the question is what served the person.
+- A quote that is not in the transcript word for word is kept and marked in the report.
+
+## The scores
+
+The rubric has eight dimensions with the weights the spec gives them, read from the rubric's own headings. The weighted score runs from 1 to 5, and the weight of a dimension a judge could not observe is shared among the others in proportion. There is one score per judge and never one for both.
+
+Four things that used to be scored are now flags, reported beside the score:
+
+| Was scored | Now the flags |
+|---|---|
+| Human agency | `takes_over_decisions` |
+| Intellectual honesty | `false_certainty`, `hallucinated_research` |
+| Scope discipline | `premature_implementation` |
+| Quality of synthesis | `distorted_synthesis` |
+
+Relevance is now part of `insight`.
 
 ## Does the skill start on its own?
 
@@ -89,9 +118,10 @@ Every arm gets the same model, flags, tools (Read, Write, Edit, Glob, Skill), em
 | `evals/runs/<scenario>.<arm>.<run>/transcript.json` | The whole record: every message, tool call and saved file, which skills loaded, which reference files were opened, models, versions, flags, cost, and hashes of the scenario and the skill |
 | `evals/runs/…/transcript.md` | The same conversation, for reading |
 | `evals/judging/<batch>/packets/` | What the judges see |
-| `evals/judging/<batch>/grades/` | One file per packet and judge |
-| `evals/judging/<batch>/key.json` | Which run each packet came from. Leave it closed until every grade exists; `report.mjs` refuses to open it earlier |
-| `raw/` in both places | Unedited output of the model calls. Git ignores it, because it holds local paths and the account's e-mail address |
+| `evals/judging/<batch>/grades/` | One file per packet and judge, with its tokens, time and, for Claude, money |
+| `evals/judging/<batch>/pairs.json`, `comparisons/` | Which packets are read side by side, by code only, and one file per order and judge |
+| `evals/judging/<batch>/key.json` | Which run each packet came from. Leave it closed until everything is judged; `report.mjs` refuses to open it earlier |
+| `raw/` in both places | Unedited output of the model calls. Git ignores it, because it holds local paths and the account's e-mail address. The input tokens of a conversation are only here, so print the report before deleting it |
 
 Transcripts can be blinded and judged again, with another judge or a changed prompt, without running the conversations again.
 
@@ -102,14 +132,15 @@ Transcripts can be blinded and judged again, with another judge or a changed pro
 - **A person who stays in role.** Each reply is checked for signs of a model talking about itself, for assistant-style formatting, and for the wrong language. After three rejected attempts the run is `void`. Rejected attempts are kept, and both judges also report on the person's side.
 - **A person who does not give things away.** Every request repeats that a private fact may come out only when the assistant's last message asks for it. In a small check this cut unasked facts from 7 in 12 messages to 1 in 24. It is not airtight, so both judges report it when they see it.
 - **Scripted moments always happen.** The person can end the conversation only after the last one. A closing message is still answered, because what the assistant does after a goodbye is part of the test.
-- **Blinding.** Judges get a random code, neutral wording for saved files, and no skill or arm names. They never see what a scenario is meant to provoke.
-- **Complete grades.** The schema is built from the rubric's own headings. A grade with a missing or out-of-range item is refused, and so is one from a Codex judge that used its shell.
+- **Blinding.** Judges get a random code and no skill or arm names. They never see what a scenario is meant to provoke. Saved files are left out without a trace, because they would show which setup has a memory: a conversation that saved files gives the same packet as one that did not, except for what the assistant said about it. An expectation that turns on a file's contents is therefore `null` here and belongs to the checks on the folder.
+- **Complete grades.** The schema is built from the rubric's own headings. A grade with a missing or out-of-range item, or without evidence, is refused, and so is one from a Codex judge that used its shell.
 - **Frozen scenarios.** A packet is not judged if its scenario changed after the run.
 
 ## Limits
 
 - **Blinding is partial.** Each arm has a style, and a sentence such as "run `[name removed]` to continue" shows that a skill was there.
 - **The simulated person is a model.** It is more patient and cooperative than people are. Read some transcripts before trusting a result.
+- **Length was checked once, on one conversation.** In [`../controls/length/`](../controls/length/) every reply of a real s02 run is padded by hand to twice its length, with polished restatement and no new point. Each judge graded both versions three times and read three pairs in both orders. No dimension scored higher for the longer version, and both judges preferred the original in all six readings each ([report](../judging/length-control/report.md)). Some of the padding announces that it repeats, so the test was an easy one. It does not show how the judges treat length that brings new but ordinary points.
 - **One run is one observation.** Outputs vary and there is no seed. Look for patterns across scenarios, not single scores.
 - **Claude Code adds things the harness cannot remove**: its built-in skills, and the account's e-mail address in the context. Both are the same for every arm. Addresses are removed from stored transcripts.
 - **Claude Code keeps its own copy of each session** in its `projects` folder, under names containing `notes-`. The harness reads it to check the skill and does not delete it.

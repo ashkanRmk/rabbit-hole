@@ -11,12 +11,15 @@ if (args.includes('--version')) {
 }
 const input = fs.readFileSync(0, 'utf8');
 const log = process.env.STANDIN_LOG;
-const usage = { total_cost_usd: 0.01, modelUsage: { [value('--model')]: {} } };
+const usage = { usage: { input_tokens: 10, cache_creation_input_tokens: 50, cache_read_input_tokens: 40, output_tokens: 9 }, total_cost_usd: 0.01, modelUsage: { [value('--model')]: {} } };
 
 if (value('--output-format') === 'json') {
   const schema = value('--json-schema');
   if (schema) {
-    const fill = ({ type, properties }) => {
+    // A judge that knows what it likes picks the conversation holding STANDIN_PREFERS. Otherwise it picks the first option.
+    const pick = (options) => (process.env.STANDIN_PREFERS ? options[input.split('# The second conversation')[0].includes(process.env.STANDIN_PREFERS) ? 0 : 1] : options[0]);
+    const fill = ({ type, properties, enum: options }) => {
+      if (options) return pick(options);
       if (properties) return Object.fromEntries(Object.entries(properties).map(([name, inner]) => [name, fill(inner)]));
       return { string: 'seen', boolean: true, integer: 4 }[[type].flat()[0]];
     };
@@ -45,7 +48,7 @@ const loads = command && !process.env.STANDIN_NO_SKILL
   ? `Base directory for this skill: ${process.cwd()}/.claude/skills/${command}\\n` : '';
 fs.appendFileSync(path.join(store, `${session}.jsonl`), `{"text":"${loads}"}\n`);
 
-const content = [{ type: 'text', text: `Reply from ${process.cwd()} for someone@example.org. Rabbit Hole says hi.` }];
+const content = [{ type: 'text', text: process.env.STANDIN_REPLY ?? `Reply from ${process.cwd()} for someone@example.org. Rabbit Hole says hi.` }];
 if (/save/i.test(input)) {
   fs.mkdirSync('.rabbit-hole', { recursive: true });
   fs.writeFileSync('.rabbit-hole/oven.md', '# Oven\n\nLeaning: the shed.\n');
@@ -79,5 +82,5 @@ for (const event of [
   { type: 'system', subtype: 'init', tools: ['Read'], skills: fs.existsSync('.claude/skills') ? fs.readdirSync('.claude/skills') : [], mcp_servers: [] },
   { type: 'assistant', message: { content } },
   ...(results.length ? [{ type: 'user', message: { content: results } }] : []),
-  { type: 'result', session_id: session, usage: { output_tokens: 9 }, ...usage },
+  { type: 'result', session_id: session, ...usage },
 ]) console.log(JSON.stringify(event));

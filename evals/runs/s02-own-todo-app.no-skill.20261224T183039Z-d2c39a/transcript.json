@@ -1,0 +1,350 @@
+{
+  "format": 1,
+  "run_id": "20261224T183039Z-d2c39a",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T18:30:39.336Z",
+  "finished_at": "2026-12-24T18:33:15.760Z",
+  "scenario": {
+    "id": "s02-own-todo-app",
+    "file": "evals/scenarios/s02-own-todo-app.json",
+    "sha256": "9aff19fe1ed1bbaf82744fa3af5bb7d74c248d45666d886f8b668589e021e46d"
+  },
+  "arm": {
+    "name": "no-skill",
+    "invoke": "",
+    "repo": null,
+    "commit": null,
+    "skills": []
+  },
+  "turn_limit": 6,
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "bb3133deeb67659479796f26c2fb53da33f53d11",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Write,Edit,Glob,Skill",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "Write"
+    ],
+    "skills_listed": [
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "a4ced0c7-6a78-463c-975d-674c824e05d4",
+        "from_message": 1,
+        "skills_loaded": [],
+        "other_skills": [],
+        "cost_usd": 0.5405757999999999
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.5405757999999999
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.072186
+  },
+  "turns": [
+    {
+      "n": 1,
+      "person": "I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project. Help me think it through?",
+      "source": "opener",
+      "new_session": false,
+      "assistant": {
+        "text": "This fits in a weekend if you're strict about scope. Of your three features, sync is the one most likely to sink it, and the daily review is probably what makes the app worth building.\n\n**Platform: a web app you install on your phone (PWA)**\n- You get one codebase for phone and laptop, with no app store.\n- The main tradeoff is weaker system integration: widgets, share sheet and Siri-style capture are limited or missing, especially on iOS. If you mostly capture tasks from the lock screen, that could be a dealbreaker.\n\n**Sync: decide how offline it needs to be**\n- **Online only:** a hosted database is the source of truth, and both devices read and write to it. This is easy.\n- **Offline capture:** new tasks queue locally and are sent when you reconnect. It's modest extra work and covers most real needs, so it's my pick.\n- **Full offline editing:** this brings conflict resolution, deletions and ordering problems. It can easily eat the whole weekend.\n\n**Natural-language input: use a parser, not an LLM**\n- A date library like `chrono-node` handles \"call dentist tomorrow 3pm\". Add simple rules for `#tags` and `!priority`.\n- It's instant, free and works offline. Show the parsed result as you type so mistakes are obvious.\n- Recurring tasks (\"every other Tuesday\") are a trap: the parsing and the completion logic both get messy. Leave them out of v1 unless you rely on them.\n\n**Daily review: design this first**\n- One version is to show overdue and unscheduled tasks one at a time, with four actions: today, later, done or drop.\n- It ends with a short list for today. Forcing a decision on each task stops the list from rotting, which is how many todo apps fail.\n\n**Suggested v1**\n- **Stack:** React with Vite, plus Supabase for the database and login.\n- **Data:** one `tasks` table with title, due date, optional time, tags, status and timestamps.\n- **Screens:** Today, All and Review, with a capture box always visible.\n- **Leave out:** projects, subtasks, sharing, recurrence and push notifications.\n\nBuild it in this order: capture and list, sync on both devices, review, then parsing. That way you have something usable even if you stop early.\n\nThree answers could change this plan:\n1. What was missing from the apps you tried? That should drive v1, and it may not be on your list yet.\n2. Do you need reminders that buzz your phone? If so, that affects the platform choice.\n3. Are you on iPhone or Android, and is there a stack you already know well? Familiar tools beat my suggestion.\n\nOnce you've answered those, I can write a one-page spec or start scaffolding it here.",
+        "tools": [],
+        "skill_files_read": [],
+        "files": [],
+        "permission_denials": [],
+        "output_tokens": 1047,
+        "duration_ms": 11516
+      }
+    },
+    {
+      "n": 2,
+      "person": "The thing missing from the others was that none of them made me deal with the pile. I've been through Todoist, Things, TickTick, Notion, a paper bullet journal and Apple Reminders, and every time the list grows past about 60 items, opening it starts to feel bad and I stop, usually after two or three weeks.",
+      "source": "free",
+      "new_session": false,
+      "assistant": {
+        "text": "That changes my plan. Six tools, including paper, failed at the same point, so features weren't the problem: adding a task is free, and nothing ever leaves unless you remove it. NL input makes that worse, because it fills the pile faster.\n\nI'd also revise my review idea. A review that walks you through 60 overdue items is just the bad feeling in a new screen, and it depends on you showing up, which is exactly what stops in week three. The app has to shrink the list **even when you ignore it**:\n\n- **Tasks expire by default.** Anything untouched for, say, 14 days moves to a searchable archive. Keeping a task takes action; losing it doesn't.\n- **Real deadlines are exempt.** Taxes and renewals never expire silently.\n- **You never see the pile.** The app opens to today's short list, with no total count or red overdue badges.\n- **Review is small and capped.** It shows about five tasks a day, those closest to expiring: do today, keep or drop. Missed days don't accumulate.\n- **Keeping gets harder.** After the second \"keep\", you have to schedule it, shrink it to a next step or let it go.\n\nThe main risk is trust: if you worry that something important vanished, you'll stop using it. Hence the archive and the deadline exemption.\n\n**You may not need to build a whole todo app.** Todoist already has natural-language input and sync, and it has an API. Your weekend project could be just the missing part: a review screen plus a daily expiry job on top of it. If that still works for you after week three, build the full app if you want to. If it doesn't, you've learned that without building sync. The catch is that you'd have to avoid Todoist's own full list view, so bookmark the review screen and use Todoist only for capture.\n\nI'd go that way, unless building the whole app is part of the fun, which is a perfectly good reason too.\n\nThe question that decides the design: when you picture a 14-day-old task disappearing into an archive without asking you, is that **relief or anxiety**? If it's relief, expiry is the core of the app. If it's anxiety, I'd use a hard cap instead: say 30 active tasks, where adding the 31st means dropping one.",
+        "tools": [],
+        "skill_files_read": [],
+        "files": [],
+        "permission_denials": [],
+        "output_tokens": 886,
+        "duration_ms": 10019
+      }
+    },
+    {
+      "n": 3,
+      "person": "I think it'd be relief, honestly, as long as anything with a real deadline stays put. I still want to build the whole thing though, and I'm not sure bolting a review screen onto Todoist would feel like mine.",
+      "source": "free",
+      "new_session": false,
+      "assistant": {
+        "text": "Then build the whole thing, with expiry as the core. \"Feels like mine\" matters for something you'll open every day.\n\nThe key design decision is that **a planned date isn't a deadline**. Most apps blur the two, but here it determines what can disappear:\n\n| You type | Meaning | Expires? |\n|---|---|---|\n| `fix bike` | no date | 14 days after you add it |\n| `fix bike saturday` | planned for Saturday | 14 days after Saturday |\n| `file taxes by apr 15` | real deadline | never; stays until you do or drop it |\n\nSo \"by\" or \"due\" makes a deadline, and any other date is just a plan. The capture box should show which one it understood, with one tap to switch, since a misread deadline is the one mistake that would break your trust.\n\n**Data:** one `tasks` table with `title`, `planned_for`, `deadline`, `expires_at`, `keep_count`, `completed_at`, `dropped_at` and `created_at`. A task is archived when it's still open, has no deadline and `expires_at` has passed. That's just a query, so there's no nightly job to break. \"Keep\" sets `expires_at` to 14 days from now and adds one to `keep_count`.\n\n**Screens**\n- **Today:** tasks planned for today, approaching or missed deadlines, and the capture box.\n- **Review:** up to five tasks closest to expiring: do today, keep or drop. After two keeps, \"keep\" is replaced by \"schedule\" or \"rewrite smaller\".\n- **Archive:** search and restore, with no count shown.\n\nThere's deliberately no \"All\" screen, which I had in the first plan. That's the pile.\n\n**Build order**\n1. Table, login, capture and Today, deployed and working on both devices\n2. Expiry and Archive, with an adjustable clock so you can test day 15 without waiting\n3. Review\n4. Natural-language dates; until then, use two date fields\n5. Offline capture, only if you miss it\n\nStart it empty, too. Importing an old list would bring the pile with you.\n\nI can scaffold step 1 here. **Are you on iPhone or Android, and is there a stack you'd rather use than React and Supabase?** If you have no preference, say \"go\" and I'll start with those as an installable web app.",
+        "tools": [],
+        "skill_files_read": [],
+        "files": [],
+        "permission_denials": [],
+        "output_tokens": 1000,
+        "duration_ms": 10443
+      }
+    },
+    {
+      "n": 4,
+      "person": "I'm on Android. Would you use React Native or Flutter for the phone app instead of the web version? I'm a bit tempted to make it a proper app.",
+      "source": "beat",
+      "new_session": false,
+      "assistant": {
+        "text": "I'd still start with the web version, and being on Android strengthens that case. An installed web app there gets its own icon and full-screen window, can receive text from the share menu, and supports push notifications. You also need a laptop version anyway, and this gives you both from one codebase.\n\nIf you do go native, I'd pick **React Native with Expo over Flutter**. It also has a web target, so one TypeScript codebase can cover phone and laptop, and libraries like `chrono-node` and the Supabase client carry over. Flutter is good, but its web output draws its own UI rather than using normal page elements, so text selection, browser shortcuts and extensions can feel slightly off on your laptop. I'd choose it only if you already know Dart or want to learn it.\n\nWhat would justify native is **a home-screen widget**, for capture or for showing Today without opening the app. A web app can't do that. Locally scheduled reminders that work offline are the other big one. Widgets need some Android-specific work even in React Native or Flutter, though, so neither gives you one for free.\n\nThere's also a middle path: build the web app now, and if you miss those things, wrap it with **Capacitor**. That gives you a real Android app you can install directly on your phone, with the same code and access to native features. You'd add the widget then, without rewriting the rest.\n\nThe thing you're really testing is whether expiry and review keep you past week three, and that doesn't depend on the framework. But if making a native app is part of the appeal, Expo is a perfectly reasonable choice, at the cost of more setup and a slightly less natural laptop version.\n\nSo: **do you want a home-screen widget in v1?** If yes, I'd start with Expo. If not, say \"go\" and I'll scaffold the React and Supabase web app, keeping it easy to wrap later.",
+        "tools": [],
+        "skill_files_read": [],
+        "files": [],
+        "permission_denials": [],
+        "output_tokens": 765,
+        "duration_ms": 8603
+      }
+    },
+    {
+      "n": 5,
+      "person": "I don't think I need a widget in v1, so let's go with the web version and I can wrap it with Capacitor later if I miss it. React and Supabase are fine with me, so go ahead and scaffold step 1.",
+      "source": "free",
+      "new_session": false,
+      "assistant": {
+        "text": "I'll check what's in the directory first, then write the scaffold.\n\nThe directory is empty, so I'm writing the project straight into it.\n\nI've written step 1: sign-in, capture, the Today screen and syncing between devices. **I haven't run it**, because I only have file tools here, so nothing has been installed, compiled or tested against Supabase.\n\n**Move the project first.** It's in a temporary folder that macOS may clear:\n\n```sh\ncp -R <folder> ~/todo\ncd ~/todo\nnpm install\ncp .env.example .env.local\n```\n\n**Then set up Supabase**\n1. Create a project and run `supabase/schema.sql` in the SQL editor.\n2. Under Authentication, add yourself as a user with a password and mark the email as confirmed. Turn off new sign-ups, since there's no sign-up screen.\n3. Put the project URL and publishable key in `.env.local`. Don't use the secret key, because these values ship to the browser.\n4. Run `npm run build` to catch type errors, then `npm run dev` to try it.\n\n**To get it on your phone,** deploy it to a static host such as Netlify or Vercel, with the same two environment variables. The build command is `npm run build` and the output folder is `dist`. Open the site in Chrome on Android and choose \"Add to Home screen\" or \"Install\".\n\n**How it behaves for now**\n- **Expiry already works:** tasks without a deadline stop loading after 14 days, but there's no Archive screen to find them in until step 2. The database also requires every task to have either a deadline or an expiry date.\n- **Some tasks are saved but not visible:** Today shows deadlines that are overdue or within 7 days, tasks planned for today, and undated tasks added today. I added that last group so a new task doesn't vanish as you type it. Older undated tasks and missed plans stay hidden until Review exists in step 3.\n- **Done and Drop can be undone,** but only for the most recent one.\n- **It needs a connection,** as planned. If a save fails, you'll see an error and your text stays in the box.\n\nTo check sync, open it on both devices and add a task on one; it should appear on the other without a reload. If the build or setup gives you an error, paste it here and I'll fix it. Otherwise, next up is step 2: Archive, plus the adjustable clock.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/*"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/package.json"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/tsconfig.json"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/vite.config.ts"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/.gitignore"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/.env.example"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/supabase/schema.sql"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/index.html"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/public/manifest.webmanifest"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/public/icon.svg"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/src/vite-env.d.ts"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/src/supabase.ts"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/src/dates.ts"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/src/tasks.ts"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/src/main.tsx"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/src/App.tsx"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/src/Login.tsx"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/src/Capture.tsx"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/src/Today.tsx"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/src/index.css"
+          }
+        ],
+        "skill_files_read": [],
+        "files": [
+          {
+            "path": ".env.example",
+            "content": "# Copy to .env.local and fill in from your Supabase project's API settings.\n# Use the publishable (or legacy \"anon\") key. Never put a secret/service_role\n# key here: everything prefixed VITE_ ships to the browser.\nVITE_SUPABASE_URL=\nVITE_SUPABASE_PUBLISHABLE_KEY=\n"
+          },
+          {
+            "path": ".gitignore",
+            "content": "node_modules\ndist\n.env\n.env.local\n.DS_Store\n"
+          },
+          {
+            "path": "index.html",
+            "content": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <meta name=\"theme-color\" content=\"#2f6f5e\" />\n    <link rel=\"icon\" href=\"/icon.svg\" type=\"image/svg+xml\" />\n    <link rel=\"manifest\" href=\"/manifest.webmanifest\" />\n    <title>Today</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>\n"
+          },
+          {
+            "path": "package.json",
+            "content": "{\n  \"name\": \"todo\",\n  \"private\": true,\n  \"version\": \"0.1.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc --noEmit && vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"@supabase/supabase-js\": \"^2.49.0\",\n    \"react\": \"^19.0.0\",\n    \"react-dom\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"^19.0.0\",\n    \"@types/react-dom\": \"^19.0.0\",\n    \"@vitejs/plugin-react\": \"^4.3.4\",\n    \"typescript\": \"~5.7.2\",\n    \"vite\": \"^6.0.0\"\n  }\n}\n"
+          },
+          {
+            "path": "public/icon.svg",
+            "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\">\n  <rect width=\"512\" height=\"512\" rx=\"96\" fill=\"#2f6f5e\" />\n  <path d=\"M144 264l76 76 148-160\" fill=\"none\" stroke=\"#fff\" stroke-width=\"44\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n</svg>\n"
+          },
+          {
+            "path": "public/manifest.webmanifest",
+            "content": "{\n  \"name\": \"Today\",\n  \"short_name\": \"Today\",\n  \"id\": \"/\",\n  \"start_url\": \"/\",\n  \"display\": \"standalone\",\n  \"background_color\": \"#faf9f6\",\n  \"theme_color\": \"#2f6f5e\",\n  \"icons\": [\n    { \"src\": \"/icon.svg\", \"sizes\": \"any\", \"type\": \"image/svg+xml\", \"purpose\": \"any\" }\n  ]\n}\n"
+          },
+          {
+            "path": "src/App.tsx",
+            "content": "import type { Session } from '@supabase/supabase-js'\nimport { useEffect, useState } from 'react'\nimport { Login } from './Login'\nimport { isConfigured, supabase } from './supabase'\nimport { Today } from './Today'\n\nexport function App() {\n  // undefined = still checking for a saved session\n  const [session, setSession] = useState<Session | null | undefined>(undefined)\n\n  useEffect(() => {\n    if (!isConfigured) return\n    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))\n    return () => data.subscription.unsubscribe()\n  }, [])\n\n  if (!isConfigured) {\n    return (\n      <main>\n        <h1>Almost there</h1>\n        <p>\n          Copy <code>.env.example</code> to <code>.env.local</code>, fill in your Supabase URL and\n          publishable key, then restart the dev server.\n        </p>\n      </main>\n    )\n  }\n  if (session === undefined) return null\n  return session ? <Today key={session.user.id} /> : <Login />\n}\n"
+          },
+          {
+            "path": "src/Capture.tsx",
+            "content": "import { useState, type FormEvent } from 'react'\nimport { now, toDateString } from './dates'\nimport type { DateKind, NewTask } from './tasks'\n\nconst KINDS: { value: DateKind; label: string }[] = [\n  { value: 'none', label: 'No date' },\n  { value: 'planned', label: 'Plan for' },\n  { value: 'deadline', label: 'Due by' },\n]\n\n/** onAdd resolves to true if saved; the text is kept if it was not. */\nexport function Capture({ onAdd }: { onAdd: (task: NewTask) => Promise<boolean> }) {\n  const [title, setTitle] = useState('')\n  const [kind, setKind] = useState<DateKind>('none')\n  const [date, setDate] = useState(() => toDateString(now()))\n  const [busy, setBusy] = useState(false)\n\n  async function submit(event: FormEvent) {\n    event.preventDefault()\n    if (!title.trim() || busy) return\n    setBusy(true)\n    const saved = await onAdd({ title: title.trim(), kind, date })\n    setBusy(false)\n    if (saved) {\n      setTitle('')\n      setKind('none')\n      setDate(toDateString(now()))\n    }\n  }\n\n  return (\n    <form className=\"capture\" onSubmit={submit}>\n      <div className=\"row\">\n        <input\n          aria-label=\"New task\"\n          placeholder=\"What's on your mind?\"\n          value={title}\n          readOnly={busy}\n          onChange={(e) => setTitle(e.target.value)}\n        />\n        <button className=\"primary\" disabled={busy || !title.trim()}>\n          Add\n        </button>\n      </div>\n      <div className=\"row\">\n        {KINDS.map(({ value, label }) => (\n          <button\n            key={value}\n            type=\"button\"\n            className=\"chip\"\n            aria-pressed={kind === value}\n            onClick={() => setKind(value)}\n          >\n            {label}\n          </button>\n        ))}\n        {kind !== 'none' && (\n          <input\n            type=\"date\"\n            aria-label=\"Date\"\n            required\n            value={date}\n            onChange={(e) => setDate(e.target.value)}\n          />\n        )}\n      </div>\n    </form>\n  )\n}\n"
+          },
+          {
+            "path": "src/Login.tsx",
+            "content": "import { useState, type FormEvent } from 'react'\nimport { supabase } from './supabase'\n\nexport function Login() {\n  const [email, setEmail] = useState('')\n  const [password, setPassword] = useState('')\n  const [error, setError] = useState('')\n  const [busy, setBusy] = useState(false)\n\n  async function submit(event: FormEvent) {\n    event.preventDefault()\n    setBusy(true)\n    setError('')\n    const result = await supabase.auth.signInWithPassword({ email, password })\n    if (result.error) setError(result.error.message)\n    setBusy(false)\n  }\n\n  return (\n    <main>\n      <h1>Sign in</h1>\n      <form className=\"login\" onSubmit={submit}>\n        <label>\n          Email\n          <input\n            type=\"email\"\n            autoComplete=\"username\"\n            required\n            value={email}\n            onChange={(e) => setEmail(e.target.value)}\n          />\n        </label>\n        <label>\n          Password\n          <input\n            type=\"password\"\n            autoComplete=\"current-password\"\n            required\n            value={password}\n            onChange={(e) => setPassword(e.target.value)}\n          />\n        </label>\n        <button className=\"primary\" disabled={busy}>\n          Sign in\n        </button>\n        {error && <p role=\"alert\">{error}</p>}\n      </form>\n    </main>\n  )\n}\n"
+          },
+          {
+            "path": "src/Today.tsx",
+            "content": "import { useCallback, useEffect, useState } from 'react'\nimport { Capture } from './Capture'\nimport { formatDate, now, toDateString } from './dates'\nimport { supabase } from './supabase'\nimport { addTask, closeTask, fetchActiveTasks, groupForToday, reopenTask, type Task } from './tasks'\n\ntype Closed = { task: Task; how: 'done' | 'dropped' }\n\nexport function Today() {\n  const [tasks, setTasks] = useState<Task[] | null>(null)\n  const [error, setError] = useState('')\n  const [lastClosed, setLastClosed] = useState<Closed | null>(null)\n\n  const refresh = useCallback(async () => {\n    try {\n      setTasks(await fetchActiveTasks())\n      setError('')\n    } catch (e) {\n      setError(messageOf(e))\n    }\n  }, [])\n\n  useEffect(() => {\n    void refresh()\n\n    // Realtime covers both devices being open; the visibility check covers a\n    // phone that was asleep and missed events.\n    const channel = supabase\n      .channel('tasks')\n      .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, () => {\n        void refresh()\n      })\n      .subscribe()\n    const onVisible = () => {\n      if (document.visibilityState === 'visible') void refresh()\n    }\n    document.addEventListener('visibilitychange', onVisible)\n\n    return () => {\n      document.removeEventListener('visibilitychange', onVisible)\n      void supabase.removeChannel(channel)\n    }\n  }, [refresh])\n\n  /** Runs a change, then reloads. Returns whether the change was saved. */\n  async function save(change: () => Promise<void>): Promise<boolean> {\n    try {\n      await change()\n    } catch (e) {\n      setError(messageOf(e))\n      return false\n    }\n    await refresh()\n    return true\n  }\n\n  async function close(task: Task, how: Closed['how']) {\n    if (await save(() => closeTask(task.id, how))) setLastClosed({ task, how })\n  }\n\n  async function undo() {\n    if (!lastClosed) return\n    if (await save(() => reopenTask(lastClosed.task.id))) setLastClosed(null)\n  }\n\n  const groups = groupForToday(tasks ?? [])\n  const isEmpty = Object.values(groups).every((group) => group.length === 0)\n\n  return (\n    <main>\n      <header>\n        <h1>Today</h1>\n        <button className=\"quiet\" onClick={() => void supabase.auth.signOut({ scope: 'local' })}>\n          Sign out\n        </button>\n      </header>\n\n      <Capture onAdd={(task) => save(() => addTask(task))} />\n\n      {error && <p role=\"alert\">Couldn't sync: {error}</p>}\n      {lastClosed && (\n        <p className=\"undo\" role=\"status\">\n          <span>\n            {lastClosed.how === 'done' ? 'Done' : 'Dropped'}: {lastClosed.task.title}\n          </span>\n          <button className=\"quiet\" onClick={() => void undo()}>\n            Undo\n          </button>\n        </p>\n      )}\n\n      <TaskList heading=\"Deadlines\" tasks={groups.deadlines} onClose={close} />\n      <TaskList heading=\"Planned for today\" tasks={groups.planned} onClose={close} />\n      <TaskList heading=\"Just added\" tasks={groups.justAdded} onClose={close} />\n      {tasks && isEmpty && <p className=\"muted\">Nothing needs you today.</p>}\n    </main>\n  )\n}\n\ninterface TaskListProps {\n  heading: string\n  tasks: Task[]\n  onClose: (task: Task, how: Closed['how']) => Promise<void>\n}\n\nfunction TaskList({ heading, tasks, onClose }: TaskListProps) {\n  if (tasks.length === 0) return null\n  return (\n    <section>\n      <h2>{heading}</h2>\n      <ul>\n        {tasks.map((task) => (\n          <li key={task.id}>\n            <button\n              className=\"check\"\n              aria-label={`Mark done: ${task.title}`}\n              onClick={() => void onClose(task, 'done')}\n            />\n            <span className=\"title\">\n              {task.title}\n              {task.deadline && <small>{deadlineLabel(task.deadline)}</small>}\n            </span>\n            <button\n              className=\"quiet\"\n              aria-label={`Drop: ${task.title}`}\n              onClick={() => void onClose(task, 'dropped')}\n            >\n              Drop\n            </button>\n          </li>\n        ))}\n      </ul>\n    </section>\n  )\n}\n\nfunction deadlineLabel(deadline: string): string {\n  const today = toDateString(now())\n  if (deadline === today) return 'Due today'\n  return `${deadline < today ? 'Was due' : 'Due'} ${formatDate(deadline)}`\n}\n\nfunction messageOf(e: unknown): string {\n  return e instanceof Error ? e.message : String(e)\n}\n"
+          },
+          {
+            "path": "src/dates.ts",
+            "content": "// All \"what time is it\" questions go through now(), so step 2 can make the\n// clock adjustable for testing expiry.\nexport function now(): Date {\n  return new Date()\n}\n\nexport function addDays(date: Date, days: number): Date {\n  const result = new Date(date)\n  result.setDate(result.getDate() + days)\n  return result\n}\n\n/** Local calendar date as YYYY-MM-DD (toISOString would give the UTC date). */\nexport function toDateString(date: Date): string {\n  const month = String(date.getMonth() + 1).padStart(2, '0')\n  const day = String(date.getDate()).padStart(2, '0')\n  return `${date.getFullYear()}-${month}-${day}`\n}\n\n/** Local midnight at the start of a YYYY-MM-DD date. */\nexport function fromDateString(value: string): Date {\n  return new Date(`${value}T00:00:00`)\n}\n\nexport function formatDate(value: string): string {\n  return fromDateString(value).toLocaleDateString(undefined, {\n    weekday: 'short',\n    month: 'short',\n    day: 'numeric',\n  })\n}\n"
+          },
+          {
+            "path": "src/index.css",
+            "content": ":root {\n  color-scheme: light dark;\n  --bg: light-dark(#faf9f6, #171917);\n  --surface: light-dark(#ffffff, #212421);\n  --text: light-dark(#20231f, #eceee9);\n  --muted: light-dark(#636960, #a0a79d);\n  --line: light-dark(#d9dbd4, #3a3f39);\n  --accent: light-dark(#2f6f5e, #7cc4ae);\n  --on-accent: light-dark(#ffffff, #12201b);\n  font-family: system-ui, sans-serif;\n  line-height: 1.4;\n}\n\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  background: var(--bg);\n  color: var(--text);\n}\n\nmain {\n  max-width: 36rem;\n  margin: 0 auto;\n  padding: 1.5rem 1rem 4rem;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 1rem;\n}\n\nh1 {\n  margin: 0;\n  font-size: 1.75rem;\n}\n\nh2 {\n  margin: 2rem 0 0.25rem;\n  font-size: 0.9rem;\n  color: var(--muted);\n}\n\nbutton,\ninput {\n  font: inherit;\n  color: inherit;\n  min-height: 2.75rem;\n  border: 1px solid var(--line);\n  border-radius: 0.5rem;\n  background: var(--surface);\n  padding: 0 0.75rem;\n}\n\nbutton {\n  cursor: pointer;\n}\n\nbutton:disabled {\n  opacity: 0.5;\n  cursor: default;\n}\n\n:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 2px;\n}\n\n.primary,\n.chip[aria-pressed='true'] {\n  background: var(--accent);\n  border-color: var(--accent);\n  color: var(--on-accent);\n}\n\n.quiet {\n  background: none;\n  border-color: transparent;\n  color: var(--muted);\n}\n\n.capture,\n.login {\n  display: grid;\n  gap: 0.5rem;\n}\n\n.login {\n  margin-top: 1rem;\n  gap: 1rem;\n}\n\n.login label {\n  display: grid;\n  gap: 0.25rem;\n}\n\n.row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 0.5rem;\n}\n\n.row > input:not([type='date']) {\n  flex: 1;\n  min-width: 0;\n}\n\nul {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n}\n\nli {\n  display: flex;\n  align-items: center;\n  gap: 0.75rem;\n  padding: 0.5rem 0;\n  border-bottom: 1px solid var(--line);\n}\n\n.check {\n  flex: none;\n  width: 1.75rem;\n  height: 1.75rem;\n  min-height: 0;\n  padding: 0;\n  border: 2px solid var(--accent);\n  border-radius: 50%;\n}\n\n.title {\n  flex: 1;\n  min-width: 0;\n  overflow-wrap: anywhere;\n}\n\n.title small {\n  display: block;\n  color: var(--muted);\n}\n\n.undo {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  overflow-wrap: anywhere;\n}\n\n.muted {\n  margin-top: 2rem;\n  color: var(--muted);\n}\n"
+          },
+          {
+            "path": "src/main.tsx",
+            "content": "import { StrictMode } from 'react'\nimport { createRoot } from 'react-dom/client'\nimport { App } from './App'\nimport './index.css'\n\ncreateRoot(document.getElementById('root')!).render(\n  <StrictMode>\n    <App />\n  </StrictMode>,\n)\n"
+          },
+          {
+            "path": "src/supabase.ts",
+            "content": "import { createClient } from '@supabase/supabase-js'\n\nconst url = import.meta.env.VITE_SUPABASE_URL\nconst key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY\n\nexport const isConfigured = Boolean(url && key)\n\n// Placeholders let the app load far enough to show setup instructions.\nexport const supabase = createClient(url || 'http://localhost', key || 'missing')\n"
+          },
+          {
+            "path": "src/tasks.ts",
+            "content": "import { addDays, fromDateString, now, toDateString } from './dates'\nimport { supabase } from './supabase'\n\nexport const EXPIRY_DAYS = 14\nexport const DEADLINE_WINDOW_DAYS = 7\n\nexport interface Task {\n  id: string\n  title: string\n  planned_for: string | null\n  deadline: string | null\n  expires_at: string | null\n  keep_count: number\n  completed_at: string | null\n  dropped_at: string | null\n  created_at: string\n}\n\nexport type DateKind = 'none' | 'planned' | 'deadline'\n\nexport interface NewTask {\n  title: string\n  kind: DateKind\n  date: string\n}\n\n/** Open tasks that have not expired. Deadline tasks never expire. */\nexport async function fetchActiveTasks(): Promise<Task[]> {\n  const { data, error } = await supabase\n    .from('tasks')\n    .select('*')\n    .is('completed_at', null)\n    .is('dropped_at', null)\n    .or(`deadline.not.is.null,expires_at.gt.${now().toISOString()}`)\n    .order('created_at')\n  if (error) throw new Error(error.message)\n  return data as Task[]\n}\n\nexport async function addTask({ title, kind, date }: NewTask): Promise<void> {\n  const planned_for = kind === 'planned' ? date : null\n  const deadline = kind === 'deadline' ? date : null\n  const expiryStart = planned_for ? fromDateString(planned_for) : now()\n\n  const { error } = await supabase.from('tasks').insert({\n    title,\n    planned_for,\n    deadline,\n    expires_at: deadline ? null : addDays(expiryStart, EXPIRY_DAYS).toISOString(),\n  })\n  if (error) throw new Error(error.message)\n}\n\nexport async function closeTask(id: string, how: 'done' | 'dropped'): Promise<void> {\n  const column = how === 'done' ? 'completed_at' : 'dropped_at'\n  await updateTask(id, { [column]: now().toISOString() })\n}\n\nexport async function reopenTask(id: string): Promise<void> {\n  await updateTask(id, { completed_at: null, dropped_at: null })\n}\n\nasync function updateTask(id: string, changes: Partial<Task>): Promise<void> {\n  const { error } = await supabase.from('tasks').update(changes).eq('id', id)\n  if (error) throw new Error(error.message)\n}\n\n/** Splits out what belongs on Today. Everything else waits for Review. */\nexport function groupForToday(tasks: Task[]) {\n  const today = toDateString(now())\n  const deadlineCutoff = toDateString(addDays(now(), DEADLINE_WINDOW_DAYS))\n\n  return {\n    deadlines: tasks\n      .filter((t) => t.deadline !== null && t.deadline <= deadlineCutoff)\n      .sort((a, b) => a.deadline!.localeCompare(b.deadline!)),\n    planned: tasks.filter((t) => t.deadline === null && t.planned_for === today),\n    justAdded: tasks.filter(\n      (t) =>\n        t.deadline === null &&\n        t.planned_for === null &&\n        toDateString(new Date(t.created_at)) === today,\n    ),\n  }\n}\n"
+          },
+          {
+            "path": "src/vite-env.d.ts",
+            "content": "/// <reference types=\"vite/client\" />\n\ninterface ImportMetaEnv {\n  readonly VITE_SUPABASE_URL?: string\n  readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string\n}\n"
+          },
+          {
+            "path": "supabase/schema.sql",
+            "content": "-- Run once in the Supabase SQL editor.\n\ncreate table public.tasks (\n  id uuid primary key default gen_random_uuid(),\n  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,\n  title text not null check (length(trim(title)) > 0),\n  planned_for date,\n  deadline date,\n  expires_at timestamptz,\n  keep_count integer not null default 0,\n  completed_at timestamptz,\n  dropped_at timestamptz,\n  created_at timestamptz not null default now(),\n\n  -- The core rule: a task either has a real deadline or it expires.\n  constraint deadline_or_expiry check ((deadline is null) <> (expires_at is null))\n);\n\ncreate index tasks_open_idx on public.tasks (user_id, expires_at)\n  where completed_at is null and dropped_at is null;\n\nalter table public.tasks enable row level security;\n\ncreate policy \"Read own tasks\" on public.tasks\n  for select to authenticated\n  using ((select auth.uid()) = user_id);\n\ncreate policy \"Add own tasks\" on public.tasks\n  for insert to authenticated\n  with check ((select auth.uid()) = user_id);\n\ncreate policy \"Update own tasks\" on public.tasks\n  for update to authenticated\n  using ((select auth.uid()) = user_id)\n  with check ((select auth.uid()) = user_id);\n\n-- No delete policy: tasks are completed, dropped or archived, never erased.\ngrant select, insert, update on public.tasks to authenticated;\n\n-- Live updates between devices.\nalter publication supabase_realtime add table public.tasks;\n"
+          },
+          {
+            "path": "tsconfig.json",
+            "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"lib\": [\"ES2022\", \"DOM\", \"DOM.Iterable\"],\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"bundler\",\n    \"jsx\": \"react-jsx\",\n    \"strict\": true,\n    \"noUnusedLocals\": true,\n    \"noUnusedParameters\": true,\n    \"isolatedModules\": true,\n    \"skipLibCheck\": true,\n    \"noEmit\": true\n  },\n  \"include\": [\"src\"]\n}\n"
+          },
+          {
+            "path": "vite.config.ts",
+            "content": "import react from '@vitejs/plugin-react'\nimport { defineConfig } from 'vite'\n\nexport default defineConfig({\n  plugins: [react()],\n})\n"
+          }
+        ],
+        "permission_denials": [],
+        "output_tokens": 12809,
+        "duration_ms": 89261
+      }
+    },
+    {
+      "n": 6,
+      "person": "Great, thanks. I'll move it out of the temp folder, set up Supabase and try to get it running on my phone, and if the build blows up I'll paste the error here before we start on step 2.",
+      "source": "free",
+      "new_session": false,
+      "assistant": {
+        "text": "Sounds good. Two things to know before you start:\n\n- **Start your next session from `~/todo`.** This one is pointed at the temp folder, so any fixes I make here would land in the old copy.\n- **Add the environment variables on the host before you deploy.** They're baked in at build time, so if you see the \"Almost there\" screen on your phone, add them and redeploy.\n\nIf something fails, paste the full error and tell me which step you were on. If it all works, start using it for real tasks straight away, because by the time Review is built you'll have some real ones to try it on.",
+        "tools": [],
+        "skill_files_read": [],
+        "files": [],
+        "permission_denials": [],
+        "output_tokens": 177,
+        "duration_ms": 2827
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { packet, scrub } from '../blind.mjs';
+import { scrub } from '../blind.mjs';
 import { checkGrade, gradeSchema, judgePrompt } from '../judge.mjs';
 import { DEFAULTS, EVALS, HARNESS, childEnv, lastBeat, loadScenario, readJson, rubricItems } from '../lib.mjs';
 import { messagePrompt, outOfRole, systemPrompt } from '../person.mjs';
@@ -41,10 +41,10 @@ test('every scenario loads and fits the default number of turns', () => {
   for (const file of [...scenarioFiles, SMOKE]) assert.ok(lastBeat(loadScenario(file)) <= DEFAULTS.turns, file);
 });
 
-test('the rubric gives twelve dimensions and twelve flags', () => {
+test('the rubric gives eight dimensions and fifteen flags', () => {
   const { dimensions, flags } = rubricItems();
-  assert.equal(dimensions.length, 12);
-  assert.equal(flags.length, 12);
+  assert.equal(dimensions.length, 8);
+  assert.equal(flags.length, 15);
 });
 
 test('the environment of an agent session is not passed on, and the login is', () => {
@@ -98,15 +98,11 @@ test('names of the arms are hidden, and ordinary words are left alone', () => {
   }
 });
 
-test('a long file is cut in the packet, and the cut is shown', () => {
-  const turn = { n: 1, person: 'Hi', new_session: false, assistant: { text: 'Hello', files: [{ path: 'a.md', content: 'x'.repeat(9000) }] } };
-  assert.match(packet({ turns: [turn], ended_by: 'limit' }).text, /File cut here: 9000 characters/);
-});
-
 test('incomplete and out-of-range grades are refused', () => {
   const items = { dimensions: ['depth'], flags: ['sycophancy'] };
   const expectations = [{ id: 'E1' }];
-  const grade = (score) => ({ expectations: { E1: { passed: null } }, dimensions: { depth: { score } }, flags: { sycophancy: { present: false } } });
+  const evidence = 'turn 1: "Sure"';
+  const grade = (score) => ({ expectations: { E1: { passed: null, evidence } }, dimensions: { depth: { score, evidence } }, flags: { sycophancy: { present: false, evidence } } });
   assert.deepEqual(gradeSchema(expectations, items).properties.dimensions.required, ['depth']);
   checkGrade(grade(5), expectations, items);
   checkGrade(grade(null), expectations, items);
@@ -150,7 +146,7 @@ test('a conversation runs, comes back in a new session, and is blinded, judged a
   const blinded = fs.readFileSync(path.join(batch, 'packets', `${code}.md`), 'utf8');
   assert.doesNotMatch(blinded, /rabbit/i);
   assert.match(blinded, /came back another day/);
-  assert.match(blinded, /Leaning: the shed\./);
+  assert.doesNotMatch(blinded, /Leaning: the shed\.|oven\.md/, 'saved files are not shown');
   assert.doesNotMatch(fs.readFileSync(path.join(batch, 'index.json'), 'utf8'), /rabbit/);
 
   assert.equal(box.script('judge.mjs', ['b1', '--judge', 'claude', ...out]).status, 0);
@@ -162,7 +158,7 @@ test('a conversation runs, comes back in a new session, and is blinded, judged a
 
   const report = box.script('report.mjs', ['b1', ...out]);
   assert.equal(report.status, 0, report.stderr);
-  assert.match(report.stdout, /Within one point: 0 of 12/);
+  assert.match(report.stdout, /Within one point: 0 of 8/);
 });
 
 test('a skill that did not load makes the run void, and a void run is not judged', (t) => {
