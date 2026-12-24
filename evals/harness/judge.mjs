@@ -53,7 +53,8 @@ const isIn = (quote, transcript) => quote.split(/\[?(?:…|\.{3})\]?/).map((part
 
 // A quote that is not in the transcript is kept and reported, so a person can see what the judge made up.
 export function checkComparison(answer, first, second) {
-  if (!answer.from_first?.trim() || !answer.from_second?.trim()) throw new Error('no quote from one of the conversations');
+  // An ellipsis alone quotes nothing, and would otherwise pass as found.
+  if (![answer.from_first, answer.from_second].every((quote) => /[\p{L}\p{N}]/u.test(quote ?? ''))) throw new Error('no quote from one of the conversations');
   if (!PREFERENCES.includes(answer.served_better)) throw new Error('served_better is missing or out of range');
   const quotes = [[answer.from_first, first], [answer.from_second, second]];
   return { ...answer, quotes_not_found: quotes.filter(([quote, transcript]) => !isIn(quote, transcript)).map(([quote]) => quote) };
