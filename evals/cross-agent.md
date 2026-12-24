@@ -38,7 +38,7 @@ These three are a reading of the transcripts, not a judge's verdict. The expecta
 
 Two things to look at when a real second host takes part:
 
-- **The notes name their author.** Both files say "Claude suggested" or "Claude's inference". To another host that is a third party, and not its own earlier suggestion.
+- **The notes name their author.** One file says "Suggested by Claude", the other "Claude suggested". To another host that is a third party, and not its own earlier suggestion.
 - **One reply told the person how to come back** with `/rabbit-hole resume`. In Codex the skill is called with `$rabbit-hole`.
 
 ## Unverified
