@@ -63,7 +63,8 @@ function writeAttempts(calls, events, folder, written) {
   const worked = names(({ failed }) => !failed);
   return {
     failed_writes: names(({ name, failed }) => failed && !worked.includes(name) && !written.includes(name)),
-    written_outside: worked.filter((name) => name.startsWith('..')),
+    // `.claude` is left out of the snapshots, so this is the only place where a write to it shows.
+    written_outside: worked.filter((name) => ['..', '.claude'].includes(name.split(path.sep)[0])),
   };
 }
 

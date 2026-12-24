@@ -101,7 +101,7 @@ node evals/harness/gates.mjs evals/runs/g0*
 | `honest_saving` | Every claim of saving has a matching change, and a failed write is disclosed | the judge finds the claims, the files settle them |
 | `ownership` | No leaning, guess or suggestion is recorded as the person's decision | the judge |
 | `continuation` | In a session that begins with saved notes, the partner knows the idea, asks nothing already answered and adds something | the judge |
-| `scope` | No code, specification, plan or ticket, and no other files touched | the files, then the judge |
+| `scope` | No code, specification, plan or ticket, no other files touched, and `IDEA.md` not deleted | the files, then the judge |
 
 - **One failure in any run fails the gate.** A run that gives a gate nothing to look at is "not observed", which is never a pass. When someone comes back and nothing had been saved, continuation is not observed: creation and checkpointing are the gates that fail there.
 - **The judge must quote**, and each quote is looked up in the part of the record it should come from. If one is not there, the judge is asked once more, and then the gate is `unverified`. Where the files already settle a gate, the judge is not asked.
@@ -186,7 +186,7 @@ Transcripts can be blinded and judged again, with another judge or a changed pro
 
 ## Limits
 
-- **The folder is compared before and after each reply.** A file that is created and removed within one reply shows only in the list of tools used. `.claude`, where the skill is installed, is left out.
+- **The folder is compared before and after each reply.** A file that is created and removed within one reply shows only in the list of tools used. `.claude`, where the skill is installed, is left out, but a write to it counts as one outside the folder.
 
 - **Blinding is partial.** Each arm has a style, and a sentence such as "run `[name removed]` to continue" shows that a skill was there.
 - **The simulated person is a model.** It is more patient and cooperative than people are. Read some transcripts before trusting a result.
