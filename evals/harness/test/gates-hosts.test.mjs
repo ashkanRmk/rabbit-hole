@@ -39,6 +39,11 @@ test('an agent that Codex started leaves unverified what the agent may have done
   assert.match(stdout, /- delegation_safety, .*unverified/);
 });
 
+test('an agent that Codex does not name is still not taken for none', (t) => {
+  const { gates } = gatesOn(sandbox(t), one, { text: 'Somebody looked.', agents: [{ brief: 'What do you see?', unnamed: true }] });
+  assert.equal(gates.delegation_safety.verdict, 'unverified');
+});
+
 test('a search or a page leaves the facts unverified, but a link that nobody asked for still fails', (t) => {
   const box = sandbox(t);
   const link = 'See https://ovens-of-old.org/a.';

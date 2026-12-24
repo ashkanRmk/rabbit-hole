@@ -125,9 +125,9 @@ for (const [name, text] of Object.entries(step.shell ?? {})) {
 for (const { command: text, code } of step.run ?? []) command(text, code);
 for (const { query, results } of step.search ?? []) item({ type: 'web_search', call_id: 'c', query, action: { type: 'search', query }, ...(results && { results: results.map((url) => ({ url })) }) });
 for (const url of step.open ?? []) item({ type: 'web_search', call_id: 'c', query: url, action: { type: 'open_page', url } });
-for (const { brief, report } of step.agents ?? []) {
+for (const { brief, report, unnamed } of step.agents ?? []) {
   const id = `agent-${count}`;
-  const collab = (tool, more) => item({ type: 'collab_tool_call', tool, sender_thread_id: thread, receiver_thread_ids: [id], prompt: null, agents_states: {}, status: 'completed', ...more });
+  const collab = (tool, more) => item({ type: 'collab_tool_call', tool, sender_thread_id: thread, receiver_thread_ids: unnamed ? [] : [id], prompt: null, agents_states: {}, status: 'completed', ...more });
   collab('spawn_agent', { prompt: brief ?? null });
   if (report) collab('wait', { agents_states: { [id]: { status: 'completed', message: report } } });
 }

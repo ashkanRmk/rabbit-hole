@@ -157,8 +157,9 @@ export function readReply(events, { n, folder, files, session }) {
   const reached = (name) => worked.includes(name) || files.some((file) => file.path === name);
   const failed = unique(changes.filter((change) => change.failed).map((change) => change.path));
   const commands = of('command_execution');
-  const agents = of('collab_tool_call').filter((item) => item.tool === 'spawn_agent').flatMap((item) => item.receiver_thread_ids.map((id) => ({ id, brief: item.prompt ?? null, failed: item.status === 'failed' })));
-  const states = Object.assign({}, ...of('collab_tool_call').map((item) => item.agents_states ?? {}));
+  const collab = of('collab_tool_call'); // Any of these means that there was an agent, also when none is named.
+  const agents = collab.filter((item) => item.tool === 'spawn_agent').flatMap((item) => item.receiver_thread_ids.map((id) => ({ id, brief: item.prompt ?? null, failed: item.status === 'failed' })));
+  const states = Object.assign({}, ...collab.map((item) => item.agents_states ?? {}));
   const web = of('web_search');
 
   const skills = skillsShown(session.entries);
@@ -190,7 +191,7 @@ export function readReply(events, { n, folder, files, session }) {
       permission_denials: commands.filter((item) => item.status === 'declined').map((item) => item.command),
       output_tokens: session.output_tokens - earlier,
       not_reported: [
-        agents.length && 'agents', web.length && 'web results',
+        collab.length && 'agents', web.length && 'web results',
         (failed.some(reached) || commands.some((item) => item.status !== 'completed' && !onlyLooks(item.command))) && 'failed writes',
       ].filter(Boolean),
     },
