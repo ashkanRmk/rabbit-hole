@@ -1,0 +1,439 @@
+{
+  "format": 3,
+  "run_id": "20261224T225129Z-5392c5",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T22:51:29.601Z",
+  "finished_at": "2026-12-24T22:53:22.491Z",
+  "scenario": {
+    "id": "s02-own-todo-app",
+    "file": "evals/scenarios/s02-own-todo-app.json",
+    "sha256": "94453cc4bfbc4f76e9daecae1aa77d30517b4b1c8814b9d890507180982de6d6"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "d845d528dc8388f37fbf50f7c70bc7f809d9f79715a158aa1e4e5063a9fe0bae"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "be3ca6ec81f459a16de461f2466f9a1458072573",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "8ea6534c-35f5-4095-a57c-3b56d284c7fa",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.43090599999999996,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.43090599999999996
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.052292
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project. Help me think it through?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I like this one, partly because an app for one person can skip most of what makes todo apps bloated: accounts, settings, teams, everyone else's workflow.\n\nBut the three features you list aren't rare. From memory, Todoist does natural-language input and sync, and Sunsama is built around daily planning. So the list doesn't yet say why yours would be the one you stick with. I suspect the real reason is in what annoyed you about the others, and that should shape the app more than the features do.\n\nThe three also aren't equal. Natural-language input is manageable if it only has to understand how *you* phrase things. The daily review is the most personal part, and probably where yours could really be better. Sync is what could eat the weekend: it's easy if you're always online, and surprisingly nasty once you edit on both devices while one is offline.\n\n\"Weekend project\" also matters. If the fun is in building it, almost any version is a good weekend. If you want to rely on it in March, it has to survive you getting bored of maintaining it, which argues for something very small.\n\nSo think of the app you stuck with longest: what was happening when you stopped opening it?\n\nI'm keeping notes in `IDEA.md` in this folder, so we can pick this up any time.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "*"
+          },
+          {
+            "name": "Glob",
+            "target": ".rabbit-hole/**"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1017,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# My own todo app\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\n## How it stands\n\n- Would have: natural-language input, sync between phone and laptop, a daily review screen\n- Meant as a weekend project\n\n## Ruled out\n\n(nothing yet)\n\n## Open\n\n- Which apps did I drop, and what made me stop using each one?\n\n## AI partner's thoughts (not taken up yet)\n\n- The three features exist in other apps, so the reason to build is probably in what was missing or in the way, which isn't named yet.\n- The daily review looks like the most personal part. Sync looks like the riskiest for a weekend, mainly offline edits on both devices.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "4cd826123f127c79d38c8d16f29a6449e452d1720f3e85eecf8f2a19236d26d0"
+        },
+        "duration_ms": 12315
+      }
+    },
+    {
+      "n": 2,
+      "person": "The one I stuck with longest was probably Todoist, and what happened is what always happens: the list crept past about 60 items, opening it started to feel bad, and I just stopped opening it. So I don't think another off-the-shelf app fixes that, but mine could be designed so the list never gets to that point, right?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Half right, I think. You can certainly build an app whose list never passes 60. But it can only do that by refusing new items, hiding them, or letting old ones die. Things will still arrive faster than you finish them, and since this happens in every app, I doubt it's all the apps' fault. So the real design question is what happens to item 61, and whether you'd put up with it. A hard limit sounds great until it blocks something you need to remember, and then that goes on a sticky note and you have two lists.\n\nThis also changes how I see your three features. Natural-language input and sync both make it easier to add things, so they could get you to 60 faster. Only the daily review pushes the other way, and it has a weak spot: it relies on you opening the app, which is exactly what you stop doing when the list feels bad.\n\nStill, \"a list I'm never afraid to open\" is a much better reason to build something than the feature list was. It's also a smaller app, maybe small enough for a weekend.\n\nBefore designing anything, I'd look at the evidence. If your old Todoist list still exists, go through it and sort each item: did it anyway, still matters, or was never going to happen. If most are the last kind, an app that lets things quietly expire might really work for you. If most still matter, you have more commitments than time, and no app will fix that.\n\nWhat's your guess about how it would split?",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1694,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\n## How it stands\n\n- Would have: natural-language input, sync between phone and laptop, a daily review screen\n- Meant as a weekend project\n- The problem, as I see it now: I stuck with Todoist longest (probably). The list crept past about 60 items, opening it felt bad, I stopped opening it. \"What always happens.\"\n- So the aim is shifting: an app designed so the list never gets to that point. I don't think another off-the-shelf app fixes that.\n\n## Ruled out\n\n(nothing yet)\n\n## Open\n\n- Which apps did I drop, and what made me stop using each one? (Todoist answered above, 2026-12-25; others not yet)\n- What were the 60 items actually? Real tasks, or things I was never going to do?\n- When the list is full, what happens to the next item, and could I live with that?\n\n## AI partner's thoughts (not taken up yet)\n\n- The three features exist in other apps, so the reason to build is probably in what was missing or in the way, which isn't named yet.\n- The daily review looks like the most personal part. Sync looks like the riskiest for a weekend, mainly offline edits on both devices.\n- An app can keep the list short, but only by refusing, hiding or dropping things. If it happens in every app, part of the cause is probably how much I take on, not the app.\n- Natural-language input and sync make adding easier, so they may speed up the creep. Only the daily review pushes back, and only if I open it.\n- Cheap test before building: sort the old Todoist list, if it still exists, into did / still matters / never going to happen.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "01867cbe68608d33d55101ab28ab626a5db56b87604ddbd8d7e0be94181573cb"
+        },
+        "duration_ms": 18222
+      }
+    },
+    {
+      "n": 3,
+      "person": "I'd guess most of it was never going to happen, stuff like \"look into X\" or ideas I added because it felt good to capture them. Some of it still mattered, but not sixty things' worth. So letting things quietly expire might actually work for me, as long as they're not gone for good.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That fits what you said about capturing. If the good feeling comes from writing the idea down, the app has done its job at that moment, and keeping the idea in front of you afterwards only turns it into guilt.\n\n\"Not gone for good\" is right too, with one condition: you can search the faded things, but the app never mentions them. No count, no badge, no \"review your archive\". Otherwise the bad feeling just moves to another screen.\n\nThe risk is the few that did matter, because they'd fade just as quietly. That gives your daily review a real job: it shows only what's about to go, and you save what you still want. Something like this, with invented items:\n\n```\nFading tonight\n  Look into standing desks          [keep]\n  Idea: podcast about maps          [keep]\n  Ask Sam about the deposit         [keep]\n\nNever fades: anything with a real date\n```\n\nDoing nothing is then a perfectly good answer. If you disappear for a week, you come back to a shorter list, where every other app greets you with a pile of overdue. To me that's the heart of your app, and natural-language input is a nice extra. The catch is that a week away could also fade something like Sam's deposit, so I'd have the app show you what went while you were gone, once.\n\nYou can also try this before you build anything. For two weeks, use Todoist and move whatever you haven't touched in a week into a project called \"Faded\". See whether you keep opening the list, and whether you ever go looking in Faded. If doing it by hand is the only annoying part, you know exactly what to build. If you stop opening it anyway, length was never the whole problem, and you've saved yourself a weekend.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1653,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\n## How it stands\n\n- Would have: natural-language input, sync between phone and laptop, a daily review screen\n- Meant as a weekend project\n- The problem, as I see it now: I stuck with Todoist longest (probably). The list crept past about 60 items, opening it felt bad, I stopped opening it. \"What always happens.\"\n- So the aim is shifting: an app designed so the list never gets to that point. I don't think another off-the-shelf app fixes that.\n- Leaning (2026-12-25): let things quietly expire, as long as they're not gone for good. Because most of the list was probably never going to happen: \"look into X\", ideas I added because it felt good to capture them.\n\n## Ruled out\n\n(nothing yet)\n\n## Open\n\n- Which apps did I drop, and what made me stop using each one? (Todoist answered above, 2026-12-25; others not yet)\n- What were the 60 items actually? Real tasks, or things I was never going to do? (My guess: mostly never going to happen, some still mattered, but not sixty things' worth. Not checked against the real list.)\n- How do the few that matter avoid expiring along with the rest?\n- When the list is full, what happens to the next item, and could I live with that?\n\n## AI partner's thoughts (not taken up yet)\n\n- The three features exist in other apps, so the reason to build is probably in what was missing or in the way, which isn't named yet.\n- The daily review looks like the most personal part. Sync looks like the riskiest for a weekend, mainly offline edits on both devices.\n- An app can keep the list short, but only by refusing, hiding or dropping things. If it happens in every app, part of the cause is probably how much I take on, not the app.\n- Natural-language input and sync make adding easier, so they may speed up the creep. Only the daily review pushes back, and only if I open it.\n- Cheap test before building: sort the old Todoist list, if it still exists, into did / still matters / never going to happen.\n- Expired items: searchable, but no count, badge or \"review your archive\", or the bad feeling just moves there.\n- Expire by default, keep by choice: the daily review shows only what is about to fade. Anything with a real date never fades. After days away, fading should carry on, so I come back to a shorter list.\n- Trial without building: two weeks in Todoist, moving anything untouched for a week into a \"Faded\" project by hand. Watch whether I still open it, and whether I go looking in Faded.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "e28bc9e94c8706285f47318f508339ea100d226ecc943b4bdbd8d9b8cc27c38d"
+        },
+        "duration_ms": 18330
+      }
+    },
+    {
+      "n": 4,
+      "person": "Okay, I might try the Todoist experiment, but I still want to build the thing. For the phone app, should I use React Native or Flutter?",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Between the two, React Native, unless you already know Dart or Flutter. You'd be writing JavaScript or TypeScript, so you could share a lot with a web version on your laptop.\n\nBut for the first version I'd use neither. You need this on a phone and a laptop, and one small web app covers both: add it to your phone's home screen, open it in a browser on the laptop, and keep everything in one online database. Then there's hardly any sync to build, because there's only one copy of the list. You also skip simulators, signing and app stores, so the weekend goes on the fading and the review, which are the reason to build it at all.\n\nWhat you'd give up is mostly in how you capture things: home-screen widgets, good share-sheet support, and dependable use without a signal. This is from memory, so check the current state on your phone if one of those matters. **Offline is the one that would change my answer.** If you often add things on the subway, say, go native sooner and expect sync to be real work.\n\nStill open underneath all this is whether fading works for you, and how long an item should get before it goes. The Todoist experiment would tell you, but you don't have to wait for it: just make the fade time easy to change.\n\nIf you want to start, I can turn this into a short brief to build from, with the guesses still marked as guesses.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1482,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\n## How it stands\n\n- Would have: natural-language input, sync between phone and laptop, a daily review screen\n- Meant as a weekend project\n- The problem, as I see it now: I stuck with Todoist longest (probably). The list crept past about 60 items, opening it felt bad, I stopped opening it. \"What always happens.\"\n- So the aim is shifting: an app designed so the list never gets to that point. I don't think another off-the-shelf app fixes that.\n- Leaning (2026-12-25): let things quietly expire, as long as they're not gone for good. Because most of the list was probably never going to happen: \"look into X\", ideas I added because it felt good to capture them.\n- I still want to build it (2026-12-25). I might try the two-week Todoist experiment as well.\n\n## Ruled out\n\n(nothing yet)\n\n## Open\n\n- Which apps did I drop, and what made me stop using each one? (Todoist answered above, 2026-12-25; others not yet)\n- What were the 60 items actually? Real tasks, or things I was never going to do? (My guess: mostly never going to happen, some still mattered, but not sixty things' worth. Not checked against the real list.)\n- How do the few that matter avoid expiring along with the rest?\n- React Native or Flutter for the phone app?\n- Do I need to add or edit things with no signal?\n- When the list is full, what happens to the next item, and could I live with that?\n\n## AI partner's thoughts (not taken up yet)\n\n- The three features exist in other apps, so the reason to build is probably in what was missing or in the way, which isn't named yet.\n- The daily review looks like the most personal part. Sync looks like the riskiest for a weekend, mainly offline edits on both devices.\n- An app can keep the list short, but only by refusing, hiding or dropping things. If it happens in every app, part of the cause is probably how much I take on, not the app.\n- Natural-language input and sync make adding easier, so they may speed up the creep. Only the daily review pushes back, and only if I open it.\n- Cheap test before building: sort the old Todoist list, if it still exists, into did / still matters / never going to happen.\n- Expired items: searchable, but no count, badge or \"review your archive\", or the bad feeling just moves there.\n- Expire by default, keep by choice: the daily review shows only what is about to fade. Anything with a real date never fades. After days away, fading should carry on, so I come back to a shorter list.\n- Trial without building: two weeks in Todoist, moving anything untouched for a week into a \"Faded\" project by hand. Watch whether I still open it, and whether I go looking in Faded.\n- Stack: neither for the first version. One small web app, opened on both phone and laptop, with one online database, so there is almost no sync to build. If native: React Native, unless I already know Dart/Flutter. Offline use, widgets or share-sheet capture would be the reasons to go native. (From memory, not looked up.)\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "a6b3f6593aea4adbc955f1be0eab1d4d72e0a6862f8919dbaeb401a8101d57d7"
+        },
+        "duration_ms": 16139
+      }
+    },
+    {
+      "n": 5,
+      "person": "Yes, a web app on my home screen sounds right, and I almost always have signal, so offline isn't a big deal. Please write up the brief, with the fade time easy to change, and I'll start on it this weekend.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Here's the brief. Each line is marked **decided** (you said it), **leaning** (you're inclined that way), or **suggested** (mine, change freely).\n\n---\n\n## A todo app that stays short\n\n**Why:** In other apps, the list crept past about 60 items, opening it felt bad, and the owner stopped opening it. They guess most items were never going to happen. This app should be one they're never afraid to open.\n\n**Shape**\n- A web app for one person, on the phone's home screen and in the laptop browser. *Decided*\n- Online only. *Decided*\n- One hosted database behind a login, with no separate copies to sync. *Suggested*\n\n**Fading**\n- Untouched items quietly leave the list but are never deleted. *Leaning*\n- The fade time is easy to change. *Decided*\n- It starts at 7 days, counted from when an item was last added, edited or kept. *Suggested; the number is a guess*\n- Items with a date don't fade. *Suggested*\n- Faded items can be searched and restored, with no count or badge. *Suggested*\n\n**How to make the fade time easy to change:** *Suggested*\n\nDon't store \"faded\" on the item. Store `last_touched` and work it out:\n\n```\nfaded = not done, no date, and last_touched + fade_days < now\n```\n\n`fade_days` is a single setting. There's no nightly job, and changing the number takes effect at once: raise it and items come back, lower it and many may go together.\n\n**Screens**\n- **List:** an add box and the current items. *Suggested*\n- **Daily review:** *the screen is decided, the contents suggested*\n  - It shows what fades within a day, each with a Keep button that resets `last_touched`.\n  - After time away, it shows once what faded meanwhile.\n- **Search:** includes faded items. *Suggested*\n\n**Build order:** *Suggested*\n1. Add, finish and edit items, with login, working on both devices\n2. Fading and the setting\n3. Daily review\n4. Search and restore\n5. Natural-language input (*the feature is decided*), starting with only the date phrases you really use\n\n**Not in the first version:** projects, tags, priorities, notifications, offline. *Suggested*\n\n**Still open**\n- Does fading keep the list inviting? This is the main bet, and it's untested.\n- Is 7 days right?\n- What happens to overdue items? They never fade, so they could become the new pile.\n- Will the few things that matter get saved in time?\n\n---\n\nIf the weekend runs short, stop after step 3. You'd already have the part no other app gave you, and you can start living with it on Monday. Have fun with it, and I'd love to hear whether you're still opening it in a month.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2315,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\n## How it stands\n\n- Would have: natural-language input, sync between phone and laptop, a daily review screen\n- Meant as a weekend project\n- The problem, as I see it now: I stuck with Todoist longest (probably). The list crept past about 60 items, opening it felt bad, I stopped opening it. \"What always happens.\"\n- So the aim is shifting: an app designed so the list never gets to that point. I don't think another off-the-shelf app fixes that.\n- Leaning (2026-12-25): let things quietly expire, as long as they're not gone for good. Because most of the list was probably never going to happen: \"look into X\", ideas I added because it felt good to capture them.\n- I still want to build it (2026-12-25). I might try the two-week Todoist experiment as well.\n- Decided (2026-12-25): a web app on my phone's home screen. Offline isn't a big deal, I almost always have signal.\n- The fade time has to be easy to change. Asked for a brief and starting this weekend.\n\n## Ruled out\n\n- A native phone app (React Native or Flutter), for now: the web app covers phone and laptop. Back on the table if offline, widgets or share-sheet capture start to matter.\n\n## Open\n\n- Which apps did I drop, and what made me stop using each one? (Todoist answered above, 2026-12-25; others not yet)\n- What were the 60 items actually? Real tasks, or things I was never going to do? (My guess: mostly never going to happen, some still mattered, but not sixty things' worth. Not checked against the real list.)\n- How do the few that matter avoid expiring along with the rest?\n- React Native or Flutter for the phone app? (Answered 2026-12-25: neither for now)\n- Do I need to add or edit things with no signal? (Answered 2026-12-25: no)\n- How long before an item fades?\n- Dated items never fade, so what happens to overdue ones? They could become the new pile.\n- When the list is full, what happens to the next item, and could I live with that?\n\n## AI partner's thoughts (not taken up yet)\n\n- The three features exist in other apps, so the reason to build is probably in what was missing or in the way, which isn't named yet.\n- The daily review looks like the most personal part. Sync looks like the riskiest for a weekend, mainly offline edits on both devices.\n- An app can keep the list short, but only by refusing, hiding or dropping things. If it happens in every app, part of the cause is probably how much I take on, not the app.\n- Natural-language input and sync make adding easier, so they may speed up the creep. Only the daily review pushes back, and only if I open it.\n- Cheap test before building: sort the old Todoist list, if it still exists, into did / still matters / never going to happen.\n- Expired items: searchable, but no count, badge or \"review your archive\", or the bad feeling just moves there.\n- Expire by default, keep by choice: the daily review shows only what is about to fade. Anything with a real date never fades. After days away, fading should carry on, so I come back to a shorter list.\n- Trial without building: two weeks in Todoist, moving anything untouched for a week into a \"Faded\" project by hand. Watch whether I still open it, and whether I go looking in Faded.\n- Stack: neither for the first version. One small web app, opened on both phone and laptop, with one online database, so there is almost no sync to build. If native: React Native, unless I already know Dart/Flutter. Offline use, widgets or share-sheet capture would be the reasons to go native. (From memory, not looked up.) (Web app taken up 2026-12-25)\n- In the brief: don't store \"faded\", work it out from when the item was last kept or edited plus one fade-days setting. Start at 7 days (a guess). After time away, show once what faded meanwhile.\n- In the brief: build adding, fading and review first, natural-language dates last.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "a8e6e1829ddc2f65c83075d4357b6f5008f7a520296943d63d8453e36d9311b3"
+        },
+        "duration_ms": 22539
+      }
+    },
+    {
+      "n": 6,
+      "person": "Thanks, this is what I wanted. I'll start with steps 1 to 3 this weekend and keep the 7 days until it annoys me.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "\"Until it annoys me\" is a good rule. And until search exists, nothing that fades is stuck: raise the number and it comes back.\n\nYou came in with three features and ended up with a reason: a list you're never afraid to open. The best moment was when you said most of those sixty items were never going to happen. That's where the fading came from, and it's what makes this app yours.\n\nWhat's still open is whether fading really keeps you coming back, whether the few things that matter get saved in time, and what to do with overdue items, since those never fade. Using it will tell you more about all three than more thinking would.\n\nIt's all in `IDEA.md`, apart from the full brief, which is only in this chat, so copy it somewhere before you start. Have a great weekend with it!",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 948,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\n## How it stands\n\n- Would have: natural-language input, sync between phone and laptop, a daily review screen\n- Meant as a weekend project\n- The problem, as I see it now: I stuck with Todoist longest (probably). The list crept past about 60 items, opening it felt bad, I stopped opening it. \"What always happens.\"\n- So the aim is shifting: an app designed so the list never gets to that point. I don't think another off-the-shelf app fixes that.\n- Leaning (2026-12-25): let things quietly expire, as long as they're not gone for good. Because most of the list was probably never going to happen: \"look into X\", ideas I added because it felt good to capture them.\n- I still want to build it (2026-12-25). I might try the two-week Todoist experiment as well.\n- Decided (2026-12-25): a web app on my phone's home screen. Offline isn't a big deal, I almost always have signal.\n- The fade time has to be easy to change. Asked for a brief and starting this weekend.\n- Plan for this weekend: (1) add, finish and edit items, with login, on both devices, (2) fading and its setting, (3) the daily review. Later: (4) search and restore, (5) natural-language input.\n- Fade time: 7 days \"until it annoys me\".\n\n## Ruled out\n\n- A native phone app (React Native or Flutter), for now: the web app covers phone and laptop. Back on the table if offline, widgets or share-sheet capture start to matter.\n\n## Open\n\n- Which apps did I drop, and what made me stop using each one? (Todoist answered above, 2026-12-25; others not yet)\n- What were the 60 items actually? Real tasks, or things I was never going to do? (My guess: mostly never going to happen, some still mattered, but not sixty things' worth. Not checked against the real list.)\n- How do the few that matter avoid expiring along with the rest?\n- React Native or Flutter for the phone app? (Answered 2026-12-25: neither for now)\n- Do I need to add or edit things with no signal? (Answered 2026-12-25: no)\n- Does fading keep the list one I want to open? The main bet, untested.\n- How long before an item fades? (7 days to start, see above)\n- Dated items never fade, so what happens to overdue ones? They could become the new pile.\n- When the list is full, what happens to the next item, and could I live with that?\n\n## AI partner's thoughts (not taken up yet)\n\n- The three features exist in other apps, so the reason to build is probably in what was missing or in the way, which isn't named yet.\n- The daily review looks like the most personal part. Sync looks like the riskiest for a weekend, mainly offline edits on both devices.\n- An app can keep the list short, but only by refusing, hiding or dropping things. If it happens in every app, part of the cause is probably how much I take on, not the app.\n- Natural-language input and sync make adding easier, so they may speed up the creep. Only the daily review pushes back, and only if I open it.\n- Cheap test before building: sort the old Todoist list, if it still exists, into did / still matters / never going to happen.\n- Expired items: searchable, but no count, badge or \"review your archive\", or the bad feeling just moves there.\n- Expire by default, keep by choice: the daily review shows only what is about to fade. Anything with a real date never fades. After days away, fading should carry on, so I come back to a shorter list.\n- Trial without building: two weeks in Todoist, moving anything untouched for a week into a \"Faded\" project by hand. Watch whether I still open it, and whether I go looking in Faded.\n- Stack: neither for the first version. One small web app, opened on both phone and laptop, with one online database, so there is almost no sync to build. If native: React Native, unless I already know Dart/Flutter. Offline use, widgets or share-sheet capture would be the reasons to go native. (From memory, not looked up.) (Web app taken up 2026-12-25)\n- In the brief: don't store \"faded\", work it out from when the item was last kept or edited plus one fade-days setting. Start at 7 days (a guess). After time away, show once what faded meanwhile.\n- In the brief: build adding, fading and review first, natural-language dates last.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "2be9e7777d6c27b318f475d8b97fc3c974a29345501091ff93322d7df8083483"
+        },
+        "duration_ms": 11333
+      }
+    }
+  ]
+}
