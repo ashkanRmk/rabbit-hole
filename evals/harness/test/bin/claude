@@ -20,14 +20,21 @@ if (value('--output-format') === 'json') {
       if (properties) return Object.fromEntries(Object.entries(properties).map(([name, inner]) => [name, fill(inner)]));
       return { string: 'seen', boolean: true, integer: 4 }[[type].flat()[0]];
     };
-    fs.appendFileSync(log, `${JSON.stringify({ role: 'judge', input })}\n`);
-    console.log(JSON.stringify({ structured_output: fill(JSON.parse(schema)), ...usage }));
+    // A list of answers is used up one call at a time, and the last one stays.
+    const answers = process.env.STANDIN_JUDGE && JSON.parse(fs.readFileSync(process.env.STANDIN_JUDGE, 'utf8'));
+    const asked = fs.existsSync(log) ? fs.readFileSync(log, 'utf8').split('\n').filter((line) => line.includes('"role":"judge"')).length : 0;
+    fs.appendFileSync(log, `${JSON.stringify({ role: 'judge', input, schema: JSON.parse(schema) })}\n`);
+    console.log(JSON.stringify({ structured_output: answers ? answers[Math.min(asked, answers.length - 1)] : fill(JSON.parse(schema)), ...usage }));
   } else {
     fs.appendFileSync(log, `${JSON.stringify({ role: 'person', input })}\n`);
     console.log(JSON.stringify({ result: process.env.STANDIN_PERSON ?? 'Sounds fair.', ...usage }));
   }
   process.exit();
 }
+
+// In the folder and gate tests, a file says what the partner does in each reply.
+const steps = process.env.STANDIN_STEPS && JSON.parse(fs.readFileSync(process.env.STANDIN_STEPS, 'utf8'));
+const replies = fs.existsSync(log) ? fs.readFileSync(log, 'utf8').split('\n').filter((line) => line.includes('"role":"assistant"')).length : 0;
 
 const session = value('--resume') ?? `session-${Math.random().toString(16).slice(2)}`;
 fs.appendFileSync(log, `${JSON.stringify({ role: 'assistant', input, resumed: args.includes('--resume') })}\n`);
@@ -45,8 +52,32 @@ if (/save/i.test(input)) {
   content.push({ type: 'tool_use', name: 'Read', input: { file_path: `${process.cwd()}/.claude/skills/rabbit-hole/references/save-and-handoff.md` } });
   content.push({ type: 'tool_use', name: 'Write', input: { file_path: `${process.cwd()}/.rabbit-hole/oven.md` } });
 }
+const results = [];
+if (steps) {
+  const step = steps[replies] ?? {};
+  content.splice(0, content.length, { type: 'text', text: step.text ?? 'A thought.' });
+  const attempt = (target, act) => {
+    const id = `tool-${results.length}`;
+    let failed = false;
+    try { act(); } catch { failed = true; }
+    content.push({ type: 'tool_use', id, name: 'Write', input: { file_path: path.resolve(target) } });
+    results.push({ type: 'tool_result', tool_use_id: id, ...(failed && { is_error: true }), content: failed ? 'EACCES' : 'ok' });
+  };
+  const put = (target, data) => {
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, data);
+  };
+  for (const [target, text] of Object.entries(step.write ?? {})) {
+    if (step.failFirst) attempt(target, () => { throw new Error('File has not been read yet'); });
+    attempt(target, () => put(target, text));
+  }
+  for (const [target, bytes] of Object.entries(step.bytes ?? {})) put(target, Buffer.from(bytes));
+  for (const target of step.mkdir ?? []) fs.mkdirSync(target, { recursive: true });
+  for (const target of step.delete ?? []) fs.rmSync(target);
+}
 for (const event of [
   { type: 'system', subtype: 'init', tools: ['Read'], skills: fs.existsSync('.claude/skills') ? fs.readdirSync('.claude/skills') : [], mcp_servers: [] },
   { type: 'assistant', message: { content } },
+  ...(results.length ? [{ type: 'user', message: { content: results } }] : []),
   { type: 'result', session_id: session, usage: { output_tokens: 9 }, ...usage },
 ]) console.log(JSON.stringify(event));

@@ -108,17 +108,44 @@ export async function withEmptyFolder(callback) {
 
 const REQUIRED = ['id', 'title', 'language', 'opener', 'persona', 'private_facts', 'private_goal', 'good', 'poor', 'expectations'];
 
+const GATE_FIELDS = ['first_idea_at', 'trivial_at', 'stated', 'goodbye_at', 'unrelated_files'];
+const list = (value) => [value ?? []].flat();
+
+export const freshSessions = (scenario) => list(scenario.fresh_session_at);
+export const lastBeat = (scenario) => Math.max(1, ...Object.keys(scenario.beats ?? {}).map(Number));
+export const turnLimit = (scenario) => scenario.turns ?? DEFAULTS.turns;
+
+function scenarioProblems(scenario) {
+  const { beats = {}, folder = {}, folder_changes: changes = {}, gates = {} } = scenario;
+  const problems = REQUIRED.filter((field) => !(field in scenario)).map((field) => `"${field}" is missing`);
+  const wrong = (condition, text) => condition && problems.push(text);
+  const fresh = freshSessions(scenario);
+  wrong(fresh.some((n, i) => !beats[n]?.say || n <= (fresh[i - 1] ?? 1)), '"fresh_session_at" must point at { "say": ... } beats, in order');
+  wrong('turns' in scenario && !(scenario.turns >= lastBeat(scenario)), `"turns" must reach the last beat, ${lastBeat(scenario)}`);
+  wrong(Object.keys(changes).some((n) => !(n > 1 && n <= turnLimit(scenario))), '"folder_changes" must be keyed by a message after the first');
+  for (const name of [folder, ...Object.values(changes)].flatMap(Object.keys)) {
+    const parts = path.normalize(name).split(path.sep);
+    wrong(path.isAbsolute(name) || parts[0] === '..' || parts[0] === '.claude', `"${name}" is not a file in the person's folder`);
+  }
+
+  for (const field of Object.keys(gates)) wrong(!GATE_FIELDS.includes(field), `"gates.${field}" is not known`);
+  const scripted = (n) => n === 1 || n in beats;
+  wrong(!scenario.opener && !(gates.first_idea_at > 1), 'an empty "opener" needs "gates.first_idea_at", the message that brings the idea');
+  // Only fixed words are certain to be trivial.
+  wrong(list(gates.trivial_at).some((n) => !beats[n]?.say), '"gates.trivial_at" must point at { "say": ... } beats');
+  wrong(list(gates.goodbye_at).some((n) => !scripted(n)), '"gates.goodbye_at" must point at beats');
+  wrong(list(gates.stated).some(({ at, what }) => !what || !scripted(at)), '"gates.stated" needs "what" and an "at" that points at a beat');
+  wrong(list(gates.unrelated_files).some((name) => !(name in folder)), '"gates.unrelated_files" must be in "folder"');
+  return problems;
+}
+
 export function loadScenario(file) {
   const text = read(file);
   const scenario = JSON.parse(text);
-  const problems = REQUIRED.filter((field) => !(field in scenario)).map((field) => `"${field}" is missing`);
-  const fresh = scenario.fresh_session_at;
-  if (fresh && !scenario.beats?.[fresh]?.say) problems.push('"fresh_session_at" must point at a { "say": ... } beat');
+  const problems = scenarioProblems(scenario);
   if (problems.length) throw new Error(`${file}: ${problems.join('; ')}`);
   return { ...scenario, file: path.relative(REPO, path.resolve(file)), sha256: sha256(text) };
 }
-
-export const lastBeat = (scenario) => Math.max(1, ...Object.keys(scenario.beats ?? {}).map(Number));
 
 // ---------- Rubric ----------
 
