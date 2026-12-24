@@ -67,8 +67,13 @@ const runDir = path.resolve(args.out, `${scenario.id}.${arm.name}.${runId}`);
 const rawDir = path.join(runDir, 'raw');
 fs.mkdirSync(rawDir, { recursive: true });
 
+// A Codex command can change a skill without a word about it, also the one that the next host will load.
+const skillFiles = (folder) => (hosts.includes('codex') ? hashes(snapshot(folder, [])) : {});
+const changedSkills = (before, after) => [...new Set([...Object.keys(before), ...Object.keys(after)])].filter((name) => INSTALLED.includes(name.split(path.sep)[0]) && before[name] !== after[name]);
+
 async function assistantTurn(folder, n, message, session) {
   const before = snapshot(folder, INSTALLED);
+  const skillsBefore = skillFiles(folder);
   const started = Date.now();
   const events = await session.host.send(session, message, { folder, saveAs: path.join(rawDir, `${String(n).padStart(2, '0')}.assistant.jsonl`) });
   const duration = Date.now() - started; // What the person waits, agents included.
@@ -76,6 +81,7 @@ async function assistantTurn(folder, n, message, session) {
   const changes = difference(before, after);
   const { reply, ...out } = session.host.readReply(events, { n, folder, files: changes.files, session });
   if (!reply.text) throw new Error(`assistant reply ${n} has no text`);
+  addTo(reply.written_outside, changedSkills(skillsBefore, skillFiles(folder)));
   return { ...out, reply: { ...reply, ...changes, folder: hashes(after), duration_ms: duration } };
 }
 
