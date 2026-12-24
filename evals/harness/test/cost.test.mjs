@@ -42,6 +42,17 @@ test('a conversation costs what its replies and the simulated person cost togeth
   assert.equal(cost.minutes, 1.5);
 });
 
+test('what agents and searches used is counted, once per session', (t) => {
+  // Claude Code gives `usage` for the main conversation of one call, and `modelUsage` for everybody since the session began.
+  const total = (session_id, usages) => `${JSON.stringify({ type: 'result', session_id, usage: FIRST, modelUsage: Object.fromEntries(usages.map(([inputTokens, cacheCreationInputTokens, cacheReadInputTokens, outputTokens], i) =>
+    [`model-${i}`, { inputTokens, cacheCreationInputTokens, cacheReadInputTokens, outputTokens }])) })}\n`;
+  const dir = runFolder(t, {
+    '01.assistant.jsonl': total('a', [[10, 100, 1000, 5]]), '02.assistant.jsonl': total('a', [[20, 200, 2000, 10], [1, 2, 3, 4]]).repeat(2),
+    '03.assistant.jsonl': total('b', [[7, 0, 0, 1]]),
+  });
+  assert.deepEqual(conversingCost(RUN, dir).tokens, { input: 2220 + 6 + 7, cached: 2003, output: 15 });
+});
+
 test('without the raw output the tokens are unknown, not zero', (t) => {
   assert.equal(conversingCost(RUN, runFolder(t, {})).tokens, null);
 });

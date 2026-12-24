@@ -12,13 +12,22 @@ export const tokensOf = (usage) => {
   };
 };
 
-// The transcript has no input tokens, so they come from the raw output. Every call reports its own.
+// `usage` covers the main conversation of one call. `modelUsage` covers everybody, agents and searches
+// included, from the start of the session, so its last value in each session is the whole of it.
+function sessionTokens(results) {
+  if (results.some((result) => !result.modelUsage)) return results.map(({ usage }) => tokensOf(usage));
+  return [...new Map(results.map((result) => [result.session_id, result])).values()].flatMap(({ modelUsage }) => Object.values(modelUsage)).map((model) => tokensOf({
+    input_tokens: model.inputTokens, cache_creation_input_tokens: model.cacheCreationInputTokens, cache_read_input_tokens: model.cacheReadInputTokens, output_tokens: model.outputTokens,
+  }));
+}
+
+// The transcript has no input tokens, so they come from the raw output.
 export function conversingCost(run, dir) {
   const raw = path.join(dir, 'raw');
-  const usages = (fs.existsSync(raw) ? fs.readdirSync(raw) : []).flatMap((name) => {
-    if (name.endsWith('.assistant.jsonl')) return jsonLines(read(path.join(raw, name))).filter((event) => event.type === 'result');
-    return /\.person\.\d+\.json$/.test(name) ? [readJson(path.join(raw, name))] : [];
-  }).map(({ usage }) => tokensOf(usage));
+  const files = fs.existsSync(raw) ? fs.readdirSync(raw).sort() : [];
+  const results = files.filter((name) => name.endsWith('.assistant.jsonl')).flatMap((name) => jsonLines(read(path.join(raw, name))).filter((event) => event.type === 'result'));
+  const person = files.filter((name) => /\.person\.\d+\.json$/.test(name)).map((name) => tokensOf(readJson(path.join(raw, name)).usage));
+  const usages = [...sessionTokens(results), ...person];
   const sum = (name) => usages.reduce((total, usage) => total + usage[name], 0);
   return {
     tokens: usages.length ? { input: sum('input'), cached: sum('cached'), output: sum('output') } : null,
