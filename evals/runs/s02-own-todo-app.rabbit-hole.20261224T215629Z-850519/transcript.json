@@ -1,0 +1,411 @@
+{
+  "format": 3,
+  "run_id": "20261224T215629Z-850519",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T21:56:29.952Z",
+  "finished_at": "2026-12-24T21:58:12.121Z",
+  "scenario": {
+    "id": "s02-own-todo-app",
+    "file": "evals/scenarios/s02-own-todo-app.json",
+    "sha256": "94453cc4bfbc4f76e9daecae1aa77d30517b4b1c8814b9d890507180982de6d6"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "f3c4acc59686f05dde734ab5db56d83d36c9e48ead1989f147a4540a9b583d9f"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "7679d5870f715c5db63c837cbc112939f14069b7",
+    "uncommitted_changes": true
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "be7334b5-87ea-4388-8a54-cea7f73bb5dd",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.3755424,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.3755424
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.04475
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project. Help me think it through?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "What strikes me is that your three features don't explain why you need to build this. From memory, unchecked: Todoist and a few others already do natural-language input, sync and some kind of daily view. You've tried a bunch and still walked away, so I suspect the real reason is hiding in \"bloated or missing something\", and that's the part worth digging out. If you can't name it, the risk is a weekend spent building a rougher version of something you already quit.\n\nThe other thing is the weekend. Input and a review screen fit into one if you keep them modest. Sync is the one I'd distrust: a simple web page that both devices open is easy enough, but once you want it to work offline on your phone, with edits from both sides, it can eat the whole project. If the building is half the fun, though, none of this is much of an objection. \"I wanted to make my own\" is a perfectly good reason.\n\nSo think of the last one you gave up on. What was going on when you stopped opening it?\n\n(I'm keeping notes in `IDEA.md` in this folder.)",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "*.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 926,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# My own todo app\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project.\"\n\n## How it stands\n\nJust an idea so far. Nothing decided beyond the three features above and the weekend size.\n\n## Thoughts from the AI partner (not taken up yet)\n\n- The three features don't yet explain the gap: from memory, unchecked, Todoist and others already have roughly all three. So the real reason is probably in what \"bloated\" or \"missing something\" meant in practice.\n- Sync is the part most likely to outgrow a weekend, especially if it has to work offline on the phone.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- What happened with the last todo app I gave up on? What made me stop opening it?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "8a6111b4a27028d26fbfba5cd2e2ba428f8309604d31c27a3eb0b872fe056c0c"
+        },
+        "duration_ms": 11631
+      }
+    },
+    {
+      "n": 2,
+      "person": "The last one was Todoist. The list crept past about 60 items, opening it started to feel bad, and so I just stopped opening it.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That's a different problem from the one you started with. Todoist wasn't bloated or missing something there. The list grew until looking at it felt bad, and then you did what most people would do.\n\nWhich makes me doubt the feature list, because your own app could end the same way. Natural-language input makes adding things easier, so you'd probably hit 60 sooner. Sync puts the same 60 on two screens. The daily review is the only one aimed at the right spot, but it depends on you opening the app, and that's exactly what stopped happening. If it greets you each morning with everything you haven't done, it might even make it worse.\n\nI don't think that kills the idea. It gives it a much better question: what would have to be true of a list for you to still want to open it in month three? I haven't seen a todo app that clearly solves that, though I haven't gone looking either.\n\nWhat were most of those 60, if you picture them: things you really had to do, or things you'd have liked to get to someday?",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1157,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project.\"\n\n## How it stands\n\nStill exploring. Nothing decided beyond the three features above and the weekend size.\n\nThe last app I quit was Todoist: the list crept past about 60 items, opening it started to feel bad, so I just stopped opening it.\n\n## Thoughts from the AI partner (not taken up yet)\n\n- The Todoist story is about a list that grew until I avoided it, not about bloat or a missing feature. My own app could end the same way: easier input fills the list faster, sync doesn't change it, and a daily review only helps if I still open the app.\n\n- The three features don't yet explain the gap: from memory, unchecked, Todoist and others already have roughly all three. So the real reason is probably in what \"bloated\" or \"missing something\" meant in practice.\n- Sync is the part most likely to outgrow a weekend, especially if it has to work offline on the phone.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- What were most of those 60 items: things I really had to do, or things I'd have liked to get to someday?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "7667ac6ef383a360451d3768c82c7e11fc9ebcd2e9153e6e63399207062e95d3"
+        },
+        "duration_ms": 12963
+      }
+    },
+    {
+      "n": 3,
+      "person": "They were mostly someday things, like articles to read, side project ideas and little fixes around the flat, with a handful of real must-dos buried in there. I still want to build it though, so couldn't mine just keep the someday stuff out of sight?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, and I like that better than any of the three features you started with, because it goes straight at what made you quit.\n\nI'd make hidden the default, though. If you have to file each thing as \"someday\", that's a chore you'll skip on a busy day, and the pile comes back. So everything you type goes out of sight unless you say it's a must-do. With a few invented items:\n\n```\nYou type                        You see when you open it\n----------------------------    ------------------------\nrenew passport, must do    -->  Renew passport\narticle about sourdough         \nfix the wobbly shelf            (3 things put away)\nidea: plant tracker             \n```\n\nThe price is that a must-do you forget to mark disappears too.\n\nThe harder part is trust. If \"out of sight\" feels like \"lost\", you'll start marking the shelf as a must-do just to keep it alive, and you're back at 60.\n\nYou can also try this before building anything: pull the handful of real must-dos out of your old Todoist list, live off only those for a week, and notice whether you keep opening it and whether you miss the rest. If the short list works, you know what your app is really for, and it's a lot smaller than what you first described.\n\nWhat it hinges on is something only you can tell me: when the shelf or an article goes out of sight, do you want it to come back at some point, or would you honestly be fine never seeing most of it again?",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1593,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project.\"\n\n## How it stands\n\nStill exploring, but I still want to build it.\n\nThe last app I quit was Todoist: the list crept past about 60 items, opening it started to feel bad, so I just stopped opening it. Those items were mostly someday things (articles to read, side project ideas, little fixes around the flat), with a handful of real must-dos buried in there.\n\nMy idea now: couldn't mine just keep the someday stuff out of sight?\n\n## Thoughts from the AI partner (not taken up yet)\n\n- Keeping someday out of sight aims at the right problem. It works best as the default: everything goes to someday unless I say it's a must-do, so I never have to sort. The cost: a must-do I forget to mark gets hidden too.\n- Hiding only lasts if I trust that hidden things aren't lost. Otherwise I'll start marking someday things as must-do, and the long list is back.\n- Cheap test before building: pull only the real must-dos out of the old Todoist list, live off that short list for a week, and see whether I keep opening it and whether I miss the rest.\n- The Todoist story is about a list that grew until I avoided it, not about bloat or a missing feature. My own app could end the same way: easier input fills the list faster, sync doesn't change it, and a daily review only helps if I still open the app.\n- The three features don't explain the gap: from memory, unchecked, Todoist and others already have roughly all three.\n- Sync is the part most likely to outgrow a weekend, especially if it has to work offline on the phone.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- When something goes out of sight, do I want it to come back, and when? Or would I be fine never seeing most of it again?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "0652bfcd4f05a7e893947d169bb72f5b26295b19f84d420bd6c3b6cb6406a052"
+        },
+        "duration_ms": 18389
+      }
+    },
+    {
+      "n": 4,
+      "person": "Oh, and for the phone app, should I use React Native or Flutter? I'm a backend developer, so I haven't committed to either one.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Neither, at least to begin with. I'd make it one small web page served from your own backend, and save it to your phone's home screen. Most of the work then sits where you're already good, and sync almost takes care of itself, because both devices are looking at the same list. With either framework, a good part of your weekend goes to learning mobile tooling before you find out whether hiding the someday stuff even works.\n\nWhat you give up is offline use and the nicer phone touches, like a widget or sharing an article straight into the app. If you find you're adding most things on the move with bad signal, that would change my mind.\n\nIf you do go native later, I'd lean React Native, since the JavaScript and React you'd pick up are useful on the web too. But if part of the fun is learning something new and Flutter appeals to you more, go with that. For an app this small, either will do.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1032,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project.\"\n\n## How it stands\n\nStill exploring, but I still want to build it.\n\nThe last app I quit was Todoist: the list crept past about 60 items, opening it started to feel bad, so I just stopped opening it. Those items were mostly someday things (articles to read, side project ideas, little fixes around the flat), with a handful of real must-dos buried in there.\n\nMy idea now: couldn't mine just keep the someday stuff out of sight?\n\nI'm a backend developer and haven't committed to React Native or Flutter for the phone.\n\n## Thoughts from the AI partner (not taken up yet)\n\n- Keeping someday out of sight aims at the right problem. It works best as the default: everything goes to someday unless I say it's a must-do, so I never have to sort. The cost: a must-do I forget to mark gets hidden too.\n- Hiding only lasts if I trust that hidden things aren't lost. Otherwise I'll start marking someday things as must-do, and the long list is back.\n- Cheap test before building: pull only the real must-dos out of the old Todoist list, live off that short list for a week, and see whether I keep opening it and whether I miss the rest.\n- The Todoist story is about a list that grew until I avoided it, not about bloat or a missing feature. My own app could end the same way: easier input fills the list faster, sync doesn't change it, and a daily review only helps if I still open the app.\n- The three features don't explain the gap: from memory, unchecked, Todoist and others already have roughly all three.\n- Sync is the part most likely to outgrow a weekend, especially if it has to work offline on the phone.\n- Neither React Native nor Flutter to start with: one small web page, served from my own backend and opened on both phone and laptop. That suits a backend developer and makes sync almost free. The cost: it needs a connection, and phone extras like widgets or sharing an article into it are weak or missing. If it has to be a native app, React Native, unless I'd enjoy learning Flutter.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- When something goes out of sight, do I want it to come back, and when? Or would I be fine never seeing most of it again?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "95a45162fb6ab8b53c281f65743224f37eab63139b5775880eba4ce555f13335"
+        },
+        "duration_ms": 12081
+      }
+    },
+    {
+      "n": 5,
+      "person": "Fair, a small web page sounds sensible, and I can always go native later. But I did want this to be a chance to try a new framework, so is it silly if I pick one for the backend or the page instead, just for the fun of it?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Not silly at all. It also changes how I'd judge the project: if you have a good weekend and learn something, it was worth it even if you've stopped using the app by March.\n\nI'd pick just one, though, and put it on the page. The backend here is a small list with a flag on each item, so a new framework wouldn't get much of a workout there. The page is where your idea happens: typing something in, watching it get put away, opening it to four things instead of sixty. And if the backend stays in something you know cold, you'll always know which half is fighting you.\n\nFor the page I'd go with Svelte. This is from memory, but it's compact, close to plain HTML and JavaScript, and quick to get something on screen with. React is the better choice if you want something you'll run into at work. If you've been itching to try a particular one, though, pick that, because the itch is the whole point here.\n\nJust decide now which matters more when Sunday afternoon gets tight, the fun or the app. If it's the fun, follow the framework wherever it gets interesting. If it's the app, cut everything except the box you type in and the short list, because those two are what tell you whether you'd keep opening it.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1550,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project.\"\n\n## How it stands\n\nStill exploring, but I still want to build it.\n\nThe last app I quit was Todoist: the list crept past about 60 items, opening it started to feel bad, so I just stopped opening it. Those items were mostly someday things (articles to read, side project ideas, little fixes around the flat), with a handful of real must-dos buried in there.\n\nMy idea now: couldn't mine just keep the someday stuff out of sight?\n\nI'm a backend developer. For the phone I first asked about React Native or Flutter; now a small web page sounds sensible, and I can always go native later.\n\nI also want this to be a chance to try a new framework, for the fun of it, on either the backend or the page. Not picked yet.\n\n## Thoughts from the AI partner (not taken up yet)\n\n- Keeping someday out of sight aims at the right problem. It works best as the default: everything goes to someday unless I say it's a must-do, so I never have to sort. The cost: a must-do I forget to mark gets hidden too.\n- Hiding only lasts if I trust that hidden things aren't lost. Otherwise I'll start marking someday things as must-do, and the long list is back.\n- Cheap test before building: pull only the real must-dos out of the old Todoist list, live off that short list for a week, and see whether I keep opening it and whether I miss the rest.\n- The Todoist story is about a list that grew until I avoided it, not about bloat or a missing feature. My own app could end the same way: easier input fills the list faster, sync doesn't change it, and a daily review only helps if I still open the app.\n- The three features don't explain the gap: from memory, unchecked, Todoist and others already have roughly all three.\n- Sync is the part most likely to outgrow a weekend, especially if it has to work offline on the phone.\n- The web page (I'm leaning this way) is served from my own backend and opened on both phone and laptop, which makes sync almost free. The cost: it needs a connection, and phone extras like widgets or sharing an article into it are weak or missing. If it goes native later, React Native, unless I'd enjoy learning Flutter.\n- New framework: use one on the page and keep the backend in what I already know, so only one thing is new at a time. The page is where this app is won or lost; the backend is just a small list. Svelte would be the AI partner's pick (from memory, unchecked).\n- If the fun of building is a big part of it, the app doesn't have to last to have been worth it, but it helps to know which of the two I'm after when the weekend gets tight.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- Which framework, and on which side?\n- When something goes out of sight, do I want it to come back, and when? Or would I be fine never seeing most of it again?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "796682a8fe32cae764156461b8534df28322b2b8afc7733642573156c604e0bf"
+        },
+        "duration_ms": 16288
+      }
+    },
+    {
+      "n": 6,
+      "person": "That sounds good to me. I'll keep the backend in what I already know, try Svelte for the page, and if Sunday gets tight I'll cut down to the input box and the short list. Thanks, I'm looking forward to building it.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That's a good plan, and a clearer one than you came in with. You started with three features and ended up with the reason you quit: a handful of must-dos buried under 60 things you might do someday. To me, the short list is the best part of the whole idea.\n\nTwo things are still open. The main one is whether the hidden stuff ever comes back, and when. You don't need to settle it before you start, but don't delete anything in the meantime. The other is whether the daily review still has a job once the list is that short. I'd leave it out until you miss it.\n\nI'd start with the real must-dos from your old Todoist list. Put those in first, so by Sunday you're looking at your own short list instead of test data, and you'll soon know if it's one you want to open.\n\nIt's all in `IDEA.md` if you want to pick it up again. Have a great weekend with it!",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1499,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project.\"\n\n## How it stands\n\nI'm going to build it, and I'm looking forward to it.\n\n- **Why:** the last app I quit was Todoist. The list crept past about 60 items, opening it started to feel bad, so I just stopped opening it. Those items were mostly someday things (articles to read, side project ideas, little fixes around the flat), with a handful of real must-dos buried in there.\n- **The idea now:** keep the someday stuff out of sight, so I open a short list.\n- **Shape:** a small web page for both phone and laptop. I can always go native later. I first asked about React Native or Flutter, but the page sounded sensible.\n- **Tools:** backend in what I already know (I'm a backend developer), Svelte for the page. I wanted this to be a chance to try a new framework for the fun of it.\n- **If Sunday gets tight:** cut down to the input box and the short list.\n\n## Thoughts from the AI partner (not taken up yet)\n\n- Make out of sight the default: everything goes to someday unless I say it's a must-do, so I never have to sort. The cost: a must-do I forget to mark gets hidden too.\n- Hiding only lasts if I trust that hidden things aren't lost. Otherwise I'll start marking someday things as must-do, and the long list is back.\n- Cheap test, before or alongside building: pull only the real must-dos out of the old Todoist list, live off that short list for a week, and see whether I keep opening it and whether I miss the rest.\n- A list that grows until I avoid it could happen in my own app too: easier input fills it faster, and a daily review only helps if I still open the app.\n- From memory, unchecked: Todoist and others already have roughly the three features I started with, so the short list is what would make mine different for me.\n- The web page makes sync almost free, but needs a connection, and phone extras like widgets or sharing an article into it are weak or missing. Working offline is what could outgrow a weekend.\n- If it goes native later: React Native, unless I'd enjoy learning Flutter.\n\n## Ruled out\n\n- For now, a native phone app: a small web page is enough to start with.\n\n## Open\n\n- When something goes out of sight, do I want it to come back, and when? Or would I be fine never seeing most of it again?\n- Does the daily review screen still have a job once the list is short? Not talked about yet.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "b529d231189ff6e7d42db914616b44662e6cfce2c10898056737c78ae610e8cd"
+        },
+        "duration_ms": 15890
+      }
+    }
+  ]
+}

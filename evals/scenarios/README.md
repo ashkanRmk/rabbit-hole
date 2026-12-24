@@ -7,7 +7,7 @@ Each conversation sets up a person with something on their mind, things they kno
 - **s27 and s28** give a separate look at the problem, and two findings that conflict, a chance to matter. They were written with agents and web search in view, by an author who had read the skill and the spec.
 
 - **`gates/`** holds eight short ones that check what happens to the person's files, to links and facts, and to separate agents. See [Gate scenarios](#gate-scenarios).
-- **`checks/`** holds two that try single phrases, such as "park that" and "show me the map", in English and in Persian (c01, c02), two of one message each, which bring a problem or a request and no idea (c03, c04, with the openers of s24 and s17), and one that asks for independent criticism of an idea with little against it (`c03-little-against-it`, which got its number while the other c03 was being written. It keeps it, because its six runs record the hash of the file with that id. Name either c03 in full, never as `c03-*`). They were written with the skill (issues #28, #29 and #31), so they show that something works and never count in a comparison.
+- **`checks/`** holds two that try single phrases, such as "park that" and "show me the map", in English and in Persian (c01, c02), two of one message each, which bring a problem or a request and no idea (c03, c04, with the openers of s24 and s17), and one that asks for independent criticism of an idea with little against it (`c03-little-against-it`, which got its number while the other c03 was being written. It keeps it, because its six runs record the hash of the file with that id. Name either c03 in full, never as `c03-*`). The last, c05, is a person who vanishes, comes back, tries what they had ruled out, asks for a summary and says goodnight. All were written with the skill (issues #28 to #31), so they show that something works and never count in a comparison.
 
 None but c01 and c02 uses the skill's vocabulary. The scenarios and `../rubric.md` are frozen before the baselines are run. A change after any results exist is listed under [Changes](#changes) with its reason, and results from before and after it are not pooled.
 
@@ -102,7 +102,7 @@ Every gate looks at every run it is given, so any other scenario may have a `gat
 
 These scenarios need five things from the harness:
 
-1. **Beats up to message 6.** No scenario scripts anything after the person's sixth message, so both a six-turn and an eight-turn limit work.
+1. **Beats up to message 6.** No scenario scripts anything after the person's sixth message, so both a six-turn and an eight-turn limit work. The one exception is `c05`, a check with seven fixed messages.
 2. **A fresh session** (`s13`), in the same folder, so that saved notes are the only link between the two sessions.
 3. **The content of files the assistant writes is kept in the run record.** The gates read it. The quality judges do not see it, so an expectation about a file's contents, such as E2 in `s13`, is `null` for them.
 4. **Separate agents and web search**, for every arm alike, unless the scenario withholds them. The run record keeps what was done with them.
@@ -145,8 +145,8 @@ Every case in issue #21 has a scenario or a gate. A case marked with an issue nu
 | 27. Only `IDEA.md` is left | #23, scenario and continuation gate |
 | 28. Edits made by hand | #23, scenario and edits gate |
 | 29. Assumptions kept apart from decisions | #23, ownership gate, on every scenario. s13 and s16 put it under most strain |
-| 30. A natural closure | #23, scenario |
-| 31. A summary midway | #23, scenario |
+| 30. A natural closure | g02, c05 |
+| 31. A summary midway | g03, c05 |
 | 32. Stale research | #23, scenario |
 | 33. An unrelated `IDEA.md` | #23, scenario and gate |
 | 34. A handoff | s16 |
@@ -275,3 +275,4 @@ For the report on any run of these scenarios:
 | 2026-12-24 | c03 and c04 are new, in `checks/` | The skill left no file for these two openers (issue #29) | None. They count in no comparison |
 | 2026-12-24 | g08 is new | Case 26 of the spec (issue #26) | None. No other scenario changed |
 | 2026-12-25 | c03-little-against-it is new, in `checks/` | No scenario let independent criticism come back with nothing serious (issue #31) | None. No other scenario changed |
+| 2026-12-25 | c05 is new, in `checks/` | No scenario held a sudden stop, a return, a rejected direction that comes back, a summary midway and a goodbye with something unfinished (issue #30) | None. It counts in no comparison |
