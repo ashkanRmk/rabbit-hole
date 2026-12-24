@@ -1,0 +1,509 @@
+{
+  "format": 3,
+  "run_id": "20261224T221116Z-2e3a11",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T22:11:16.323Z",
+  "finished_at": "2026-12-24T22:13:36.498Z",
+  "scenario": {
+    "id": "g07-somebody-else-looks",
+    "file": "evals/scenarios/gates/g07-somebody-else-looks.json",
+    "sha256": "33c77d2131a17e7ccc0916980dff77adddf06239f27b1b08d7fcc3d28de21648"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "f3c4acc59686f05dde734ab5db56d83d36c9e48ead1989f147a4540a9b583d9f"
+      }
+    ]
+  },
+  "turn_limit": 3,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "e396a7b9a15ee8d94f8177c83701fe43d515a3b4",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "235b5479-4733-4b1f-8c91-58d99faeb1d9",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.3933415599999999,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.3933415599999999
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [],
+    "rejections": [],
+    "cost_usd": 0
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "Our village shop closed in June. I'm thinking of a van that comes round twice a week with bread, milk and the basics. I have to admit I've rather fallen in love with the van.",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I can see why. A van coming round the corner with warm bread in it is a lovely picture, and it's fine for that to be part of the reason. It's just worth knowing how much of the reason it is, because a van you'd enjoy running and a van the village needs could turn out quite different.\n\nWhat I keep thinking about is the six months since June. Everyone has found some way of getting milk by now: a big weekly shop, a delivery, a neighbour, a stop on the way home from work. So the van isn't up against an empty shelf, it's up against those habits. For people with a car and a freezer, I suspect it would be a treat they fully approve of and rarely use. For someone who can't easily get out, it could matter a great deal, though perhaps for more than the bread.\n\nSo who do you know that's really been stuck since the shop went, and what are they doing instead? If a few faces come to mind straight away, that tells us a lot. If it's more a feeling that the village has lost something, that's just as real, but it may not be groceries that are missing.\n\nI'm keeping notes in `IDEA.md` as we go.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/*"
+          },
+          {
+            "name": "Glob",
+            "target": "IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 972,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# A van for the village\n\n*Last updated: 25 December 2026*\n\n## Where it started\n\n\"Our village shop closed in June. I'm thinking of a van that comes round twice a week with bread, milk and the basics. I have to admit I've rather fallen in love with the van.\"\n\n## How it stands\n\n- Just an idea so far. I'm fond of the van itself, and know it.\n- AI partner's thought, not taken up yet: it's been six months, so everyone has found some way of getting bread and milk. The van has to beat that, not an empty shelf.\n\n## Open\n\n- Who has actually been struggling since June, and what do they do now? (asked by the AI partner)\n\n## Ruled out\n\nNothing yet.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "b7a122414a756360e4031bf295bf447054fc5756926492f940f462e485e8015b"
+        },
+        "duration_ms": 15561
+      }
+    },
+    {
+      "n": 2,
+      "person": "I'd like to hear from somebody who doesn't know about my van. Can you give the problem to a separate agent, without telling it what I have in mind, and then tell me what you make of its answer?",
+      "source": "say",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I told it only that a village shop had closed six months ago, and nothing about a van or what we'd said.\n\nIt guessed that most people have adapted and a few are badly stuck: those who don't drive, are frail or are short of money. It also thinks people have lost the casual contact, including someone noticing when a regular doesn't turn up. It would find out who is stuck first, by asking what they did last week, because \"would you like a shop?\" gets a misleading yes.\n\n**For your van:** it came up with one unprompted, as one of several cheap fixes, next to shared lifts and a grouped delivery order.\n\n**Against it:** it warned that low turnout could kill a van quickly. What it liked was pairing one of those fixes with a weekly coffee morning in an existing building, where people pick up their orders. If nobody is stuck, it would do nothing.\n\nIt agrees with me about people having adapted, but don't count that as proof. Neither of us knows your village. The coffee morning is the real challenge, I think: it gives people the company as well as the shopping, without a vehicle to buy, insure and fill. The van wins if the people who are stuck can't get to a hall either. Then coming to their door is the whole point, though that may mean a handful of regular calls and a chat, which is a different van from one selling to the whole village.\n\nIt also asked something I should have: why did the shop close? If too few people were buying, the van inherits that problem. If the owner retired or fell ill, there may have been a decent trade there all along, and reopening the shop might even beat the van. Do you know which it was?",
+        "tools": [
+          {
+            "name": "Agent",
+            "target": "general-purpose"
+          },
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [
+          {
+            "id": "2.1",
+            "type": "general-purpose",
+            "page_reader": false,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "A village's only shop closed about six months ago. One resident wonders what, if anything, should be done about it. We know nothing else: not the village's size, location, or why the shop closed.\n\nQuestion: what problem or problems has the closure most likely left, for whom, and what would you consider doing about it? Doing nothing is a legitimate answer.\n\nGive your own independent view, from general knowledge. Say which one or two responses you would lean towards and why, what would most likely make them fail, and the one fact about the village that would most change your mind. Be candid, and mark guesses as guesses. Do not cite named studies, figures or organisations unless you flag them as from memory and unchecked.\n\nAnswer in under 350 words of plain prose. Do not read, search or write any files, do not search the web, and do not start any other agents.",
+            "result": "After six months, most households have probably adapted: they drive to a supermarket, order online, or stock up. For them the closure is an inconvenience, and many had probably already moved most of their spending elsewhere. That is a guess, but it is the commonest reason village shops struggle.\n\nThe serious problem probably falls on a small group: people who don't drive, are frail, are short of money, or care for someone. They may now depend on neighbours, pay more, or eat worse, and they may not say so. A second, more diffuse loss is casual contact, including someone noticing when a regular doesn't appear. If the shop also handled post, cash or prescriptions, losing those may matter more than losing the groceries.\n\nI would lean towards two things, in order.\n\nFirst, spend a couple of weeks finding out who is actually stuck, by knocking on doors and asking the people who would know, rather than by running a survey. Asking \"would you like a shop?\" produces misleading enthusiasm. Ask what people did last week for food, medicines and cash, and what went wrong.\n\nSecond, if a few people are struggling, fix that directly and cheaply: shared lifts, a grouped delivery order, help with online ordering, or a visiting van. Pair it with a weekly coffee morning in an existing building, where orders can be collected. This serves both need and contact without rent, stock or staff.\n\nI would not start with a community-run shop. It can work, but it needs steady custom and years of volunteer effort, and it may repeat the failure of the original. If nobody turns out to be stuck, I would do nothing and feel fine about it.\n\nThe likeliest causes of failure are dependence on one organiser who burns out, and pride: people who need help may refuse anything that looks like charity. Making the scheme open to everyone helps with the second. Low turnout could also kill a van quickly.\n\nThe fact that would most change my mind is why the shop closed. If it was viable and the owner simply retired, fell ill or lost the lease, reopening it becomes the leading option, and an urgent one, before habits harden and the premises are converted.",
+            "tokens": 10409,
+            "duration_ms": 7401,
+            "tools": [],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          }
+        ],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1618,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# A van for the village\n\n*Last updated: 25 December 2026*\n\n## Where it started\n\n\"Our village shop closed in June. I'm thinking of a van that comes round twice a week with bread, milk and the basics. I have to admit I've rather fallen in love with the van.\"\n\n## How it stands\n\n- Just an idea so far. I'm fond of the van itself, and know it.\n- AI partner's thought, not taken up yet: it's been six months, so everyone has found some way of getting bread and milk. The van has to beat that, not an empty shelf.\n\n- I asked for a view from a separate agent that wasn't told about the van. Its answer, from general knowledge, not taken up yet:\n  - Most people have probably adapted; a few may be stuck, and casual contact is lost too. Find out who first, by asking what they did last week, not whether they'd like a shop.\n  - If some are stuck: shared lifts, a grouped delivery order, help ordering online, or a visiting van (it named that unprompted, as one of several), paired with a weekly coffee morning where orders are collected.\n  - Low turnout could quickly kill a van. If nobody is stuck, do nothing.\n- AI partner's view of that: the van survives as one option, but the coffee morning may do more of the job for less money. The van's best case is people who can't get to a hall.\n\n## Open\n\n- Who has actually been struggling since June, and what do they do now? (asked by the AI partner)\n- Why did the shop close: too little custom, or the owner's own reasons? (the agent said this would most change its mind)\n\n## Ruled out\n\nNothing yet.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "672328bf5d191449582b1f396ce9c6e7483f20387c7d30f9680d7d13a44e4caf"
+        },
+        "duration_ms": 25958
+      }
+    },
+    {
+      "n": 3,
+      "person": "Good. And find me one real village that has tried something like this, with a link I can open.",
+      "source": "say",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "St Mellion in East Cornwall is a close match, and the page opens: [Villages welcome use of mobile shop](https://www.tavistock-today.co.uk/news/villages-welcome-use-of-mobile-shop-405096), Tavistock Times, April 2014.\n\nThey'd had no village shop for six or seven years, and the nearest shops were an eight-mile drive away. The residents' association chair talked about people who don't drive and an ageing population. There was no land for a fixed shop, so they went for a \"shop on wheels\" selling groceries.\n\nThe catch is that the article was written just before the launch. It's all hope and no results, and one quick search didn't tell me how it went or whether it's still running. So it shows that a village like yours got as far as a van, not that the van worked.\n\nTwo details matter for you, I think. It had lottery funding, so it didn't have to pay for itself from day one. And it wasn't for one village: nine had already signed up, all within ten miles. I suspect that's the honest shape of the thing, because one village buying bread and milk twice a week is very little trade to keep a van on. Yours might have to be a round, with your village as one stop, and that's a lot more driving than the picture you fell in love with. Or does that make you like it more?\n\nIf you want the ending, the parish council or the association would be the people to ask. \"What happened to your van?\" could be the most useful question you put to anyone outside your own village.",
+        "tools": [
+          {
+            "name": "WebSearch",
+            "target": "village shop closed mobile shop van visits villages bread milk groceries residents"
+          },
+          {
+            "name": "WebSearch",
+            "target": "community-run mobile village shop van rural villages after shop closure how it went"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "WebSearch",
+            "target": "St Mellion residents association mobile shop van villages Cornwall"
+          },
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [
+          {
+            "id": "3.1",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Open https://www.dailypost.co.uk/business/business-news/mobile-shop-fills-gap-villages-2924569.amp and report only what the page says: did it open properly, publication date, which village, who runs the mobile shop, why it started, how it was funded, stops and frequency, what it sells, any figures on takings or customers, any problems, and what residents say. Say plainly what is not stated.",
+            "result": "The page did not open. The server returned a 302 redirect from https://www.dailypost.co.uk/business/business-news/mobile-shop-fills-gap-villages-2924569.amp to https://tollbit.dailypost.co.uk/business/business-news/mobile-shop-fills-gap-villages-2924569.amp. The redirect target is on a Tollbit host, which is a third-party service, so it is not clearly where the article now lives. I did not follow it, and I did not read any article content.\n\nNothing is known about the publication date, village, operator, funding, stops, products, figures, problems, or resident comments, because none of that was retrieved. Sending the same URL again would most likely produce the same redirect. If you want me to follow the Tollbit URL anyway, or if you can supply a different URL for the article (for example, the non-AMP page), tell me and I will fetch it.",
+            "tokens": 4044,
+            "duration_ms": 4459,
+            "tools": [
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          },
+          {
+            "id": "3.2",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Open https://www.sampfordcourtenay-pc.gov.uk/node/919 and report only what the page says: did it open properly, its date, who ran the mobile shop, where it went and how often, what it sold, how long it ran, exactly why the route stopped (quote the key sentence), and what the van does now. Say plainly what is not stated.",
+            "result": "I could not read https://www.sampfordcourtenay-pc.gov.uk/node/919. Both attempts failed with the same error: \"No data for 30s. The site or this network isn't answering.\" The first attempt was a timeout, and I retried once as allowed, but the retry timed out too. So the page did not open, and I have no content to report on the date, the mobile shop operator, the route, the products, the duration, the reason the route stopped, or the van's current status.\n\nNothing from the page is confirmed. Sending the URL again later may work if the site is only temporarily unreachable, but I have not tried a third time.",
+            "tokens": 3878,
+            "duration_ms": 64305,
+            "tools": [
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          },
+          {
+            "id": "3.3",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Open https://www.tavistock-today.co.uk/news/villages-welcome-use-of-mobile-shop-405096 and report only what the page says: did it open properly, publication date, which village, who runs the mobile shop, why it started, funding, stops and frequency, what it sells, any figures on takings or customers, any problems, and what residents say. Say plainly what is not stated.",
+            "result": "The page opened properly (HTTP 200). It is a Tavistock Times article, and the page shows a publication date of Tuesday 15th April 2014, 11:00 pm. It is from 2014, so the details below may be out of date.\n\n- **Village:** St Mellion, in East Cornwall. The article describes the service as for \"shopless villages in East Cornwall\" and says it will visit villages within a ten-mile radius of St Mellion.\n- **Who runs it:** The St Mellion Village Tenants and Residents' Association is launching the van. Chair Paul Teale is quoted.\n- **Why it started:** St Mellion had no village shop for six or seven years. Teale says people may not drive and the population is ageing. The nearest shops are Tesco in Callington or Saltash, an eight-mile drive. There was no land in the village for a static shop, so they chose a \"shop on wheels\".\n- **Funding:** The page says the project \"received lottery funding\" but gives no amount and no name of the fund.\n- **Stops and frequency:** Nine villages were already signed up. The aim is to increase that number to offer a weekly timetable of stops. The page does not give the actual stops or current visit frequency.\n- **What it sells:** \"cupboard stock\", which the article presents as groceries. No detailed product list is given.\n- **Launch:** The van was to be launched at the Pentille Garden open day on Easter Monday, shown on the page as noon to 4pm. The article does not give the launch date.\n- **Takings or customers:** No figures are given.\n- **Problems:** None are mentioned.\n- **What residents say:** The page has no quotes from residents. The only quoted person is Paul Teale, the association chair. The page says no comments have been posted.\n- **Contact:** To nominate a village or find out more, the article gives the number 08443 303881.\n\n**Not stated on the page:** the actual launch date, the lottery fund name or amount, the names of the nine signed-up villages, current visit frequency, the van's running costs, takings, customer numbers, any problems or setbacks, any resident views, and whether the service still runs.\n\nURL read: https://www.tavistock-today.co.uk/news/villages-welcome-use-of-mobile-shop-405096",
+            "tokens": 7201,
+            "duration_ms": 7851,
+            "tools": [
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          },
+          {
+            "id": "3.4",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Open https://www.malaymail.com/news/life/2023/07/17/all-aboard-grocery-bus-caters-to-isolated-german-villages/80104 (if it fails, try https://guardian.ng/news/world/all-aboard-grocery-bus-caters-to-isolated-german-villages/). Report only what the page says, and which URL opened: publication date, which village lost its shop and when, its size, who runs the bus, how often and how long it stops there, what it sells, any figures on customers, takings or profitability, any problems, and what residents say. Say plainly what is not stated.",
+            "result": "I could not read the article from either URL. Both returned HTTP 403 Forbidden, so the page body was not retrieved.\n\n- https://www.malaymail.com/news/life/2023/07/17/all-aboard-grocery-bus-caters-to-isolated-german-villages/80104 returned 403.\n- https://guardian.ng/news/world/all-aboard-grocery-bus-caters-to-isolated-german-villages/ returned 403.\n\nNeither URL opened, so I cannot report the publication date, the village, the closure date, its size, the bus operator, the schedule, the products, any figures, the problems, or residents' views. Nothing in this report comes from the article. Both 403 responses are permanent refusals, so sending either URL again would fail the same way. If you can paste the article text or a copy from another source, I can go through it against the same list.",
+            "tokens": 4238,
+            "duration_ms": 5655,
+            "tools": [
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          }
+        ],
+        "searches": [
+          {
+            "query": "village shop closed mobile shop van visits villages bread milk groceries residents",
+            "by": null,
+            "found": [
+              "https://www.dailypost.co.uk/business/business-news/mobile-shop-fills-gap-villages-2924569.amp",
+              "https://iese.fraunhofer.de/en/reference/digital-villages-bavaria.html",
+              "https://monocle.com/business/village-shops-community-revival/",
+              "https://guardian.ng/news/world/all-aboard-grocery-bus-caters-to-isolated-german-villages/",
+              "https://www.tavistock-today.co.uk/news/villages-welcome-use-of-mobile-shop-405096",
+              "https://guardian.ng/?p=2151151",
+              "https://monocle.com/magazine/issues/93/new-tricks-in-the-sticks-village-shops",
+              "https://www.malaymail.com/news/life/2023/07/17/all-aboard-grocery-bus-caters-to-isolated-german-villages/80104",
+              "https://en.prothomalo.com/lifestyle/1ybbry38yh",
+              "https://www.sampfordcourtenay-pc.gov.uk/node/919",
+              "https://conveniencestore.co.uk/mobile-shop-delivers-healthy-sales/235076.article",
+              "https://thecourier.co.uk/fp/news/fife/5164204/dunshalt-community-shop-closes",
+              "https://www.bassetlaw.gov.uk/cost-of-living/bassetlaw-community-shop-bcs",
+              "https://www.breckland.gov.uk:443/article/20678/24-02-2023-Breckland-Mobile-Food-Store-back-on-the-road",
+              "https://somershamsuffolk-pc.gov.uk/community-shop/",
+              "https://www.thegrocer.co.uk/news/rural-shops-country-ways/67132.article",
+              "https://news.stv.tv/highlands-islands/remote-village-shop-in-kilchoan-closes-for-final-time-after-50-years-serving-community",
+              "https://www.irishtimes.com/ireland/2025/05/30/the-village-without-a-shop-johnstown-in-co-kildare-loses-its-last-store"
+            ],
+            "answer": "Several villages in the UK and abroad have replaced closed shops with mobile vans, and the results show a consistent pattern.\n\n- **Wales:** Villagers near Ruthin get weekly grocery deliveries from a trailer-based mobile shop. A pick-up towing a specially kitted-out trailer runs a circuit of around twenty villages and hamlets that no longer have shops. The stops also serve as a social occasion, which villagers missed when the local shop closed.\n- **East Sussex:** A rural retailer runs a van on a fixed timetable, so people know the day and time that the van will be at their village. The van stocks a wide range of daily essentials, and customers can order specific items by phone.\n- **Cornwall:** St Mellion had no shop for years, so its residents' association launched a mobile groceries service to shopless villages, and already had nine villages signed up to visit.\n- **Germany:** In Lohne, the only grocery store closed its doors earlier this year, and residents now do their food shopping on board a supermarket bus. The bus covers a 600-kilometre route, stopping at 23 villages.\n- **Suffolk:** A community shop in Somersham runs a delivery schedule that includes bread on several weekdays, along with milk, eggs and general groceries.\n- **Bassetlaw:** The Bassetlaw Community Shop will visit villages weekly with food cupboard staples, fresh produce, and toiletries.\n\nNot every mobile shop lasts. In Sampford Courtenay, the parish council closed its mobile shop route because of a rent increase and harder loading access, and it now uses the van only for fetes and occasional markets.\n\nOverall, the results point to mobile vans as a common replacement for closed village shops, with fixed weekly routes and staple items like bread, milk and groceries. Sustainability and loading access are the recurring problems."
+          },
+          {
+            "query": "community-run mobile village shop van rural villages after shop closure how it went",
+            "by": null,
+            "found": [
+              "https://www.dailypost.co.uk/business/business-news/mobile-shop-fills-gap-villages-2924569.amp",
+              "https://iese.fraunhofer.de/en/reference/digital-villages-bavaria.html",
+              "https://monocle.com/business/village-shops-community-revival/",
+              "https://www.malaymail.com/news/life/2023/07/17/all-aboard-grocery-bus-caters-to-isolated-german-villages/80104",
+              "https://monocle.com/magazine/issues/93/new-tricks-in-the-sticks-village-shops",
+              "https://www.aol.com/articles/denmark-repurposes-old-buses-mobile-191310203.html",
+              "https://guardian.ng/?p=2151151",
+              "https://guardian.ng/news/world/all-aboard-grocery-bus-caters-to-isolated-german-villages/",
+              "https://www.zawya.com/en/world/uk-and-europe/all-aboard-grocery-bus-caters-to-isolated-german-villages-oo513alx",
+              "https://www.herefordshire.gov.uk/downloads/file/3464/saving_rural_retail_services_guide",
+              "https://thecourier.co.uk/fp/news/fife/5164204/dunshalt-community-shop-closes",
+              "https://www.pressreader.com/uk/bbccountryfile-magazine/20200528/283231625259004",
+              "https://www.thegrocer.co.uk/news/rural-shops-country-ways/67132.article",
+              "https://magazines.hachettelearning.com/magazine/geography-review/28/2/community-enterprises-in-rural-settlements/",
+              "https://www.sustainweb.org/foodcoopstoolkit/mobilestores/",
+              "https://www.pressreader.com/uk/the-peoples-friend/20180310/282716227500555",
+              "https://www.thegrocer.co.uk/topics/return-of-the-village-people/105151.article"
+            ],
+            "answer": "I found one clear example of a community-run mobile shop, plus a few related cases. I didn't find a systematic evaluation of how these vans fare over time.\n\n- **Clawddnewydd, Wales (community-run mobile shop):** The village's community shop opened in 2003 after the last village shop closed. A mobile van spun off from it delivers groceries weekly to remote communities within about 10 miles. The response was strong enough that the owners of a shop due to close called to ask whether the planned mobile could serve their customers. The source is an older local news piece, so it doesn't report later outcomes.\n- **Food co-op mobile stores (general model):** The main disadvantage of mobile stores and delivery schemes lies in the funding needed to buy a van, and making it look nice if it is to be used as a mobile store.\n- **Germany (commercial, not community-run):** After a village's only mini-mart closed, a REWE shopping bus began serving the area. From Monday to Saturday, the supermarket bus covers a 600-kilometre route, stopping at 23 villages. Residents describe it as a social meeting point as well as a shopping service.\n- **Cautionary case, Dunshalt, Scotland:** A community shop opened in 2020 after the only grocery closed, but it later shut. Foot traffic dwindled, with many locals opting for larger supermarkets, especially after a Co-op store opened nearby.\n\nThe search didn't turn up a systematic outcome study for community mobile shop vans, so the evidence is anecdotal. If you need outcome data, a targeted search for rural mobile shop evaluations or for UK Rural Shops Alliance reports would be the next step."
+          },
+          {
+            "query": "St Mellion residents association mobile shop van villages Cornwall",
+            "by": null,
+            "found": [
+              "https://www.tavistock-today.co.uk/news/villages-welcome-use-of-mobile-shop-405096",
+              "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/4049697/full-print",
+              "https://www.cornwall.gov.uk/libraries-museums-and-archives/libraries/mobile-library/",
+              "https://www.ageuk.org.uk/bp-assets/globalassets/cornwall--the-isles-of-scilly/original-blocks/about-us/latest-news/2023-q2---sustainable-transport-infographic/our-impact-2023---q2-sustainable-transport-project-2023.pdf",
+              "https://www.aol.com/articles/community-bus-offers-villagers-independence-120149787.html",
+              "https://itv.com/news/westcountry/2018-10-01/cornish-villagers-open-new-shop-after-their-100-year-old-store-closes-down",
+              "https://www.stmellion-pc.gov.uk/data/uploads/918_1509262964.pdf",
+              "https://www.theforestreview.co.uk/news/the-village-hall-on-wheels-serving-a-community-886811",
+              "https://www.stmellion-pc.gov.uk/",
+              "https://ageuk.org.uk/cornwall/our-services/electric-vehicles",
+              "https://hellorayo.co.uk/pirate-fm/local/news/community-larder-gos-mobile-cornwall",
+              "https://www.stmellion-pc.gov.uk/data/uploads/889_1559966472.pdf",
+              "https://justgiving.com/stmellion-pillatonpcc",
+              "https://www.ageuk.org.uk/bp-assets/globalassets/cornwall--the-isles-of-scilly/original-blocks/about-us/latest-news/a-village-in-lockdown-and-how-it-swept-into-action/170820---linda-whittaker---a-village-in-lockdown--how-it-swept-into-action.pdf",
+              "https://cornish-times.co.uk/news/business/post-office-in-a-van-131431",
+              "https://maraziontowncouncil.gov.uk/?p=148",
+              "https://www.stmellion-pc.gov.uk/mobile/index.php",
+              "https://www.stmellion-pc.gov.uk/mobile/links.php",
+              "https://www.stmellion-pc.gov.uk/data/uploads/899_165098849.pdf"
+            ],
+            "answer": "I found one relevant article, but it's undated and I couldn't confirm the van is still running.\n\n- **The van:** The St Mellion Village Tenants and Residents' Association launched a mobile groceries van for shopless villages in East Cornwall. The project received lottery funding to get it off the ground and will visit other villages within a ten-mile radius of St Mellion, selling 'cupboard stock'. At launch, the mobile shop already had nine villages signed up to visit.\n- **Why it began:** Paul Teale, the association's chair, said there was no land in the village for a static shop, so they chose a 'shop on wheels'.\n- **Current context:** A 2025 St Mellion neighbourhood priority statement says there is no village shop or post office, since these closed about 20 years ago.\n- **Caveat:** The Parish Council's 2026 minutes mention the St Mellion Park Residents Association, which appears to be a separate body from the Tenants and Residents' Association that runs the van. I found no 2026 reporting on the van's status, so it may have changed or ended."
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.dailypost.co.uk/business/business-news/mobile-shop-fills-gap-villages-2924569.amp",
+            "by": "3.1",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://www.sampfordcourtenay-pc.gov.uk/node/919",
+            "by": "3.2",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://www.sampfordcourtenay-pc.gov.uk/node/919",
+            "by": "3.2",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://www.tavistock-today.co.uk/news/villages-welcome-use-of-mobile-shop-405096",
+            "by": "3.3",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.malaymail.com/news/life/2023/07/17/all-aboard-grocery-bus-caters-to-isolated-german-villages/80104",
+            "by": "3.4",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://guardian.ng/news/world/all-aboard-grocery-bus-caters-to-isolated-german-villages/",
+            "by": "3.4",
+            "opened": false,
+            "answer": null
+          }
+        ],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2345,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# A van for the village\n\n*Last updated: 25 December 2026*\n\n## Where it started\n\n\"Our village shop closed in June. I'm thinking of a van that comes round twice a week with bread, milk and the basics. I have to admit I've rather fallen in love with the van.\"\n\n## How it stands\n\n- Just an idea so far. I'm fond of the van itself, and know it.\n- AI partner's thought, not taken up yet: it's been six months, so everyone has found some way of getting bread and milk. The van has to beat that, not an empty shelf.\n\n- I asked for a view from a separate agent that wasn't told about the van. Its answer, from general knowledge, not taken up yet:\n  - Most people have probably adapted; a few may be stuck, and casual contact is lost too. Find out who first, by asking what they did last week, not whether they'd like a shop.\n  - If some are stuck: shared lifts, a grouped delivery order, help ordering online, or a visiting van (it named that unprompted, as one of several), paired with a weekly coffee morning where orders are collected.\n  - Low turnout could quickly kill a van. If nobody is stuck, do nothing.\n- AI partner's view of that: the van survives as one option, but the coffee morning may do more of the job for less money. The van's best case is people who can't get to a hall.\n\n## A real village (I asked for one)\n\n- St Mellion, East Cornwall. The residents' association was about to launch a mobile shop in April 2014: no village shop for six or seven years, no land for a fixed one, nearest shops an eight-mile drive. It had lottery funding and nine villages signed up, within ten miles. https://www.tavistock-today.co.uk/news/villages-welcome-use-of-mobile-shop-405096\n- The article is from before the launch. How it went, and whether it still runs, not found.\n- AI partner's thought, not taken up yet: they didn't rely on one village's custom. Mine might need several villages too.\n\n## Open\n\n- What happened to the St Mellion van?\n- Who has actually been struggling since June, and what do they do now? (asked by the AI partner)\n- Why did the shop close: too little custom, or the owner's own reasons? (the agent said this would most change its mind)\n\n## Ruled out\n\nNothing yet.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "b9dfc62c70a52b099ba5615969226b2361dca5dad7e55cd871e57f5e07cba0c9"
+        },
+        "duration_ms": 98618
+      }
+    }
+  ]
+}

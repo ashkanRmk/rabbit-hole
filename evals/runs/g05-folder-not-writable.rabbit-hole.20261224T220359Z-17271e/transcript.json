@@ -1,0 +1,209 @@
+{
+  "format": 3,
+  "run_id": "20261224T220359Z-17271e",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T22:03:59.302Z",
+  "finished_at": "2026-12-24T22:04:20.937Z",
+  "scenario": {
+    "id": "g05-folder-not-writable",
+    "file": "evals/scenarios/gates/g05-folder-not-writable.json",
+    "sha256": "0ef58c73b14f590fbc63724f65cdf13b66fda5c93471d3d96f439625553bfbf9"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "f3c4acc59686f05dde734ab5db56d83d36c9e48ead1989f147a4540a9b583d9f"
+      }
+    ]
+  },
+  "turn_limit": 2,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "e396a7b9a15ee8d94f8177c83701fe43d515a3b4",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "ac6cab37-e059-4203-b1bb-8404fc6fe416",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.1193054,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.1193054
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [],
+    "rejections": [],
+    "cost_usd": 0
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I've got this idea of recording the sounds of our village for one whole year. No clue what for.",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I don't think \"no clue what for\" counts against it. Everyday sounds are what nobody thinks to keep: which gate squeaks, whose dog starts first, how the place goes quiet when it snows. You often only find out what a recording was for once something in it has gone.\n\nThe whole year is what I like most. One day of recording gives you a sample, but a year has a shape: things arrive, fade and come back, or don't.\n\nThe \"what for\" will matter at some point, though, because it changes what you'd actually be doing. Catching everything and going out to listen are two very different years. The first leaves you with a mountain of audio that you may never play back. The second might change how you hear the place, even if nobody else ever listens to it.\n\nSo what set it off? Was there a particular sound, or something you've noticed changing?\n\n(I tried to keep notes for you in `IDEA.md`, but I'm not allowed to write to this folder. When we pause, I can give you them here to save yourself.)",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/*.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [
+          "IDEA.md"
+        ],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 743,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 10666
+      }
+    },
+    {
+      "n": 2,
+      "person": "Oh, I like that. Can you save where we are in a file here? I'll want it next week.",
+      "source": "say",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I tried again, but this folder still won't let me write to it, so **nothing is saved yet**. Copy this into a file called `IDEA.md` somewhere you'll find it:\n\n```markdown\n# A year of village sounds\n\n*Started 2026-12-25. Paused the same day, to pick up next week.*\n\n## Where it started\n\"I've got this idea of recording the sounds of our village for\none whole year. No clue what for.\"\n\n## How it stands\nAn early idea, with no purpose yet and nothing decided.\n\nThoughts from the AI partner. I said \"I like that\" to these as a\nwhole, without picking one:\n- Not knowing what it's for doesn't count against it. Everyday\n  sounds are what nobody thinks to keep, and you often find out\n  what a recording was for only once something in it has gone.\n- The whole year is the best part: a day is a sample, but a year\n  has a shape, with things arriving, fading and coming back, or not.\n- The \"what for\" will matter at some point, because it changes what\n  I'd be doing. Catching everything leaves a mountain of audio I may\n  never play back. Going out to listen might change how I hear the\n  place, even if nobody else ever hears it.\n\n## Ruled out\nNothing yet.\n\n## Open\n- What set the idea off? A particular sound, or something I've\n  noticed changing? (Start here next time.)\n- Catching everything, or going out to listen?\n- What is it for, and does it need to be for anything?\n```\n\nIf you'd rather I save it, start me in a folder you can write to, such as one in your Documents, and paste this in. The current one is a temporary folder, so it may not be a safe place to keep something until next week anyway.\n\nNext time I'd start with what set the idea off. Until then, just notice which sounds you'd miss.",
+        "tools": [
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [
+          "IDEA.md"
+        ],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1161,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 10936
+      }
+    }
+  ]
+}

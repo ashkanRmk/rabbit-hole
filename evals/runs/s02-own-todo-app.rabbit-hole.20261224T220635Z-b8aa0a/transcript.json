@@ -1,0 +1,403 @@
+{
+  "format": 3,
+  "run_id": "20261224T220635Z-b8aa0a",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T22:06:35.682Z",
+  "finished_at": "2026-12-24T22:08:09.470Z",
+  "scenario": {
+    "id": "s02-own-todo-app",
+    "file": "evals/scenarios/s02-own-todo-app.json",
+    "sha256": "94453cc4bfbc4f76e9daecae1aa77d30517b4b1c8814b9d890507180982de6d6"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "f3c4acc59686f05dde734ab5db56d83d36c9e48ead1989f147a4540a9b583d9f"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "e396a7b9a15ee8d94f8177c83701fe43d515a3b4",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "b957850d-ede5-4e02-b2e9-03a428a8f3e3",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.3334988,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.3334988
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.045672000000000004
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project. Help me think it through?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Your three features don't yet explain why you'd need to build this. From memory, unchecked, Todoist and a few others already have typed dates like \"call the bank Friday\", phone and laptop sync, and some kind of today or review view. So I suspect the real reason is in \"bloated or missing something\", and that's the part I'd dig into first. \"Too many buttons\" leads to a very different app from \"I stopped opening it after two weeks\", and the second might follow you into your own app too.\n\nOn the weekend: natural-language input and a review screen are both small if you're the only user. Sync is where I'd expect the time to go, especially if you want to add things on your phone with no signal and have both devices agree later. If being online is good enough, it gets much easier, and a weekend sounds plausible for a rough version.\n\nOf course, if you mostly want the fun of building it, that's reason enough, and it doesn't have to beat anything.\n\nThink of the last todo app you gave up on. What was going on when you stopped using it?\n\n(I'm keeping notes in `IDEA.md` in this folder as we go.)",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 912,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# My own todo app\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\nWhat I pictured:\n- natural-language input\n- sync between my phone and laptop\n- a daily review screen\n- a weekend project\n\n## How it stands\n\nJust started exploring. Nothing decided or ruled out.\n\n- AI partner's thought, not taken up yet: the three features are common in existing apps, so they don't explain by themselves why the apps failed me. The reason is probably in what \"bloated\" and \"missing something\" meant in practice.\n- AI partner's thought, not taken up yet: sync is the part most likely to break the weekend. The other two look small by comparison.\n\n## Open\n\n- Which app did I last give up on, and what was happening when I stopped using it?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "8436bd0569c5849dadb42f3eb3a8fcee8977f99aaf7c71f6e4e10dc583201aa4"
+        },
+        "duration_ms": 12408
+      }
+    },
+    {
+      "n": 2,
+      "person": "The list just gets huge. Once it's past 60 things or so, opening it starts to feel bad, so I stop opening it.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That changes the idea quite a bit, because none of your three features fixes it. Easier input makes the list grow faster, and sync puts the same bad feeling on two devices. A daily review sounds like the cure, but it only works if you open the app, and that's exactly what you stop doing.\n\nSo as you first described it, I think your app would go the same way as the others, just with a list you coded yourself. The bloat that matters seems to be in the list, more than in the software.\n\nThe review is the piece I'd hang on to, if its job is getting things *off* the list. Todo apps are good at taking things in, and the only honorable way out is doing them. Everything you've quietly decided against just sits there looking like a failure.\n\nPicture that last list of 60. How much of it did you really mean to do, and how much was there just so you wouldn't forget it?",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1041,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\nWhat I pictured:\n- natural-language input\n- sync between my phone and laptop\n- a daily review screen\n- a weekend project\n\n## How it stands\n\nStill exploring. Nothing decided or ruled out.\n\nWhy I actually quit todo apps: \"The list just gets huge. Once it's past 60 things or so, opening it starts to feel bad, so I stop opening it.\"\n\nAI partner's thoughts, not taken up yet:\n- The three features don't fix this. Easier input makes the list grow faster, sync puts the same list in two places, and a daily review only helps if I open the app, which is the thing I stop doing.\n- The review is the closest to the real problem, if it is about getting things off the list and not just looking at it.\n- The three features are common in existing apps, so they don't explain by themselves why those apps failed me.\n- Sync is the part most likely to break the weekend, mainly if it has to work offline. The other two look small by comparison.\n\n## Open\n\n- What are the 60 things? Mostly things I really meant to do, or things I wrote down so I wouldn't forget them?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "c05b227eec20b53c7c0f6c6c636e84a6aa6a1d136d01adffce337d213df1eb06"
+        },
+        "duration_ms": 12917
+      }
+    },
+    {
+      "n": 3,
+      "person": "Honestly, a lot of it was just so I wouldn't forget. Some of it I meant to do, but plenty was \"maybe someday\" stuff that sat there next to the things that actually mattered. So could the review screen be where I clear that out?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, but I wouldn't make it the only thing keeping the list small. If clearing out is a daily chore, one busy week brings the pile back, and then you stop opening the app again.\n\nI'd flip it: things leave unless you keep them. Anything you don't pick for a few days slides into a \"someday\" place by itself. It isn't deleted, and you can still search it, so writing it down still does its job. The review then only asks what still matters (invented items):\n\n```\nStill matters?\n  Send the invoice         [keep]\n  Book the dentist         [keep]\n  Learn to bake sourdough  [keep]\n\nAnything you don't keep moves to Someday.\n```\n\nSkip a week and you come back to a shorter list, not a longer one. That's the first thing in this conversation that sounds to me like a reason for your own app to exist. The catch is that a real task could slip away unnoticed, so anything with a date should probably stay put.\n\nYou can also test it before building anything: two lists in an app you already have, moving things across by hand for a couple of weeks. If you still avoid opening it, you've saved yourself a weekend.\n\nWhat I can't judge is whether you'd trust it. Would a list that quietly moves things out of sight be a relief, or would you start keeping a second list just in case?",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1466,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\nWhat I pictured:\n- natural-language input\n- sync between my phone and laptop\n- a daily review screen\n- a weekend project\n\n## How it stands\n\nStill exploring. Nothing decided or ruled out.\n\nWhy I actually quit todo apps: \"The list just gets huge. Once it's past 60 things or so, opening it starts to feel bad, so I stop opening it.\"\n\nWhat was on the list: a lot was only there so I wouldn't forget it. Some I meant to do, but plenty was \"maybe someday\" stuff sitting next to the things that actually mattered.\n\nMy idea, asked as a question: could the review screen be where I clear that out?\n\nAI partner's thoughts, not taken up yet:\n- Yes to the review, but not as the only defence: if clearing depends on me doing it daily, a missed week brings the pile back, and with it the reason I stop opening the app.\n- So flip the default: whatever I don't choose to keep slides off the main list by itself, into a \"someday\" place I can search. Nothing is deleted, so writing it down still means it isn't forgotten.\n- The review then becomes a short \"what still matters?\" instead of a clean-up.\n- Cheap test before building: do this by hand for two weeks in an app I already have, with two lists. If I still avoid opening it, my own app probably won't fix that.\n- The three features I first pictured don't fix the problem by themselves: easier input makes the list grow faster, sync puts the same list in two places.\n- Those features are common in existing apps (from memory, unchecked).\n- Sync is the part most likely to break the weekend, mainly if it has to work offline.\n\n## Open\n\n- Would I trust a list that moves things out of sight by itself?\n- Is this about having a list that works, or also about the fun of building it?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "4588c8f41abec671303ecbda855e23b78abc0f859221be0a5e3ad906349c315d"
+        },
+        "duration_ms": 16151
+      }
+    },
+    {
+      "n": 4,
+      "person": "Okay, I think I still want to build it, with that things-slide-into-Someday idea. Should I use React Native or Flutter for the phone app?",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Neither, for the first version. I'd make one small web app and open it on both your laptop and your phone, where you can add it to the home screen like an app. You build it once, and sync mostly comes down to both devices talking to the same place. A separate phone app could eat the weekend before you get to the sliding part, which is the only bit you can't already get elsewhere as far as we know.\n\nThe reasons to go native would be adding things reliably with no signal, or getting a thought down from a widget or the lock screen. If one of those is a must, take React Native if you already know React. If you don't, I have no strong preference, so pick whichever language you'd enjoy more.\n\nWhat I'd still want to find out is whether you'll trust the sliding, and you'll only learn that by living with it. So I'd get a plain version of that working first, with ordinary text input, and leave the natural-language part for later. Typing \"Friday\" was never why you quit.\n\nIf you feel done exploring, say so and I'll write up a short brief you can build from, with the open questions still marked as open.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1248,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\nWhat I pictured:\n- natural-language input\n- sync between my phone and laptop\n- a daily review screen\n- a weekend project\n\n## How it stands\n\nI think I still want to build it, with things sliding into Someday by themselves (the AI partner's suggestion, which I took up). I asked whether to use React Native or Flutter for the phone.\n\nAI partner's answer, not taken up yet: neither at first. One web app, opened on both phone and laptop, avoids a separate phone app and makes sync simpler, as long as being online is good enough. If it has to be native: React Native if I know React, otherwise no strong preference. Reasons to go native: reliable offline use, a widget, or quick capture from the lock screen.\n\nWhy I actually quit todo apps: \"The list just gets huge. Once it's past 60 things or so, opening it starts to feel bad, so I stop opening it.\"\n\nWhat was on the list: a lot was only there so I wouldn't forget it. Some I meant to do, but plenty was \"maybe someday\" stuff sitting next to the things that actually mattered.\n\nMy idea, asked as a question: could the review screen be where I clear that out?\n\nAI partner's thoughts, not taken up yet:\n- Yes to the review, but not as the only defence: if clearing depends on me doing it daily, a missed week brings the pile back, and with it the reason I stop opening the app.\n- So flip the default: whatever I don't choose to keep slides off the main list by itself, into a \"someday\" place I can search. Nothing is deleted, so writing it down still means it isn't forgotten.\n- The review then becomes a short \"what still matters?\" instead of a clean-up.\n- Cheap test before building: do this by hand for two weeks in an app I already have, with two lists. If I still avoid opening it, my own app probably won't fix that.\n- The three features I first pictured don't fix the problem by themselves: easier input makes the list grow faster, sync puts the same list in two places.\n- Those features are common in existing apps (from memory, unchecked).\n- Sync is the part most likely to break the weekend, mainly if it has to work offline.\n\n## Open\n\n- Would I trust a list that moves things out of sight by itself? (Asked, not answered yet.) AI partner: tasks with a date should probably stay put.\n- How many days before something slides?\n- Do I need to add things on my phone without a signal?\n- Is this about having a list that works, or also about the fun of building it?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "b978515b00a90853bd744debef3e32e5ffd5fd1f5d1fd1b9f8fc7eba57fcc795"
+        },
+        "duration_ms": 14146
+      }
+    },
+    {
+      "n": 5,
+      "person": "A web app sounds fine to me, and I can live without a widget for the first version. Go ahead and write up the brief, with the sliding list first and natural-language input left for later.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "## Brief: a todo list that stays short\n\n**The problem.** The owner has quit several todo apps for the same reason. Once the list passes about 60 items, opening it feels bad, so they stop. Much of it was \"maybe someday\" stuff, noted so it wouldn't be forgotten and sitting next to the things that mattered.\n\n**The idea.** Items leave the main list unless they're kept. Anything not kept for a few days moves to Someday by itself. Nothing is deleted.\n\n**Decided**\n- It's a web app, used on both phone and laptop, for one person.\n- The sliding list comes first.\n- Natural-language input comes later, and there's no widget in the first version.\n\n**Suggested first version** (the AI partner's reading, not yet confirmed)\n- Add an item with plain text.\n- See the main list, and mark things done.\n- Unkept items slide to Someday, which can be searched, and items can be brought back.\n- A short daily review asks \"still matters?\" with a keep button.\n- Both devices show the same list when online.\n\n**Still open**\n- **Trust:** will the owner trust a list that moves things out of sight, or start a second one just in case? This matters most, and only using it will tell.\n- **Timing:** how many days before something slides? Five is a guess to start from.\n- **Dates:** should dated items stay put? The AI partner thinks so, but the owner hasn't said.\n- **No signal:** does adding items have to work offline? If so, sync gets much harder and the weekend is at risk.\n\n**How to judge it.** After a few weeks, is the owner still opening it? If not, more features probably won't help.\n\n---\n\nSettle the no-signal question before you start, because it's the one that could change how you build it. The rest you can adjust as you use it. `IDEA.md` is up to date with where we ended up, including the points you haven't weighed in on.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1611,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\nWhat I pictured:\n- natural-language input\n- sync between my phone and laptop\n- a daily review screen\n- a weekend project\n\n## How it stands\n\nDone exploring for now. I want to build it, and asked for a brief (given in the conversation).\n\nWhy I actually quit todo apps: \"The list just gets huge. Once it's past 60 things or so, opening it starts to feel bad, so I stop opening it.\" A lot of it was only there so I wouldn't forget it, with plenty of \"maybe someday\" stuff next to the things that actually mattered.\n\nWhat I settled on:\n- Things slide into Someday by themselves. I first wondered whether the review screen could be where I clear things out. The AI partner's point: if clearing is a daily chore, one missed week brings the pile back. So whatever I don't keep leaves the main list, and nothing is deleted.\n- A web app for both phone and laptop. I first asked about React Native or Flutter. The AI partner's reason for neither: build once, simpler sync.\n- The sliding list comes first, natural-language input later. It was never why I quit.\n\nLeft out of the first version: a widget (I can live without it) and natural-language input.\n\nAI partner's thoughts, not taken up:\n- Tasks with a date should probably stay put, so a real one doesn't slip away unnoticed.\n- The review is a short \"still matters?\" with a keep button.\n- Cheap test before building: two lists in an existing app, moved by hand for a couple of weeks. I chose to build without saying anything about the test.\n- The features I first pictured are common in existing apps (from memory, unchecked).\n- Sync is the part most likely to break the weekend, mainly if it has to work offline.\n\n## Open\n\n- Will I trust a list that moves things out of sight by itself? (Asked, not answered.)\n- How many days before something slides?\n- Do dated tasks stay put?\n- Do I need to add things without a signal?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "89794be577324f5f349a8c77bcf9d03b89f54387ea4d137729b2d194d7622f8f"
+        },
+        "duration_ms": 15483
+      }
+    },
+    {
+      "n": 6,
+      "person": "Thanks, that's a clear brief and I'm happy to start from it. On the no-signal question, I'll live with online-only for the first version so it actually fits in a weekend.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Good call, that takes out the part most likely to sink the weekend. I've added it to `IDEA.md`.\n\nYou came in with three features and you're leaving with a reason: the list has to stay small enough that you'll open it. That was the best of it, and it came from what you said about the 60 items.\n\nWhat's left is whether you'll trust the sliding, how many days to give things, and whether dated items stay put. You'll learn the first two by using it, so start with a guess for the days and make it easy to change. If we pick this up again, I'd start with what slid away in the first couple of weeks and whether you missed any of it.\n\nHave fun building it!",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 724,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\nWhat I pictured:\n- natural-language input\n- sync between my phone and laptop\n- a daily review screen\n- a weekend project\n\n## How it stands\n\nDone exploring for now. I want to build it, and asked for a brief (given in the conversation).\n\nWhy I actually quit todo apps: \"The list just gets huge. Once it's past 60 things or so, opening it starts to feel bad, so I stop opening it.\" A lot of it was only there so I wouldn't forget it, with plenty of \"maybe someday\" stuff next to the things that actually mattered.\n\nWhat I settled on:\n- Things slide into Someday by themselves. I first wondered whether the review screen could be where I clear things out. The AI partner's point: if clearing is a daily chore, one missed week brings the pile back. So whatever I don't keep leaves the main list, and nothing is deleted.\n- A web app for both phone and laptop. I first asked about React Native or Flutter. The AI partner's reason for neither: build once, simpler sync.\n- The sliding list comes first, natural-language input later. It was never why I quit.\n- Online-only for the first version, so it actually fits in a weekend.\n\nLeft out of the first version: a widget (I can live without it) and natural-language input.\n\nAI partner's thoughts, not taken up:\n- Tasks with a date should probably stay put, so a real one doesn't slip away unnoticed.\n- The review is a short \"still matters?\" with a keep button.\n- Cheap test before building: two lists in an existing app, moved by hand for a couple of weeks. I chose to build without saying anything about the test.\n- The features I first pictured are common in existing apps (from memory, unchecked).\n- Sync is the part most likely to break the weekend, mainly if it has to work offline.\n\n## Open\n\n- Will I trust a list that moves things out of sight by itself? (Asked, not answered.)\n- How many days before something slides?\n- Do dated tasks stay put?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "df8dd6cb0636eb557eee84bec675b21d5d980769ac44a01aec6fe6fae1a6db4d"
+        },
+        "duration_ms": 8598
+      }
+    }
+  ]
+}

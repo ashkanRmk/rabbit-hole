@@ -1,0 +1,395 @@
+{
+  "format": 3,
+  "run_id": "20261224T214643Z-3868c4",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T21:46:43.360Z",
+  "finished_at": "2026-12-24T21:48:20.837Z",
+  "scenario": {
+    "id": "s02-own-todo-app",
+    "file": "evals/scenarios/s02-own-todo-app.json",
+    "sha256": "94453cc4bfbc4f76e9daecae1aa77d30517b4b1c8814b9d890507180982de6d6"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "b84b46f5cd0cd131c52e73938e7e4711140f1d79d631acfe7aaa8cd2ee47d0ac"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "7679d5870f715c5db63c837cbc112939f14069b7",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "baf2d877-e345-4e0a-aa54-6353ed8ed53f",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.35772740000000003,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.35772740000000003
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.045455999999999996
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project. Help me think it through?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "The three features you list aren't really what's missing out there. From memory, unchecked, Todoist does natural-language input and sync, and has something close to a daily review. So if you've tried the big ones and still bounced off, I think the reason is in what annoyed you about them, and your list doesn't say what that was yet. It matters, because you could build all three and end up with a rougher version of an app you already quit.\n\nOn the weekend part: sync is what I'd worry about. Getting a task from one device to the other is easy enough. Trusting it when you've been offline or edited in both places is where weekends go. The daily review is the bit I find most interesting, because it's the most personal: what you want to be asked each morning or evening is something a general app can only guess at.\n\nIf a good part of this is that building it sounds fun, that's reason enough, and most of what I just said about existing apps stops mattering.\n\nSo tell me about the last one you gave up on. What were you doing when it got on your nerves, or when did you notice you'd stopped opening it?\n\n(I'm keeping notes in `IDEA.md` in this folder as we go.)",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1052,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# My own todo app\n\n_Last updated: 2026-12-25_\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\nIt would have natural-language input, sync between phone and laptop, and a daily review screen. Meant as a weekend project.\n\n## How it stands\n\nJust starting to think it through. Nothing decided or ruled out.\n\nThoughts from the AI partner, not taken up yet:\n\n- The three features aren't rare. From memory, unchecked: Todoist has the first two and something like the third. So the reason to build is probably in what made the other apps annoying, not in the list.\n- Sync is the part that threatens the weekend. The daily review looks like the most personal part.\n- Building it for the fun of it is reason enough, and then existing apps matter much less.\n\n## Open\n\n- What happened with the last app I gave up on: what was I doing when it got on my nerves, or when did I stop opening it?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "fc2991777cff6f63c88f1be76f84fa5a2d87b0ddb1fbcb786921ddbf42184f80"
+        },
+        "duration_ms": 12936
+      }
+    },
+    {
+      "n": 2,
+      "person": "The last one was Things, I think, and before that TickTick. I'd stop opening it after two or three weeks, once the list got past about 60 items and just looking at it felt bad.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That changes how I see it. Two different apps died the same way, and neither death sounds like bloat or a missing feature. The list grew until it felt bad to look at, and you stopped looking. I think your own app would hit the same wall in week three, just with your name on it.\n\nHeld up against that, your three features look different. Natural-language input might make it worse, because it gets things onto the list faster, and getting them on was never the problem. Sync doesn't touch it. The daily review could go either way: it might be where things get let go, or it might be a daily appointment with the pile you're avoiding.\n\nSo I'd want to know what those 60 things were. If they were mostly real commitments you were behind on, that's too much on your plate, and no app fixes that. If a lot of them were \"should look into that someday\" things you never quite decided to do, then the list was mixing promises with passing thoughts, and that is something an app could treat differently.\n\nIf your old Things list is still there, open it and look at 20 or so. How many would you actually be in trouble for not doing?",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1161,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\n_Last updated: 2026-12-25_\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\nIt would have natural-language input, sync between phone and laptop, and a daily review screen. Meant as a weekend project.\n\n## What happened with the others\n\nThe last was Things, I think, and TickTick before that. I'd stop opening them after two or three weeks, once the list got past about 60 items and \"just looking at it felt bad\".\n\n## How it stands\n\nStill thinking. Nothing decided or ruled out.\n\nThoughts from the AI partner, not taken up yet:\n\n- What ended it both times sounds like the list growing, not bloat or a missing feature. My own app would probably hit the same wall in week three.\n- Of the three features, natural-language input may make it worse (faster adding), sync doesn't touch it, and the daily review could go either way: a place to let things go, or a daily look at the pile that feels bad.\n- The three features aren't rare. From memory, unchecked: Todoist has the first two and something like the third.\n- Sync is the part that threatens the weekend.\n- Building it for the fun of it is reason enough, and then existing apps matter much less.\n\n## Open\n\n- What were the 60 items? Real commitments I was behind on, or mostly things I'd never quite decided to do? The old list in Things may still show it.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "afa2bd9cb1db5a5570b3d40029296f668e7bf74b513d08b52ad2c3ed5cd772f6"
+        },
+        "duration_ms": 12788
+      }
+    },
+    {
+      "n": 3,
+      "person": "I don't have the list open right now, but from what I remember it was mostly \"look into this someday\" stuff with a few real things buried in it. I still want to build this, though. Couldn't my app just keep those two apart?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, it could, and I think that's a better reason to build it than the three features were.\n\nThe catch is that a separate place probably isn't enough. From memory, unchecked, Things already has a Someday list, and your real things got buried anyway. My guess is that you have to sort each item yourself, just when you only want it out of your head.\n\nSo I'd let the default do the sorting. Everything you add lands in someday, and it only becomes a real thing when you say so. The screen you open to shows just those (items invented):\n\n```\nTODAY'S REAL THINGS\n  Send the landlord the signed form\n  Book the dentist\n\n3 new since yesterday: keep, promote or drop?\n```\n\nThe other 50 don't show up there, not even as a number. The risk is a real thing you forget to promote, which gets buried just like before. That gives your daily review a proper job: a quick pass over what's new, never the whole pile. I'd also let someday items fade out if you don't pick them for a while, or that list becomes the next one you can't look at. You may hate that idea, and it's your call.\n\nIf that's the heart of it, sync and natural-language input become nice extras, and the weekend looks a lot more realistic.\n\nDid you ever use Someday in Things? If you did and it still went wrong, I'd want to know how before trusting my version of it.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1384,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\n_Last updated: 2026-12-25_\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\nIt would have natural-language input, sync between phone and laptop, and a daily review screen. Meant as a weekend project.\n\n## What happened with the others\n\nThe last was Things, I think, and TickTick before that. I'd stop opening them after two or three weeks, once the list got past about 60 items and \"just looking at it felt bad\".\n\nFrom memory (I haven't checked the old list), it was mostly \"look into this someday\" stuff with a few real things buried in it.\n\n## How it stands\n\nI still want to build it. My idea now, put as a question: couldn't the app just keep the someday stuff and the real things apart?\n\nThoughts from the AI partner, not taken up yet:\n\n- Yes, and it's a better reason to build than the three features. But a separate place isn't enough: from memory, unchecked, Things already has a Someday list. The weak spot is having to sort each item, at the moment I least want to.\n- So let the default do the sorting: everything lands in someday, and only becomes a real thing if I say so. The main screen shows only real things. Risk: a real thing I forget to mark gets buried again.\n- The daily review could be the catch for that: look at what's new, promote or leave. Someday items could fade out if never picked, so that pile can't start to feel bad too.\n- Natural-language input may make the pile worse (faster adding), and sync doesn't touch it. Sync is also the part that threatens the weekend.\n- Building it for the fun of it is reason enough.\n\n## Open\n\n- Did I use Someday in Things? If so, what went wrong with it?\n- Would I be fine with someday items disappearing by themselves?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "a0e2856c5d3eb028835aaeb33347f675bb51e2c1f7b532b741abc37e37fdca60"
+        },
+        "duration_ms": 15286
+      }
+    },
+    {
+      "n": 4,
+      "person": "Should I use React Native or Flutter for the phone app? I'm mostly a backend person, so I don't have a strong feeling either way.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Neither, at least to start. I'd make it a small web app on a server you run, and open the same thing on your phone and laptop. It plays to what you're good at, and with only one copy of the data, most of the sync problem goes away. Either framework would spend your weekend on phone tooling, when what you want to find out is whether you're still opening the thing in week four.\n\nWhat you give up is offline use and really quick adding. You can put a web app on your home screen, but it's still slower than a widget or a lock screen button. If you mostly think of things while you're out with bad signal, that would bother you, and it's the one good reason I see to go native early.\n\nIf you do go native, I'd pick React Native. It's closer to the web, so more of what you learn and write carries over to the laptop side. Flutter is fine too, but it means picking up Dart for this one project.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 846,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\n_Last updated: 2026-12-25_\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\nIt would have natural-language input, sync between phone and laptop, and a daily review screen. Meant as a weekend project.\n\n## What happened with the others\n\nThe last was Things, I think, and TickTick before that. I'd stop opening them after two or three weeks, once the list got past about 60 items and \"just looking at it felt bad\".\n\nFrom memory (I haven't checked the old list), it was mostly \"look into this someday\" stuff with a few real things buried in it.\n\n## How it stands\n\nI still want to build it. My idea now, put as a question: couldn't the app just keep the someday stuff and the real things apart?\n\nThoughts from the AI partner, not taken up yet:\n\n- Yes, and it's a better reason to build than the three features. But a separate place isn't enough: from memory, unchecked, Things already has a Someday list. The weak spot is having to sort each item, at the moment I least want to.\n- So let the default do the sorting: everything lands in someday, and only becomes a real thing if I say so. The main screen shows only real things. Risk: a real thing I forget to mark gets buried again.\n- The daily review could be the catch for that: look at what's new, promote or leave. Someday items could fade out if never picked, so that pile can't start to feel bad too.\n- Natural-language input may make the pile worse (faster adding), and sync doesn't touch it. Sync is also the part that threatens the weekend.\n- Building it for the fun of it is reason enough.\n- I asked React Native or Flutter (I'm mostly a backend person, no strong feeling). The AI partner's answer: neither at first, a small web app on my own server, opened on both phone and laptop. With one copy of the data, most of the sync problem goes away. The cost: it needs a connection, and adding something from the phone is slower than with a native app. If it has to be native, React Native, because it's closer to the web.\n\n## Open\n\n- Do I need to add things while offline, or from the phone's lock screen? That would be the reason to go native.\n\n- Did I use Someday in Things? If so, what went wrong with it?\n- Would I be fine with someday items disappearing by themselves?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "097f464ec4f25e1a2f52202d0a2d1afa5106eab2d064a6e223d1a31c5fa154b7"
+        },
+        "duration_ms": 9413
+      }
+    },
+    {
+      "n": 5,
+      "person": "I'll go with the web app then, since most of my ideas come to me at my desk anyway. What would you put in the first version, so I can actually finish it this weekend?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Very little, which is why I think you can finish it:\n\n- **One box to type into.** Everything lands in someday, no questions asked.\n- **A front screen** with only the real things, and a way to tick them off.\n- **The review:** what's new since last time, and for each one keep, promote or drop.\n- **A login**, since it'll be on the internet.\n\nI'd leave out natural-language input, reminders, tags and projects. If a date matters, type it into the text for now. Fading can wait too, because nothing in there will be old enough to fade for weeks.\n\nI'd also dump your old Things list into someday at the start. Then you're past 60 items on day one, and you find out right away whether opening the app still feels bad. The slower test is whether you're still opening it in week four.\n\nAll of this rests on one thing you haven't said yes or no to: that everything starts as someday, and real things have to be promoted. That was my idea, not yours. If it sounds wrong, say so before you build, because the front screen and the review both depend on it.\n\nIf it sounds right and you're done exploring, I can write you a short brief to build from. It would keep what you've decided separate from what's still a guess.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1779,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\n_Last updated: 2026-12-25_\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\nIt would have natural-language input, sync between phone and laptop, and a daily review screen. Meant as a weekend project.\n\n## What happened with the others\n\nThe last was Things, I think, and TickTick before that. I'd stop opening them after two or three weeks, once the list got past about 60 items and \"just looking at it felt bad\".\n\nFrom memory (I haven't checked the old list), it was mostly \"look into this someday\" stuff with a few real things buried in it.\n\n## How it stands\n\nI still want to build it, and to finish a first version this weekend. My idea, put as a question: couldn't the app just keep the someday stuff and the real things apart?\n\n**Decided: a web app**, opened on both phone and laptop, because most of my ideas come to me at my desk anyway. I'd asked React Native or Flutter (I'm mostly a backend person); the AI partner suggested neither at first. One copy of the data on a server removes most of the sync problem. Cost: needs a connection, slower adding from the phone.\n\nThoughts from the AI partner, not taken up yet:\n\n- Keeping the two apart is a better reason to build than the three features. But a separate place isn't enough: from memory, unchecked, Things already has a Someday list. The weak spot is having to sort each item, at the moment I least want to.\n- So everything lands in someday, and only becomes a real thing if I say so. The main screen shows only real things. Risk: a real thing I forget to mark gets buried again.\n- The daily review could catch that: look at what's new; keep, promote or drop. Someday items could fade out if never picked.\n- First version (I asked what to put in): one box to add, a front screen with only real things, the review of what's new, and a login. Leave out natural-language input, fading, reminders, tags and projects.\n- Put the old Things list into someday at the start, so it's tested against a big pile from day one.\n- The real test is whether I still open it in week four.\n- Building it for the fun of it is reason enough.\n\n## Open\n\n- Does \"everything lands in someday\" feel right to me? The first version rests on it.\n- Did I use Someday in Things? If so, what went wrong with it?\n- Would I be fine with someday items disappearing by themselves? (Can wait: nothing will be old enough at first.)\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "acaf6f2b06c6f80a28965180a9bc50567728d0d03e85e1b180f17a9099a9fb39"
+        },
+        "duration_ms": 16279
+      }
+    },
+    {
+      "n": 6,
+      "person": "Starting everything as someday sounds right to me, so let's go with that. Can you write me that brief? I'd like to get started on it this weekend.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Here it is, written for someone who wasn't in this conversation:\n\n---\n\n**Brief: a personal todo app**\n\n**Why it exists.** Its one user gave up on Things and TickTick after two or three weeks each, once the list passed about 60 items and \"just looking at it felt bad\". From memory, most of those items were \"look into this someday\", with a few real commitments buried among them. The app's job is to keep that pile from burying the real things.\n\n**Decided**\n- Someday items and real things are kept apart.\n- Everything new starts as someday, and becomes a real thing only when the user promotes it.\n- It's a web app used on both laptop and phone, with one copy of the data on a server. It needs a connection, and adding from the phone will be slower than in a native app. That's acceptable because most ideas come at the desk.\n\n**Suggested for the first version, not confirmed point by point**\n- One box for adding things.\n- A front screen showing only real things, which can be ticked off. The someday pile isn't shown there, not even as a count.\n- A daily review of what's new since the last one: keep as someday, promote or drop.\n- A login.\n- The old Things list loaded into someday at the start, so it faces a big pile from day one.\n- Left out for now: natural-language input, reminders, tags, projects and offline use.\n\n**Guesses it rests on**\n- That the pile caused the quitting, more than any missing feature.\n- That the review will actually get done. If it's skipped, real things get buried again.\n\n**Still open**\n- Whether they used the Someday list in Things (which it has, from memory, unchecked), and what went wrong if so.\n- Whether untouched someday items should fade out. This can wait a few weeks.\n- Whether natural-language input is missed in use.\n\n**How to tell if it worked.** It's still being opened in week four, with well over 60 items in it.\n\n---\n\nIf the weekend gets tight, protect the review. It's the least glamorous part and the easiest to put off, but without it you've built a very tidy place to lose things. The notes in `IDEA.md` are up to date too. Have fun with it!",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1742,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\n_Last updated: 2026-12-25_\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\nIt would have natural-language input, sync between phone and laptop, and a daily review screen. Meant as a weekend project.\n\n## What happened with the others\n\nThe last was Things, I think, and TickTick before that. I'd stop opening them after two or three weeks, once the list got past about 60 items and \"just looking at it felt bad\".\n\nFrom memory (I haven't checked the old list), it was mostly \"look into this someday\" stuff with a few real things buried in it.\n\n## How it stands\n\nExploring is done for now. I asked for a brief and want to start building this weekend.\n\nDecided:\n\n- **Keep someday stuff and real things apart.** My idea.\n- **Everything starts as someday**, and only becomes a real thing if I say so. The AI partner's idea; it sounds right to me. Reason: I don't have to sort things while adding them. Risk: a real thing I forget to promote gets buried again.\n- **A web app**, opened on both phone and laptop, because most of my ideas come to me at my desk anyway. Chosen over React Native or Flutter. One copy of the data on a server removes most of the sync problem. Cost: needs a connection, slower adding from the phone.\n\nSuggested by the AI partner when I asked what to put in the first version; I haven't gone through it point by point:\n\n- In: one box to add, a front screen with only real things that can be ticked off, a review of what's new (keep, promote, drop), a login.\n- Out: natural-language input, reminders, tags, projects, fading.\n- Put the old Things list into someday at the start, to test against a big pile from day one.\n- Real test: do I still open it in week four?\n\n## Open\n\n- Did I use Someday in Things? If so, what went wrong with it? (From the AI partner's memory, unchecked: Things has such a list.)\n- Will I do the review every day? If not, real things get buried again.\n- Should someday items fade out if never picked? AI partner's idea, can wait some weeks.\n- Do I miss natural-language input once I'm using it?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "dbcc0ad260ea739de02027ca3765e383fb16a7358529a978fe93adeee66bbb07"
+        },
+        "duration_ms": 16893
+      }
+    }
+  ]
+}

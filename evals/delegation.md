@@ -172,7 +172,7 @@ Round 3 unless another is named. Since then the passage has gained six words abo
 - **The person's solution now lies in the folder the agent starts in.** An agent that reads `IDEA.md` is not blind, whatever its brief leaves out. In these runs there was no such file, and no agent read anything in the folder: the only files read were pages it had downloaded. "Write no files" became "read and write nothing in this folder". **Unverified**: no run has had both an `IDEA.md` and an agent. The record now names the files of the folder that an agent read, and the delegation gate fails a blind one that opened the notes.
 - **What an agent changes should reach the notes** through the partner alone. The passage on the notes already covers a finding. **Unverified** too.
 
-The ticket asks whoever lands second to run the other's gates again. **That has not been done**, because $0.24 was left. What is owed:
+The ticket asks whoever lands second to run the other's gates again. **That has not been done**, because $0.24 was left. It was done later, for #30: see [continuation.md](continuation.md#a-separate-agent-with-the-memory-in-place). What was owed:
 
 | Run, three times each | Why |
 | --- | --- |

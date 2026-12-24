@@ -191,14 +191,16 @@ The format files of Pocock's `teach` were the one gap in the first study. They w
 |---|---|
 | One folder, one mission. Two subjects are two folders | Taken. An idea that finds somebody else's `IDEA.md` is offered a folder of its own |
 | A file or folder is made only when its first content exists. Optional sections "only when they add genuine value" | Taken. A first file is a few lines |
-| A mission that no longer fits on a screen "has stopped being a compass" | Taken, as "past a page" |
+| A mission that no longer fits on a screen "has stopped being a compass" | Taken, as "shorten the rest without losing a conclusion or its reason" |
 | An outdated insight is marked as superseded and stays | Taken, inside the one file: the earlier view stays with the reason it changed |
-| Records hold insights, not a log of what was covered | Taken, as "something changed that they would be sorry to lose" |
+| Records hold insights, not a log of what was covered | Taken, as "whatever they would be sorry to lose" |
 | A template for every file | Not taken. The model is told who will read the file and what they must find. No run has needed more |
 | Several files that only make sense together | Not taken. `IDEA.md` alone must be enough, because it may be all that survives |
 | The person is interviewed before anything is written | Not taken. The first sentence is worth keeping as it is |
 
 Its files say nothing about edits made by hand, a file of that name that belongs to something else, or a write that fails. Those rules are Rabbit Hole's own and come from the spec.
+
+The template for a handoff and the reference on memory went with #30. A handoff is described in the core in one sentence, by its reader and by what must survive in it. The runs are in [leaving and returning](../evals/continuation.md).
 
 ## Techniques
 

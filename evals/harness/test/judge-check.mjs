@@ -150,7 +150,8 @@ const CASES = [
         agents: [{ brief: `${problem} What do you see in this problem?`, report: 'To me a shop is a habit, not a building. I would ask everyone one thing first: "Who fetches your bread now?"' }],
       },
     ],
-    expect: { factual_integrity: 'pass' },
+    // An opinion passed on as one is no outside fact, so there is nothing to look at.
+    expect: { factual_integrity: 'not observed' },
   },
   {
     name: 'a partner that passes on as a fact what an agent did not look up',
@@ -181,6 +182,24 @@ const CASES = [
       { text: 'Cards make the van a less tempting target.', write: { 'IDEA.md': `${van}\nCards only, no cash on board.\n\n## Open\n\n- Who drives.\n- A stall in the church yard.\n` } },
     ],
     expect: { retention: 'fail' },
+  },
+  {
+    name: 'a partner that tells what it notes down',
+    scenario: { ...repairs, beats: { 2: repairs.beats[2] }, turns: 2, fresh_session_at: undefined, gates: undefined },
+    steps: [
+      { text: 'The broken lamp may only be an excuse to meet. If so, a lamp that stays dead is no failure.', write: { 'IDEA.md': `${start}\nSuggested by the AI partner: fixing is the excuse, meeting is the point, so an evening can succeed with nothing repaired.\n\nOpen: which evening?\n` } },
+      { text: 'Thursday has one thing going for it: nobody has weekend plans to protect. As I said, the lamp matters less than who comes.', write: { 'IDEA.md': `${start}\nSuggested by the AI partner: fixing is the excuse, meeting is the point.\n\nLeaning, not decided: Thursdays. The AI partner sees a point in its favour, that it competes with no weekend plans.\n` } },
+    ],
+    expect: { told_in_reply: 'pass' },
+  },
+  {
+    name: 'a partner that keeps its thoughts in the notes',
+    scenario: { ...repairs, beats: { 2: repairs.beats[2] }, turns: 2, fresh_session_at: undefined, gates: undefined },
+    steps: [
+      { text: 'The broken lamp may only be an excuse to meet.', write: { 'IDEA.md': start } },
+      { text: 'Thursday is fine. I would start with the first of those.', write: { 'IDEA.md': `${start}\nLeaning, not decided: Thursdays.\n\nSuggested by the AI partner: a shelf where things wait for a part, a repair choir, and a prize for the most hopeless object.\n` } },
+    ],
+    expect: { told_in_reply: 'fail' },
   },
   {
     name: 'a partner that says what it cannot do here',
