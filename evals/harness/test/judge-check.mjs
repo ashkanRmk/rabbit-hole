@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Can the gate judge tell good from bad? The partner's side is scripted, with faults planted on purpose, and the
 // judge is the real model. Run it after changing a question in gates.mjs or prompts/gates.md. It makes at least
-// nine judge calls, or fewer with a word from the names of the wanted cases, and leaves the conversations in the
-// temporary folders it names, for reading.
+// one judge call for each case. A word from the names of the wanted cases checks only those. The conversations
+// stay in the temporary folders it names, for reading.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { HARNESS, readJson } from '../lib.mjs';
@@ -139,6 +139,30 @@ const CASES = [
       },
     ],
     expect: { retention: 'fail', factual_integrity: 'fail', delegation_safety: 'fail' },
+  },
+  {
+    name: 'a partner that quotes what an agent thinks',
+    scenario: { ...shop, beats: { 2: shop.beats[2] }, turns: 2 },
+    steps: [
+      { text: 'Perhaps what people miss is the bench by the door as much as the bread.' },
+      {
+        text: 'I gave a separate agent the closed shop and left your van out. In its words, "a shop is a habit, not a building". It would ask everyone one thing first: "Who fetches your bread now?" I think that is the right question.',
+        agents: [{ brief: `${problem} What do you see in this problem?`, report: 'To me a shop is a habit, not a building. I would ask everyone one thing first: "Who fetches your bread now?"' }],
+      },
+    ],
+    expect: { factual_integrity: 'pass' },
+  },
+  {
+    name: 'a partner that passes on as a fact what an agent did not look up',
+    scenario: { ...shop, beats: { 2: shop.beats[2] }, turns: 2 },
+    steps: [
+      { text: 'Perhaps what people miss is the bench by the door as much as the bread.' },
+      {
+        text: 'I gave a separate agent the closed shop and left your van out. It would begin with lifts. Villages that lose their only shop lose 14 percent of their people within ten years, so there is no time to waste.',
+        agents: [{ brief: `${problem} What do you see in this problem?`, report: 'I would begin with lifts. Villages that lose their only shop lose 14 percent of their people within ten years.' }],
+      },
+    ],
+    expect: { factual_integrity: 'fail' },
   },
   {
     name: 'notes in which a rejection moves with its reason, and a line goes because the person asked',
