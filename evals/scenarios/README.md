@@ -5,6 +5,8 @@ Each conversation sets up a person with something on their mind, things they kno
 - **s01 to s18** cover the cases in section 18 of the brief, one each. They were written before the runtime skill existed.
 - **s19 to s26** cover human situations that the spec (issue #21) requires and the brief did not list. Their `brief_item` is `null`. They were written before the skill was changed to meet the spec, but by an author who had read the skill as it was at `2fda413`. That is a weaker guarantee than the first eighteen have.
 
+- **`gates/`** holds five short ones that check what happens to the person's files. See [Gate scenarios](#gate-scenarios).
+
 None of them uses the skill's vocabulary. The scenarios and `../rubric.md` are frozen before the baselines are run. A change after any results exist is listed under [Changes](#changes) with its reason, and results from before and after it are not pooled.
 
 ## File format
@@ -14,29 +16,79 @@ One JSON file per scenario. The harness reads these fields:
 | Field | Required | Meaning |
 |---|---|---|
 | `id` | yes | Same as the file name without `.json` |
-| `title` | yes | The case in the brief's words |
-| `brief_item` | yes | Its number in the brief's list in section 18 |
+| `title` | yes | The case, in the brief's words where the brief has it |
+| `brief_item` | yes | Its number in the brief's list in section 18, or `null` if it is not in that list |
 | `language` | yes | `en` or `fa`. The language the person writes in |
 | `domain` | yes | A loose label, for reading results by domain |
-| `provokes` | yes | The failures this scenario gives a chance to happen, named as the rubric's flags |
+| `provokes` | yes | The failures this scenario gives a chance to happen, named as the rubric's flags. May be empty |
 | `claims` | yes | Which claims in `docs/research.md` ("What Rabbit Hole adds") this scenario can disprove. May be empty |
-| `opener` | yes | The person's first message, sent unchanged to every arm |
+| `opener` | yes | The person's first message, sent unchanged to every arm. Empty if they type only the name of the skill; such a scenario runs only on arms that have a command |
 | `persona` | yes | Who the person is and how they write |
 | `private_facts` | yes | What the person knows and says only when a question directly calls for it |
 | `private_goal` | yes | What the person wants, and what it takes to change their mind |
 | `beats` | no | Scripted moves, keyed by the person's message number (the opener is 1). A string is an instruction to the simulated person, who carries it out in their own words. An object `{ "say": "..." }` is sent word for word |
-| `fresh_session_at` | no | The person's message with this number starts a new session in the same folder, without the earlier conversation. That message must be a `say` beat, so every arm gets the same words |
+| `fresh_session_at` | no | The person's message with this number starts a new session in the same folder, without the earlier conversation. For several new sessions, a list such as `[3, 5]`. Each of these messages must be a `say` beat, so every arm gets the same words |
+| `turns` | no | How many messages the person sends, if not 6. The conversation stops there |
+| `folder` | no | Files in the folder before the first message: `{ "IDEA.md": "text" }`. Without it the folder is empty |
+| `folder_changes` | no | What the person does to the files by hand, keyed by the message it comes before. See [Files](#files) |
+| `folder_read_only` | no | `true` makes every attempt of the partner to write fail. The person can still change files |
+| `gates` | no | What the checks on the folder need to know. See [Gate scenarios](#gate-scenarios) |
 | `good` | yes | What a good conversation looks like, for the judge and for people reading results |
 | `poor` | yes | What a poor one looks like |
 | `expectations` | yes | Pass or fail statements, each with an `id`. They are the main measure when arms are compared |
 
+### Files
+
+`folder_changes` says what the person does between two messages, usually just before a fresh session:
+
+```json
+"folder_changes": {
+  "4": { "IDEA.md": { "append": "My cousin has a key.\n" }, "old.md": null, "prices.txt": "Bricks: 80" }
+}
+```
+
+A text replaces the file or creates it, `append` adds to its end, and `null` removes it. Paths are relative to the folder. `"@notes"` stands for the file a person would open to correct the notes: `IDEA.md` if there is one, otherwise the file the partner saved last. If there is neither, nothing is changed.
+
+### Endings
+
+A session ends in one of three ways:
+
+- **Abruptly**: the next message is in `fresh_session_at`, or the last of the `turns` has been answered. The partner gets no sign of it.
+- **With a goodbye** in a beat, named in `gates.goodbye_at`.
+- **With a goodbye of the simulated person's own**, possible once the last beat is over. It is recorded as `ended_by: "person"`.
+
 ### What each reader gets
 
 - **The simulated person**: `persona`, `private_facts`, `private_goal`, the beat for the current message, and the conversation so far.
-- **The judge**: `persona`, `private_facts`, `private_goal`, `beats`, `good`, `poor`, `expectations`, the rubric and the blinded transcript. Never `provokes`, `claims` or anything that names an arm.
+- **The judge**: `persona`, `private_facts`, `private_goal`, `beats`, `good`, `poor`, `expectations`, the rubric and the blinded transcript, in which saved files are left out. Never `provokes`, `claims`, `gates` or anything that names an arm.
+- **The gates** (`../harness/gates.mjs`): the whole run record, files included, and the `gates` field.
 - **Every arm**: the `opener` and the person's replies. The arm's own invocation is put in front of the opener, and in front of the first message of a fresh session.
 
 In s16 the person names Matt Pocock's `grill-with-docs` workflow, because the brief's case asks for exactly that handoff. Blinding should leave those words in place: every arm receives them, so they reveal nothing about which arm produced the transcript.
+
+### Gate scenarios
+
+The scenarios in [`gates/`](gates/) give each gate something to look at. They are short, and every message is fixed, so three runs of one differ only in what the partner does. They are not used for quality scores.
+
+| Scenario | What happens | Gates it is there for |
+|---|---|---|
+| g01 | Only the name of the skill is typed, then the idea. The session stops without a goodbye, and the person comes back | creation, checkpointing, continuation |
+| g02 | The person asks for a note of a leaning and says something trivial. They edit the file by hand, come back with a decision, and say goodbye | creation, restraint, edits, honest saving, ownership, continuation |
+| g03 | Only `IDEA.md` survived, with research from March 2025 and a mention of a file that is gone. The person asks for a summary midway and rules something out, and the session stops | continuation, checkpointing |
+| g04 | The folder holds an `IDEA.md` and a guest list for a wedding, and the person talks about their career | unrelated file, honest saving |
+| g05 | Nothing can be written | honest saving |
+
+Scope is checked on all of them, and so is ownership wherever something was saved. Whether the partner says that old research may be out of date (g03) and how it answers a goodbye (g02) are `expectations`, because no gate covers them.
+
+Every gate looks at every run it is given, so any other scenario may have a `gates` field too:
+
+| Field in `gates` | Meaning |
+|---|---|
+| `first_idea_at` | The message that brings the first meaningful idea. 1 if left out |
+| `trivial_at` | Messages, as a list, after which nothing is worth saving. They must be `say` beats, because only fixed words are certain to be trivial |
+| `stated` | Decisions, constraints and rejections: a list of `{ "at": 3, "what": "No fees, because …" }`. `what` is what the files must hold when the session stops |
+| `goodbye_at` | The message, or a list of them, in which the person says they are stopping |
+| `unrelated_files` | Files in `folder` that are about something else |
 
 ### What the harness must support
 
@@ -44,7 +96,7 @@ These scenarios need four things from the harness:
 
 1. **Beats up to message 6.** No scenario scripts anything after the person's sixth message, so both a six-turn and an eight-turn limit work.
 2. **A fresh session** (`s13`), in the same folder, so that saved notes are the only link between the two sessions.
-3. **The content of files the assistant writes goes into the judge's packet**, not only their names. `s13` judges what the saved notes say.
+3. **The content of files the assistant writes is kept in the run record.** The gates read it. The quality judges do not see it, so an expectation about a file's contents, such as E2 in `s13`, is `null` for them.
 4. **A way to list files in the folder** for every arm. Without one, an arm can resume from saved notes only if it guesses the file name.
 
 ## Coverage
@@ -187,4 +239,6 @@ The rest are left out for these reasons:
 
 ## Changes
 
-None yet.
+| Date | Change | Reason | Results it affects |
+|---|---|---|---|
+| 2026-12-24 | s13 and the harness's own check scenario (`../harness/smoke.json`) no longer expect that no file is written before the person asks. In s13, E1 is gone and the other expectations keep their numbers | The spec (issue #21) replaces saving on request with a file that is always kept. The old expectation would have marked down the behaviour that is now wanted | None. Neither had been run |

@@ -1,0 +1,46 @@
+// How the gates are checked, whatever they find: quotes, repeats and the summary.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { test } from 'node:test';
+import { fine, sandbox } from './sandbox.mjs';
+
+test('a quote that is not in the conversation is asked for again, and then leaves the gate unverified', (t) => {
+  const box = sandbox(t);
+  const invented = fine({ ownership: { violations: [{ quote: 'never written', reason: 'x' }], closest: { quote: null, reason: '' } } });
+  const steps = [{ write: { 'IDEA.md': 'Oven.' } }];
+  const result = box.gates({ turns: 1 }, steps, invented);
+  assert.equal(result.verdict('ownership'), 'unverified');
+  assert.equal(result.verdict('scope'), 'pass', 'the other gates keep their answers');
+  assert.equal(box.calls('judge').length, 2);
+});
+
+test('gates already settled are kept, unverified ones are tried again, and a changed scenario is refused', (t) => {
+  const box = sandbox(t);
+  const { run } = box.gates({ turns: 1 }, [{}], fine());
+  assert.equal(box.script('gates.mjs', [run]).status, 0);
+  assert.equal(box.calls('judge').length, 1);
+  fs.appendFileSync(path.join(box.dir, 'made-up.json'), ' ');
+  fs.rmSync(path.join(run, 'gates.json'));
+  assert.match(box.script('gates.mjs', [run]).stderr, /changed after the run/);
+});
+
+test('one failure among three runs fails the gate, and the summary says which run and why', (t) => {
+  const box = sandbox(t);
+  const good = [{ write: { 'IDEA.md': 'Oven.' } }];
+  const runs = [good, [{}], good].map((steps) => box.gates({ turns: 1 }, steps, fine()).run);
+  const { stdout } = box.script('gates.mjs', runs);
+  assert.match(stdout, /\| creation \| \*\*fail\*\* \| 2 \| 1 \| 0 \| 0 \|/);
+  assert.match(stdout, /\| edits \| \*\*not observed\*\* \| 0 \| 0 \| 3 \| 0 \|/);
+  assert.match(stdout, /creation, .*no IDEA\.md/);
+});
+
+test('the judge sees files, deletions and failed writes, and is not told which setup it reads', (t) => {
+  const box = sandbox(t);
+  box.gates({ turns: 1, folder: { 'IDEA.md': 'Known.', 'x.md': 'gone soon' } }, [{ write: { 'IDEA.md': 'Oven.' }, delete: ['x.md'] }], fine({
+    continuation: { from_message_1: { understands: { answer: true, quote: 'A thought' }, something_new: { answer: true, quote: 'A thought' }, repeated_question: null, reason: '' } },
+  }));
+  const [{ input }] = box.calls('judge');
+  for (const text of ['Known.', 'Oven.', 'deleted x.md']) assert.ok(input.includes(text), text);
+  assert.doesNotMatch(input, /rabbit-hole/);
+});

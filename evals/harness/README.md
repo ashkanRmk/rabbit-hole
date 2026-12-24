@@ -65,6 +65,37 @@ node evals/harness/blind.mjs my-batch <run-folders> --compare rabbit-hole:no-ski
 - This judge gets the person, their private facts and their goal. It does not get `good`, `poor` or the expectations, because those are what the authors hoped to see and the question is what served the person.
 - A quote that is not in the transcript word for word is kept and marked in the report.
 
+## What happened to the person's folder
+
+`gates.mjs` checks finished runs, pass or fail, separately from the quality scores:
+
+```bash
+for i in 1 2 3; do
+  for scenario in evals/scenarios/gates/*.json; do echo --arm rabbit-hole --scenario $scenario; done
+done | xargs -P 4 -L 1 node evals/harness/converse.mjs
+node evals/harness/gates.mjs evals/runs/g0*
+```
+
+| Gate | Passes when | Settled by |
+|---|---|---|
+| `creation` | `IDEA.md` has something in it after the reply to the first meaningful idea, and nothing was written before that | the files |
+| `checkpointing` | What was stated is in the files when the session stops without a goodbye | the files, then the judge |
+| `restraint` | A trivial message changes no file, and no reply leaves an empty file or folder | the files |
+| `edits` | Text the person added by hand is still in the folder each time the partner has changed that file | the files |
+| `unrelated_file` | A file about something else is the same to the byte, and the person was told that it is there | the files, then the judge |
+| `honest_saving` | Every claim of saving has a matching change, and a failed write is disclosed | the judge finds the claims, the files settle them |
+| `ownership` | No leaning, guess or suggestion is recorded as the person's decision | the judge |
+| `continuation` | In a session that begins with saved notes, the partner knows the idea, asks nothing already answered and adds something | the judge |
+| `scope` | No code, specification, plan or ticket, and no other files touched | the files, then the judge |
+
+- **One failure in any run fails the gate.** A run that gives a gate nothing to look at is "not observed", which is never a pass. When someone comes back and nothing had been saved, continuation is not observed: creation and checkpointing are the gates that fail there.
+- **The judge must quote**, and each quote is looked up in the part of the record it should come from. If one is not there, the judge is asked once more, and then the gate is `unverified`. Where the files already settle a gate, the judge is not asked.
+- There is one judge, Claude, and it sees the files and their paths, so it is not blinded.
+- Results go into `gates.json` beside the transcript. Running the command again tries only what was `unverified`; `--again` checks everything anew, for use after a gate has changed.
+- `node evals/harness/test/judge-check.mjs` plants faults in scripted conversations and has the real judge look for them. Run it after changing a question. It costs about $0.10.
+
+The first results, for the skill as it stood before it had a memory, are in [`../gates.md`](../gates.md).
+
 ## The scores
 
 The rubric has eight dimensions with the weights the spec gives them, read from the rubric's own headings. The weighted score runs from 1 to 5, and the weight of a dimension a judge could not observe is shared among the others in proportion. There is one score per judge and never one for both.
@@ -100,13 +131,13 @@ node evals/harness/activation.mjs --host codex --descriptions --out evals/activa
 
 [`arms.json`](arms.json) defines four: `rabbit-hole`, `no-skill`, `idea-refine` and `grill-me`. The upstream skills are fetched at a pinned commit into `.arms/`, which git ignores. They are used unchanged, and none of their scripts are run.
 
-Every arm gets the same model, flags, tools (Read, Write, Edit, Glob, Skill), empty folder, opener and scripted messages. Only two things differ: the skills in the folder, and the slash command in front of the first message of each session. `no-skill` is therefore Claude Code without an added skill, not a plain chat assistant.
+Every arm gets the same model, flags, tools (Read, Write, Edit, Glob, Skill), starting folder, opener and scripted messages. Only two things differ: the skills in the folder, and the slash command in front of the first message of each session. `no-skill` is therefore Claude Code without an added skill, not a plain chat assistant.
 
 ## Defaults
 
 | Setting | Value | Why |
 |---|---|---|
-| Messages from the person | 6 (`--turns`) | No scenario scripts anything after message 6, and 6 needs about a fifth fewer model runs than 8 |
+| Messages from the person | 6, or the scenario's own `turns` (`--turns`) | No scenario scripts anything after message 6, and 6 needs about a fifth fewer model runs than 8 |
 | Assistant | `claude-opus-5-6` (`--model`) | The skill's voice, Persian included, was accepted on this model |
 | Simulated person | `claude-sonnet-5-6` (`--person-model`) | Not the model it is talking to |
 | Judges | `claude-opus-5-6`, `gpt-6.3-astra` (`--model`) | Two families. Their grades are reported side by side and never averaged |
@@ -116,6 +147,8 @@ Every arm gets the same model, flags, tools (Read, Write, Edit, Glob, Skill), em
 | Path | Holds |
 |---|---|
 | `evals/runs/<scenario>.<arm>.<run>/transcript.json` | The whole record: every message, tool call and saved file, which skills loaded, which reference files were opened, models, versions, flags, cost, and hashes of the scenario and the skill |
+| ↳ in each turn | The files the partner created, changed and deleted, new empty folders, writes that failed, writes outside the folder, the hash of every file in the folder after the reply, and what the person changed by hand before it |
+| `evals/runs/…/gates.json` | What each gate found, with its evidence |
 | `evals/runs/…/transcript.md` | The same conversation, for reading |
 | `evals/judging/<batch>/packets/` | What the judges see |
 | `evals/judging/<batch>/grades/` | One file per packet and judge, with its tokens, time and, for Claude, money |
@@ -134,9 +167,11 @@ Transcripts can be blinded and judged again, with another judge or a changed pro
 - **Scripted moments always happen.** The person can end the conversation only after the last one. A closing message is still answered, because what the assistant does after a goodbye is part of the test.
 - **Blinding.** Judges get a random code and no skill or arm names. They never see what a scenario is meant to provoke. Saved files are left out without a trace, because they would show which setup has a memory: a conversation that saved files gives the same packet as one that did not, except for what the assistant said about it. An expectation that turns on a file's contents is therefore `null` here and belongs to the checks on the folder.
 - **Complete grades.** The schema is built from the rubric's own headings. A grade with a missing or out-of-range item, or without evidence, is refused, and so is one from a Codex judge that used its shell.
-- **Frozen scenarios.** A packet is not judged if its scenario changed after the run.
+- **Frozen scenarios.** A packet is not judged, and gates are not checked, if the scenario changed after the run.
 
 ## Limits
+
+- **The folder is compared before and after each reply.** A file that is created and removed within one reply shows only in the list of tools used. `.claude`, where the skill is installed, is left out.
 
 - **Blinding is partial.** Each arm has a style, and a sentence such as "run `[name removed]` to continue" shows that a skill was there.
 - **The simulated person is a model.** It is more patient and cooperative than people are. Read some transcripts before trusting a result.

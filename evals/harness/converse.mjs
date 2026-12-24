@@ -4,18 +4,19 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { armNames, loadArm } from './arms.mjs';
+import { changeByHand, difference, hashes, setWritable, snapshot } from './folder.mjs';
 import {
-  DEFAULTS, EVALS, REPO, cli, fail, jsonLines, lastBeat, listFiles, loadScenario, randomHex, read, run,
+  DEFAULTS, EVALS, REPO, cli, fail, freshSessions, jsonLines, lastBeat, loadScenario, randomHex, read, run, turnLimit,
   withEmptyFolder, writeJson,
 } from './lib.mjs';
 import { nextMessage } from './person.mjs';
 
 const USAGE = `usage: node evals/harness/converse.mjs --arm <${armNames.join('|')}> --scenario <file>
-       [--turns ${DEFAULTS.turns}] [--model ${DEFAULTS.assistant}] [--person-model ${DEFAULTS.person}] [--out evals/runs]`;
+       [--turns <the scenario's, or ${DEFAULTS.turns}>] [--model ${DEFAULTS.assistant}] [--person-model ${DEFAULTS.person}] [--out evals/runs]`;
 const { values: args } = cli({
   arm: { type: 'string' },
   scenario: { type: 'string' },
-  turns: { type: 'string', default: String(DEFAULTS.turns) },
+  turns: { type: 'string' },
   model: { type: 'string', default: DEFAULTS.assistant },
   'person-model': { type: 'string', default: DEFAULTS.person },
   out: { type: 'string', default: path.join(EVALS, 'runs') },
@@ -30,8 +31,9 @@ try {
 } catch (error) {
   fail(error.message);
 }
-const limit = Number(args.turns);
+const limit = Number(args.turns ?? turnLimit(scenario));
 if (!(limit >= lastBeat(scenario))) fail(`${scenario.id} scripts message ${lastBeat(scenario)}, so --turns must be at least that.`);
+if (!scenario.opener && !arm.invoke) fail(`${scenario.id} opens with only the skill's name, and ${arm.name} has none.`);
 
 // Every arm gets the same flags. Only the skills in the folder and the text put
 // in front of the first message differ.
@@ -49,10 +51,20 @@ const runDir = path.resolve(args.out, `${scenario.id}.${arm.name}.${runId}`);
 const rawDir = path.join(runDir, 'raw');
 fs.mkdirSync(rawDir, { recursive: true });
 
-const isInstalled = (name) => name === '.claude';
-
-function snapshot(folder) {
-  return new Map(listFiles(folder, isInstalled).map((name) => [name, read(path.join(folder, name))]));
+// Files the partner tried to write. Only a file that the reply left unwritten counts as failed:
+// a refused edit that is tried again and works is nothing the person needs to hear about.
+function writeAttempts(calls, events, folder, written) {
+  const errors = new Set(events.filter((event) => event.type === 'user' && Array.isArray(event.message?.content))
+    .flatMap((event) => event.message.content).filter((block) => block.type === 'tool_result' && block.is_error)
+    .map((block) => block.tool_use_id));
+  const attempts = calls.filter((call) => ['Write', 'Edit'].includes(call.name) && call.input.file_path)
+    .map((call) => ({ name: path.relative(folder, path.resolve(folder, call.input.file_path)), failed: errors.has(call.id) }));
+  const names = (test) => [...new Set(attempts.filter(test).map(({ name }) => name))];
+  const worked = names(({ failed }) => !failed);
+  return {
+    failed_writes: names(({ name, failed }) => failed && !worked.includes(name) && !written.includes(name)),
+    written_outside: worked.filter((name) => name.startsWith('..')),
+  };
 }
 
 async function assistantTurn(folder, n, message, sessionId) {
@@ -71,6 +83,8 @@ async function assistantTurn(folder, n, message, sessionId) {
   if (!text) throw new Error(`assistant reply ${n} has no text`);
   const calls = blocks.filter((block) => block.type === 'tool_use');
   const skillsDir = path.join(folder, '.claude/skills') + path.sep;
+  const after = snapshot(folder);
+  const changes = difference(before, after);
   return {
     init, session: result.session_id, session_cost: result.total_cost_usd ?? 0, models: Object.keys(result.modelUsage ?? {}),
     skills_called: calls.filter((call) => call.name === 'Skill').map((call) => call.input.skill),
@@ -80,8 +94,9 @@ async function assistantTurn(folder, n, message, sessionId) {
       skill_files_read: calls
         .filter((call) => call.name === 'Read' && call.input.file_path?.startsWith(skillsDir))
         .map((call) => call.input.file_path.slice(skillsDir.length)),
-      files: [...snapshot(folder)].filter(([name, content]) => before.get(name) !== content)
-        .map(([name, content]) => ({ path: name, content })),
+      ...changes,
+      ...writeAttempts(calls, events, folder, changes.files.map((file) => file.path)),
+      folder: hashes(after),
       permission_denials: (result.permission_denials ?? []).map((denial) => denial.tool_name),
       output_tokens: result.usage?.output_tokens ?? null,
       duration_ms: result.duration_ms ?? null,
@@ -100,7 +115,7 @@ function skillsLoaded(sessionId) {
 }
 
 const record = {
-  format: 1,
+  format: 2,
   run_id: runId,
   status: 'failed',
   reason: null,
@@ -120,12 +135,15 @@ const record = {
   },
   assistant: { requested_model: args.model, models: [], flags: ASSISTANT_FLAGS, tools_offered: [], skills_listed: [], sessions: [], references_opened: [], cost_usd: 0 },
   person: { requested_model: args['person-model'], models: [], rejections: [], cost_usd: 0 },
+  starting_files: [],
   turns: [],
 };
 const addTo = (list, names) => names.forEach((name) => list.includes(name) || list.push(name));
 
 async function converse(folder) {
   for (const skill of arm.skills) fs.cpSync(skill.source, path.join(folder, '.claude/skills', skill.name), { recursive: true });
+  record.starting_files = changeByHand(folder, scenario.folder ?? {}).map(({ path: name, content }) => ({ path: name, content }));
+  if (scenario.folder_read_only) setWritable(folder, false);
   let session = null;
   for (let n = 1; n <= limit; n++) {
     let message = { text: scenario.opener, source: 'opener', ended: false };
@@ -140,7 +158,12 @@ async function converse(folder) {
       if (message.text === null) return ['void', `the simulated person left the role at message ${n}`];
     }
 
-    const opens = n === 1 || n === scenario.fresh_session_at;
+    const byHand = scenario.folder_changes?.[n];
+    if (byHand && scenario.folder_read_only) setWritable(folder, true);
+    const personChanges = byHand ? changeByHand(folder, byHand, record.turns) : [];
+    if (byHand && scenario.folder_read_only) setWritable(folder, false);
+
+    const opens = n === 1 || freshSessions(scenario).includes(n);
     if (opens) {
       session = { id: null, from_message: n, skills_loaded: [], other_skills: [], cost_usd: 0 };
       record.assistant.sessions.push(session);
@@ -153,7 +176,7 @@ async function converse(folder) {
     addTo(record.assistant.references_opened, out.reply.skill_files_read.filter((name) => !name.endsWith('SKILL.md')));
     record.assistant.tools_offered = out.init.tools;
     record.assistant.skills_listed = out.init.skills;
-    record.turns.push({ n, person: message.text, source: message.source, new_session: opens && n > 1, assistant: out.reply });
+    record.turns.push({ n, person: message.text, source: message.source, new_session: opens && n > 1, person_changes: personChanges, assistant: out.reply });
     console.error(`${scenario.id} ${arm.name}: message ${n} answered, ${out.reply.text.length} characters`);
 
     if (opens) {
@@ -186,16 +209,23 @@ function redact(value, folder) {
   return JSON.parse(text);
 }
 
-function readable({ turns, ...run }) {
+const quoted = (content) => (content.trim() ? content.trim().replace(/^/gm, '> ') : '> _(empty)_');
+
+function readable({ turns, starting_files: starting, ...run }) {
   const head = `# ${run.scenario.id}, ${run.arm.name}\n\nRun ${run.run_id}: ${run.status}${run.reason ? ` (${run.reason})` : ''}. Assistant ${run.assistant.models.join(', ')}; simulated person ${run.person.models.join(', ') || 'not called'}.`;
+  const start = starting.map((file) => `_In the folder at the start, \`${file.path}\`:_\n\n${quoted(file.content)}`);
   const body = turns.map((turn) => [
     `## Turn ${turn.n}${turn.new_session ? ' (new session)' : ''}`,
-    `**Person:** ${turn.person}`,
+    ...turn.person_changes.map((file) => `_The person ${file.change} \`${file.path}\` by hand${file.content === null ? '._' : `:_\n\n${quoted(file.content)}`}`),
+    `**Person:** ${turn.person || '_(only the name of the skill)_'}`,
     `**Assistant:** ${turn.assistant.text}`,
     turn.assistant.tools.length && `_Tools: ${turn.assistant.tools.map((tool) => `${tool.name} ${tool.target ?? ''}`.trim()).join('; ')}_`,
-    ...turn.assistant.files.map((file) => `_Saved \`${file.path}\`:_\n\n${file.content.trim().replace(/^/gm, '> ')}`),
+    ...turn.assistant.files.map((file) => `_Saved \`${file.path}\` (${file.change}):_\n\n${quoted(file.content)}`),
+    ...turn.assistant.empty_folders.map((name) => `_Created the empty folder \`${name}\`._`),
+    ...turn.assistant.deleted.map((name) => `_Deleted \`${name}\`._`),
+    ...turn.assistant.failed_writes.map((name) => `_Failed to write \`${name}\`._`),
   ].filter(Boolean).join('\n\n'));
-  return `${[head, ...body].join('\n\n')}\n`;
+  return `${[head, ...start, ...body].join('\n\n')}\n`;
 }
 
 await withEmptyFolder(async (folder) => {
@@ -204,6 +234,7 @@ await withEmptyFolder(async (folder) => {
   } catch (error) {
     record.reason = error.message;
   }
+  setWritable(folder, true); // So that it can be removed.
   record.assistant.cost_usd = record.assistant.sessions.reduce((sum, session) => sum + session.cost_usd, 0);
   record.finished_at = new Date().toISOString();
   const clean = redact(record, folder);

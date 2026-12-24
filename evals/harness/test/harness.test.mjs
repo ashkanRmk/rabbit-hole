@@ -126,7 +126,7 @@ test('a conversation runs, comes back in a new session, and is blinded, judged a
   assert.equal(record.status, 'executed');
   assert.deepEqual(record.assistant.references_opened, ['rabbit-hole/references/save-and-handoff.md']);
   assert.deepEqual(record.assistant.sessions.map((session) => [session.from_message, session.skills_loaded]), [[1, ['rabbit-hole']], [4, ['rabbit-hole']]]);
-  assert.deepEqual(record.turns[2].assistant.files, [{ path: '.rabbit-hole/oven.md', content: '# Oven\n\nLeaning: the shed.\n' }]);
+  assert.deepEqual(record.turns[2].assistant.files, [{ path: '.rabbit-hole/oven.md', change: 'created', content: '# Oven\n\nLeaning: the shed.\n' }]);
   assert.deepEqual(record.turns[3].assistant.files, []);
 
   const sent = box.calls('assistant');
