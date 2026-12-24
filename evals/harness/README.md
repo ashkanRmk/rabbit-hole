@@ -2,7 +2,7 @@
 
 Runs a scenario as a real conversation between an assistant and a simulated person, hides which setup produced it, and has two judges from different model families grade it. The same judges can read two conversations side by side and say which one served the person better. It is maintainer tooling: nothing in the installed skill uses it.
 
-The scenarios and their format are in [`../scenarios/`](../scenarios/README.md), and the grading rules in [`../rubric.md`](../rubric.md).
+The scenarios and their format are in [`../scenarios/`](../scenarios/README.md), and the grading rules in [`../rubric.md`](../rubric.md). The first full comparison is written up in [`../baselines.md`](../baselines.md).
 
 ## What you need
 
