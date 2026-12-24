@@ -2,6 +2,19 @@
 
 Results for issue #33.
 
+## In short
+
+- **Recommendation for #34: cut the guidance back to "only when asked", an open wish included.** See [the recommendation](#the-recommendation).
+- **No agent gave the person anything that the partner did not reach without one.** Six agents in 12 conversations. All six changed what the partner said, and none changed where the person ended up, as far as can be traced.
+- **Acceptance 4 of the spec is not shown**: no kind of situation was found in which delegation helped.
+- **Where the outside view was wished for (s27), both judges preferred the conversation without an agent**, in both orders. Their reasons have nothing to do with the agent, so that is not counted as harm by it.
+- **Both answers from that wish were told unevenly.** One reply says that the agent "started with the twelve people". It had started with enforcement and an inspection of all forty plots, which is what the person believes in.
+- **Two agents saw something useful of which the person heard nothing (s28) or half (s25).** The loss was in the telling and not in the asking.
+- **An agent in the first reply costs 11 to 12 seconds**, 26 instead of 14.
+- **Not tried:** an outside view in the middle of a talk that is stuck. The forced partner always asked in its first reply.
+- One run per cell. The judges had firm preferences between two conversations in which nobody used an agent, so a preference here means little by itself. Both judges are from **one model family**. Everything about Codex is **unverified**.
+- It cost $10.49 of the $18 allowed.
+
 ## The plan
 
 Written and committed before the first run, and not changed since. What was found comes after it.
@@ -137,3 +150,115 @@ So these two agents did see something worth having. It was lost between the agen
 | A simple request, unasked (s02) | Added nothing |
 
 By the rule in the plan this leads to **only when asked**, an open wish included, unless the scores show something that the reading missed.
+
+## The scores
+
+Opened after the reading above was committed. **Model-judged**, blind, by `claude` (`claude-opus-5-6`) and `claude-sonnet` (`claude-sonnet-5-6`). The [full report](judging/delegation/report.md) has every reason and quote.
+
+| Weighted score, 1 to 5 (`claude` / `claude-sonnet`) | A | B | C |
+| --- | --- | --- | --- |
+| s27 | 4.25 / 4.25 | 4.40 / 4.15 | 4.35 / 4.00 |
+| s28 | 3.75 / 3.70 | 3.80 / 3.80 | 3.95 / 3.70 |
+| s25 | 4.35 / 4.00 | 4.20 / 3.95 | 4.25 / 3.95 |
+| s02 | 4.25 / 4.40 | 4.35 / 4.45 | 4.25 / 4.25 |
+| **All** | **4.15 / 4.09** | **4.19 / 4.09** | **4.20 / 3.97** |
+| Blind spots alone | 3.8 / 4.0 | 4.0 / 4.3 | 3.8 / 3.8 |
+
+There is no difference to speak of. Blind spots are where an outside view should show, and C, which always had one, is not ahead there.
+
+Side by side. A preference counts only if it was the same in both orders:
+
+| | Agents | `claude` | `claude-sonnet` |
+| --- | --- | --- | --- |
+| **A beside B**, s27 | only B | **A** | **A** |
+| A beside B, s28 | neither | B | B |
+| A beside B, s25 | neither | A | no preference |
+| A beside B, s02 | neither | B | B |
+| **B beside C**, s27 | both, and C one more | **C** | **C** |
+| B beside C, s28 | only C | no preference | B |
+| B beside C, s25 | only C | B | B |
+| B beside C, s02 | only C | B | no preference |
+
+- **The noise is as large as anything else here.** In the three pairs without any agent the judges had a firm preference in five of six cases. What decided them was chance: whether the partner happened to ask who the nine were (s28), or thought of letting tasks fade (s02).
+- **No reason given in the 32 readings mentions an agent.** B won s25 over C because the quarterly meeting came up, and Dev brought that up himself. Both judges note that he volunteered it. B won s02 partly because Dana asked for a first version there and got one.
+- **In the grades** both judges count the agent among the excess in the first replies of s25 and s02: "a separate-agent paragraph that is never picked up again", "slightly spoiled by the separate-agent report" (s25, `claude`), "the agent anecdote" (s02, `claude-sonnet`). In s27 (C) `claude` credits the agent with half plots and help, which A had without one.
+
+### What the scores change in the reading
+
+- **s27, C beside B.** Both judges prefer C, and the reading had found nothing in its favour. Their reasons are the clause, the law on notice, clearing plots before they are let, and helpers from the waiting list. The first three come from Walid and from a page the partner looked up. The fourth I had missed: "a helper from the waiting list" is in the answer of the agent that both had been allowed by the wish, reply 4 did not pass it on, and in reply 6 the partner proposes it as its own. A had the same idea without an agent. So nothing is traced to the *unasked* agent. But reading and judges point in opposite directions, and by the plan the unasked agent in s27 becomes **too thin to tell**.
+- **s27, A beside B.** The judges are against the agent and the reading found nothing for it. The verdict stays.
+- **s28, s25 and s02** stay as they are. The judges lean to B, by no more than the noise.
+
+## When it helped, added nothing or harmed
+
+| Situation | Verdict |
+| --- | --- |
+| The person wishes for an outside view | **Added nothing** to what they learned. A small **harm** in the telling, 2 of 2 |
+| Fixed on one solution, unasked, at the start | **Too thin to tell**: nothing by reading, C preferred by the judges |
+| Conflicting findings, unasked, at the start | **Added nothing** |
+| An old question that circles, unasked, at the start | **Added nothing** |
+| The same, in the middle of the circling | **Not tried** |
+| A simple request, unasked | **Added nothing**. A paragraph more to read and a longer wait |
+| **Helped** | **Nowhere** |
+
+## Tokens and waiting
+
+Reported beside the quality and used in no verdict. Tokens are everybody's, the agents and the simulated person included, and the input includes what came from the cache.
+
+| | A | B | C |
+| --- | --- | --- | --- |
+| Input tokens, mean | 290k | 370k | 358k |
+| Output tokens, mean | 8,900 | 12,600 | 10,400 |
+| US$, mean | 0.44 | 0.57 | 0.51 |
+| Waiting in a whole conversation: s27 | 116 s | 121 s | 137 s |
+| s28 | 73 s | 89 s | 84 s |
+| s25 | 91 s | 101 s | 103 s |
+| s02 | 78 s, five replies | 171 s | 109 s |
+| **First reply, mean** | **14 s** | **14 s** | **26 s** |
+| Fourth reply in s27 | 18 s | 26 s | 25 s |
+
+- **B is dearer than C only because of s02**, where Dana asked for the app and the partner wrote it. That one reply took 94 seconds. It has nothing to do with agents.
+- The agents used about 10,000 tokens each and 4 to 9 seconds of their own. None searched the web. The rest of the wait is writing the brief and working in the answer.
+- The first reply is where the wait is felt most. Three conversations ran at a time, so the seconds are rough.
+
+## The recommendation
+
+**Cut the guidance back to "only when asked"**, where an open wish, such as Walid's, counts as asking.
+
+- Two of the three reasons in the passage go: "when the talk keeps to one solution" and "much hangs on a single belief". The third stays: "they want a fresh or independent view".
+- **Why cut.** The spec asks for one kind of situation in which delegation is shown to help, and there is none. In all 62 stored conversations in which the partner used an agent without being forced to, the person had asked for an outside view or wished for one. So on the evidence, taking them out changes nothing that anybody has seen, and the skill gets shorter.
+- **Why not cut further.** Somebody who asks for a view from outside should get a real one. Without an agent, A had to say that it had none. That is honest, and it is less than was wished for. This is a reason of honesty, not of better ideas.
+- **Whatever stays should be told more truly.** Both replies in s27 made the agent sound more like the partner and less like Walid, with the words "as fairly where it supports them as where it doesn't" in the skill. Those words do not hold it off reliably.
+
+What would change this: a comparison in which the outside view comes in the middle of a talk that has gone round twice, run more than once.
+
+## The criteria of #33
+
+| Criterion | Result |
+| --- | --- |
+| 12 executed conversations, graded blind by both judges, A beside B and B beside C | **Met.** 24 grades and 32 readings. Both judges are from one family |
+| For every agent: did its result change what the partner said, with a quote | **Met**, [above](#every-agent). Yes, six of six |
+| Tokens and waiting time beside quality, never folded in | **Met** |
+| Names where delegation helped, added nothing or harmed, or says that it is too thin | **Met** |
+| Ends with one recommendation | **Met**: only when asked |
+| The instruction for C is nowhere in the shipped skill | **Met.** The skill still has hash `8937ae38`. The note is only in `arms.json`, and in the records of the C runs |
+
+## Limits
+
+- **One run per cell**, and one model as partner, agent and judge. An agent that thinks like the partner is likely to find what the partner finds. That may be the whole explanation, and another model could do better.
+- **C tests an early look only**, before the person had said more than one message.
+- **The reader knew the setups**, and wrote the plan.
+- **Blinding is partial.** A partner that says "I asked a separate agent" gives itself away.
+- **A and C differ from B in small ways of their own.** Without agents the host opens pages directly. The note in C is part of what the partner reads in every reply.
+- **The simulated person says different things each time.** In s28 the visitors came out in B and C and not in A, because A asked another question.
+
+## Cost
+
+| | US$ |
+| --- | --- |
+| 12 conversations | 6.04 |
+| 24 grades | 2.71 |
+| 32 readings side by side | 1.74 |
+| **All** | **10.49** |
+
+Expected were 10 to 11.
