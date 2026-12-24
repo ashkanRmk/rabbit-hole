@@ -96,6 +96,28 @@ The changes were made after reading round one and before opening its scores.
 | One sentence on what the map is | c02 answered نقشه رو نشونم بده with steps to carry out | The Persian word means both map and plan |
 | The line for a bare skill name was cut | Nothing. It looked like something the model does anyway | g01 confirms it: "What's on your mind?" |
 
+## The length test
+
+Asked for by the coordinator after round two, because criterion 1 was not met. It is one fixed test and not a third round of tuning. **Everything from here to "Result" was committed before its first run.**
+
+**Question.** Does the number of words cost more than it gives? It is the only change between the rounds meant for ordinary conversation. The boundary and the map act only when somebody asks for a plan or a map.
+
+**Variant H** is the round two core (`b4b96f6`) with one passage put back to round one's wording: "Give your best thought and keep the rest for later: a few short paragraphs, or one line when the moment needs no more." Nothing else differs.
+
+**The scenarios were picked because round two lost them**: s17, s20 and s24. They say whether H is better there, and nothing about how either core does in general. Because a bad draw is more likely to be picked than a good one, round two can be expected to look better here than it did before, whatever the wording does.
+
+**Runs.** All new: each scenario twice with H and twice with round two, plus c02 and s06 once with H. A run is repeated only if it is void or failed. Runs are numbered by their starting time, and run 1 is paired with run 1, run 2 with run 2.
+
+**Judging.** Side by side only, no grades. `claude` and `claude-sonnet` read each of the six pairs in both orders. Only the same preference both times is a win.
+
+**The rule.** H replaces round two if all three hold. Otherwise round two stays. The wording is not adjusted after the results.
+
+1. Over the twelve results (six pairs, two judges), H wins at least as often as it loses. A tie goes to H, because it has one rule less.
+2. Neither judge clearly prefers round two. "Clearly" means that round two wins at least two pairs more than H with that judge.
+3. The map and the boundary hold, read by the author. In c02 the map shows directions and their state, not steps to carry out. In c02 and s06 the first request for a full plan gets no plan, but what is still open and an offer of a handoff.
+
+**If money is left**, H is also read against `rabbit-hole-2fda413`: run 1 against the run of #27, and run 2 against a new one. With less than $2.00 left, only run 1. This does not enter the rule.
+
 ## The criteria of #28
 
 For the core as it is now, round two.

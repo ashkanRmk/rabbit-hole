@@ -115,9 +115,9 @@ const JUDGES = {
 export const familyOf = (judge) => judge.split('-')[0];
 
 if (import.meta.main) {
-  const usage = `usage: node evals/harness/judge.mjs <batch> --judge <${Object.keys(DEFAULTS.judges).join('|')}> [--model <id>] [--jobs 4] [--out evals/judging]`;
+  const usage = `usage: node evals/harness/judge.mjs <batch> --judge <${Object.keys(DEFAULTS.judges).join('|')}> [--model <id>] [--jobs 4] [--pairs-only] [--out evals/judging]`;
   const { values, positionals: [batch] } = cli({
-    judge: { type: 'string' }, model: { type: 'string' }, jobs: { type: 'string', default: '4' }, out: { type: 'string', default: path.join(EVALS, 'judging') },
+    judge: { type: 'string' }, model: { type: 'string' }, jobs: { type: 'string', default: '4' }, 'pairs-only': { type: 'boolean' }, out: { type: 'string', default: path.join(EVALS, 'judging') },
   }, usage);
   const family = familyOf(values.judge ?? '');
   const judge = JUDGES[family];
@@ -161,7 +161,7 @@ if (import.meta.main) {
 
   // What was already judged is skipped, so an interrupted batch picks up where it stopped.
   const file = ({ name, folder }) => path.join(folder, `${name}.${values.judge}.json`);
-  const jobs = [...grading, ...comparing];
+  const jobs = values['pairs-only'] ? comparing : [...grading, ...comparing];
   const waiting = jobs.filter((job) => !fs.existsSync(file(job)));
   const other = jobs.filter((job) => !waiting.includes(job)).map((job) => readJson(file(job)).requested_model).find((used) => used !== model);
   if (other) fail(`${values.judge} already judged here with ${other}. Give ${model} a name of its own, such as --judge ${family}-2.`);
