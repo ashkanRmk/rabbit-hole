@@ -44,7 +44,7 @@ test('each separate agent is kept with its brief, result, tokens and time', (t) 
   assert.equal(assistant.output_tokens, 18, 'both rounds count');
   assert.deepEqual(assistant.agents[0], {
     id: '1.1', type: 'general-purpose', page_reader: false, started_by: null, background: true, status: 'completed',
-    brief: 'What do you see in this problem?', result: 'A trust problem.', tokens: 9601, duration_ms: 4996, tools: [], wrote: [], failed_writes: [],
+    brief: 'What do you see in this problem?', result: 'A trust problem.', tokens: 9601, duration_ms: 4996, tools: [], read: [], wrote: [], failed_writes: [],
   });
   assert.deepEqual([assistant.agents[1].id, assistant.agents[1].result], ['1.2', 'Nothing serious.'], 'without the notes the host adds');
 });

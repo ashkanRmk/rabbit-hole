@@ -28,8 +28,8 @@ export function sandbox(t) {
     dir,
     script,
     calls: (role) => (fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n').map((line) => JSON.parse(line)) : []).filter((call) => call.role === role),
-    // `steps` says what the partner does in each reply: { text, write, edit, bytes, mkdir, delete, failFirst, search, open, agents, later }.
-    // An agent is { brief, report, type, background }, and may write, search, open and start agents itself.
+    // `steps` says what the partner does in each reply: { text, write, edit, bytes, mkdir, delete, failFirst, read, search, open, agents, later }.
+    // An agent is { brief, report, type, background }, and may read, write, search, open and start agents itself.
     // The stand-ins count their calls in the log to know where in the script they are, so each run starts a new one.
     converse(change, steps, { arm = 'rabbit-hole', flags = [], env = {} } = {}) {
       fs.rmSync(log, { force: true });

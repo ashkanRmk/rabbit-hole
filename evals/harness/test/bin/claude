@@ -96,6 +96,7 @@ function act(step, parent = null, depth = 1) {
     }, parent);
   }
   for (const change of step.edit ?? []) attempt('Edit', { file_path: path.resolve(change.path), old_string: change.old, new_string: change.new }, () => edit(change), parent);
+  for (const target of step.read ?? []) answer(call('Read', { file_path: path.resolve(target) }, parent), fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : 'File does not exist.', parent, {}, !fs.existsSync(target));
   for (const { query, found = [], says = '', fails = false } of step.search ?? []) {
     if (fails) {
       answer(call('WebSearch', { query, mode: 'standard' }, parent), 'The search did not work.', parent, {}, true);

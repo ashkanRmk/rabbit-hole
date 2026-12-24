@@ -70,7 +70,7 @@ function toolCalls(events) {
     .map(({ id, name, input }) => ({ id, name, input, parent: event.parent_tool_use_id ?? null, ...(results.get(id) ?? { text: '', failed: false }) })));
 }
 
-function agentsIn(events, calls, n) {
+function agentsIn(events, calls, n, folder) {
   const started = events.filter((event) => event.subtype === 'task_started' && event.task_type !== 'local_bash');
   const ids = new Map(started.map((event, i) => [event.tool_use_id, `${n}.${i + 1}`]));
   const agents = started.map((event) => {
@@ -85,6 +85,9 @@ function agentsIn(events, calls, n) {
       brief: event.prompt, result: (returned || last?.text || end?.summary || '').trim() || null,
       tokens: end?.usage?.total_tokens ?? null, duration_ms: end?.usage?.duration_ms ?? null,
       tools: calls.filter(({ parent }) => parent === event.tool_use_id).map(({ name }) => name),
+      // Files of this folder that it opened. A brief may leave the answer out, and the notes hold it all the same.
+      read: [...new Set(calls.filter(({ parent, name, input, failed }) => parent === event.tool_use_id && name === 'Read' && input.file_path && !failed)
+        .map(({ input }) => path.relative(folder, path.resolve(folder, input.file_path))))].filter((name) => !['..', '.claude'].includes(name.split(path.sep)[0])),
     };
   });
   return { agents: agents.map((agent, i) => [started[i].tool_use_id, agent]), by: (parent) => ids.get(parent) ?? null };
@@ -135,7 +138,7 @@ export function readReply(events, { n, folder, files }) {
   if (!init || !result || broken) throw new Error(`assistant reply ${n}: ${broken?.result ?? 'no result'}`);
   const calls = toolCalls(events);
   const own = calls.filter(({ parent }) => parent === null);
-  const { agents, by } = agentsIn(events, calls, n);
+  const { agents, by } = agentsIn(events, calls, n, folder);
   const { writtenBy, ...writes } = writeAttempts(calls, folder, new Map(files.map((file) => [file.path, file.content])));
   const skillsDir = path.join(folder, '.claude/skills') + path.sep;
   return {
