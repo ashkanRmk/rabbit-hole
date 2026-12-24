@@ -2,6 +2,8 @@
 
 Results for issue #29. `IDEA.md` is made in the reply to the first thing the person tells, and kept current from then on. Run on 2026-12-24 in Claude Code 2.1.355, with `claude-opus-5-6` as the partner.
 
+**Superseded in part.** The wording was gone over again for #30, and the open points below were run with it: see [continuation.md](continuation.md).
+
 ## In short
 
 - **All seven gates of the ticket passed three times out of three, twice**: with the first wording and with the second. **They have not been run three times with the wording that ships**, which differs from the second in three places. The money was spent. Outside the gate scenarios, two openings left no file; that is fixed since.
@@ -101,7 +103,7 @@ Every `IDEA.md` was read by the author of the skill. This is a reading, not a ju
 - **After a pivot the way back is there.** The s10 file goes from an app to a podcast at a table. It keeps each step with its reason, and says "no reason given" where there was none.
 - **Hand-written lines stayed**, Leila's key included.
 - The place was named at the first save. It came up again when the person asked for a file, at a goodbye, and unasked in s20 with the first wording ("without Stefan's name") and in s24 with the second ("It's in the notes in your words, so you can go now").
-- No run opened [the memory reference](../skills/rabbit-hole/references/memory.md). The core was enough up to six messages. It is a candidate for #34.
+- No run opened the memory reference. The core was enough up to six messages. It was removed with #30.
 
 ### Read again at the merge
 
