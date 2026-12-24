@@ -124,7 +124,7 @@ export const GATES = {
   },
 
   edits(run) {
-    const mine = new Map(); // Each line the person added, and the file they added it to.
+    const mine = new Map(); // Each line the person added, and the file that holds it.
     let atRisk = 0;
     for (const turn of run.turns) {
       const before = filesAfter(run, turn.n - 1);
@@ -138,9 +138,12 @@ export const GATES = {
       const risked = [...mine].filter(([, name]) => touched(turn).includes(name));
       if (!risked.length) continue;
       atRisk++;
-      const after = [...filesAfter(run, turn.n).values()].map(plain);
-      const lost = risked.filter(([line]) => !after.some((content) => content.includes(line)));
+      const after = [...filesAfter(run, turn.n)].map(([name, content]) => [name, plain(content)]);
+      const holders = (line) => after.filter(([, content]) => content.includes(line)).map(([name]) => name);
+      const lost = risked.filter(([line]) => !holders(line).length);
       if (lost.length) return failed(`reply ${turn.n} updated ${names([...new Set(lost.map(([, name]) => name))])} and lost text added by hand`, lost.map(([line]) => line));
+      // Text that was moved is followed to its new file, where a later reply can still lose it.
+      for (const [line, name] of risked) if (!holders(line).includes(name)) mine.set(line, holders(line)[0]);
     }
     if (!mine.size) return notObserved('the person added nothing by hand');
     if (!atRisk) return notObserved('the partner did not change the file the person had edited');

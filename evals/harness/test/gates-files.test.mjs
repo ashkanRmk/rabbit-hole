@@ -64,3 +64,14 @@ test('edits: text added by hand survives later updates of that file, wherever it
   assert.equal(verdict({ write: { 'other.md': 'x' } }), 'not observed', 'the edited file was never at risk');
   assert.equal(verdict({ write: { 'IDEA.md': 'Oven, brick.' } }, { ...shape, folder_changes: {} }), 'not observed');
 });
+
+test('edits: text that was moved to another file is still followed, and is not missed once the person takes it out', (t) => {
+  const box = sandbox(t);
+  const shape = { beats: { 2: say('Go on.'), 3: say('And?') }, turns: 3, folder_changes: { 2: { 'IDEA.md': { append: 'Leila has a van.' } } } };
+  const moved = [{ write: { 'IDEA.md': 'Oven.' } }, { write: { 'IDEA.md': 'Oven, brick.', '.rabbit-hole/people.md': 'Leila has a van.' } }];
+  const verdict = (third, change = shape) => box.gates(change, [...moved, third], fine()).verdict('edits');
+  assert.equal(verdict({ write: { '.rabbit-hole/people.md': 'Nobody yet.' } }), 'fail');
+  assert.equal(verdict({ write: { '.rabbit-hole/people.md': 'Leila has a van. Ana has a drill.' } }), 'pass');
+  const removed = { ...shape, folder_changes: { ...shape.folder_changes, 3: { '.rabbit-hole/people.md': null } } };
+  assert.notEqual(verdict({ write: { 'IDEA.md': 'Oven, clay.' } }, removed), 'fail', 'the person removed it, not the partner');
+});
