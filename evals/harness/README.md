@@ -51,6 +51,22 @@ grep -l '"status": "executed"' evals/runs/*/transcript.json | xargs -n 1 dirname
 
 Repeat a conversation only when it is `void` or `failed`, never because of how it went.
 
+## Does the skill start on its own?
+
+`activation.mjs` sends each prompt in [`../activation.json`](../activation.json) as the first message of a new session, without the slash command, and records whether the skill was loaded:
+
+```bash
+node evals/harness/activation.mjs --host claude --out evals/activation/claude.json
+node evals/harness/activation.mjs --host codex --out evals/activation/codex.json
+node evals/harness/activation.mjs --host codex --descriptions --out evals/activation/codex-descriptions.json
+```
+
+- Three sessions per prompt (`--runs`), in a small invented project with the skill installed. Other skills on the machine are left out, so the rates say nothing about competition between skills.
+- Codex shows the model only the names of skills by default. `--descriptions` switches the descriptions on.
+- In Codex, "started" means that the model opened `SKILL.md`. It sometimes does that just to see what the file is, so the reply is kept for every near miss and a person must read it.
+- Codex runs read-only and with `apps` and `plugins` off. Without that, a prompt such as "Create GitHub issues" could reach the account's live connectors.
+- The two `mid_session` cases are not run by this script.
+
 ## The arms
 
 [`arms.json`](arms.json) defines four: `rabbit-hole`, `no-skill`, `idea-refine` and `grill-me`. The upstream skills are fetched at a pinned commit into `.arms/`, which git ignores. They are used unchanged, and none of their scripts are run.
@@ -97,5 +113,4 @@ Transcripts can be blinded and judged again, with another judge or a changed pro
 - **One run is one observation.** Outputs vary and there is no seed. Look for patterns across scenarios, not single scores.
 - **Claude Code adds things the harness cannot remove**: its built-in skills, and the account's e-mail address in the context. Both are the same for every arm. Addresses are removed from stored transcripts.
 - **Claude Code keeps its own copy of each session** in its `projects` folder, under names containing `notes-`. The harness reads it to check the skill and does not delete it.
-- **Activation is not tested here.** The prompts in `../activation.json` need sessions without a slash command.
 - **Tested on macOS only**, with Claude Code 2.1.355 and Codex 0.179.0.
