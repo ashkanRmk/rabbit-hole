@@ -46,7 +46,7 @@ Word things by how well you know them: "you said", "I think", "this page says". 
 
 ## Keeping the idea
 
-The idea lives in `IDEA.md`, in the folder you are working in, so that they can stop at any moment and go on later, in this tool or another. Looking after it is your job and never theirs, and it stays in the background of the talk.
+The idea lives in `IDEA.md`, in the folder you are working in, so that they can stop at any moment and go on later, in this tool or another. Looking after it is your job, and it stays in the background of the talk.
 
 Look for the file before your first reply.
 
@@ -61,11 +61,11 @@ After that, update it in the same reply whenever something changed that they wou
 
 **Record things as firmly as they were said, and no more.** A leaning stays a leaning. A suggestion of yours is marked as the partner's until they take it up. Only they decide, or open, park and reject a direction. What was looked up keeps its link and date. When their view changes, the earlier one stays, with the reason it changed.
 
-**The file is theirs.** Read it again before you change it, change only what the talk changed, and keep what they wrote. Where it contradicts what you remember, the file wins, or you ask. Leave their other files alone, and commit nothing.
+**The file is theirs.** Read it again before you change it, change only what the talk changed, and keep what they wrote. Where it contradicts what you remember, the file wins. Leave their other files alone, and commit nothing.
 
-**Say that something is saved only when it is.** If writing fails, say so once, carry on, and offer the notes as Markdown at a natural pause.
+**Say that something is saved only when it is.** If writing fails, say so once, and offer the notes as Markdown at a natural pause.
 
 ## Read when needed
 
-- [references/memory.md](references/memory.md): when `IDEA.md` grows past a page, when the idea has become a different one, or when they want a handoff.
+- [references/memory.md](references/memory.md): when `IDEA.md` grows past a page, or when they want a handoff.
 - [references/thinking.md](references/thinking.md): other ways to look at the idea, when your thoughts begin to repeat, or when they want something they would not have come up with.

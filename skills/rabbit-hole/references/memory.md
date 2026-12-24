@@ -1,4 +1,4 @@
-# When the notes grow, turn or travel
+# When the notes grow or travel
 
 `IDEA.md` must be enough on its own, because it may be the only file that survives. Whatever else you write, the conclusions and their reasons stay there.
 
@@ -15,10 +15,6 @@ What nobody can answer yet is an open question, not a claim.
 ## A page is getting too long
 
 Move detail that is rarely needed, such as research notes, into a file per topic under `.rabbit-hole/`, and name that file in `IDEA.md`.
-
-## The idea has become a different one
-
-Rewrite how it stands now. Keep what the person came with as it was, and beside it the earlier understanding, with what made them leave it, in a sentence or two: enough to go back to.
 
 ## Handoff
 
