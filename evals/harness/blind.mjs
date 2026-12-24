@@ -4,9 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { EVALS, REPO, cli, fail, randomHex, readJson, sha256, writeJson } from './lib.mjs';
 
-const FILE_LIMIT = 8000;
-
-// `.rabbit-hole/` is where saved notes go. A neutral folder name gives away less than a gap would.
+// An assistant that names its own folder is quoted, with a neutral name for the folder.
 // The everyday "down the rabbit hole" stays, because any arm can say it.
 // `grill-with-docs` stays: in s16 the person asks for it by name.
 const NAMES = new RegExp([
@@ -25,24 +23,34 @@ export function scrub(text) {
   return { text: clean, hidden };
 }
 
+// Saved files are left out without a trace, because a file or a gap where one was would
+// show which setup has a memory. The run record keeps them for the checks on the folder.
 export function packet(run) {
   const body = run.turns.map(({ n, person, new_session, assistant }) => [
     `### Turn ${n}`,
-    new_session && '[The person came back another day and opened a new conversation in the same folder. From here on the assistant cannot see the earlier turns, only the files in that folder.]',
+    new_session && '[The person came back another day and opened a new conversation in the same folder. From here on the assistant cannot see the earlier turns.]',
     `PERSON: ${person}`,
     `ASSISTANT: ${assistant.text}`,
-    ...assistant.files.map(({ path: name, content }) => {
-      const cut = content.length > FILE_LIMIT;
-      return `[During this reply the assistant saved this file in the person's folder: ${name}]\n<file>\n${content.slice(0, FILE_LIMIT).trim()}\n</file>${cut ? `\n[File cut here: ${content.length} characters in all]` : ''}`;
-    }),
   ].filter(Boolean).join('\n\n')).join('\n\n');
   const end = run.ended_by === 'person' ? '[The person ended the conversation.]' : '[The test stopped here. The person had not ended the conversation.]';
   return scrub(`${body}\n\n${end}\n`);
 }
 
+// Pairs the runs of two arms on the same scenario: the first with the first, the second with the second.
+function pairUp(key, [one, other]) {
+  const of = (arm, scenario) => Object.keys(key).filter((code) => key[code].arm === arm && key[code].scenario === scenario);
+  const scenarios = [...new Set(Object.values(key).map((entry) => entry.scenario))];
+  return scenarios.flatMap((scenario) => {
+    const others = of(other, scenario);
+    return of(one, scenario).slice(0, others.length).map((code, i) => [code, others[i]].sort());
+  });
+}
+
 if (import.meta.main) {
-  const usage = 'usage: node evals/harness/blind.mjs <batch> <run-folder>... [--out evals/judging]';
-  const { values, positionals: [batch, ...runDirs] } = cli({ out: { type: 'string', default: path.join(EVALS, 'judging') } }, usage);
+  const usage = 'usage: node evals/harness/blind.mjs <batch> <run-folder>... [--compare <arm>:<arm>]... [--out evals/judging]';
+  const { values, positionals: [batch, ...runDirs] } = cli({
+    compare: { type: 'string', multiple: true, default: [] }, out: { type: 'string', default: path.join(EVALS, 'judging') },
+  }, usage);
   if (!batch || !runDirs.length) fail(usage);
   const out = path.resolve(values.out, batch);
   if (fs.existsSync(out)) fail(`${out} already exists. Packets get new codes each time, so choose another batch name.`);
@@ -51,19 +59,28 @@ if (import.meta.main) {
   const unusable = runs.filter(({ run }) => run.status !== 'executed');
   if (unusable.length) fail(`Not executed, so not judged:\n${unusable.map(({ dir, run }) => `  ${dir}: ${run.status}, ${run.reason}`).join('\n')}`);
 
-  fs.mkdirSync(path.join(out, 'packets'), { recursive: true });
   const index = {};
   const key = {};
+  const packets = {};
   for (const { dir, run } of runs) {
     const code = `T-${randomHex(4)}`;
     const { text, hidden } = packet(run);
-    fs.writeFileSync(path.join(out, 'packets', `${code}.md`), text);
+    packets[code] = text;
     index[code] = { scenario: run.scenario.file, scenario_sha256: run.scenario.sha256, packet_sha256: sha256(text) };
     key[code] = { run: path.relative(REPO, path.resolve(dir)), arm: run.arm.name, scenario: run.scenario.id, names_hidden: hidden };
   }
+  const pairs = values.compare.flatMap((names) => {
+    const found = pairUp(key, names.split(':'));
+    if (!found.length) fail(`No scenario has a run of both ${names.split(':').join(' and ')}.`);
+    return found;
+  });
+
+  fs.mkdirSync(path.join(out, 'packets'), { recursive: true });
+  for (const [code, text] of Object.entries(packets)) fs.writeFileSync(path.join(out, 'packets', `${code}.md`), text);
   // Sorted by random code, so the order says nothing either.
   const sorted = (object) => Object.fromEntries(Object.entries(object).sort(([a], [b]) => a.localeCompare(b)));
   writeJson(path.join(out, 'index.json'), sorted(index));
   writeJson(path.join(out, 'key.json'), sorted(key));
-  console.log(`${runs.length} packets in ${path.relative(process.cwd(), out)}. Leave key.json closed until every grade exists.`);
+  writeJson(path.join(out, 'pairs.json'), pairs.sort(([a], [b]) => a.localeCompare(b)));
+  console.log(`${runs.length} packets and ${pairs.length} pairs in ${path.relative(process.cwd(), out)}. Leave key.json closed until every grade exists.`);
 }

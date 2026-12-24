@@ -125,8 +125,11 @@ export const lastBeat = (scenario) => Math.max(1, ...Object.keys(scenario.beats 
 // The names come from the rubric itself, so the schema cannot drift from it.
 export function rubricItems(rubric = read(RUBRIC)) {
   const section = (title) => rubric.split(/^## /m).find((part) => part.startsWith(title)) ?? '';
-  const dimensions = [...section('Dimensions').matchAll(/^### \d+\. (\w+)/gm)].map((match) => match[1]);
+  const weights = Object.fromEntries([...section('Dimensions').matchAll(/^### \d+\. (\w+) \((\d+)%\)$/gm)].map(([, name, weight]) => [name, Number(weight)]));
+  const dimensions = Object.keys(weights);
   const flags = [...section('Flags').matchAll(/^- \*\*(\w+)\*\*/gm)].map((match) => match[1]);
   if (!dimensions.length || !flags.length) throw new Error('No dimensions or flags found in the rubric');
-  return { dimensions, flags };
+  const total = Object.values(weights).reduce((sum, weight) => sum + weight, 0);
+  if (total !== 100) throw new Error(`The weights in the rubric add up to ${total}, not 100`);
+  return { dimensions, weights, flags };
 }

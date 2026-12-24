@@ -21,6 +21,41 @@ export function replyMeasures(turns) {
   };
 }
 
+// From 1 to 5. The weight of what a judge could not observe is shared among the rest, in proportion.
+export function weightedScore(dimensions, weights) {
+  const seen = Object.entries(weights).filter(([name]) => dimensions[name].score !== null);
+  const total = seen.reduce((sum, [, weight]) => sum + weight, 0);
+  return total ? seen.reduce((sum, [name, weight]) => sum + weight * dimensions[name].score, 0) / total : null;
+}
+
+// A judge read the pair in both orders. Only the same preference both times counts.
+export const settle = (one, other) => (one === other ? one : 'neither');
+
+// `pairs` holds, per pair, its scenario, its two arms and what each judge preferred when either was read first.
+function sideBySide(pairs, judges) {
+  const parts = ['## Side by side', 'Which conversation served the person better. Each judge read every pair in both orders, and a preference that did not survive the change of order counts as "neither".'];
+  const result = ({ preferred }, judge) => settle(...preferred[judge].map(({ arm }) => arm));
+  for (const judge of judges) {
+    const matchups = unique(pairs.map(({ arms }) => arms.join('|'))).map((key) => key.split('|'));
+    parts.push(
+      `### Judge: ${judge}`,
+      table(['A', 'B', 'Pairs', 'A served better', 'B served better', 'Neither'], matchups.map(([a, b]) => {
+        const outcomes = pairs.filter(({ arms }) => arms[0] === a && arms[1] === b).map((pair) => result(pair, judge));
+        return [a, b, outcomes.length, ...[a, b, 'neither'].map((name) => outcomes.filter((outcome) => outcome === name).length)];
+      })),
+      table(['Scenario', 'A', 'B', 'Preferred when A was read first', 'Preferred when B was read first', 'Result'], pairs.map((pair) =>
+        [pair.scenario, ...pair.arms, ...pair.preferred[judge].map(({ arm }) => arm), `**${result(pair, judge)}**`])),
+      `What the judge gave as evidence:\n\n${pairs.flatMap(({ scenario, arms, preferred }) => preferred[judge].map(({ arm, quotes, reason, quotes_not_found: missing }, i) =>
+        `- ${scenario}, ${arms[i]} read first, preferred ${arm}: ${reason} ${arms.map((name) => `${name}: “${quotes[name]}”`).join('; ')}.${missing.length ? ` **Not found word for word in the transcript:** ${missing.map((quote) => `“${quote}”`).join(', ')}.` : ''}`)).join('\n')}`,
+    );
+  }
+  if (judges.length === 2) {
+    const same = pairs.filter((pair) => result(pair, judges[0]) === result(pair, judges[1])).length;
+    parts.push(`Same result from both judges: ${share(same, pairs.length)}.`);
+  }
+  return parts.join('\n\n');
+}
+
 export function agreement(first, second) {
   const counts = { scores: 0, same: 0, close: 0, expectations: 0, agreed: 0 };
   const toRead = [];
@@ -74,7 +109,7 @@ function results(title, rows, judges) {
   return parts.join('\n\n');
 }
 
-export function report(rows, judges) {
+export function report(rows, judges, pairs = []) {
   const arms = unique(rows.map((row) => row.arm));
   const scenarios = unique(rows.map((row) => row.scenario));
   // Arms are compared only on scenarios that all of them ran.
@@ -86,11 +121,13 @@ export function report(rows, judges) {
     if (own.some((row) => !shared.includes(row.scenario))) parts.push(results(`All results for ${arm}`, own, judges));
   }
 
+  if (pairs.length) parts.push(sideBySide(pairs, judges));
+
   if (judges.length === 2) {
-    const pairs = rows.map((row) => ({ row, ...agreement(row.grades[judges[0]], row.grades[judges[1]]) }));
-    const total = (name) => pairs.reduce((sum, pair) => sum + pair.counts[name], 0);
+    const graded = rows.map((row) => ({ row, ...agreement(row.grades[judges[0]], row.grades[judges[1]]) }));
+    const total = (name) => graded.reduce((sum, pair) => sum + pair.counts[name], 0);
     parts.push(`## Agreement between the judges\n\nSame score: ${share(total('same'), total('scores'))}. Within one point: ${share(total('close'), total('scores'))}. Same answer on an expectation: ${share(total('agreed'), total('expectations'))}.`);
-    const toRead = pairs.filter((pair) => pair.toRead.length);
+    const toRead = graded.filter((pair) => pair.toRead.length);
     if (toRead.length) parts.push(`A person should read these, where the judges differ by two points or more, or on an expectation (scores as ${judges.join('/')}):\n\n${toRead.map((pair) => `- ${pair.row.scenario}, ${pair.row.arm} (${pair.row.code}): ${pair.toRead.join(', ')}`).join('\n')}`);
   }
 
@@ -122,17 +159,32 @@ if (import.meta.main) {
   const codes = Object.keys(readJson(path.join(dir, 'index.json')));
   const gradeFile = (code, judge) => path.join(dir, 'grades', `${code}.${judge}.json`);
   const missing = codes.flatMap((code) => judges.filter((judge) => !fs.existsSync(gradeFile(code, judge))).map((judge) => `${code} by ${judge}`));
-  if (missing.length) fail(`The key stays closed until every packet is graded. Missing: ${missing.join(', ')}`);
+  const pairFile = (first, second, judge) => path.join(dir, 'comparisons', `${first}.${second}.${judge}.json`);
+  const pairCodes = readJson(path.join(dir, 'pairs.json'));
+  missing.push(...pairCodes.flatMap(([a, b]) => [[a, b], [b, a]]).flatMap((order) =>
+    judges.filter((judge) => !fs.existsSync(pairFile(...order, judge))).map((judge) => `${order.join(' beside ')} by ${judge}`)));
+  if (missing.length) fail(`The key stays closed until everything is judged. Missing: ${missing.join(', ')}`);
 
   const key = readJson(path.join(dir, 'key.json'));
   const rows = codes.map((code) => ({
     code, ...key[code], run: readJson(path.join(REPO, key[code].run, 'transcript.json')),
     grades: Object.fromEntries(judges.map((judge) => [judge, readJson(gradeFile(code, judge)).grade])),
   })).sort((a, b) => a.scenario.localeCompare(b.scenario) || a.arm.localeCompare(b.arm));
+  const pairs = pairCodes.map((codes) => {
+    const [a, b] = codes.toSorted((one, other) => key[one].arm.localeCompare(key[other].arm));
+    const preferred = Object.fromEntries(judges.map((judge) => [judge, [[a, b], [b, a]].map(([first, second]) => {
+      const { from_first, from_second, reason, served_better, quotes_not_found } = readJson(pairFile(first, second, judge)).comparison;
+      return {
+        arm: { first: key[first].arm, second: key[second].arm, neither: 'neither' }[served_better],
+        quotes: { [key[first].arm]: from_first, [key[second].arm]: from_second }, reason, quotes_not_found,
+      };
+    })]));
+    return { scenario: key[a].scenario, arms: [key[a].arm, key[b].arm], preferred };
+  }).sort((one, other) => one.arms.join().localeCompare(other.arms.join()) || one.scenario.localeCompare(other.scenario));
   const setup = unique(rows.map(({ run }) => `${run.versions.claude_code}, assistant ${run.assistant.models.join(' + ')}, person ${run.person.models.join(' + ')}, limit ${run.turn_limit}`));
   const judged = judges.map((judge) => {
     const all = codes.map((code) => readJson(gradeFile(code, judge)));
     return `${judge} (${unique(all.flatMap((grade) => grade.models)).join(', ')}; ${unique(all.map((grade) => grade.version)).join(', ')})`;
   });
-  console.log(`# Batch ${batch}\n\n${rows.length} executed conversations. Setup: ${setup.join('; ')}. Judges: ${judged.join('; ')}.\n\n${report(rows, judges)}`);
+  console.log(`# Batch ${batch}\n\n${rows.length} executed conversations. Setup: ${setup.join('; ')}. Judges: ${judged.join('; ')}.\n\n${report(rows, judges, pairs)}`);
 }
