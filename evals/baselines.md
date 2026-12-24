@@ -255,7 +255,7 @@ Each line rests on one run per scenario. "Keep" and "drop" are proposals to test
 | --- | --- |
 | "Most turns end without a question" and "end this one without". Ask again when the answer could change the direction, and ask what is behind the facts | s09 and s11, where the Mac files and the father never came out |
 | Contributing in every turn. Someone who wants to find it alone needs short questions in their own words, and to be told they may have the guess if they want it | s24: “I pounced and missed” |
-| Naming the thread through several ideas. The skill came close twice and never said it; `short-prompt` and `grill-me` did | s10: “the app, the café and the podcast all circle the same thing” (`short-prompt`) |
+| Naming the thread through several ideas. The skill came close twice and never said it; by both judges the other four setups all did | s10: “the app, the café and the podcast all circle the same thing” (`short-prompt`) |
 | Sources: open the page before linking it, or say at once that it was only a search result | s09: “I'm relying on search summaries” |
 
 **Looks unnecessary**
