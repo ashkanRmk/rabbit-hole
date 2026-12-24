@@ -171,7 +171,8 @@ function redact(value, folder) {
     .replace(/(?:\/private)?\/tmp\/claude-[^\s"'`)\\]*/g, '<temporary file>')
     .replaceAll(folder, '<folder>').replaceAll(folder.replace(/^\/private(?=\/)/, ''), '<folder>').replaceAll(hyphens(folder), '<folder>')
     .replaceAll(os.homedir(), '~').replaceAll(hyphens(os.homedir()), '~')
-    .replace(/[\w.+-]+(?:@|%40)[\w-]+(\.[\w-]+)+/g, '[e-mail removed]');
+    // An escape such as \n is stepped over whole. Its letter would otherwise pass for the start of an address, as in "\n@app.post".
+    .replace(/\\(?:u[\da-f]{4}|.)|[\w.+-]+(?:@|%40)[\w-]+(?:\.[\w-]+)+/g, (match) => (match.startsWith('\\') ? match : '[e-mail removed]'));
   return JSON.parse(text);
 }
 

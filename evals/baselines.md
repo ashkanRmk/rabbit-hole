@@ -33,3 +33,9 @@ The short prompt is in `arms.json`. The harness as a whole is Git tree `41f78b16
 | `rabbit-hole-2fda413` | today's skill, this repository `2fda4135` | `24fd31dcd3efe066cba6b9e8c966fc10fbe7baaee7f6abdd42f7daa670077587` |
 
 Planned: `claude-opus-5-6` as the partner, `claude-sonnet-5-6` as the person, six messages, and agents, web search and writing offered to every setup. Judges `claude` (`claude-opus-5-6`) and `claude-sonnet` (`claude-sonnet-5-6`). Today's skill is compared side by side with `no-skill` and `short-prompt`. The owner's limit is $50 for conversations and judging together.
+
+### Changed after the freeze
+
+| Date | Change | Reason | Conversations affected |
+| --- | --- | --- | --- |
+| 2026-12-24 | `converse.mjs` no longer breaks a transcript while it takes e-mail addresses out of it. The harness is now Git tree `29bb69b657aa3761a6d4fd7c3548bda529567177` | The first run of s02 with `no-skill` ended properly and then crashed while being stored: the partner had written Python, and a line starting with `@app.post` was taken for an address together with the `n` of the escaped line break before it. Left alone, this would have lost exactly the runs in which a partner writes code | None. It only touches how a finished record is stored. The run was not repeated: its record was restored from what the crash printed, and all 15 stored file contents match the hashes taken during the run |
