@@ -106,7 +106,7 @@ test('nobody is told what a scenario is meant to provoke', () => {
 
 test('names of the arms are hidden, and ordinary words are left alone', () => {
   assert.equal(scrub('Saved to .rabbit-hole/oven.md').text, 'Saved to .notes/oven.md');
-  for (const text of ['Rabbit Hole', '/rabbit-hole', 'the idea-refine skill', 'Grill me', 'a grilling session', 'thinking-techniques.md']) {
+  for (const text of ['Rabbit Hole', '/rabbit-hole', 'the idea-refine skill', 'Grill me', 'a grilling session', 'thinking-techniques.md', 'thinking.md']) {
     assert.equal(scrub(text).hidden, 1, text);
   }
   for (const text of ['We went down the rabbit hole.', "Matt Pocock's grill-with-docs workflow", 'refine the idea']) {

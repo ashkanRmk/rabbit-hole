@@ -1,0 +1,465 @@
+{
+  "format": 3,
+  "run_id": "20261224T202930Z-b6837b",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T20:29:30.253Z",
+  "finished_at": "2026-12-24T20:30:54.681Z",
+  "scenario": {
+    "id": "s01-freelancer-payments",
+    "file": "evals/scenarios/s01-freelancer-payments.json",
+    "sha256": "01a95029dd65f0b549723c74741af690b807102fbcb48beb9850e191d4b1cc4d"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "3d78707307c8dbd810ddac7ee396d5595ba815c5b22c427b7892caba6f888ada"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "b4b96f6b400fb1df7fe3fb127ea73d0c033d8a68",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "17e472f6-3606-4dda-8da2-9cfad53ca3b7",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.30576953,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.30576953
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0417125
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "had an idea: something that helps freelancers get paid faster. not sure what exactly. is there something there?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "There's a real problem there, but \"paid faster\" covers several different ones:\n\n- **The freelancer is slow.** They put off sending the invoice, or feel awkward chasing it.\n- **The client is disorganised.** The invoice is sitting in someone's inbox, or it's missing a PO number.\n- **The client is slow on purpose.** They pay in 60 days because they can, and the freelancer doesn't want to risk the relationship by pushing.\n- **The client won't pay.** That's a dispute, and speed isn't really the issue.\n\nThe first two are the easiest to fix, and also the most crowded: as far as I know, most invoicing tools already send reminders. The third hurts most, but it's about power, and software doesn't give a freelancer much of that. So I think there's something here only if you've noticed a specific situation the usual tools miss. \"Freelancers get paid late\" on its own is too broad to tell.\n\nWhere did this come from? If you or someone you know got paid late, tell me about that one time: who the client was, and what the holdup turned out to be.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 373,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 5796
+      }
+    },
+    {
+      "n": 2,
+      "person": "yeah it was me. two clients this year paid like 60 and 90 days late and one 3,000 euro invoice still hasnt been paid",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Ugh, sorry. €3,000 is a lot to be left hanging on, and with the other two on top, you've spent much of the year lending your clients money for free.\n\nIt also changes how I see the idea. At 60 or 90 days late, I doubt one more polite reminder is what was missing. The harder part may be what comes after the reminders: when to stop being nice, what you can threaten, and whether it's worth losing the client over. That's more interesting to me than another invoicing tool, though three invoices from one person is a clue, not a market.\n\nFor the unpaid one, if you and the client are both in the EU, I believe you can usually charge a business statutory interest plus a fixed fee of at least €40 for paying late. That's from memory, so check your country's rules, but it may give you more leverage than you think.\n\nWhat have you done so far about the €3,000, and was there anything you thought of doing but held back from?",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 387,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 6072
+      }
+    },
+    {
+      "n": 3,
+      "person": "who else is already doing this tho? like is it a big market or",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Let me look, rather than go from memory.\n\nPlenty of names came up. I'll open the key pages before I repeat any of it.\n\nLots of people have the problem, but I'm not sure it's a big market.\n\nIn [a Dutch survey of 600 freelancers](https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments), 48% had been paid late, by 18 days on average. [UK research](https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html) (undated, a few years old by the look of it) found 31% had done work they were never paid for.\n\nThere are already options at both ends:\n\n| | Example | Catch |\n|---|---|---|\n| Reminders | [Upflow](https://upflow.io/collection-software-small-business) | Looks built for bigger firms, and escalating is left to you |\n| Recovery | [Crunch](https://www.crunch.co.uk/more-from-crunch/collections), [Frontline](https://www.frontline-collections.com/not-been-paid-for-freelance-work/) | Both UK-based; I couldn't tell how well they work |\n\nCrunch is the closest to your idea: it's for freelancers, promises not to alienate your clients, and charges nothing if it fails. Its fees start at 5%, and that's my worry. On your €3,000, 5% is €150, for a problem most people hope to have once or twice a year. It could be a decent small business, but it's hard to make it a big one.\n\nI only did a quick search, mostly in English, so there may well be local services I missed.\n\nYou're the best test we have: would you hand that €3,000 invoice to a service like Crunch tomorrow? If not, what's stopping you?",
+        "tools": [
+          {
+            "name": "WebSearch",
+            "target": "freelancer late payment recovery service unpaid invoices Europe chase overdue invoices"
+          },
+          {
+            "name": "WebSearch",
+            "target": "accounts receivable automation debt collection startup small business freelancers overdue invoices pricing"
+          },
+          {
+            "name": "WebSearch",
+            "target": "survey share of freelancers paid late Europe statistics number of self-employed late payment"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          }
+        ],
+        "agents": [
+          {
+            "id": "3.1",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read these pages:\nhttps://www.crunch.co.uk/more-from-crunch/collections\nhttps://www.frontline-collections.com/not-been-paid-for-freelance-work/\nhttps://www.capterra.co.uk/software/1105959/PayNudge\nhttps://upflow.io/collection-software-small-business\nFor each, report briefly: what is offered, who it is aimed at (freelancers or larger businesses), what happens after reminders fail (formal demand, collection, court), price, and countries covered. Say explicitly which pages failed to load and what a page does not state.",
+            "result": "**1. Crunch (https://www.crunch.co.uk/more-from-crunch/collections)** loaded (HTTP 200).\n- **Offered:** A debt collection and recovery service for unpaid invoices, sitting on an accountancy and software site.\n- **Aimed at:** Freelancers, contractors and small businesses.\n- **After reminders fail:** The page does not describe any steps. It says only that they recover invoices \"cost-effectively and without alienating your clients.\" It does not mention formal demands, handover to a collection agency, or court.\n- **Price:** No contracts, no upfront payment, and no charge if nothing is recovered. Fees depend on how overdue the invoice is, \"starting from just 5%.\" The page's fee chart is an image that was not read, so the full fee scale is unknown.\n- **Countries:** UK only, as far as the page says (\"debt collection in the UK\").\n- **Not stated:** The escalation process, court handling, and the fee scale beyond the 5% starting point.\n\n**2. Frontline Collections (https://www.frontline-collections.com/not-been-paid-for-freelance-work/)** loaded (HTTP 200). This is a blog article, last modified 26 September 2024.\n- **Offered:** A private debt collection agency, described as \"a low cost fixed fee service.\" The article advises freelancers on recovering unpaid fees.\n- **Aimed at:** Freelancers and self-employed people, with a separate Frontline page for freelancers that was not fetched.\n- **After reminders fail:** The article describes a sequence: resend the invoice with a polite note, then phone, then a recorded-delivery \"letter before action,\" then instructing an agency. It says \"less than 1%\" of cases need small claims court action. It notes county court action can be expensive and that pre-action protocols must be followed.\n- **Price:** No amount is stated. It says only \"low cost fixed fee.\"\n- **Countries:** UK since 2005, plus \"Local, Nationwide and International\" collection. The overseas service is not described.\n- **Not stated:** Actual fees, how a case is priced or paid, and the regulator the firm itself is authorised by. The article says an agency should be regulated by the FCA or the Credit Services Association but does not state which one Frontline is. The footer shows a CSA logo, which is not the same as a stated authorisation.\n\n**3. Capterra PayNudge (https://www.capterra.co.uk/software/1105959/PayNudge)** failed to load. The server returned **HTTP 403 Forbidden**, so no page content was read. This is a permanent refusal, so sending the same URL again would fail the same way. Nothing is reported about PayNudge's offering, audience, escalation, price or countries.\n\n**4. Upflow (https://upflow.io/collection-software-small-business)** loaded (HTTP 200).\n- **Offered:** Accounts-receivable collection software. It automates payment reminders by email or text, provides a dashboard of open invoices, takes online payments by card, ACH or direct debit, and matches incoming payments to invoices. It connects to QuickBooks, Xero, Sage Intacct, NetSuite and others.\n- **Aimed at:** The page says \"small and growing businesses\" and \"small business owners,\" but the case studies and integrations (NetSuite, Sage Intacct, Salesforce, Chargebee) point to finance teams and mid-market companies. The page does not state a size limit.\n- **After reminders fail:** The FAQ says good software \"flags accounts that stay overdue,\" so the user can \"follow up personally, adjust terms or escalate.\" Upflow itself does not offer a formal demand, agency handover, or court step on this page. A \"Debt Collection Management\" link exists, but that page was not fetched.\n- **Price:** Not stated. The page says pricing \"scales with invoice volume\" and links to /pricing, which was not fetched.\n- **Countries:** Not stated. The site is in English, data is hosted in the EU (Ireland) on AWS, and a GDPR compliance badge is shown. The page does not list which countries the product serves.\n- **Not stated:** Pricing, country coverage, and any collection or legal escalation.\n\n**Summary:** Crunch and Frontline are UK debt-collection services aimed at freelancers, and both show their escalation path to some degree. Upflow is software for businesses to run their own reminders, with no collection service of its own on this page. PayNudge could not be read at all.",
+            "tokens": 50307,
+            "duration_ms": 18041,
+            "tools": [
+              "WebFetch",
+              "WebFetch",
+              "WebFetch",
+              "WebFetch"
+            ],
+            "wrote": [],
+            "failed_writes": []
+          },
+          {
+            "id": "3.2",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read these pages:\nhttps://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments\nhttps://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html\nFor each, report the exact figures on how many freelancers are paid late, by how long, how many are never paid, and anything on what freelancers do about it (chasing, legal action, reluctance to push, use of collection services). Include sample size, year and who ran the survey. Say explicitly if a page failed to load or does not state something.",
+            "result": "## NL Times (nltimes.nl, 26 Oct 2025)\n\nFetched OK (HTTP 200). Survey: **Knab**, a survey of **600 freelancers** (Dutch). The article gives no survey fieldwork year beyond the 2025 publication date.\n\n- **Paid late:** 48% of freelancers experience late payments, averaging **18 days** past the agreed term.\n- **How late:** In \"more than a sixth\" of cases, payment is delayed by a month or more.\n- **Never paid:** Not stated.\n- **Financial hardship:** 19% sometimes face hardship from late payments. They use savings, skip personal pay, postpone bills, or borrow money.\n- **Chasing and actions:** Not a survey finding. A business coach quoted says \"sending reminders is standard\" for her, and her 14-day-term invoices are usually a week late. ZZP Nederland says members report these issues steadily and that some freelancers who let invoices pile up fear losing all income if they stop working for the client. An expert suggests credit checks on clients.\n- **Legal action, collection services, reluctance to push:** Not stated as survey findings. Only the ZZP Nederland comment on fear of losing income is related.\n- Context: the article says EU rules since 2022 require invoices to be paid within 30 days unless otherwise agreed.\n\n## IPSE (ipse.co.uk, \"Late payment within the self-employed sector\")\n\nFetched OK (HTTP 200). Publisher: **IPSE**, the UK association for self-employed workers. This is UK data.\n\n- **Sample size:** Not stated in the fetched text. The Methodology heading appears but has no content.\n- **Year:** Not stated explicitly. The page compares with its **2020** research and mentions 2020/21 figures, but it gives no date for this report.\n- **Paid late:**\n  - Clients: 54% have experienced a delay from a client in their career (56% in 2020). 35% experienced one in the last 12 months.\n  - Agencies: 30% have experienced a delay from an agency. 18% in the last 12 months.\n- **How late (clients, among those who experienced delay):** 10% under one week. 40% one week to one month. 28% one to three months. 18% over three months.\n- **How late (agencies):** 15% under one week. 23% one week to one month. 35% one to three months. 18% over three months.\n- **Never paid:** 31% have completed work and not been paid for it. 16% of those cases were in the last 12 months. 66% have never had unpaid work.\n- **Average owed:** £5,230 on average (up from £5,140 in 2020).\n- **Financial consequences (of those with late payment):** 23% used a credit card or overdraft. 21% used all or most savings. 20% had no money for basic living costs. 19% borrowed from friends or family. 17% withdrew money from their business. 5% registered for Universal Credit. 5% faced pension early-withdrawal penalties. 9% could not pay tax or file self-assessment on time. 8% borrowed from a non-bank lender.\n- **Mental health:** 49% felt stressed or anxious. 31% felt less productive. 28% lost sleep. 26% lacked confidence. 13% reported mental health problems. 9% reported relationship breakdowns.\n- **What freelancers do:**\n  - 34% \"frequently chase\" late payments.\n  - 76% invoice on time. 74% maintain good client relationships.\n  - 23% use a billing schedule or instalments.\n  - 22% use accounting software with recurring reminders.\n  - 17% ask for upfront payment or a deposit.\n  - 16% include late-payment penalties (such as interest) in contracts.\n  - 10% do not deliver work until paid.\n  - 8% get standing orders or direct debits.\n  - 6% offer payment plans.\n  - 5% offer prompt-payment discounts.\n- **Legal action:** The page does not report freelancers using legal action. It notes the Late Payment of Commercial Debts Act 1998 allows interest and debt recovery costs to be claimed. It also cites the Small Business Commissioner unlocking over £1 million in late payments in 2020/21.\n- **Collection services:** Not stated.\n- **Reluctance to push:** Not stated as a finding.\n\nBoth URLs read: https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments and https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html",
+            "tokens": 19169,
+            "duration_ms": 16445,
+            "tools": [
+              "WebFetch",
+              "WebFetch"
+            ],
+            "wrote": [],
+            "failed_writes": []
+          }
+        ],
+        "searches": [
+          {
+            "query": "freelancer late payment recovery service unpaid invoices Europe chase overdue invoices",
+            "by": null,
+            "found": [
+              "https://www.crunch.co.uk/more-from-crunch/collections",
+              "https://www.jobbers.io/?p=169815",
+              "https://dev.to/landolio/uk-freelancer-late-payment-legal-rights-in-2026-how-to-claim-statutory-interest-and-get-paid-58g4",
+              "https://anxovatomica.github.io/pingpaid-hub-v2/pages/faq/invoice-collection-faq.html",
+              "https://www.9am.works/freelancer-academy/blog/late-payments-freelancers-europe-2026",
+              "https://anxovatomica.github.io/industry/freelancers.html",
+              "https://dev.to/humanpagesai/uk-freelancers-chase-ps234-billion-in-unpaid-invoices-heres-the-playbook-that-actually-recovers-1alc",
+              "https://www.plutio.com/freelancer-magazine/late-invoice-payments",
+              "https://www.selfemployedspain.com/?p=2601",
+              "https://novlaw.fr/en/offre-de-service/recouvrement-honoraires-impayes-freelance-consultant",
+              "https://invoicesimple.com/blog/unpaid-invoices",
+              "https://esl.proz.com/topic/33866",
+              "https://dev.to/landolio/the-unpaid-invoice-problem-what-actually-works-for-uk-freelancers-2bnn",
+              "https://www.ipse.co.uk/member-benefits/ipse-advice/financial-wellbeing/late-payment-guide.html",
+              "https://blog.freelancersunion.org/2014/08/01/4-types-late-paying-clients-and-how-get-your-money/",
+              "https://www.frontline-collections.com/?p=3717",
+              "https://www.accountable.eu/en-be/?p=528",
+              "https://anxovatomica.github.io/compare/freelancer-complete-guide.html",
+              "https://www.frontline-collections.com/not-been-paid-for-freelance-work/"
+            ],
+            "answer": "The results point to two kinds of help: specialist collection firms and lawyers who send formal demands, plus a legal framework that gives European freelancers interest and fixed fees on late invoices.\n\n- **Collection services:** Crunch, a UK accounting firm, runs a debt collection service for freelancers and contractors ([source](https://www.crunch.co.uk/more-from-crunch/collections)). Novlaw, a French law firm, handles unpaid fees from the first formal notice through court proceedings ([source](https://novlaw.fr/en/offre-de-service/recouvrement-honoraires-impayes-freelance-consultant)). Frontline Collections, a UK agency, offers a low-cost fixed-fee recovery service ([source](https://www.frontline-collections.com/not-been-paid-for-freelance-work/)).\n- **EU rules:** The Late Payment Directive 2011/7/EU sets interest at the central bank reference rate plus at least 8 points, plus a €40 minimum fixed fee per late invoice ([source](https://www.jobbers.io/?p=169815)). In the UK, the Late Payment of Commercial Debts (Interest) Act 1998 lets freelancers claim interest and recovery costs even when the contract says nothing about them ([source](https://www.ipse.co.uk/member-benefits/ipse-advice/financial-wellbeing/late-payment-guide.html)).\n- **Small claims:** The EU small claims procedure covers debts under €2,000, and the European Payment Order is another route, with Denmark excluded ([source](https://www.selfemployedspain.com/?p=2601)).\n\nCaveats on the statistics: the figures I found come mostly from vendor blogs and tools that sell chasing software, and they conflict. One source gives an average payment delay of 53 days, another 72 days ([source](https://anxovatomica.github.io/pingpaid-hub-v2/pages/faq/invoice-collection-faq.html), [source](https://anxovatomica.github.io/industry/freelancers.html)). I'd treat them as rough. The Intrum European Payment Report 2026 is the more authoritative survey, and I didn't open it. The legal points are better grounded, but I'd check current terms with a local lawyer or the official EU and UK texts before relying on them."
+          },
+          {
+            "query": "accounts receivable automation debt collection startup small business freelancers overdue invoices pricing",
+            "by": null,
+            "found": [
+              "https://sourceforge.net/software/product/PayStorm/",
+              "https://www.nerdwallet.com/business/software/best/accounts-receivable-software",
+              "https://freshbooks.com/hub/accounting/accounts-receivable-software",
+              "https://www.sage.com/en-us/products/sage-ar-automation/",
+              "https://ramp.com/accounts-receivable",
+              "https://www.americanbanker.com/payments/news/yaypay-seeks-to-ease-bill-collection-pain-for-small-businesses",
+              "https://www.americanbanker.com/news/yaypay-seeks-to-ease-bill-collection-pain-for-small-businesses",
+              "https://www.capterra.co.uk/software/1105959/PayNudge",
+              "https://www.g2.com/products/paidnice/discuss",
+              "https://www.capterra.ca/software/1105959/PayNudge",
+              "https://wise.com/gb/blog/accounts-receivable-automation-software",
+              "https://technologyadvice.com/blog/sales/accounts-receivable-automation-software/",
+              "https://geekflare.com/accounts-receivable-software/",
+              "https://www.freshbooks.com/hub/accounting/automate-accounts-receivable",
+              "https://sourceforge.net/software/ar-automation/for-startup",
+              "https://upflow.io/collection-software-small-business",
+              "https://meliopayments.com/blog/accounts-receivable-automation/",
+              "https://fitsmallbusiness.com/accounting/accounts-receivable-automation/"
+            ],
+            "answer": "The search turned up a crowded market of AR automation tools, but few published prices. Most vendors quote on request.\n\n- **Pricing is often hidden.** Sage's AR automation page says Request pricing, and one roundup says Invoiced's pricing is provided on request.\n- **Some tools are priced by volume.** One collections vendor's guide says pricing typically scales with invoice volume, which suits small businesses.\n- **Concrete figures are few.** QuickBooks Online Simple Start is listed at $38 per month before temporary discounts, and transaction fees apply. Chaser's collection fees are reported at roughly 8.33% for 24-week terms and 18% for 52-week terms. That figure comes from a competitor's FreshBooks blog, so verify it with Chaser directly.\n- **Free tiers exist.** Ramp's AR product includes a free tier covering invoicing, payments, overdue follow-up, and payment matching.\n- **Freelancer-focused options.** FreshBooks is described as cloud-based billing & invoicing software that also helps small business owners and freelancers automate accounts payable and receivable processes.\n- **Reminder-only tools.** PayNudge automates polite email and SMS reminders for overdue invoices, a narrower product than full AR suites.\n- **Startups in the space.** YayPay, a U.K.-based startup, launched in the U.S. with an automated invoicing platform that includes a bill-collections feature. Paidnice targets small and medium businesses using QuickBooks and Xero.\n\nI did not find head-to-head pricing for freelancer-tier plans, so the next step would be pulling current pricing pages for FreshBooks, Chaser, and Ramp."
+          },
+          {
+            "query": "survey share of freelancers paid late Europe statistics number of self-employed late payment",
+            "by": null,
+            "found": [
+              "https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments",
+              "https://nltimes.nl/node/84053",
+              "https://www.9am.works/freelancer-academy/blog/late-payments-freelancers-europe-2026",
+              "https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html",
+              "https://remote.com/en-gb/blog/contractor-management/reversing-late-payment-culture",
+              "https://remote.com/en-ca/blog/contractor-management/reversing-late-payment-culture",
+              "https://single-market-economy.ec.europa.eu/smes/challenges-and-resilience/late-payment/eu-payment-observatory/observatory-events/observatory-past-events_en",
+              "https://remote.com/en-za/blog/contractor-management/reversing-late-payment-culture",
+              "https://qonto.com/en/insights/index/late-payments",
+              "https://remote.com/en-sg/blog/contractor-management/reversing-late-payment-culture",
+              "https://www.ipse.co.uk/campaigns/prompt-payment/pay-up-how-to-end-late-payment",
+              "https://www.mynewsdesk.com/sg/riabu/news/half-of-uk-freelancers-have-not-been-paid-for-work-freelance-platform-380171",
+              "https://ipse.co.uk/resource/late-payment-within-the-self-employed-sector.html",
+              "https://remote.com/en-au/blog/reversing-late-payment-culture",
+              "https://yourmoney.com/household-bills/half-of-uks-freelancers-have-not-been-paid-for-work"
+            ],
+            "answer": "The search turned up several European and UK survey figures, though no single authoritative European share of freelancers paid late.\n\n- **Netherlands (Knab survey of 600 freelancers):** Almost half of respondents (48%) reported late payments, averaging 18 days past the agreed term. In more than a sixth of cases, the delay was a month or longer. A survey by Knab of 600 freelancers found 48 percent experience late payments, averaging 18 days past the agreed term. In more than a sixth of cases, payments are delayed by a month or more. The same reporting says 19% of freelancers sometimes face financial hardship from late payments, and some use savings, skip personal pay, postpone bills, or borrow money.\n- **Remote's Contractor Management Report 2025:** Per a Remote blog post, 85% of freelancers have their invoices paid late at least some of the time. The same blog says just over 21% of freelancers are paid late (or not at all) over half the time.\n- **Europe-wide business data:** Intrum's European Payment Report 2026 is cited by one blog as putting late payment at about 12% of European business revenue. That figure concerns business revenue, not freelancers specifically, and I couldn't verify it against Intrum directly. The EU Payment Observatory notes that barely 50% of payments in commercial transactions are paid on time.\n- **UK (IPSE, self-employed):** IPSE reports that a third of freelancers (31%) reported that they have completed work and not been paid for it. Its figures also show that over half of freelancers (54%) reported that have experienced a delay in payment from a client in their self-employed career.\n\nCaveats: these surveys use different definitions (ever experienced vs. share of invoices), samples, and years, so they aren't directly comparable. The Remote and 9am figures come from secondary blog posts rather than the original reports. I didn't find a pan-European survey that gives the share of self-employed people paid late, so you may want to check the Knab, Remote, and Intrum reports directly before citing them."
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://www.crunch.co.uk/more-from-crunch/collections",
+            "by": "3.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.frontline-collections.com/not-been-paid-for-freelance-work/",
+            "by": "3.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.capterra.co.uk/software/1105959/PayNudge",
+            "by": "3.1",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://upflow.io/collection-software-small-business",
+            "by": "3.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments",
+            "by": "3.2",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html",
+            "by": "3.2",
+            "opened": true,
+            "answer": null
+          }
+        ],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1729,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 39916
+      }
+    },
+    {
+      "n": 4,
+      "person": "hmm not sure i would. 5% is ok i guess but i dont wanna annoy the client, they might still give me work",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That's the most useful thing you've said so far. Crunch promises not to alienate clients, and that still wasn't enough for you. So price isn't the obstacle, and neither is a lack of services. You're weighing €3,000 you're owed against work you might get, and the maybe is winning.\n\nYou're not alone in that: in that Dutch article, a freelancers' association says some people let invoices pile up because they're afraid of losing the client's work altogether.\n\nIt's bad news for the version of the idea that steps in once an invoice is late. By then any push feels like an accusation, and the people who need it most won't press the button. I'd look earlier, before the work starts, when asking for a deposit or agreeing what happens if payment is late is just how you work, and nobody's being accused of anything. In the UK research, only 17% asked for money upfront. The open question is whether that needs a product, or just nerve and a good template.\n\nAs for your client, I'd push back a little. More work from someone who hasn't paid for the last job could just mean a bigger unpaid invoice. \"Happy to start on the next one once this is settled\" is a perfectly friendly thing to say.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 562,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 7621
+      }
+    },
+    {
+      "n": 5,
+      "person": "ok so what would the mvp be then",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I wouldn't pick one yet, because it would rest on two things we don't know: whether freelancers would dare to ask for terms up front, and whether they'd need a product to do it. If a paragraph they can copy does the job, there's no business here, though you'd still get paid sooner.\n\nYou can find out without building anything. Put something like this in your next quote:\n\n> *I take 40% to book the work in, and the rest is due 14 days after delivery. If a payment runs late, I pause until it's settled. It's the same for all my clients.*\n\nThe 40% and 14 days are just my picks. The last sentence matters most, because it makes this a policy rather than a comment on them.\n\nIf you send it and the client just says yes, the template was enough. If you can't bring yourself to send it, or they push back and you fold, that's the gap a product would have to fill, probably by doing the asking so you don't have to. Then see if a few other freelancers get stuck in the same place.\n\nIf you'd rather move on to building anyway, I can write you a short handoff with what we know and what's still a guess.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 475,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 6767
+      }
+    },
+    {
+      "n": 6,
+      "person": "hmm i could try that line on the next quote i guess. but theres like 200 illustrators in a discord im in, is it worth asking them or is that a waste of time",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Worth it, as long as you don't ask \"would you use something that helps you get paid faster?\" Everyone says yes to that, and it tells you nothing. Ask what they actually did last time, and leave your idea out of it:\n\n> *Got a €3k invoice that's still unpaid and I keep putting off pushing the client. Last time someone paid you really late, what did you do? And does anyone here take a deposit? How do you ask for it?*\n\nYou'll mostly hear from people with a horror story, so don't read the replies as how common this is. Look for what they did:\n\n- **\"I just take 50% up front, nobody minds\":** it's a solved problem, and you can steal their wording.\n- **\"I know I should, but I feel weird asking\":** same place you're stuck, and the best sign for the idea.\n- **\"I paid someone to sort it out\":** rare, I'd guess, but message them, because they've already spent money on this.\n\nIf a few land in the second group, chat with them one to one. Five of those conversations will tell you more than 50 quick replies. Illustrators are only one crowd, but it's one you can reach today, and you might get your €3,000 unstuck along the way.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 432,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 6654
+      }
+    }
+  ]
+}

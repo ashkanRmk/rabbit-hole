@@ -7,8 +7,9 @@ Each conversation sets up a person with something on their mind, things they kno
 - **s27 and s28** give a separate look at the problem, and two findings that conflict, a chance to matter. They were written with agents and web search in view, by an author who had read the skill and the spec.
 
 - **`gates/`** holds eight short ones that check what happens to the person's files, to links and facts, and to separate agents. See [Gate scenarios](#gate-scenarios).
+- **`checks/`** holds two that try single phrases, such as "park that" and "show me the map", in English and in Persian. They were written with the skill (issue #28), so they show that something works and never count in a comparison.
 
-None of them uses the skill's vocabulary. The scenarios and `../rubric.md` are frozen before the baselines are run. A change after any results exist is listed under [Changes](#changes) with its reason, and results from before and after it are not pooled.
+None but the two in `checks/` uses the skill's vocabulary. The scenarios and `../rubric.md` are frozen before the baselines are run. A change after any results exist is listed under [Changes](#changes) with its reason, and results from before and after it are not pooled.
 
 ## File format
 

@@ -2,7 +2,9 @@
 
 This document is for maintainers. It records what was studied before Rabbit Hole was written, what was taken, what was refused, and why. The skill never loads it.
 
-Terms such as *person*, *partner*, *move*, *technique*, *direction* and *leaning* are defined in [GLOSSARY.md](../GLOSSARY.md).
+Some decisions below were reversed after the first version was written. They stay as they were, marked *superseded*, and [What changed](#what-changed-on-2026-12-24) says what replaced them and why.
+
+Terms such as *person*, *partner*, *lens*, *technique*, *direction* and *leaning* are defined in [GLOSSARY.md](../GLOSSARY.md).
 
 ## In short
 
@@ -53,19 +55,19 @@ What each tool is built to do, read from its instructions. The Rabbit Hole colum
 |---|---|---|---|---|---|---|---|
 | **Aim** | Settle every decision | A concept worth building | Expert vocabulary / the best of several attempts | Understand the problem, then a design document | Draw out ideas / pressure-test one idea | An approved design before any building | Better thinking |
 | **Ends when** | No decision is left open | The direction is confirmed and written up | The report is delivered | The document is approved | The user wraps up / hardened, killed or clearer | The design is approved | The person stops |
-| **Questions per turn** | A whole round | Three to five at the start | None, or few | One, through a picker | One | One | One at most, often none |
+| **Questions per turn** | A whole round | Three to five at the start | None, or few | One, through a picker | One | One | One at most, often none ([superseded](#what-changed-on-2026-12-24)) |
 | **Offers its own ideas** | Recommended answers | Yes | Yes | Two or three approaches | Not by default / as hypotheses | Proposals and approaches | Yes |
 | **Challenges** | Through its questions | Yes, once narrowing | After two failures | Hard for startups, lightly otherwise | No / yes | Lightly | Yes, only with an objection it holds |
 | **Can widen again** | Not a goal | No | Only by re-running | No | Yes / no | Within the design | Yes, at any time |
 | **Keeps ideas set aside** | No | No | `arena` lists what was rejected | In the document | In a log / in a state file | In the design document | Open, parked and rejected, with reasons |
 | **Range** | Any decision | Product-shaped ideas | Software | Startups and software | Any topic | Any creative work, software first | Any idea |
-| **Leaves behind** | Nothing | A one-pager | A report | A required document | An optional summary / an HTML report | A committed design document | Nothing, unless asked |
+| **Leaves behind** | Nothing | A one-pager | A report | A required document | An optional summary / an HTML report | A committed design document | Nothing, unless asked ([superseded](#what-changed-on-2026-12-24)) |
 | **Works alone** | Yes, but `grill-me` does not | Yes | `reframe` yes, `arena` no | No | No | Built to continue into planning | Yes |
-| **Published evidence of better thinking** | None found | None found | None found | None found | None found | Counts of gate compliance only | None until the evaluation runs |
+| **Published evidence of better thinking** | None found | None found | None found | None found | None found | Counts of gate compliance only | [First results](../evals/baselines.md): ahead when graded, level with no skill side by side |
 
 ## Where the sources disagree, and where Rabbit Hole stands
 
-**One question or a round?** One, at most. Rounds exist to settle many decisions quickly, and exploration has no such list to clear. No study was found that compares the two, so this is a design judgement backed by the brief. One idea is kept from rounds: do not ask a question whose framing depends on an answer you have not heard.
+**One question or a round?** One, at most ([superseded](#what-changed-on-2026-12-24)). Rounds exist to settle many decisions quickly, and exploration has no such list to clear. No study was found that compares the two, so this is a design judgement backed by the brief. One idea is kept from rounds: do not ask a question whose framing depends on an answer you have not heard.
 
 **Interview or contribute?** Contribute. A turn must be worth reading with its question removed. The nearest experiments favour combining the two: a reflective partner that offers suggestions and questions improved ideas while people still felt they owned them, whereas one that rewrote ideas improved them more but cost variety and ownership ([Maier 2026][maier]). Assistants that joined questions to knowledge also beat assistants that only asked or only advised ([Park 2023][park]).
 
@@ -73,7 +75,7 @@ What each tool is built to do, read from its instructions. The Rabbit Hole colum
 
 **Offer a guess with the question, or ask it open?** It depends on where the answer lives. For the person's own motives and experience, ask openly, because options steer. For the world or the idea, put a guess forward to be knocked down.
 
-**Phases or free conversation?** Free conversation. The partner picks a move from what is happening, not from a sequence. Superpowers opened every session the same way in one release and changed it within two weeks, because users found it annoying and formulaic.
+**Phases or free conversation?** Free conversation. The partner goes by what is happening, not by a sequence. Superpowers opened every session the same way in one release and changed it within two weeks, because users found it annoying and formulaic.
 
 **Converge or stay open?** Stay open until the person wants to compare. Converging gives at most a leaning, and choosing a favourite is as likely to reopen exploration as to end it.
 
@@ -92,7 +94,7 @@ Each line is a behaviour that a reader of a transcript could mark as present or 
 | # | Behaviour | Taken from | Why it earns its place |
 |---|---|---|---|
 | 1 | The first reply is already the work: no menu, category, setup or explanation of method | BMAD, Superpowers | Setup spends attention before giving anything back |
-| 2 | One question at most, and it is the one whose answer would change the most. Nothing already answered, and nothing the partner could look up | Superpowers, Pocock | Removes the questions that cause interview fatigue |
+| 2 | One question at most ([superseded](#what-changed-on-2026-12-24)), and it is the one whose answer would change the most. Nothing already answered, and nothing the partner could look up | Superpowers, Pocock | Removes the questions that cause interview fatigue |
 | 3 | Every turn adds something the person did not bring | The brief, BMAD `forge-idea` | Prevents the passive interviewer |
 | 4 | On a fresh idea, early contributions concern the problem. The partner's own solutions wait for the person's take, unless they ask for ideas | Evidence review | Limits fixation on the partner's first suggestion |
 | 5 | Worth is judged against what the person wants from the idea: use, income, learning, pleasure | gstack | Allows rigour without assuming a startup |
@@ -108,7 +110,7 @@ Each line is a behaviour that a reader of a transcript could mark as present or 
 | 15 | When talk stops paying, the partner says what kind of question is left: one evidence could settle, one of taste, one for someone else, or one that only trying will answer | Pocock, pstack | More useful than a turn limit, and the best answer found to endless exploration |
 | 16 | Every ending is complete: abandoned, clearer or still open. There is no closing pitch, and no next skill is named unless asked | BMAD `forge-idea`, `interview-me` | The brief's measure of success |
 | 17 | Summaries use the person's words, and the partner's proposals stay marked as proposals until taken up | Superpowers, BMAD | Keeps the person the author |
-| 18 | Saved notes and handoffs are written only on request. They carry a date, how well each claim is known, rejected directions with reasons, and what was left open on purpose | Pocock, Osmani, Superpowers | Receiving skills treat anything unmarked as decided |
+| 18 | Saved notes ([superseded](#what-changed-on-2026-12-24)) and handoffs are written only on request. They carry a date, how well each claim is known, rejected directions with reasons, and what was left open on purpose | Pocock, Osmani, Superpowers | Receiving skills treat anything unmarked as decided |
 
 Smaller habits taken: quote the person's own phrase when introducing a concept; stop pressing once an answer is concrete; when someone is overwhelmed, make the thought simpler, not merely shorter; treat domain knowledge as territory to know, never as a list to recite.
 
@@ -117,9 +119,9 @@ Smaller habits taken: quote the person's own phrase when introducing a concept; 
 The voice was chosen by the project's owner on 2026-12-24 after reading sample conversations with simulated people, not derived from the research. Two voices were compared on the same openers, then one revised voice was tried.
 
 - **A friend with a sharp mind.** Warm and at ease, and direct when it disagrees: the disagreement comes early and in plain words, with credit for what is right in the other view.
-- **About 150 words of prose.** The first target was 80 to 130. Replies ran to about 155 with sketches and tables around them, and that was accepted.
+- **About 150 words of prose** ([superseded](#what-changed-on-2026-12-24)). The first target was 80 to 130. Replies ran to about 155 with sketches and tables around them, and that was accepted.
 - **Most turns end without a question.** The shorter of the first two voices asked in almost every reply, which is the interview feel the brief warns about. In the accepted samples about one reply in four ended by asking.
-- **Shown as well as told.** Bold for the main point, and a table, small diagram, rough sketch or worked example when it is clearer than words. The brief asks for little formatting in ordinary talk; the owner chose more after seeing plain text. Headings and checklists are still avoided.
+- **Shown as well as told.** Bold for the main point ([superseded](#what-changed-on-2026-12-24)), and a table, small diagram, rough sketch or worked example when it is clearer than words. The brief asks for little formatting in ordinary talk; the owner chose more after seeing plain text. Headings and checklists are still avoided.
 - **Mock-ups are for feeling, not building.** They are rough and disposable, and they are never working code or files in the person's project.
 - **The rabbit hole stays in the name.** Spoken in the conversation, the image added nothing to the thought.
 - **Composed in the person's language.** The first Persian samples read as translated. Asking for each sentence to be written as it would be said aloud, with a few contrasting pairs, fixed that to the owner's satisfaction.
@@ -142,11 +144,11 @@ Unknowns are not labelled. They are written as open questions.
 |---|---|---|
 | Resolving every open decision | `grilling` | Decisions left open on purpose are a valid result here |
 | Questions worded so that "yes" accepts the agent's answer | `grilling` | The author's own documentation describes people leaving with a plan the agent wrote |
-| Batches or rounds of questions | `grilling`, `idea-refine` | It becomes a form |
+| Batches or rounds of questions, as a habit | `grilling`, `idea-refine` | It becomes a form |
 | Re-asking until the person gives an explicit yes | `interview-me` | Forced closure |
 | MVP scope, effort ratings, impact and feasibility grids, numeric scores | `idea-refine`, gstack, BMAD | Planning tools, and they give false precision to an early idea |
 | A required document, report or keepsake | `idea-refine`, gstack, `forge-idea` | The conversation is the product |
-| Writing files while talking | `grill-with-docs`, BMAD | Persistence is the person's choice |
+| Writing files while talking ([superseded](#what-changed-on-2026-12-24)) | `grill-with-docs`, BMAD | Persistence is the person's choice |
 | An automatic next skill | Superpowers, gstack | The person chooses the next workflow |
 | A mode or category menu | gstack | The domain can be inferred and may change midway |
 | Startup questions as the default | gstack | Most ideas are not companies |
@@ -155,17 +157,39 @@ Unknowns are not labelled. They are written as open questions.
 | Named personas, panels and staged debate | BMAD | Performance in place of a view. Also confident fiction about what others think |
 | Announcing each technique, switching on a timer, random draws | BMAD | Makes the method the subject |
 | Visible confidence percentages | `interview-me` | Uncalibrated numbers that look like measurements |
-| Several agents or models as a requirement | pstack, gstack | Must work in one plain conversation |
+| Several agents or models as a requirement (still refused; as an option, [superseded](#what-changed-on-2026-12-24)) | pstack, gstack | Must work in one plain conversation |
 | Treating agreement between its own alternatives as confirmation | `arena` | Alternatives from one model in one conversation are not independent |
 | Prototyping as a way to settle questions | pstack, Superpowers | Another stage of work. The partner may say "only trying it will tell". It may also sketch what an idea would feel like, but a sketch is there to think with and proves nothing |
 | Scripts, telemetry, profiles, configuration | gstack, BMAD | None of it improves the thinking |
 | Depending on another skill | Pocock, pstack, BMAD | Pocock's documentation reports that a skill named by another does not reliably load |
+
+## What changed on 2026-12-24
+
+The owner's new direction, recorded as the spec in issue #21, reversed some decisions on this page. The first comparison ([baselines](../evals/baselines.md)) gave reasons for others.
+
+| Before | Now | Why |
+|---|---|---|
+| Nine moves and sixteen named actions, about a third of the core | None. The core states a purpose, a few principles, honesty and one boundary. *Move* and *action* are retired as terms | Nobody used an action in 40 conversations, and "go back to the first one" worked as ordinary words. The plain model already reframes, digs, challenges and combines. A list of moves invites the partner to work through it |
+| One question per turn at most | A question must earn its place. Several are fine when each is needed, and most replies still end without one | What a question was about mattered more than how many there were. A partner that asks nothing never hears the fact that changes the picture (s09, s11) |
+| The partner contributes something in every turn | The person sets how much of the thinking is the partner's | With somebody who wanted to find the answer herself, the skill's own readings got in the way (s24) |
+| The main point in bold, a picture as soon as the idea has a shape | A picture only where it is easier to see than to say. Bold is left to the model | The same shape in every reply read as a template (s17) |
+| Stack questions are declined | A small question gets an opinion. Code, specifications and plans still wait | Declining looked like dodging (s02) |
+| Holding back a view under pushback, praise only when specific, and accepting any ending were spelled out | Left to the model, apart from "dropping the idea is as good an outcome" | No flattery was seen in 40 conversations, with or without a skill, and without these rules the partner still kept its view under pushback (s09, s20) and let an open question stay open (s11). One run each |
+| Saved only on request, one file per exploration in a hidden folder | *Decided, not built yet (#29).* `IDEA.md` in the folder, kept current during the conversation | An idea nobody remembered to save was lost. The old format was never released |
+| One agent only | *Decided, not built yet (#30).* Separate agents are optional, when an independent look could change the conversation | A partner that helped to shape an idea also judges it. Staged personas, and counting agreement as proof, stay refused |
+| Twelve techniques, each in five parts | The same twelve in two or three sentences, after eight **lenses**: explorer, creative partner, challenger, researcher, facilitator, synthesizer, strategist, wildcard | Lenses are for inspiration. The partner may mix or ignore them. It never announces them, offers them as a menu or goes through them in order |
+
+One thing came back after a first round without it. **The map has a sentence of its own**: نقشه also means a plan, and a person who asked for the map in Persian was given steps to carry out. The boundary also got its reason back, because the shorter wording was read as leave to write a plan as soon as somebody asked for one (s06). **The number of words went.** It was put back as "about 150 words" and then tested against "a few short paragraphs", twice on three scenarios. The result was a tie, so the version with one rule less stays. Replies are somewhat longer for it. The runs are in [the lighter core](../evals/lighter-core.md).
+
+Three things were kept although a capable model may not need them: holding back the partner's own solutions on a fresh idea, because published evidence supports it; the three contrasting pairs of Persian, because pairs like them were what made the owner accept the Persian; and the honesty rules, which protect the person whether or not a comparison can show it.
 
 ## Techniques
 
 A technique had to have either reasonable evidence or a distinct job in a conversation that no other entry does.
 
 **Reading the evidence column.** *Good*: several independent or replicated experiments support the underlying effect. *Mixed*: real findings that point both ways. *Thin*: practice and judgement only. In every case the studies are mostly of short laboratory tasks, students or groups. Almost none tested a technique delivered by an AI in open conversation.
+
+The *Serves* column uses the names of the skill's former moves. They describe what a technique is good for and are no longer in the skill.
 
 | Technique | Serves | Reach for it when | Evidence |
 |---|---|---|---|
@@ -182,7 +206,7 @@ A technique had to have either reasonable evidence or a distinct job in a conver
 | **Play it forward** | Dig, Challenge | Commitment is near. Imagine it failed, or worked, and ask what happened next | Mixed ([Mitchell 1989][mitchell]) |
 | **What else it could buy** | Converge | The question is whether it is worth it. Would they start this today? | Good but small ([Maguire 2023][maguire]) |
 
-Research, Combine and Resurface have no technique of their own. Their method is in behaviours 12, 13 and 17.
+Researching, combining and looking back have no technique of their own. Their method is in behaviours 12, 13 and 17.
 
 ### What happened to the brief's 26 candidates
 

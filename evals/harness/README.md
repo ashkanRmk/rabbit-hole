@@ -47,7 +47,7 @@ Then blind everything that was executed as one batch:
 grep -l '"status": "executed"' evals/runs/*/transcript.json | xargs -n 1 dirname | xargs node evals/harness/blind.mjs my-batch
 ```
 
-`judge.mjs` runs four judgements at a time (`--jobs`) and skips those already made, so an interrupted batch can be continued with the same command.
+`judge.mjs` runs four judgements at a time (`--jobs`) and skips those already made, so an interrupted batch can be continued with the same command. With `--pairs-only` it grades nothing and only reads the pairs. `report.mjs` needs the grades, so it cannot report such a batch.
 
 Repeat a conversation only when it is `void` or `failed`, never because of how it went.
 
@@ -172,7 +172,7 @@ node evals/harness/activation.mjs --host codex --descriptions --out evals/activa
 
 ## The arms
 
-[`arms.json`](arms.json) defines six. The first five are the baseline setups:
+[`arms.json`](arms.json) defines seven. The first five are the baseline setups:
 
 | Arm | What it is |
 |---|---|
@@ -180,6 +180,7 @@ node evals/harness/activation.mjs --host codex --descriptions --out evals/activa
 | `short-prompt` | The same, with four sentences in front of the first message of each session that ask for a brainstorming partner. They say what a sensible person would think of: share ideas, ask, be honest, no finished plan. They hold no method, and nothing about files, agents or research |
 | `grill-me`, `idea-refine` | The upstream skills |
 | `rabbit-hole-2fda413` | This skill as it was before it had a memory |
+| `rabbit-hole-b4b96f6` | The lighter core with a number of words in it, for the length test in [lighter-core.md](../lighter-core.md) |
 | `rabbit-hole` | This skill as it is in the working copy |
 
 Skills with a `commit` are fetched at that commit into `.arms/`, which git ignores. They are used unchanged, and none of their scripts are run. An entry without `repo` comes from this repository.

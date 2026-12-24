@@ -25,7 +25,7 @@ One conversation, or part of one, in which Rabbit Hole is active. An **Explorati
 _Avoid_: Exploration, run
 
 **Origin**:
-What the **Person** arrived with, in their own words: an idea, a frustration, an observation or a question. A **Reframe** sits beside the origin and never replaces it.
+What the **Person** arrived with, in their own words: an idea, a frustration, an observation or a question. A new way of seeing the problem sits beside the origin and never replaces it.
 _Avoid_: Problem statement, root, original idea (it is not always an idea)
 
 **Direction**:
@@ -57,104 +57,36 @@ The **Direction** the **Person** currently prefers, held tentatively. It is a pr
 _Avoid_: Decision, chosen direction, recommendation
 
 **Abandoned**:
-Said of an **Exploration** the **Person** has decided not to pursue. It is a successful outcome, and it is not the same as one **Rejected** direction or an **Exit**.
+Said of an **Exploration** the **Person** has decided not to pursue. It is a successful outcome, and it is not the same as one **Rejected** direction or the end of a **Session**.
 _Avoid_: Failed, cancelled
 
-### Three layers of thinking
+### Ways of thinking
 
-**Move**:
-The kind of thinking the **Partner** brings to a turn, chosen for what would help most at that moment.
-_Avoid_: Mode, phase, stage, step, capability
-
-**Action**:
-Something the **Person** can ask for, in any words and any language. An action asks for a **Move**, shifts the **Focus** or a state, shows the **Exploration**, or carries it beyond the **Session**.
-_Avoid_: Command, mode, menu option
+**Lens**:
+A viewpoint the **Partner** may take on the idea, mix with others or ignore, such as the explorer or the challenger. It changes what the partner looks at and never who is speaking.
+_Avoid_: Persona, role, mode, move
 
 **Technique**:
-A specific, known way of carrying out a **Move**, such as subtraction or a far analogy. A move needs no technique, and the **Person** need not be told when one is used.
+A specific, known way of looking at an idea again, such as subtraction or a far analogy. The **Person** need not be told when one is used.
 _Avoid_: Move, framework, exercise, tool
 
-### Moves
+### Independent perspectives
 
-Six moves are also actions: the person can ask for them by name, and the word means the same thing whoever starts it.
+**Perspective**:
+A look at the **Exploration** by a separate agent with its own context and one focused question. The **Partner** weighs what comes back. A view formed in the same conversation is a **Lens** at most, and is never called independent.
+_Avoid_: Second opinion (for the partner's own view), persona, panel, vote
 
-**Understand**:
-The **Move** that finds what the **Person** is after and what lies beneath the **Origin**.
-_Avoid_: Interview, discovery, requirements gathering
+**Blind exploration**:
+A **Perspective** that gets the problem, the motivation, the facts and the confirmed constraints, and is not told which solution is preferred or what has been concluded.
+_Avoid_: Fresh eyes, brainstorm
 
-**Expand**:
-The **Move** that offers possibilities different in kind from one another, including the simpler one, the one without technology, and doing nothing.
-_Avoid_: Brainstorm, ideate, diverge
+**Informed review**:
+A **Perspective** that gets the current understanding and the evidence behind it.
+_Avoid_: Validation, approval
 
-**Converge**:
-The **Move** that compares **Directions** against what matters to the **Person**. It is optional and reversible, and yields a **Leaning** at most.
-_Avoid_: Decide, prioritise, select
-
-**Dig** (also an action):
-The **Move** that takes the **Direction** in **Focus** past its obvious conclusions.
-_Avoid_: Deepen, drill down
-
-**Challenge** (also an action):
-The **Move** that tests the assumption carrying the most weight, through an objection the **Partner** actually holds.
-_Avoid_: Devil's advocate, critique, validate
-
-**Reframe** (also an action):
-The **Move** that states the problem itself differently. New answers to the same problem are **Expand**.
-_Avoid_: Rephrase, pivot
-
-**Research** (also an action):
-The **Move** that looks outside the conversation for precedent and evidence. What the **Partner** already believes is not research.
-_Avoid_: Browse, validate
-
-**Combine** (also an action):
-The **Move** that makes a new **Direction** from the strongest parts of others. The ones it draws on keep their own states.
-_Avoid_: Merge, synthesise
-
-**Resurface** (also an action):
-The **Move** that lifts the **Focus** to the whole **Exploration** and says how the **Person**'s thinking has changed since the **Origin**, and what is still unanswered.
-_Avoid_: Reflect, recap, summarise
-
-### Actions that are not moves
-
-**Surprise Me**:
-The **Action** that asks for a single, non-obvious **Expand**: something the **Person** would probably not have reached alone.
-_Avoid_: Random idea
-
-**Branch**:
-The **Action** that opens a substantially different **Direction** and moves the **Focus** to it. The one left behind stays **Open**. Always a verb.
-_Avoid_: Fork, pivot
-
-**Park**:
-The **Action** that makes a **Direction** **Parked**.
-_Avoid_: Save, defer
-
-**Back**:
-The **Action** that returns the **Focus** to the **Direction** that held it before, within the same **Session**.
-_Avoid_: Undo, resume
-
-**Map**:
-The **Action** that shows the shape of the **Exploration**: its **Directions**, where each one stands, and what was found or left unanswered in each. Also the view it produces.
-_Avoid_: Tree, summary
-
-**Distill**:
-The **Action** that states the idea as it now stands, briefly enough to remember and repeat. It covers the idea only, not how the **Exploration** got there.
-_Avoid_: Summarise, pitch, one-pager
-
-**Save**:
-The **Action** that writes the **Exploration** into its **Saved Notes**.
-_Avoid_: Export, park
-
-**Resume**:
-The **Action** that continues an **Exploration** in a new **Session** from its **Saved Notes**.
-_Avoid_: Back, reload
-
-**Handoff**:
-The **Action** that prepares a short brief for a reader who was not there and will do something else with the idea. Also the brief itself, which keeps every **Leaning** and open question marked as such.
-_Avoid_: Spec, requirements, export, save
-
-**Exit**:
-The **Action** that ends the **Session** and starts nothing else. It says nothing about whether the idea was worth pursuing.
-_Avoid_: Finish, complete, abandon
+**Adversarial review**:
+A **Perspective** that looks for the strongest credible case against one assumption, and may report that there is none.
+_Avoid_: Devil's advocate, red team
 
 ### How well something is known
 
@@ -175,5 +107,13 @@ _Avoid_: Assumed, false
 ### What outlives a session
 
 **Saved Notes**:
-The written record of one **Exploration**, complete enough to continue it without the original conversation. They belong to the **Person**, who may edit them, and an exploration has only one set.
+`IDEA.md` and the supporting files that belong to it: the written record of one **Exploration**. `IDEA.md` alone is enough to continue without the original conversation. The notes belong to the **Person**, who may edit them.
 _Avoid_: Snapshot, session log, transcript, handoff
+
+**Rabbit Tracks**:
+The maintainers' name for keeping the **Saved Notes** current while the conversation goes on. The **Person** never meets the name, as a command or as a format.
+_Avoid_: Memory (in anything the person reads), autosave
+
+**Handoff**:
+A short brief for a reader who was not there and will do something else with the idea. It keeps every **Leaning** and open question marked as such.
+_Avoid_: Spec, requirements, export, saved notes
