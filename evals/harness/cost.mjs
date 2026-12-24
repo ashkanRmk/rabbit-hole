@@ -25,11 +25,13 @@ function sessionTokens(results) {
 export function conversingCost(run, dir) {
   const raw = path.join(dir, 'raw');
   const files = fs.existsSync(raw) ? fs.readdirSync(raw).sort() : [];
-  const events = files.filter((name) => name.endsWith('.assistant.jsonl')).flatMap((name) => jsonLines(read(path.join(raw, name))));
-  const results = events.filter((event) => event.type === 'result');
-  const turns = events.filter((event) => event.type === 'turn.completed').map((event) => tokensOf(event.usage)); // Codex, without its agents.
+  const calls = files.filter((name) => name.endsWith('.assistant.jsonl')).map((name) => jsonLines(read(path.join(raw, name))));
+  const results = calls.flat().filter((event) => event.type === 'result');
+  // Codex counts from the start of the session in every call, so the last call has the whole of it. Its agents are not in it.
+  const totals = new Map(calls.map((events) => [events.find((event) => event.type === 'thread.started')?.thread_id, events.findLast((event) => event.type === 'turn.completed')]));
+  const codex = [...totals.values()].filter(Boolean).map((event) => tokensOf(event.usage));
   const person = files.filter((name) => /\.person\.\d+\.json$/.test(name)).map((name) => tokensOf(readJson(path.join(raw, name)).usage));
-  const usages = [...sessionTokens(results), ...turns, ...person];
+  const usages = [...sessionTokens(results), ...codex, ...person];
   const sum = (name) => usages.reduce((total, usage) => total + usage[name], 0);
   return {
     tokens: usages.length ? { input: sum('input'), cached: sum('cached'), output: sum('output') } : null,

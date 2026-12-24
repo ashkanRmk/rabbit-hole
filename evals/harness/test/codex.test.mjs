@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { conversingCost } from '../cost.mjs';
 import { DEFAULTS } from '../lib.mjs';
 import { sandbox } from './sandbox.mjs';
 
@@ -196,4 +197,21 @@ test('a Codex turn that failed is not a reply, and a warning is not a failure', 
   assert.equal(record.status, 'failed');
   assert.match(record.reason, /usage limit reached/);
   assert.equal(box.codex(one, [{ warn: 'a setting is old' }]).record.status, 'executed');
+});
+
+test('tokens are counted once, although a resumed Codex session reports them from its start', (t) => {
+  const box = machine(t);
+  const change = { beats: { 2: { say: 'And then?' }, 3: { say: 'I am back.' } }, fresh_session_at: 3, turns: 3 };
+  const { record, run } = box.codex(change, [{}, {}, {}]);
+  assert.deepEqual(record.turns.map((turn) => turn.assistant.output_tokens), [7, 7, 7]);
+  assert.deepEqual(conversingCost(record, run).tokens, { input: 300, cached: 120, output: 21 });
+  assert.equal(conversingCost(record, run).usd, null);
+});
+
+test('a conversation in which Codex took part is not compared as if the offers were known to be the same', (t) => {
+  const box = machine(t);
+  const runs = [box.both('claude')(comesBack, [{}, {}]).run, box.both('codex,claude')(comesBack, [{}, {}], { arm: 'no-skill' }).run];
+  const blind = box.script('blind.mjs', ['b1', ...runs, '--compare', 'rabbit-hole:no-skill', '--out', path.join(box.dir, 'judging')]);
+  assert.equal(blind.status, 1);
+  assert.match(blind.stderr, /not listed by the host/);
 });

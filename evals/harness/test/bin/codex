@@ -138,4 +138,6 @@ if (step.breaks) {
 }
 message('assistant', step.text ?? 'A thought.');
 item({ type: 'agent_message', text: step.text ?? 'A thought.' });
-emit({ type: 'turn.completed', usage: { input_tokens: 100, cached_input_tokens: 40, output_tokens: 7, reasoning_output_tokens: 2 } });
+// Each call counts from the start of the session, because a resumed session brings its total along.
+const turns = fs.existsSync(stored) ? fs.readFileSync(stored, 'utf8').split('\n').filter((line) => line.includes('"type":"turn_context"')).length : 1;
+emit({ type: 'turn.completed', usage: { input_tokens: 100 * turns, cached_input_tokens: 40 * turns, output_tokens: 7 * turns, reasoning_output_tokens: 2 * turns } });

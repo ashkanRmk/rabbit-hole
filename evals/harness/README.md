@@ -61,7 +61,7 @@ node evals/harness/converse.mjs --arm rabbit-hole --scenario evals/scenarios/gat
 ```
 
 - The next session gets the folder and its own first message. The record keeps what it was given, under `assistant.sessions[].received`: the message, the hash of every file, and in `earlier_messages` how many things said before were found in what the host stored in front of the partner's first word. If that is not 0, the run is `void`. Texts under 20 characters are not looked for.
-- Two models of one host (`--model claude-opus-5-6,claude-sonnet-5-6`) show whether the folder carries an idea to another reader. They say nothing about another host.
+- Two models of one host (`--model claude-opus-5-6,claude-sonnet-5-6`) show whether the folder carries an idea to another reader. They say nothing about another host. The first two such runs are in [`../cross-agent.md`](../cross-agent.md).
 - The skill is installed for every host that takes part.
 
 ### Codex as the partner

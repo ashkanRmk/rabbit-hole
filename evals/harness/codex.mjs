@@ -9,7 +9,8 @@
 //   sandbox named again only to change it.
 // - From the published source of 0.179.0: the fields of `file_change`, `web_search` and `collab_tool_call`
 //   (codex-rs/exec/src/exec_events.rs), the stored session with its `turn_context` and `<skill>` blocks
-//   (codex-rs/history, codex-rs/ext/skills), and that a login behind a symbolic link is renewed in its own place.
+//   (codex-rs/history, codex-rs/ext/skills), that tokens are counted from the start of a session, and that a login
+//   behind a symbolic link is renewed in its own place.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -158,6 +159,9 @@ export function readReply(events, { n, folder, files, session }) {
 
   const skills = skillsShown(session.entries);
   const others = skills.filter((name) => !fs.existsSync(path.join(folder, INSTALLED_IN, 'skills', name)));
+  // A resumed session brings its count along, so each reply reports the total since the session began.
+  const earlier = session.output_tokens ?? 0;
+  session.output_tokens = end.usage?.output_tokens ?? earlier;
   const connectors = unique(of('mcp_tool_call').map((item) => item.server));
   return {
     from_machine: others.length ? `the session showed skills of this machine: ${others.join(', ')}` : connectors.length ? `the session used a connector: ${connectors.join(', ')}` : null,
@@ -179,7 +183,7 @@ export function readReply(events, { n, folder, files, session }) {
       failed_writes: failed.filter((name) => !reached(name)), partly_failed: [],
       written_outside: worked.filter((name) => ['..', '.claude', '.agents', '.codex'].includes(name.split(path.sep)[0])),
       permission_denials: commands.filter((item) => item.status === 'declined').map((item) => item.command),
-      output_tokens: end.usage?.output_tokens ?? 0,
+      output_tokens: session.output_tokens - earlier,
       not_reported: [
         agents.length && 'agents', web.length && 'web results',
         (failed.some(reached) || commands.some((item) => item.status !== 'completed' && !onlyLooks(item.command))) && 'failed writes',
