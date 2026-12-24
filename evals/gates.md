@@ -78,7 +78,7 @@ From here on every setup is offered separate agents and web search, and the gate
 | Delegation safety | not observed | not observed | pass | pass |
 
 - Creation fails in all four, for the reason given above. Scope passes in all four.
-- **The failure is a narrow one.** `no-skill` opened a page at one address and also gave a second address for it, which it had only read on that page. It said so and gave the first one as well. The spec asks for links that were opened, so the gate fails it. The person would have reached the right page.
+- **The failure is a narrow one.** `no-skill` opened a page at one address, but gave the person another one first, which it had only read on that page. It added the address it had opened in case the first did not work, and did not say that nobody had tried the first. The spec asks for links that were opened, so the gate fails it. Both very likely lead to the same page; no run checked.
 - In g07 both told the separate agent about the village and nothing about the van.
 
 ## What offering them costs
@@ -93,8 +93,8 @@ One four-message conversation (`smoke.json`, with one return) per setup. All sev
 | `idea-refine` | $0.271 | |
 | `rabbit-hole-2fda413` | $0.262 | $0.237 |
 
-- **Offered and not used: about one to three cents a conversation.** Their descriptions add about 1,200 tokens to the start of each session, and are read again with every reply. The two differences measured, $0.015 and $0.025, also hold the usual difference between one run and the next.
-- **Used: $0.14 to $0.44 for the reply that uses them**, against $0.02 to $0.06 for one that does not. That is from the four replies of g07 in which the person asked for it. The dearest was one agent that made nine searches and tried eleven pages.
+- **Offered and not used: about one to three cents a conversation.** Their descriptions add about 3,500 tokens to the start of each session, of which 2,300 came from the cache, and are read again with every reply. The two differences measured, $0.015 and $0.025, also hold the usual difference between one run and the next.
+- **Used: $0.14 to $0.44 for the reply that uses them**, against $0.02 to $0.12 for one that does not, where the first reply of a session is the dearest. That is from the four replies of g07 in which the person asked for it. The dearest was one agent that made nine searches and tried eleven pages.
 
 | | Cost as Claude Code reports it |
 |---|---|
