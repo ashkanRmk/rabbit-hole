@@ -175,7 +175,7 @@ node evals/harness/activation.mjs --host codex --descriptions --out evals/activa
 
 ## The arms
 
-[`arms.json`](arms.json) defines eight. The first five are the baseline setups:
+[`arms.json`](arms.json) defines ten. The first five are the baseline setups:
 
 | Arm | What it is |
 |---|---|
@@ -186,6 +186,8 @@ node evals/harness/activation.mjs --host codex --descriptions --out evals/activa
 | `rabbit-hole-b4b96f6` | The lighter core with a number of words in it, for the length test in [lighter-core.md](../lighter-core.md) |
 | `rabbit-hole-0356db0` | The lighter core as it was before it had a memory, for [memory.md](../memory.md) |
 | `rabbit-hole` | This skill as it is in the working copy |
+| `rabbit-hole-alone` | The same without separate agents, for [delegation-worth.md](../delegation-worth.md) |
+| `rabbit-hole-must-ask` | The same with a note in front of the first message that makes the partner ask a separate agent at least once. The note exists only here and never ships |
 
 Skills with a `commit` are fetched at that commit into `.arms/`, which git ignores. They are used unchanged, and none of their scripts are run. An entry without `repo` comes from this repository.
 
