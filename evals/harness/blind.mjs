@@ -68,7 +68,8 @@ if (import.meta.main) {
     const code = `T-${randomHex(4)}`;
     const { text, hidden } = packet(run);
     packets[code] = text;
-    offers[code] = run.assistant.tools_offered.toSorted().join(', ');
+    // Codex does not list its tools, so what it was asked for stands in, and never equals a list.
+    offers[code] = run.assistant.tools_offered.toSorted().join(', ') || `not listed by the host, asked for ${JSON.stringify(run.capabilities ?? null)}`;
     index[code] = { scenario: run.scenario.file, scenario_sha256: run.scenario.sha256, packet_sha256: sha256(text) };
     key[code] = { run: path.relative(REPO, path.resolve(dir)), arm: run.arm.name, scenario: run.scenario.id, names_hidden: hidden };
   }

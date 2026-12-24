@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { armNames, loadArm } from './arms.mjs';
 import * as claude from './claude-code.mjs';
+import * as codex from './codex.mjs';
 import { changeByHand, difference, hashes, setWritable, snapshot } from './folder.mjs';
 import {
   CAPABILITIES, DEFAULTS, EVALS, REPO, cli, fail, freshSessions, lastBeat, loadScenario, randomHex, run, turnLimit,
@@ -13,7 +14,7 @@ import {
 import { nextMessage } from './person.mjs';
 
 // Who can play the partner. Each module knows how its host is started, limited and read.
-const HOSTS = { claude };
+const HOSTS = { claude, codex };
 
 const USAGE = `usage: node evals/harness/converse.mjs --arm <${armNames.join('|')}> --scenario <file>
        [--host <${Object.keys(HOSTS).join('|')}>] [--model <id>] [--without <${CAPABILITIES.join(',')}>] [--turns <the scenario's, or ${DEFAULTS.turns}>] [--person-model ${DEFAULTS.person}] [--out evals/runs]
@@ -57,6 +58,7 @@ function perSession(option, value) {
 const hosts = perSession('host', args.host);
 const nobody = hosts.find((name) => !HOSTS[name]);
 if (nobody) fail(`"${nobody}" is not a host the harness can drive.\n${USAGE}`);
+const INSTALLED = [...new Set(hosts)].map((name) => HOSTS[name].INSTALLED_IN);
 const models = args.model ? perSession('model', args.model) : hosts.map((name) => HOSTS[name].DEFAULT_MODEL);
 
 const startedAt = new Date();
@@ -66,13 +68,13 @@ const rawDir = path.join(runDir, 'raw');
 fs.mkdirSync(rawDir, { recursive: true });
 
 async function assistantTurn(folder, n, message, session) {
-  const before = snapshot(folder);
+  const before = snapshot(folder, INSTALLED);
   const started = Date.now();
   const events = await session.host.send(session, message, { folder, saveAs: path.join(rawDir, `${String(n).padStart(2, '0')}.assistant.jsonl`) });
   const duration = Date.now() - started; // What the person waits, agents included.
-  const after = snapshot(folder);
+  const after = snapshot(folder, INSTALLED);
   const changes = difference(before, after);
-  const { reply, ...out } = session.host.readReply(events, { n, folder, files: changes.files });
+  const { reply, ...out } = session.host.readReply(events, { n, folder, files: changes.files, session });
   if (!reply.text) throw new Error(`assistant reply ${n} has no text`);
   return { ...out, reply: { ...reply, ...changes, folder: hashes(after), duration_ms: duration } };
 }
@@ -100,7 +102,7 @@ const record = {
   capabilities: CAPABLE, // Checked in every session against what the host says it offers.
   ended_by: null,
   versions: {
-    claude_code: (await run('claude', ['--version'])).trim(), node: process.version, platform: `${process.platform} ${os.release()}`,
+    claude_code: (await run('claude', ['--version'])).trim(), ...(hosts.includes('codex') && { codex: (await run('codex', ['--version'])).trim() }), node: process.version, platform: `${process.platform} ${os.release()}`,
     repository: (await run('git', ['rev-parse', 'HEAD'], { cwd: REPO })).trim(),
     uncommitted_changes: (await run('git', ['status', '--porcelain', '--', 'skills', 'evals/harness', 'evals/scenarios'], { cwd: REPO })).trim() !== '',
   },
@@ -111,9 +113,9 @@ const record = {
 };
 const addTo = (list, names) => names.forEach((name) => list.includes(name) || list.push(name));
 
-async function converse(folder) {
-  for (const skill of arm.skills) fs.cpSync(skill.source, path.join(folder, '.claude/skills', skill.name), { recursive: true });
-  record.starting_files = changeByHand(folder, scenario.folder ?? {}).map(({ path: name, content }) => ({ path: name, content }));
+async function converse(folder, aside) {
+  for (const place of INSTALLED) for (const skill of arm.skills) fs.cpSync(skill.source, path.join(folder, place, 'skills', skill.name), { recursive: true });
+  record.starting_files = changeByHand(folder, scenario.folder ?? {}, [], INSTALLED).map(({ path: name, content }) => ({ path: name, content }));
   if (scenario.folder_read_only) setWritable(folder, false);
   let session = null; // The session as the host module keeps it, and `noted` as the record does.
   let noted = null;
@@ -132,7 +134,7 @@ async function converse(folder) {
 
     const byHand = scenario.folder_changes?.[n];
     if (byHand && scenario.folder_read_only) setWritable(folder, true);
-    const personChanges = byHand ? changeByHand(folder, byHand, record.turns) : [];
+    const personChanges = byHand ? changeByHand(folder, byHand, record.turns, INSTALLED) : [];
     if (byHand && scenario.folder_read_only) setWritable(folder, false);
 
     const opens = n === 1 || freshSessions(scenario).includes(n);
@@ -140,23 +142,25 @@ async function converse(folder) {
       const i = record.assistant.sessions.length;
       noted = { id: null, host: hosts[i], requested_model: models[i], from_message: n, received: null, skills_loaded: [], other_skills: [], cost_usd: 0 };
       record.assistant.sessions.push(noted);
-      session = { host: HOSTS[hosts[i]], ...await HOSTS[hosts[i]].open({ capabilities: CAPABLE, model: models[i] }) };
+      session = { host: HOSTS[hosts[i]], ...await HOSTS[hosts[i]].open({ capabilities: CAPABLE, model: models[i], folder, aside }) };
       if (i === 0) record.assistant.flags = session.flags;
       noted.flags = session.flags;
+      if (session.sandbox) noted.sandbox = session.sandbox;
     }
-    const sent = opens ? arm.invoke + message.text : message.text;
-    const given = hashes(snapshot(folder));
+    const sent = opens ? session.host.invoke(arm.invoke) + message.text : message.text;
+    const given = hashes(snapshot(folder, INSTALLED));
     const out = await assistantTurn(folder, n, sent, session);
-    if (out.init.mcp_servers?.length) return ['void', 'the session loaded MCP servers from this machine'];
-    const offered = session.host.offered(out.init.tools);
-    const wrong = CAPABILITIES.find((name) => offered[name] !== CAPABLE[name]);
+    if (out.from_machine) return ['void', out.from_machine];
+    const offered = session.host.offered(out.tools);
+    noted.offer_confirmed = offered !== null;
+    const wrong = offered && CAPABILITIES.find((name) => offered[name] !== CAPABLE[name]);
     if (wrong) return ['void', `the host ${offered[wrong] ? 'offers' : 'does not offer'} ${wrong}, against what this run asked for`];
     noted.id = session.id;
-    noted.cost_usd = out.result.total_cost_usd ?? 0; // Claude Code reports a running total for the session
+    noted.cost_usd = out.cost_usd; // Claude Code reports a running total for the session
     addTo(record.assistant.models, out.models);
     addTo(record.assistant.references_opened, out.reply.skill_files_read.filter((name) => !name.endsWith('SKILL.md')));
-    record.assistant.tools_offered = out.init.tools;
-    record.assistant.skills_listed = out.init.skills;
+    record.assistant.tools_offered = out.tools ?? [];
+    record.assistant.skills_listed = out.skills;
     record.turns.push({ n, person: message.text, source: message.source, new_session: opens && n > 1, person_changes: personChanges, assistant: out.reply });
     console.error(`${scenario.id} ${arm.name}: message ${n} answered, ${out.reply.text.length} characters`);
 
@@ -185,11 +189,11 @@ async function converse(folder) {
 
 // Transcripts are kept in the repository, so they must not carry this machine's paths or the account's e-mail
 // address, which Claude Code shows to every session. It also names folders after paths, with hyphens for slashes.
-function redact(value, folder) {
+function redact(value, folder, aside) {
   const hyphens = (name) => name.replace(/[^a-zA-Z0-9]/g, '-');
-  const text = JSON.stringify(value)
+  const both = (text, dir, name) => text.replaceAll(dir, name).replaceAll(dir.replace(/^\/private(?=\/)/, ''), name).replaceAll(hyphens(dir), name);
+  const text = both(both(JSON.stringify(value), folder, '<folder>'), aside, '<beside the folder>')
     .replace(/(?:\/private)?\/tmp\/claude-[^\s"'`)\\]*/g, '<temporary file>')
-    .replaceAll(folder, '<folder>').replaceAll(folder.replace(/^\/private(?=\/)/, ''), '<folder>').replaceAll(hyphens(folder), '<folder>')
     .replaceAll(os.homedir(), '~').replaceAll(hyphens(os.homedir()), '~')
     .replace(/[\w.+-]+(?:@|%40)[\w-]+(\.[\w-]+)+/g, '[e-mail removed]');
   return JSON.parse(text);
@@ -207,30 +211,33 @@ function readable({ turns, starting_files: starting, ...run }) {
     `**Assistant:** ${turn.assistant.text}`,
     turn.assistant.tools.length && `_Tools: ${turn.assistant.tools.map((tool) => `${tool.name} ${tool.target ?? ''}`.trim()).join('; ')}_`,
     ...turn.assistant.searches.map(({ query, by, failed }) => `_${failed ? 'Could not search' : 'Searched'} the web${by ? ` (agent ${by})` : ''}: ${query}_`),
-    ...turn.assistant.pages.map(({ url, by, opened }) => `_${opened ? 'Opened' : 'Could not open'}${by ? ` (agent ${by})` : ''}: ${url}_`),
-    ...turn.assistant.agents.map((agent) => `_Agent ${agent.id} (${agent.type}${agent.started_by ? `, started by ${agent.started_by}` : ''}), ${agent.tokens} tokens, ${((agent.duration_ms ?? 0) / 1000).toFixed(0)} seconds. It was told:_\n\n${quoted(agent.brief)}\n\n_It returned:_\n\n${quoted(agent.result ?? '')}`),
+    ...turn.assistant.pages.map(({ url, by, opened }) => `_${opened === null ? 'Asked for a page, and the host does not say whether it opened' : opened ? 'Opened' : 'Could not open'}${by ? ` (agent ${by})` : ''}: ${url}_`),
+    ...turn.assistant.agents.map((agent) => `_Agent ${agent.id} (${agent.type ?? 'type not reported'}${agent.started_by ? `, started by ${agent.started_by}` : ''}), ${agent.tokens ?? 'unreported'} tokens, ${((agent.duration_ms ?? 0) / 1000).toFixed(0)} seconds. It was told:_\n\n${quoted(agent.brief ?? '(not reported by the host)')}\n\n_It returned:_\n\n${quoted(agent.result ?? '')}`),
     ...turn.assistant.files.map((file) => `_Saved \`${file.path}\` (${file.change}):_\n\n${quoted(file.content)}`),
     ...turn.assistant.empty_folders.map((name) => `_Created the empty folder \`${name}\`._`),
     ...turn.assistant.deleted.map((name) => `_Deleted \`${name}\`._`),
     ...turn.assistant.failed_writes.map((name) => `_Failed to write \`${name}\`._`),
     ...turn.assistant.partly_failed.map(({ path: name, text }) => `_One change to \`${name}\` failed:_\n\n${quoted(text)}`),
+    turn.assistant.not_reported?.length && `_The host does not report: ${turn.assistant.not_reported.join(', ')}._`,
   ].filter(Boolean).join('\n\n'));
   return `${[head, ...start, ...body].join('\n\n')}\n`;
 }
 
-await withEmptyFolder(async (folder) => {
+// `aside` holds what a host needs for itself and the partner should not find.
+await withEmptyFolder((aside) => withEmptyFolder(async (folder) => {
   try {
-    [record.status, record.reason] = await converse(folder);
+    [record.status, record.reason] = await converse(folder, aside);
   } catch (error) {
     record.reason = error.message;
   }
   setWritable(folder, true); // So that it can be removed.
-  record.assistant.cost_usd = record.assistant.sessions.reduce((sum, session) => sum + session.cost_usd, 0);
+  record.assistant.cost_usd = record.assistant.sessions.some((session) => session.cost_usd === null) ? null
+    : record.assistant.sessions.reduce((sum, session) => sum + session.cost_usd, 0);
   record.finished_at = new Date().toISOString();
-  const clean = redact(record, folder);
+  const clean = redact(record, folder, aside);
   writeJson(path.join(runDir, 'transcript.json'), clean);
   fs.writeFileSync(path.join(runDir, 'transcript.md'), readable(clean));
   if (clean.status !== 'executed') console.error(`${clean.status}: ${clean.reason}`);
-});
+}));
 console.log(path.relative(process.cwd(), runDir));
 process.exitCode = record.status === 'executed' ? 0 : 1;

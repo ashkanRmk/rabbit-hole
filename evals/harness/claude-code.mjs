@@ -6,6 +6,8 @@ import path from 'node:path';
 import { DEFAULTS, jsonLines, read, run } from './lib.mjs';
 
 export const DEFAULT_MODEL = DEFAULTS.assistant;
+export const INSTALLED_IN = '.claude';
+export const invoke = (text) => text;
 
 // What each capability is called when it is asked for. Leaving a tool out of `--tools` takes it away from agents too.
 const TOOLS = { agents: ['Agent'], web: ['WebSearch', 'WebFetch'], writing: ['Write', 'Edit'] };
@@ -137,7 +139,8 @@ export function readReply(events, { n, folder, files }) {
   const { writtenBy, ...writes } = writeAttempts(calls, folder, new Map(files.map((file) => [file.path, file.content])));
   const skillsDir = path.join(folder, '.claude/skills') + path.sep;
   return {
-    init, result, models: Object.keys(result.modelUsage ?? {}),
+    from_machine: init.mcp_servers?.length ? 'the session loaded MCP servers from this machine' : null,
+    tools: init.tools, skills: init.skills, cost_usd: result.total_cost_usd ?? 0, models: Object.keys(result.modelUsage ?? {}),
     skills_called: own.filter(({ name }) => name === 'Skill').map(({ input }) => input.skill),
     reply: {
       text: events.filter((event) => event.type === 'assistant' && !event.parent_tool_use_id).flatMap(blocksOf)
