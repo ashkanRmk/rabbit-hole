@@ -1,6 +1,6 @@
-// The arms of the comparison, and where their skills come from. Upstream skills
-// are fetched at a pinned commit into .arms/ and never committed here. Nothing
-// from an upstream repository is executed.
+// The arms of the comparison, and where their skills come from. Skills at a pinned
+// commit, upstream ones and earlier versions of this one, are fetched into .arms/ and
+// never committed here. Nothing from an upstream repository is executed.
 import fs from 'node:fs';
 import path from 'node:path';
 import { HARNESS, REPO, hashFolder, randomHex, readJson, run } from './lib.mjs';
@@ -13,16 +13,16 @@ export const armNames = Object.keys(ARMS);
 export async function loadArm(name) {
   const arm = ARMS[name];
   if (!arm) throw new Error(`Unknown arm "${name}". Choose from: ${armNames.join(', ')}`);
-  const root = arm.repo ? await fetchUpstream(arm) : REPO;
+  const root = arm.commit ? await fetchCommit(arm) : REPO;
   const skills = arm.skills.map((dir) => {
     const source = path.join(root, dir);
     if (!fs.existsSync(path.join(source, 'SKILL.md'))) throw new Error(`No SKILL.md in ${source}`);
     return { name: path.basename(dir), source, sha256: hashFolder(source) };
   });
-  return { name, invoke: arm.invoke, repo: arm.repo ?? null, commit: arm.commit ?? null, skills };
+  return { name, invoke: arm.invoke, repo: arm.repo ?? null, commit: arm.commit ?? null, withheld: arm.withheld ?? [], skills };
 }
 
-async function fetchUpstream({ repo, commit }) {
+async function fetchCommit({ repo = REPO, commit }) {
   const target = path.join(CACHE, commit);
   if (fs.existsSync(target)) return target;
   // Fetched beside the target and then renamed, so parallel runs never see half a checkout.

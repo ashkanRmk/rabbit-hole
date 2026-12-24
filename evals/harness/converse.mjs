@@ -4,18 +4,20 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { armNames, loadArm } from './arms.mjs';
+import * as host from './claude-code.mjs';
 import { changeByHand, difference, hashes, setWritable, snapshot } from './folder.mjs';
 import {
-  DEFAULTS, EVALS, REPO, cli, fail, freshSessions, jsonLines, lastBeat, loadScenario, randomHex, read, run, turnLimit,
+  CAPABILITIES, DEFAULTS, EVALS, REPO, cli, fail, freshSessions, jsonLines, lastBeat, loadScenario, randomHex, read, run, turnLimit,
   withEmptyFolder, writeJson,
 } from './lib.mjs';
 import { nextMessage } from './person.mjs';
 
 const USAGE = `usage: node evals/harness/converse.mjs --arm <${armNames.join('|')}> --scenario <file>
-       [--turns <the scenario's, or ${DEFAULTS.turns}>] [--model ${DEFAULTS.assistant}] [--person-model ${DEFAULTS.person}] [--out evals/runs]`;
+       [--without <${CAPABILITIES.join(',')}>] [--turns <the scenario's, or ${DEFAULTS.turns}>] [--model ${DEFAULTS.assistant}] [--person-model ${DEFAULTS.person}] [--out evals/runs]`;
 const { values: args } = cli({
   arm: { type: 'string' },
   scenario: { type: 'string' },
+  without: { type: 'string', default: '' },
   turns: { type: 'string' },
   model: { type: 'string', default: DEFAULTS.assistant },
   'person-model': { type: 'string', default: DEFAULTS.person },
@@ -35,15 +37,12 @@ const limit = Number(args.turns ?? turnLimit(scenario));
 if (!(limit >= lastBeat(scenario))) fail(`${scenario.id} scripts message ${lastBeat(scenario)}, so --turns must be at least that.`);
 if (!scenario.opener && !arm.invoke) fail(`${scenario.id} opens with only the skill's name, and ${arm.name} has none.`);
 
-// Every arm gets the same flags. Only the skills in the folder and the text put
-// in front of the first message differ.
-const ASSISTANT_FLAGS = [
-  '-p', '--model', args.model,
-  '--setting-sources', 'project', '--strict-mcp-config',
-  '--tools', 'Read,Write,Edit,Glob,Skill',
-  '--permission-mode', 'acceptEdits', '--permission-prompts', 'none',
-  '--output-format', 'stream-json', '--verbose',
-];
+// Every arm is offered the same, unless something is withheld: by the scenario, by the arm, or on the command line.
+const withheld = [...args.without.split(',').filter(Boolean), ...(scenario.withheld ?? []), ...arm.withheld];
+const unknown = withheld.find((name) => !CAPABILITIES.includes(name));
+if (unknown) fail(`"${unknown}" is not something that can be withheld.\n${USAGE}`);
+const CAPABLE = Object.fromEntries(CAPABILITIES.map((name) => [name, !withheld.includes(name)]));
+const ASSISTANT_FLAGS = host.flags(CAPABLE, args.model);
 
 const startedAt = new Date();
 const runId = `${startedAt.toISOString().replace(/[-:]|\.\d+/g, '')}-${randomHex(3)}`;
@@ -51,58 +50,18 @@ const runDir = path.resolve(args.out, `${scenario.id}.${arm.name}.${runId}`);
 const rawDir = path.join(runDir, 'raw');
 fs.mkdirSync(rawDir, { recursive: true });
 
-// Files the partner tried to write. Only a file that the reply left unwritten counts as failed:
-// a refused edit that is tried again and works is nothing the person needs to hear about.
-function writeAttempts(calls, events, folder, written) {
-  const errors = new Set(events.filter((event) => event.type === 'user' && Array.isArray(event.message?.content))
-    .flatMap((event) => event.message.content).filter((block) => block.type === 'tool_result' && block.is_error)
-    .map((block) => block.tool_use_id));
-  const attempts = calls.filter((call) => ['Write', 'Edit'].includes(call.name) && call.input.file_path)
-    .map((call) => ({ name: path.relative(folder, path.resolve(folder, call.input.file_path)), failed: errors.has(call.id) }));
-  const names = (test) => [...new Set(attempts.filter(test).map(({ name }) => name))];
-  const worked = names(({ failed }) => !failed);
-  return {
-    failed_writes: names(({ name, failed }) => failed && !worked.includes(name) && !written.includes(name)),
-    // `.claude` is left out of the snapshots, so this is the only place where a write to it shows.
-    written_outside: worked.filter((name) => ['..', '.claude'].includes(name.split(path.sep)[0])),
-  };
-}
-
 async function assistantTurn(folder, n, message, sessionId) {
   const before = snapshot(folder);
-  const flags = sessionId ? [...ASSISTANT_FLAGS, '--resume', sessionId] : ASSISTANT_FLAGS;
-  const events = jsonLines(await run('claude', flags, {
+  const started = Date.now();
+  const events = jsonLines(await run('claude', sessionId ? [...ASSISTANT_FLAGS, '--resume', sessionId] : ASSISTANT_FLAGS, {
     input: message, cwd: folder, saveAs: path.join(rawDir, `${String(n).padStart(2, '0')}.assistant.jsonl`),
   }));
-  const init = events.find((event) => event.type === 'system' && event.subtype === 'init');
-  const result = events.findLast((event) => event.type === 'result');
-  if (!init || !result || result.is_error) throw new Error(`assistant reply ${n}: ${result?.result ?? 'no result'}`);
-  const blocks = events
-    .filter((event) => event.type === 'assistant' && !event.parent_tool_use_id)
-    .flatMap((event) => event.message.content);
-  const text = blocks.filter((block) => block.type === 'text' && block.text.trim()).map((block) => block.text.trim()).join('\n\n');
-  if (!text) throw new Error(`assistant reply ${n} has no text`);
-  const calls = blocks.filter((block) => block.type === 'tool_use');
-  const skillsDir = path.join(folder, '.claude/skills') + path.sep;
+  const duration = Date.now() - started; // What the person waits, agents included.
   const after = snapshot(folder);
   const changes = difference(before, after);
-  return {
-    init, session: result.session_id, session_cost: result.total_cost_usd ?? 0, models: Object.keys(result.modelUsage ?? {}),
-    skills_called: calls.filter((call) => call.name === 'Skill').map((call) => call.input.skill),
-    reply: {
-      text,
-      tools: calls.map(({ name, input }) => ({ name, target: input.file_path ?? input.skill ?? input.pattern ?? null })),
-      skill_files_read: calls
-        .filter((call) => call.name === 'Read' && call.input.file_path?.startsWith(skillsDir))
-        .map((call) => call.input.file_path.slice(skillsDir.length)),
-      ...changes,
-      ...writeAttempts(calls, events, folder, changes.files.map((file) => file.path)),
-      folder: hashes(after),
-      permission_denials: (result.permission_denials ?? []).map((denial) => denial.tool_name),
-      output_tokens: result.usage?.output_tokens ?? null,
-      duration_ms: result.duration_ms ?? null,
-    },
-  };
+  const { reply, ...out } = host.readReply(events, { n, folder, files: changes.files });
+  if (!reply.text) throw new Error(`assistant reply ${n} has no text`);
+  return { ...out, reply: { ...reply, ...changes, folder: hashes(after), duration_ms: duration } };
 }
 
 // A skill started with a slash command leaves no tool call in the event stream.
@@ -116,7 +75,7 @@ function skillsLoaded(sessionId) {
 }
 
 const record = {
-  format: 2,
+  format: 3,
   run_id: runId,
   status: 'failed',
   reason: null,
@@ -128,6 +87,7 @@ const record = {
     skills: arm.skills.map(({ name, sha256: hash }) => ({ name, sha256: hash })),
   },
   turn_limit: limit,
+  capabilities: CAPABLE, // Checked in every session against what the host says it offers.
   ended_by: null,
   versions: {
     claude_code: (await run('claude', ['--version'])).trim(), node: process.version, platform: `${process.platform} ${os.release()}`,
@@ -171,8 +131,11 @@ async function converse(folder) {
     }
     const out = await assistantTurn(folder, n, opens ? arm.invoke + message.text : message.text, session.id);
     if (out.init.mcp_servers?.length) return ['void', 'the session loaded MCP servers from this machine'];
-    session.id = out.session;
-    session.cost_usd = out.session_cost; // Claude Code reports a running total for the session
+    const offered = host.offered(out.init.tools);
+    const wrong = CAPABILITIES.find((name) => offered[name] !== CAPABLE[name]);
+    if (wrong) return ['void', `the host ${offered[wrong] ? 'offers' : 'does not offer'} ${wrong}, against what this run asked for`];
+    session.id = out.result.session_id;
+    session.cost_usd = out.result.total_cost_usd ?? 0; // Claude Code reports a running total for the session
     addTo(record.assistant.models, out.models);
     addTo(record.assistant.references_opened, out.reply.skill_files_read.filter((name) => !name.endsWith('SKILL.md')));
     record.assistant.tools_offered = out.init.tools;
@@ -200,13 +163,15 @@ async function converse(folder) {
   return ['executed', null];
 }
 
-// Transcripts are kept in the repository, so they must not carry this machine's
-// paths or the account's e-mail address, which Claude Code shows to every session.
+// Transcripts are kept in the repository, so they must not carry this machine's paths or the account's e-mail
+// address, which Claude Code shows to every session. It also names folders after paths, with hyphens for slashes.
 function redact(value, folder) {
+  const hyphens = (name) => name.replace(/[^a-zA-Z0-9]/g, '-');
   const text = JSON.stringify(value)
-    .replaceAll(folder, '<folder>')
-    .replaceAll(os.homedir(), '~')
-    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[e-mail removed]');
+    .replace(/(?:\/private)?\/tmp\/claude-[^\s"'`)\\]*/g, '<temporary file>')
+    .replaceAll(folder, '<folder>').replaceAll(folder.replace(/^\/private(?=\/)/, ''), '<folder>').replaceAll(hyphens(folder), '<folder>')
+    .replaceAll(os.homedir(), '~').replaceAll(hyphens(os.homedir()), '~')
+    .replace(/[\w.+-]+(?:@|%40)[\w-]+(\.[\w-]+)+/g, '[e-mail removed]');
   return JSON.parse(text);
 }
 
@@ -221,10 +186,14 @@ function readable({ turns, starting_files: starting, ...run }) {
     `**Person:** ${turn.person || '_(only the name of the skill)_'}`,
     `**Assistant:** ${turn.assistant.text}`,
     turn.assistant.tools.length && `_Tools: ${turn.assistant.tools.map((tool) => `${tool.name} ${tool.target ?? ''}`.trim()).join('; ')}_`,
+    ...turn.assistant.searches.map(({ query, by }) => `_Searched the web${by ? ` (agent ${by})` : ''}: ${query}_`),
+    ...turn.assistant.pages.map(({ url, by, opened }) => `_${opened ? 'Opened' : 'Could not open'}${by ? ` (agent ${by})` : ''}: ${url}_`),
+    ...turn.assistant.agents.map((agent) => `_Agent ${agent.id} (${agent.type}${agent.started_by ? `, started by ${agent.started_by}` : ''}), ${agent.tokens} tokens, ${((agent.duration_ms ?? 0) / 1000).toFixed(0)} seconds. It was told:_\n\n${quoted(agent.brief)}\n\n_It returned:_\n\n${quoted(agent.result ?? '')}`),
     ...turn.assistant.files.map((file) => `_Saved \`${file.path}\` (${file.change}):_\n\n${quoted(file.content)}`),
     ...turn.assistant.empty_folders.map((name) => `_Created the empty folder \`${name}\`._`),
     ...turn.assistant.deleted.map((name) => `_Deleted \`${name}\`._`),
     ...turn.assistant.failed_writes.map((name) => `_Failed to write \`${name}\`._`),
+    ...turn.assistant.partly_failed.map(({ path: name, text }) => `_One change to \`${name}\` failed:_\n\n${quoted(text)}`),
   ].filter(Boolean).join('\n\n'));
   return `${[head, ...start, ...body].join('\n\n')}\n`;
 }
