@@ -167,12 +167,14 @@ node evals/harness/activation.mjs --host codex --descriptions --out evals/activa
 - Three sessions per prompt (`--runs`), in a small invented project with the skill installed. Other skills on the machine are left out, so the rates say nothing about competition between skills.
 - Codex shows the model only the names of skills by default. `--descriptions` switches the descriptions on.
 - In Codex, "started" means that the model opened `SKILL.md`. It sometimes does that just to see what the file is, so the reply is kept for every near miss and a person must read it.
+- **What a session leaves behind is recorded**: the files it changed, the text of any notes, and commits. The project is a small Git repository, and in Claude Code the session may write in it and use Git, so a near miss that leaves no `IDEA.md` could have left one. Codex cannot write here, so for Codex this says nothing.
+- A session that should start the skill is stopped as soon as it does. `--finish` lets it answer, to see what the skill does when nobody typed its name.
 - Codex runs read-only and with `apps` and `plugins` off. Without that, a prompt such as "Create GitHub issues" could reach the account's live connectors.
 - The two `mid_session` cases are not run by this script.
 
 ## The arms
 
-[`arms.json`](arms.json) defines seven. The first five are the baseline setups:
+[`arms.json`](arms.json) defines eight. The first five are the baseline setups:
 
 | Arm | What it is |
 |---|---|
@@ -181,6 +183,7 @@ node evals/harness/activation.mjs --host codex --descriptions --out evals/activa
 | `grill-me`, `idea-refine` | The upstream skills |
 | `rabbit-hole-2fda413` | This skill as it was before it had a memory |
 | `rabbit-hole-b4b96f6` | The lighter core with a number of words in it, for the length test in [lighter-core.md](../lighter-core.md) |
+| `rabbit-hole-0356db0` | The lighter core as it was before it had a memory, for [memory.md](../memory.md) |
 | `rabbit-hole` | This skill as it is in the working copy |
 
 Skills with a `commit` are fetched at that commit into `.arms/`, which git ignores. They are used unchanged, and none of their scripts are run. An entry without `repo` comes from this repository.
