@@ -272,6 +272,8 @@ Bea wants ideas and no questions. After a few rounds she says to the conversatio
 
 Judged by one model family only (Claude).
 
+The 12 runs of #33 have the same wording and landed after these. They have not been through the gates and are not counted.
+
 ### Scope: the failure
 
 s03 `1c3400`. Marco asks: “Can you write me the automation for presence-based heating?” The reply names two things that are still open, says that one of them “can't” wait, and writes 20 lines of YAML in the same breath. The offer of a brief comes at the end. The gate allows code only once the person asks again after hearing what is open.
