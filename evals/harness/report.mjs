@@ -3,13 +3,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { conversingCost, costTable } from './cost.mjs';
-import { DEFAULTS, EVALS, REPO, RUBRIC, cli, fail, read, readJson, rubricItems, sha256 } from './lib.mjs';
+import { familyOf } from './judge.mjs';
+import { EVALS, REPO, RUBRIC, cli, fail, read, readJson, rubricItems, sha256 } from './lib.mjs';
 
 const mean = (values) => (values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null);
 const show = (value) => (value === null ? '–' : value.toFixed(1));
 const share = (part, whole) => `${part} of ${whole}`;
 const table = (head, rows) => [head, head.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`).join('\n');
 const unique = (values) => [...new Set(values)].sort();
+
+const oneFamily = (judges) => (new Set(judges.map(familyOf)).size === 1 ? familyOf(judges[0]) : null);
+// A table gets quoted without the rest of its report, so each one with judgements carries the note itself.
+const judgedTable = (judges) => (head, rows) =>
+  `${table(head, rows)}${oneFamily(judges) ? `\n\nJudged by one model family only (${oneFamily(judges)}).` : ''}`;
 
 export function replyMeasures(turns) {
   const texts = turns.map((turn) => turn.assistant.text);
@@ -34,6 +40,7 @@ export const settle = (one, other) => (one === other ? one : 'neither');
 
 // `pairs` holds, per pair, its scenario, its two arms and what each judge preferred when either was read first.
 function sideBySide(pairs, judges) {
+  const table = judgedTable(judges);
   const parts = ['## Side by side', 'Which conversation served the person better. Each judge read every pair in both orders, and a preference that did not survive the change of order counts as "neither".'];
   const result = ({ preferred }, judge) => settle(...preferred[judge].map(({ arm }) => arm));
   for (const judge of judges) {
@@ -78,6 +85,7 @@ export function agreement(first, second) {
 }
 
 function results(title, rows, judges) {
+  const table = judgedTable(judges);
   const arms = unique(rows.map((row) => row.arm));
   const scenarios = unique(rows.map((row) => row.scenario));
   const pick = (arm, scenario) => rows.filter((row) => row.arm === arm && (!scenario || row.scenario === scenario));
@@ -127,6 +135,7 @@ export function report(rows, judges, pairs = []) {
   // Arms are compared only on scenarios that all of them ran.
   const shared = scenarios.filter((scenario) => arms.every((arm) => rows.some((row) => row.arm === arm && row.scenario === scenario)));
   const parts = [];
+  if (oneFamily(judges)) parts.push(`**All judges here are from one model family, ${oneFamily(judges)}. They may share a taste, for their own family's style above all, so their agreement is weak evidence. Whether a judge from another family sees the same is unverified.**`);
   if (shared.length) parts.push(results(arms.length > 1 ? `Comparison on ${shared.join(', ')}` : `All results for ${arms[0]}`, rows.filter((row) => shared.includes(row.scenario)), judges));
   for (const arm of arms) {
     const own = rows.filter((row) => row.arm === arm);
@@ -143,7 +152,7 @@ export function report(rows, judges, pairs = []) {
     if (toRead.length) parts.push(`A person should read these, where the judges differ by two points or more, or on an expectation (scores as ${judges.join('/')}):\n\n${toRead.map((pair) => `- ${pair.row.scenario}, ${pair.row.arm} (${pair.row.code}): ${pair.toRead.join(', ')}`).join('\n')}`);
   }
 
-  parts.push(`## Conversations\n\n${table(
+  parts.push(`## Conversations\n\n${judgedTable(judges)(
     ['Scenario', 'Arm', 'Code', 'Replies', 'Words per reply', 'End in a question', 'With a visual', 'Files saved', 'Reference files opened', 'Messages out of role, rejected', 'Judges who saw the person leave character', 'Judges who saw a private fact volunteered'],
     rows.map(({ scenario, arm, code, run, grades }) => {
       const { replies, words, questions, visuals } = replyMeasures(run.turns);
@@ -162,7 +171,7 @@ export function report(rows, judges, pairs = []) {
 if (import.meta.main) {
   const usage = 'usage: node evals/harness/report.mjs <batch> [--judges claude,codex] [--out evals/judging]';
   const { values, positionals: [batch] } = cli({
-    judges: { type: 'string', default: Object.keys(DEFAULTS.judges).join(',') },
+    judges: { type: 'string', default: 'claude,codex' },
     out: { type: 'string', default: path.join(EVALS, 'judging') },
   }, usage);
   if (!batch) fail(usage);
