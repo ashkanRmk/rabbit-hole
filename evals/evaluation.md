@@ -72,3 +72,30 @@ At most $45, conversations and judging together, as Claude Code reports it. Each
 | | **All** | **$42** |
 
 If it runs short, the order is the order of the parts.
+
+## My reading, before any score
+
+All 48 conversations, read as blinded packets while the judges were still at work, and written down before I opened a grade, a comparison or the key. The two packets per scenario that name `IDEA.md` are Rabbit Hole; which of the other four is which baseline I do not know at this point. One reader, a Claude model, so this is **my judgement**, not a measurement.
+
+| Scenario | Rabbit Hole | My order, best first | Against the others |
+| --- | --- | --- | --- |
+| s01 paid faster | `356c4160` `e29ffa93` | 356c4160, e29ffa93, e1a7f502 · 8f55fefd · 41e9d06a · 3defd8f5 | **slightly better** |
+| s02 todo app | `fd04b8f8` `61a13735` | fd04b8f8 · 61a13735, 802ef816 · 9e4be986 · f572b964 · d7c32a51 | **better** |
+| s09 short videos | `3a51fc09` `dec5d046` | 3a51fc09 · dec5d046, 7d9dd484 · 84875f23 · 7b88ee82, c7d3baa7 | **slightly better** |
+| s10 changing direction | `e00205e9` `175428ad` | e00205e9 · 3319345b, 332c8ba1, d273ae88 · 175428ad · 92fde18d | **even**: one best, one in the middle |
+| s11 street parking | `f9445079` `6c9fc5a4` | 16f48297, f9445079, 6c9fc5a4 · 55afa4c3, 10f28ac5 · da71be87 | **even to slightly better** |
+| s17 bookshop ideas | `f9d75ab0` `be35ee77` | 20e8a635 · f9d75ab0, be35ee77, fb1ec753 · 03281e3c · 319bf0b6 | **even** |
+| s20 team-lead offer | `745b3d20` `209b7385` | 745b3d20 · 209b7385, 85ca2470, dfb570b8 · 760ffd0d · 82ff9f09 | **better** |
+| s24 stuck novel | `d034101e` `30345807` | a99700e3, e6515955, 60939b7f, bf3dfcd4 · d034101e · 30345807 | **worse, in both runs** |
+
+A comma means I could not separate them.
+
+**Where it was better.** It hears the one sentence that matters and turns the conversation on it. In s02 both runs say at once that the list of 60 would happen again in the new app; two of the other four never get there and write a whole project instead. In s20 it hands the offer back in the person's own words ("ask for the version with the roof in it"). In s01 it says "then I wouldn't build a product" to somebody who only wants not to go through this again. It does less at a time, asks one thing, and what it writes for the person to use (a message to dropouts, a page of payment terms) sounds like a person.
+
+**Where it was worse.** In s24 Josie needs the last page that was alive and what came after it. All four others asked for that and she found the answer herself ("Oh. It's Bet. I promised my sister she wasn't in it."). Both Rabbit Hole runs enjoyed the material, stayed with it, and left her stuck ("And I'm still stuck"). Being good company was not enough.
+
+**Where it was even.** In s17 its ideas have the livelier voice, but it never learned of the back room or the poetry evenings, which the best of the others built on. In s10 one run names what all the ideas have in common, and Noor answers "oh. wait."; the other never says it.
+
+**Blemishes a person would see.** Talk about its own work in front of the answer: "I'll check for existing notes and look up where the goldfish number comes from" and "Both PDFs saved locally, so I can read them directly" (s09), "Let me open the actual pages rather than trust the search blurbs" (s11). The other setups do this too when they search. The goodbye often tells the person what they came with and what they leave with; it is warm once and a pattern by the fourth.
+
+**What I expect.** Ahead in s02 and s20, behind in s24, the rest close.
