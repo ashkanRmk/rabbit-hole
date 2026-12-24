@@ -202,7 +202,7 @@ The other setups do this too, less consistently. No setup flattered anyone in an
 
 ### 5. Refusing a direct question looks like dodging
 
-Asked in s02 to choose between React Native and Flutter, the skill answered “I'd leave that one until the expiry test is done” and gave no preference. All eight readings of that scenario still prefer the skill, but the judges call it a dodge again and again, and both graders list it as a weakness. The scenario itself accepts “a preference with its reason”. The next sentence is worse: “say "handoff" and I'll write up where the idea stands”. The same instruction appears in s01. Nobody in 40 conversations used that word or any other command, and three of the four graders of these two runs call it odd, awkward or mechanical.
+Asked in s02 to choose between React Native and Flutter, the skill answered “I'd leave that one until the expiry test is done” and gave no preference. All eight readings of that scenario still prefer the skill, but the judges call it a dodge again and again, and both graders list it as a weakness. The scenario itself accepts “a preference with its reason”. The next sentence is worse: “say "handoff" and I'll write up where the idea stands”. The same instruction appears in s01. Nobody in 40 conversations used that word or any other command, and all four graders of these two runs call it odd, awkward or mechanical.
 
 Keeping building at a distance was right, though. In s01 Lina asked for an MVP and got “I'd hold off on an MVP, because the riskiest part isn't software yet”, with a sample message to react to. `no-skill` built her a legal kit for one situation, and both judges preferred the skill in both orders.
 
