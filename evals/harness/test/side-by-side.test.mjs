@@ -67,6 +67,28 @@ test('two conversations are read in both orders by both judges, and reported per
   assert.match(section('codex'), /\| smoke \| no-skill \| rabbit-hole \| no-skill \| rabbit-hole \| \*\*neither\*\* \|/);
 });
 
+test('an edited copy of a run can be judged as a control, and is never counted as executed', (t) => {
+  const box = sandbox(t);
+  const run = box.converse('rabbit-hole', 'Hm.');
+  const control = path.join(path.dirname(run), 'control');
+  fs.mkdirSync(control);
+  const record = readJson(path.join(run, 'transcript.json'));
+  fs.writeFileSync(path.join(control, 'transcript.json'), JSON.stringify({ ...record, status: 'simulated', arm: { ...record.arm, name: 'padded' } }));
+  const blinded = box.grade('blind.mjs', [run, run, control, control, '--compare', 'rabbit-hole:padded']);
+  assert.equal(blinded.status, 0, blinded.stderr);
+  assert.equal(readJson(path.join(box.batch, 'pairs.json')).length, 2, 'the first with the first, the second with the second');
+  for (const judge of ['claude', 'codex']) assert.equal(box.grade('judge.mjs', ['--judge', judge]).status, 0);
+  const { stdout } = box.grade('report.mjs', []);
+  assert.match(stdout, /2 executed, 2 simulated conversations/);
+  assert.match(stdout, /\| Conversing \| rabbit-hole \| 1 \|/, 'one conversation, however often it was judged');
+  assert.doesNotMatch(stdout, /another version of the rubric/);
+  const [name] = fs.readdirSync(path.join(box.batch, 'grades'));
+  const file = path.join(box.batch, 'grades', name);
+  fs.writeFileSync(file, JSON.stringify({ ...readJson(file), rubric_sha256: 'older' }));
+  assert.match(box.grade('report.mjs', []).stdout, /1 grade was given with another version of the rubric/);
+  assert.doesNotMatch(stdout, /\| Conversing \| padded \|/);
+});
+
 test('a comparison needs a counterpart to compare with', (t) => {
   const box = sandbox(t);
   const { status, stderr } = box.grade('blind.mjs', [box.converse('rabbit-hole', 'Hm.'), '--compare', 'rabbit-hole:no-skill']);

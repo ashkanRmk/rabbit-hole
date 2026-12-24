@@ -56,7 +56,8 @@ if (import.meta.main) {
   if (fs.existsSync(out)) fail(`${out} already exists. Packets get new codes each time, so choose another batch name.`);
 
   const runs = runDirs.map((dir) => ({ dir, run: readJson(path.join(dir, 'transcript.json')) }));
-  const unusable = runs.filter(({ run }) => run.status !== 'executed');
+  // A control is a run edited by hand, such as the padded one in evals/controls. Its status says so.
+  const unusable = runs.filter(({ run }) => !['executed', 'simulated'].includes(run.status));
   if (unusable.length) fail(`Not executed, so not judged:\n${unusable.map(({ dir, run }) => `  ${dir}: ${run.status}, ${run.reason}`).join('\n')}`);
 
   const index = {};
