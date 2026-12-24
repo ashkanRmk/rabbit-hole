@@ -66,8 +66,8 @@ export function childEnv(env = process.env) {
   return { ...Object.fromEntries(kept), CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' };
 }
 
-export async function run(command, args, { input = '', cwd, saveAs } = {}) {
-  const child = spawn(command, args, { cwd, env: childEnv(), timeout: 15 * 60_000 });
+export async function run(command, args, { input = '', cwd, saveAs, env = childEnv() } = {}) {
+  const child = spawn(command, args, { cwd, env, timeout: 15 * 60_000 });
   const output = { stdout: '', stderr: '' };
   for (const stream of ['stdout', 'stderr']) child[stream].setEncoding('utf8').on('data', (chunk) => { output[stream] += chunk; });
   child.stdin.on('error', () => {}); // A command that exits early is reported by its exit code.
@@ -129,7 +129,7 @@ function scenarioProblems(scenario) {
   wrong(withheld.some((name) => !CAPABILITIES.includes(name)), `"withheld" may hold ${CAPABILITIES.join(', ')}`);
   for (const name of [folder, ...Object.values(changes)].flatMap(Object.keys)) {
     const parts = path.normalize(name).split(path.sep);
-    wrong(path.isAbsolute(name) || parts[0] === '..' || parts[0] === '.claude', `"${name}" is not a file in the person's folder`);
+    wrong(path.isAbsolute(name) || parts[0] === '..' || ['.claude', '.agents'].includes(parts[0]), `"${name}" is not a file in the person's folder`);
   }
 
   for (const field of Object.keys(gates)) wrong(!GATE_FIELDS.includes(field), `"gates.${field}" is not known`);

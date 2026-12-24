@@ -46,7 +46,8 @@ const store = path.join(process.env.CLAUDE_CONFIG_DIR, 'projects', path.basename
 fs.mkdirSync(store, { recursive: true });
 const loads = command && !process.env.STANDIN_NO_SKILL
   ? `Base directory for this skill: ${process.cwd()}/.claude/skills/${command}\\n` : '';
-fs.appendFileSync(path.join(store, `${session}.jsonl`), `{"text":"${loads}"}\n`);
+// STANDIN_LEAK is something from an earlier session that this one should not have.
+fs.appendFileSync(path.join(store, `${session}.jsonl`), `{"text":"${loads}"}\n${JSON.stringify({ type: 'user', message: { content: [process.env.STANDIN_LEAK ?? '', input] } })}\n`);
 
 const content = [{ type: 'text', text: process.env.STANDIN_REPLY ?? `Reply from ${process.cwd()} for someone@example.org. Rabbit Hole says hi.` }];
 if (!steps && /save/i.test(input)) {

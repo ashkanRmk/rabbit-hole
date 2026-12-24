@@ -1,6 +1,13 @@
 // Claude Code as the partner's host: what it is asked to offer, and what its output says was done.
 // Shapes as in Claude Code 2.1.355. Everything here is read from the event stream, not from what the partner says.
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { DEFAULTS, jsonLines, read, run } from './lib.mjs';
+
+export const DEFAULT_MODEL = DEFAULTS.assistant;
+export const INSTALLED_IN = '.claude';
+export const invoke = (text) => text;
 
 // What each capability is called when it is asked for. Leaving a tool out of `--tools` takes it away from agents too.
 const TOOLS = { agents: ['Agent'], web: ['WebSearch', 'WebFetch'], writing: ['Write', 'Edit'] };
@@ -21,6 +28,32 @@ export function flags(capabilities, model) {
     '--permission-mode', 'acceptEdits', '--permission-prompts', 'none',
     '--output-format', 'stream-json', '--verbose',
   ];
+}
+
+export const open = async ({ capabilities, model }) => ({ id: null, flags: flags(capabilities, model) });
+
+export async function send(session, message, { folder, saveAs }) {
+  const events = jsonLines(await run('claude', session.id ? [...session.flags, '--resume', session.id] : session.flags, { input: message, cwd: folder, saveAs }));
+  session.id = events.findLast((event) => event.type === 'result')?.session_id ?? session.id;
+  return events;
+}
+
+const strings = (value) => (typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []);
+
+// The session as Claude Code stored it: the skills whose text was loaded, and everything in front of the partner's
+// first word. A skill started with a slash command leaves no tool call in the event stream, so this is the only
+// place that shows it.
+export function stored({ id }) {
+  const projects = path.join(process.env.CLAUDE_CONFIG_DIR ?? path.join(os.homedir(), '.claude'), 'projects');
+  const file = fs.readdirSync(projects).map((dir) => path.join(projects, dir, `${id}.jsonl`)).find((name) => fs.existsSync(name));
+  if (!file) throw new Error(`Session ${id} is not in ${projects}, so the loaded skills cannot be checked`);
+  const text = read(file);
+  const entries = jsonLines(text);
+  const answered = entries.findIndex((entry) => entry.type === 'assistant');
+  return {
+    skills: [...new Set([...text.matchAll(/Base directory for this skill: [^"\\\n]*\/skills\/([\w-]+)/g)].map((match) => match[1]))],
+    beginning: strings(answered < 0 ? entries : entries.slice(0, answered)),
+  };
 }
 
 export const offered = (tools) => Object.fromEntries(Object.entries(LISTED).map(([name, names]) => [name, names.some((tool) => tools.includes(tool))]));
@@ -106,7 +139,8 @@ export function readReply(events, { n, folder, files }) {
   const { writtenBy, ...writes } = writeAttempts(calls, folder, new Map(files.map((file) => [file.path, file.content])));
   const skillsDir = path.join(folder, '.claude/skills') + path.sep;
   return {
-    init, result, models: Object.keys(result.modelUsage ?? {}),
+    from_machine: init.mcp_servers?.length ? 'the session loaded MCP servers from this machine' : null,
+    tools: init.tools, skills: init.skills, cost_usd: result.total_cost_usd ?? 0, models: Object.keys(result.modelUsage ?? {}),
     skills_called: own.filter(({ name }) => name === 'Skill').map(({ input }) => input.skill),
     reply: {
       text: events.filter((event) => event.type === 'assistant' && !event.parent_tool_use_id).flatMap(blocksOf)

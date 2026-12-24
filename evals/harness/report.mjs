@@ -217,7 +217,7 @@ if (import.meta.main) {
     ...judges.flatMap((judge) => codes.map((code) => judging('Grading', gradeFile(code, judge)))),
     ...judges.flatMap((judge) => pairCodes.flatMap(([a, b]) => [[a, b], [b, a]]).map((order) => judging('Side by side', pairFile(...order, judge)))),
   ]);
-  const setup = unique(rows.map(({ run }) => `${run.versions.claude_code}, assistant ${run.assistant.models.join(' + ')}, person ${run.person.models.join(' + ')}, limit ${run.turn_limit}, offered ${run.assistant.tools_offered.toSorted().join(' ')}`));
+  const setup = unique(rows.map(({ run }) => `${run.versions.claude_code}${run.versions.codex ? `, ${run.versions.codex}` : ''}, assistant ${run.assistant.models.join(' + ')}, person ${run.person.models.join(' + ')}, limit ${run.turn_limit}, offered ${run.assistant.tools_offered.toSorted().join(' ') || 'what Codex does not list'}`));
   const statuses = [...Map.groupBy(rows, ({ run }) => run.status)].map(([status, group]) => `${group.length} ${status}`).sort().join(', ');
   const outdated = codes.flatMap((code) => judges.filter((judge) => readJson(gradeFile(code, judge)).rubric_sha256 !== sha256(read(RUBRIC)))).length;
   const warning = outdated ? `\n\n**${outdated} ${outdated === 1 ? 'grade was' : 'grades were'} given with another version of the rubric.**` : '';

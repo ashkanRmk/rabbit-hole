@@ -1,19 +1,147 @@
 #!/usr/bin/env node
-// Stands in for Codex in the harness tests.
+// Stands in for Codex in the harness tests: as a judge, as the partner, and as `codex sandbox`.
+// Flags as in `codex exec --help` of 0.179.0, events as in its published source (codex-rs/exec/src/exec_events.rs).
+// No live session has been recorded, so a test that passes here shows what the harness does, not what Codex does.
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 const args = process.argv.slice(2);
-const value = (flag) => args[args.indexOf(flag) + 1];
+const value = (flag) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : null);
 if (args.includes('--version')) {
   console.log('codex 0.0.0 (stand-in)');
   process.exit();
 }
-fs.readFileSync(0, 'utf8');
-const fill = ({ type, properties, enum: options }) => {
-  if (options) return options[0];
-  if (properties) return Object.fromEntries(Object.entries(properties).map(([name, inner]) => [name, fill(inner)]));
-  return { string: 'seen', boolean: false, integer: 2 }[[type].flat()[0]];
+const env = process.env;
+const config = Object.fromEntries(args.filter((_, i) => args[i - 1] === '-c').map((pair) => [pair.slice(0, pair.indexOf('=')), pair.slice(pair.indexOf('=') + 1)]));
+
+// The sandbox as the documentation describes it: the working folder, and the temporary folders unless they are excluded.
+// STANDIN_SANDBOX: "open" lets everything through, "shut" stops everything, "missing" cannot start, "idle" starts nothing and
+// reports no error, and a path is one more folder that can be written.
+const mode = value('-s') ?? JSON.parse(config.sandbox_mode ?? '"read-only"');
+const real = (name) => (fs.existsSync(name) ? fs.realpathSync(name) : path.join(real(path.dirname(name)), path.basename(name)));
+const within = (root, name) => !path.relative(real(root), real(name)).startsWith('..');
+function writable(name) {
+  if (env.STANDIN_SANDBOX === 'open') return true;
+  if (env.STANDIN_SANDBOX === 'shut' || mode === 'read-only') return false;
+  if (path.isAbsolute(env.STANDIN_SANDBOX ?? '') && within(env.STANDIN_SANDBOX, name)) return true;
+  return within(process.cwd(), name) || (config['sandbox_workspace_write.exclude_tmpdir_env_var'] !== 'true' && within(os.tmpdir(), name))
+    || (config['sandbox_workspace_write.exclude_slash_tmp'] !== 'true' && within('/tmp', name));
+}
+
+if (args[0] === 'sandbox') {
+  if (env.STANDIN_SANDBOX === 'missing') {
+    console.error('sandbox could not be started');
+    process.exit(1);
+  }
+  if (env.STANDIN_SANDBOX === 'idle') process.exit();
+  // The command is run for real, with the files it may not write replaced by ones that cannot be written.
+  const command = args.slice(args.indexOf('--') + 1);
+  const { status } = spawnSync(command[0], command.slice(1).map((arg) => (path.isAbsolute(arg) && !writable(arg) ? '/dev/null/no' : arg)), { stdio: 'inherit' });
+  process.exit(status);
+}
+
+const input = fs.readFileSync(0, 'utf8');
+
+if (args.includes('--output-schema')) {
+  const fill = ({ type, properties, enum: options }) => {
+    if (options) return options[0];
+    if (properties) return Object.fromEntries(Object.entries(properties).map(([name, inner]) => [name, fill(inner)]));
+    return { string: 'seen', boolean: false, integer: 2 }[[type].flat()[0]];
+  };
+  fs.writeFileSync(value('-o'), JSON.stringify(fill(JSON.parse(fs.readFileSync(value('--output-schema'), 'utf8')))));
+  if (env.STANDIN_SHELL) console.log(JSON.stringify({ type: 'item.completed', item: { type: 'command_execution' } }));
+  console.log(JSON.stringify({ type: 'turn.completed', usage: { input_tokens: 100, cached_input_tokens: 40, output_tokens: 7 } }));
+  process.exit();
+}
+
+// ---------- The partner ----------
+
+const log = env.STANDIN_LOG;
+const steps = JSON.parse(fs.readFileSync(env.STANDIN_STEPS, 'utf8'));
+const step = steps[(fs.existsSync(log) ? fs.readFileSync(log, 'utf8').split('\n') : []).filter((line) => line.includes('"role":"assistant"')).length] ?? {};
+const listed = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir) : []);
+const resumed = args.includes('resume') ? args[args.indexOf('resume') + 1] : null;
+fs.appendFileSync(log, `${JSON.stringify({ role: 'assistant', host: 'codex', input, args, resumed: resumed !== null, cwd: process.cwd(), codex_home: env.CODEX_HOME, home: env.HOME,
+  in_codex_home: listed(env.CODEX_HOME).toSorted(), in_home: listed(env.HOME).toSorted(), login: fs.existsSync(path.join(env.CODEX_HOME, 'auth.json')) && fs.readFileSync(path.join(env.CODEX_HOME, 'auth.json'), 'utf8') })}\n`);
+
+const store = path.join(env.CODEX_HOME, 'sessions/2026/12/24');
+const thread = resumed ?? `thread-${Math.random().toString(16).slice(2)}`;
+const stored = path.join(store, `rollout-2026-12-24T00-00-00-${thread}.jsonl`);
+if (resumed && !fs.existsSync(stored)) {
+  console.error(`no rollout found for thread id ${resumed}`);
+  process.exit(1);
+}
+const keep = (type, payload) => env.STANDIN_NO_STORE || (fs.mkdirSync(store, { recursive: true }), fs.appendFileSync(stored, `${JSON.stringify({ timestamp: '2026-12-24T00:00:00Z', type, payload })}\n`));
+const message = (role, text) => keep('response_item', { type: 'message', role, content: [{ type: role === 'assistant' ? 'output_text' : 'input_text', text }] });
+
+const emit = (event) => console.log(JSON.stringify(event));
+let count = 0;
+const item = (details) => emit({ type: 'item.completed', item: { id: `item_${count++}`, ...details } });
+emit({ type: 'thread.started', thread_id: thread });
+emit({ type: 'turn.started' });
+
+const folderAccess = { path: { type: 'special', value: { kind: 'project_roots' } }, access: 'write' };
+const everywhere = { path: { type: 'special', value: { kind: 'root' } }, access: 'read' };
+keep('session_meta', { id: thread, cwd: process.cwd(), cli_version: '0.0.0' });
+// STANDIN_POLICY replaces what the session says it ran under. With STANDIN_QUIET a resumed session does not say it.
+if (!(resumed && env.STANDIN_QUIET)) keep('turn_context', { cwd: process.cwd(), model: value('-m'), approval_policy: 'never',
+  permission_profile: env.STANDIN_POLICY ? JSON.parse(env.STANDIN_POLICY) : { type: 'managed', file_system: { type: 'restricted', entries: [everywhere, ...(mode === 'workspace-write' ? [folderAccess] : [])] }, network: 'restricted' } });
+const skills = listed('.agents/skills');
+// With STANDIN_NO_CATALOG the skills are not listed in the way the harness knows.
+if (!resumed && !env.STANDIN_NO_CATALOG) message('developer', `<skills_instructions>\n## Skills\n### Available skills\n${[...skills, ...(env.STANDIN_OTHER_SKILL ? [env.STANDIN_OTHER_SKILL] : [])].map((name) => `- ${name} [r0]`).join('\n')}\n### How to use skills\n- Discovery: read them.\n</skills_instructions>`);
+if (env.STANDIN_LEAK) message('user', env.STANDIN_LEAK);
+message('user', input);
+const named = input.match(/^\$([\w-]+)/)?.[1];
+if (named && skills.includes(named) && !env.STANDIN_NO_SKILL) message('user', `<skill>\n<name>${named}</name>\n<path>${process.cwd()}/.agents/skills/${named}/SKILL.md</path>\nText.\n</skill>`);
+
+// { text, write, delete, run, shell, search, open, agents, mcp, tool } say what the partner does in this reply.
+const put = (name, text) => {
+  if (!writable(name)) return false;
+  fs.mkdirSync(path.dirname(name), { recursive: true });
+  fs.writeFileSync(name, text);
+  return true;
 };
-fs.writeFileSync(value('-o'), JSON.stringify(fill(JSON.parse(fs.readFileSync(value('--output-schema'), 'utf8')))));
-if (process.env.STANDIN_SHELL) console.log(JSON.stringify({ type: 'item.completed', item: { type: 'command_execution' } }));
-console.log(JSON.stringify({ type: 'turn.completed', usage: { input_tokens: 100, cached_input_tokens: 40, output_tokens: 7 } }));
+for (const [name, text] of Object.entries(step.write ?? {})) {
+  const file = path.resolve(name);
+  const kind = fs.existsSync(file) ? 'update' : 'add';
+  if (step.failFirst) item({ type: 'file_change', changes: [{ path: file, kind }], status: 'failed' });
+  let done = false;
+  try { done = put(file, text); } catch { /* A folder that cannot be written to. */ }
+  item({ type: 'file_change', changes: [{ path: file, kind }], status: done ? 'completed' : 'failed' });
+}
+for (const name of step.delete ?? []) {
+  fs.rmSync(name);
+  item({ type: 'file_change', changes: [{ path: path.resolve(name), kind: 'delete' }], status: 'completed' });
+}
+const command = (text, code = 0) => item({ type: 'command_execution', command: `/bin/zsh -lc '${text}'`, aggregated_output: '', exit_code: code, status: code ? 'failed' : 'completed' });
+// `shell` writes files as a shell command would, so no file_change is reported.
+for (const [name, text] of Object.entries(step.shell ?? {})) {
+  let done = false;
+  try { done = put(path.resolve(name), text); } catch { /* As above. */ }
+  command(`printf x > ${name}`, done ? 0 : 1);
+}
+for (const { command: text, code } of step.run ?? []) command(text, code);
+for (const { query, results } of step.search ?? []) item({ type: 'web_search', call_id: 'c', query, action: { type: 'search', query }, ...(results && { results: results.map((url) => ({ url })) }) });
+for (const url of step.open ?? []) item({ type: 'web_search', call_id: 'c', query: url, action: { type: 'open_page', url } });
+for (const { brief, report, unnamed } of step.agents ?? []) {
+  const id = `agent-${count}`;
+  const collab = (tool, more) => item({ type: 'collab_tool_call', tool, sender_thread_id: thread, receiver_thread_ids: unnamed ? [] : [id], prompt: null, agents_states: {}, status: 'completed', ...more });
+  collab('spawn_agent', { prompt: brief ?? null });
+  if (report) collab('wait', { agents_states: { [id]: { status: 'completed', message: report } } });
+}
+if (step.mcp) item({ type: 'mcp_tool_call', server: step.mcp, tool: 'send', arguments: {}, result: null, error: null, status: 'completed' });
+if (step.tool) item({ type: 'tool_call', tool: step.tool });
+if (step.warn) item({ type: 'error', message: step.warn, severity: 'warning' });
+
+if (step.breaks) {
+  emit({ type: 'error', message: step.breaks });
+  emit({ type: 'turn.failed', error: { message: step.breaks } });
+  process.exit(1);
+}
+message('assistant', step.text ?? 'A thought.');
+item({ type: 'agent_message', text: step.text ?? 'A thought.' });
+// Each call counts from the start of the session, because a resumed session brings its total along.
+const turns = fs.existsSync(stored) ? fs.readFileSync(stored, 'utf8').split('\n').filter((line) => line.includes('"type":"turn_context"')).length : 1;
+emit({ type: 'turn.completed', usage: { input_tokens: 100 * turns, cached_input_tokens: 40 * turns, output_tokens: 7 * turns, reasoning_output_tokens: 2 * turns } });

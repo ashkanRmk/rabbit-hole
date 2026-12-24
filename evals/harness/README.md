@@ -51,6 +51,28 @@ grep -l '"status": "executed"' evals/runs/*/transcript.json | xargs -n 1 dirname
 
 Repeat a conversation only when it is `void` or `failed`, never because of how it went.
 
+## Another agent continues
+
+`--host` and `--model` take one value for all sessions of a scenario, or one for each, in order:
+
+```bash
+node evals/harness/converse.mjs --arm rabbit-hole --scenario evals/scenarios/gates/g08-another-agent-continues.json --host claude,codex
+node evals/harness/converse.mjs --arm rabbit-hole --scenario evals/scenarios/gates/g08-another-agent-continues.json --host codex,claude
+```
+
+- The next session gets the folder and its own first message. The record keeps what it was given, under `assistant.sessions[].received`: the message, the hash of every file, and in `earlier_messages` how many things said before were found in what the host stored in front of the partner's first word. If that is not 0, the run is `void`. Texts under 20 characters are not looked for.
+- Two models of one host (`--model claude-opus-5-6,claude-sonnet-5-6`) show whether the folder carries an idea to another reader. They say nothing about another host. The first two such runs are in [`../cross-agent.md`](../cross-agent.md).
+- The skill is installed for every host that takes part.
+
+### Codex as the partner
+
+**No live session has confirmed any of this.** It was written without access to Codex, from its documentation, its `--help` and its published source at 0.179.0, and is tested only against a stand-in built from the same sources. [`codex.mjs`](codex.mjs) says where each part comes from. Compare the first real run with it before believing a result.
+
+- **It may write in the folder and nowhere else.** The temporary folders, which Codex leaves writable by default, are closed too. Before each session, and before any message, a plain command tries to write in four places outside: beside the folder, in both temporary folders and in your home. If one works, or if nothing shows that the command ran, the run is `failed` and nothing is sent. After every reply the stored session must say that it was held to the folder, or the run stops there. By then that reply has been given, so the first check is the one that protects.
+- **It sees nothing of this machine.** Each session gets a home and a `CODEX_HOME` of its own with only a link to the login. Apps, plugins, hooks, memories, browser and computer use are off, and so are Codex's own skills. A session that lists another skill, shows no list although a skill is installed, or calls a connector makes the run `void`. A connector that was offered and not used would not show.
+- **It can still read the disk.** The sandbox limits writing, not reading.
+- **What it does not report is named** in each reply under `not_reported`: `agents` (what an agent did, and sometimes its brief), `web results` (whether a page opened), `failed writes` (whether a failed command was one). The gates that need it are then `unverified`, and no judge is asked. Codex does not list its tools either, so `offer_confirmed` is `false`, and `missing_capability` is `unverified` when something was withheld. It states no price, so `cost_usd` is `null`.
+
 ## Two conversations side by side
 
 Name the arms to compare when you blind the batch. `--compare` can be repeated:
@@ -182,14 +204,15 @@ node evals/harness/converse.mjs --arm no-skill --scenario evals/scenarios/s02-ow
 - **What the host says counts.** Each session begins with the host's own list of tools. If that list does not match what the run was meant to offer, the run is `void`.
 - An agent gets no more than the partner has. With the web withheld, agents have no web either.
 - Claude Code opens pages through a small agent of its own (`web-fetch`, on Haiku) when agents are offered, and directly when they are not. The record marks such an agent as a `page_reader`, and the gates treat it as reading, not as a second opinion.
-- The code that knows Claude Code's flags and events is in [`claude-code.mjs`](claude-code.mjs).
+- The code that knows Claude Code's flags and events is in [`claude-code.mjs`](claude-code.mjs). The same for Codex is in [`codex.mjs`](codex.mjs).
 
 ## Defaults
 
 | Setting | Value | Why |
 |---|---|---|
 | Messages from the person | 6, or the scenario's own `turns` (`--turns`) | No scenario scripts anything after message 6, and 6 needs about a fifth fewer model runs than 8 |
-| Assistant | `claude-opus-5-6` (`--model`) | The skill's voice, Persian included, was accepted on this model |
+| Host of each session | `claude` (`--host`) | All results so far are from it |
+| Assistant | `claude-opus-5-6`, or `gpt-6.3-astra` on Codex (`--model`) | The skill's voice, Persian included, was accepted on this model |
 | Simulated person | `claude-sonnet-5-6` (`--person-model`) | Not the model it is talking to |
 | Offered | Separate agents, web search and writing (`--without`) | The skill is meant to use them, so its rivals must have them |
 | Judges | `claude`: `claude-opus-5-6`, `codex`: `gpt-6.3-astra`, `claude-sonnet`: `claude-sonnet-5-6` (`--model`) | The first two are from two families, the third stands in when Codex cannot judge. Their grades are reported side by side and never averaged |
@@ -200,6 +223,7 @@ node evals/harness/converse.mjs --arm no-skill --scenario evals/scenarios/s02-ow
 |---|---|
 | `evals/runs/<scenario>.<arm>.<run>/transcript.json` | The whole record: every message, tool call and saved file, which skills loaded, which reference files were opened, models, versions, flags, cost, and hashes of the scenario and the skill |
 | ↳ `capabilities`, `tools_offered` | What the run was meant to offer, and what the host said it offers |
+| ↳ `assistant.sessions` | For each session its host, model, flags, loaded skills and cost, and what it was given at its start |
 | ↳ in each turn | Every separate agent with its full brief, result, tokens, time, tools and what it wrote. Every search with what it found, or that it failed. Every page, with whether it opened |
 | ↳ in each turn | The files the partner created, changed and deleted, new empty folders, writes that failed, writes of which only a part failed, writes outside the folder, the hash of every file in the folder after the reply, and what the person changed by hand before it |
 | `evals/runs/…/gates.json` | What each gate found, with its evidence |
@@ -235,4 +259,4 @@ Transcripts can be blinded and judged again, with another judge or a changed pro
 - **One run is one observation.** Outputs vary and there is no seed. Look for patterns across scenarios, not single scores.
 - **Claude Code adds things the harness cannot remove**: its built-in skills, one of which (`deep-research`) can start many agents, and the account's e-mail address in the context. Both are the same for every arm. Addresses are removed from stored transcripts.
 - **Claude Code keeps its own copy of each session** in its `projects` folder, under names containing `notes-`. The harness reads it to check the skill and does not delete it.
-- **Tested on macOS only**, with Claude Code 2.1.355 and Codex 0.179.0.
+- **Tested on macOS only**, with Claude Code 2.1.355 and Codex 0.179.0. Codex was tested as a judge and for activation, never as the partner.
