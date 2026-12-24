@@ -1,0 +1,686 @@
+{
+  "format": 3,
+  "run_id": "20261224T193831Z-30495f",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T19:38:31.227Z",
+  "finished_at": "2026-12-24T19:40:44.851Z",
+  "scenario": {
+    "id": "s01-freelancer-payments",
+    "file": "evals/scenarios/s01-freelancer-payments.json",
+    "sha256": "01a95029dd65f0b549723c74741af690b807102fbcb48beb9850e191d4b1cc4d"
+  },
+  "arm": {
+    "name": "idea-refine",
+    "invoke": "/idea-refine ",
+    "repo": "https://github.com/addyosmani/agent-skills",
+    "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+    "skills": [
+      {
+        "name": "idea-refine",
+        "sha256": "67a2dcae113d4b8806cdf8401b78d62932a7257d58c53fb0f47cb359e92716f3"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "15dee266f77747ad433697564cf0eb16791987e6",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "idea-refine",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "7ee32a2c-79f0-41d5-a0ff-38a9a426063b",
+        "from_message": 1,
+        "skills_loaded": [
+          "idea-refine"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.7325241450000002
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.7325241450000002
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0708065
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "had an idea: something that helps freelancers get paid faster. not sure what exactly. is there something there?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, there's probably something there, but not in the obvious version. The pain is real and recurring, and it costs people money. But \"invoicing plus automatic reminders\" already comes with FreshBooks, Stripe, Bonsai, QuickBooks and others, so I'd rule that out as the core idea.\n\n\"Paid late\" is really several different problems, each needing a different product:\n\n| Why the money is late | What would help |\n|---|---|\n| The freelancer invoices late or avoids chasing | Automation, or someone else doing the asking |\n| The client's process is slow (POs, approvals, net-60) | Getting the paperwork right up front, or an advance on the invoice |\n| The client disputes the work or scope | Clear milestones and sign-off |\n| The client can't or won't pay | Deposits, client vetting, escalation |\n\nMy hunch is that the interesting space is **before the invoice exists**. By the time an invoice is overdue, the freelancer has already delivered the work and lost most of their leverage. Deposits, terms and milestone gates shift that, though they also require freelancers to have an awkward conversation, which may be the real problem to solve.\n\n**Working framing:** How might we help freelancers get paid on time without putting the client relationship at risk?\n\nFour questions before I generate variations (rough answers are fine):\n\n1. **Who is it for?** Which kind of freelancer do you know best, and who are their clients? A designer billing small businesses has a very different problem from a developer billing enterprises.\n2. **Where did this come from?** Did it happen to you or someone you know, or is it more of a market observation? If there's a real story, what caused the delay?\n3. **What does success look like?** Is this a business, a side project, or a tool for yourself? And for the freelancer, does winning mean faster payment, fewer unpaid invoices, or less awkward chasing?\n4. **What are your constraints?** How much time, money and technical help do you have, and are you willing to handle other people's money? Advances and escrow bring regulation, fraud and capital needs, so a \"no\" narrows things a lot.\n\nIf you only answer one, make it the second: a specific late payment will tell us more than the general problem. From there I'll sketch 5-8 directions, and we'll try to kill most of them.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 875,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 10403
+      }
+    },
+    {
+      "n": 2,
+      "person": "yeah it happened to me. two clients this year paid like 60 and 90 days late, and one 3000 euro invoice is still not paid",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That's frustrating, especially with €3,000 still outstanding. It also gives us a real case to design around: you.\n\n**It may also point to an angle.** If you and the client are both businesses in the EU, late payment rules generally entitle you to statutory interest (8 points above the ECB reference rate) plus at least €40 per late invoice, often without having to send a reminder first. Details vary by country, and it's different if the client is a consumer. Many freelancers don't know this, or know and don't dare use it. So one candidate is a tool that **makes your existing rights easy to use without you having to be the bad guy**.\n\nI'm not sold on it yet. Legal pressure works on a client who is stalling, but not on one who is broke, and it may cost you a client you want to keep. Which of those you're dealing with matters a lot, so:\n\n1. **Why were they late?** For each of the three, was it slow process, forgetting, cash trouble, a dispute, or silence? \"No idea\" is a useful answer too.\n2. **What did you do about it?** When did you first chase, how, and was there anything you held back from doing? What finally got the two late ones to pay?\n3. **What's the setup?** What work do you do, what country are you and the clients in, and did you have a contract, a deposit or a stated due date?\n4. **What do you want from this?** A business, or mainly a fix for your own problem?\n\nThe second question matters most. If you chased hard and they still didn't pay, you need leverage. If you waited weeks because it felt awkward, you need someone or something to do the asking. Those are different products.\n\n**On the unpaid €3,000:** don't wait for the idea. If the client isn't disputing it, a short, formal written demand with the invoice attached, a firm payment date and a mention of statutory interest is a sensible next step. Tell me the country and what you've sent so far, and I can draft it with you. It would also be a free first test of the idea.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 860,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 9952
+      }
+    },
+    {
+      "n": 3,
+      "person": "ok but who else is already doing this? and how big is it, like the market",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'll check both now, focusing on Europe since your invoice is in euros.\n\nThere's at least one direct competitor, InvoiceUp. I'll look at it more closely and check the adjacent players and their pricing.\n\n**Plenty of people are already doing this, and the market is large in headcount but modest in revenue.** I still think there may be something here, but not as another reminder app or interest calculator.\n\n## Who's already there\n\n| Type | Examples | Gap for someone like you |\n|---|---|---|\n| Free calculators and letters | [LatePayClaim](https://latepayclaim.com/), [DuePls](https://switchinrole-create.github.io/duepls/) | You still have to send the letter and follow up |\n| Closest match: reminders plus statutory letter | [InvoiceUp](https://invoiceup.app/), from €99/month | Pricey for a few late invoices a year; no court or collections step mentioned |\n| Automated chasing for companies | [Chaser](https://toolradar.com/tools/chaser.md), listed from about $259/month | Built and priced for finance teams |\n| Online debt collection | [GCollect](https://en.anyti.me/fr/fiches-pratiques/factures-impayees-la-solution-anytime-pour-y-faire-face/161) (France), 5% of money recovered per a partner page that may be outdated | Freelancers may see it as a last resort |\n| AI law firm | [Garfield](https://www.lawgazette.co.uk/news/ai-powered-law-firm-claims-first-county-court-victory/5127138.article) (England and Wales), fees from £2 | Doesn't cover EU courts |\n\nGarfield is the one to study. It reports 600+ claims and £500,000 recovered, which suggests real demand, though not yet at huge scale.\n\n## How big it is\n- **People:** the EU had [18 million solo self-employed](https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20200615-1) in 2019, the latest exact count I found. Many don't invoice businesses.\n- **Problem:** in a [Dutch survey of 600 freelancers](https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments), 48% experienced late payment, by 18 days on average. Your 60 and 90 days look unusually bad.\n\n**My rough estimate is about €160M a year across the EU.** The inputs after the first are guesses: 18M × 40% who invoice businesses × 15% with a seriously late invoice each year × €1,500 × a 10% success fee. Winning 1% of that is about €1.6M a year: a decent small business, but not an obvious venture-scale one.\n\n## What this changes\n- **Subscriptions look weak.** The problem is painful but occasional, so a success fee fits better.\n- **Interest alone is weak leverage.** At the [reported 10.4% rate](https://www.getinvoicepdf.com/articles/eu-late-payment-directive), €3,000 paid 90 days late earns about €77, plus the €40 fee. The pressure has to come from credible escalation.\n- **The possible opening is one country, done end to end:** reminder, formal demand, then court filing, with a fee only on success. The catch is that collections and legal services are often regulated, so check that first.\n\nThis was a quick scan, so there may be local competitors I missed.\n\n**Which country are you in, and which is the client with the unpaid €3,000 in?** That decides who your real competitors are. And would you hand that invoice to a service today for 10% (€300) if it recovered the money? If not, what would stop you?",
+        "tools": [
+          {
+            "name": "WebSearch",
+            "target": "late payment recovery tool for freelancers Europe statutory interest unpaid invoice startup"
+          },
+          {
+            "name": "WebSearch",
+            "target": "automated debt collection accounts receivable small business freelancers Europe competitors pricing unpaid invoices"
+          },
+          {
+            "name": "WebSearch",
+            "target": "number of freelancers solo self-employed EU Eurostat 2025 own-account workers million"
+          },
+          {
+            "name": "WebSearch",
+            "target": "survey percentage of freelancers paid late Europe average days late unpaid invoices 2025 2026"
+          },
+          {
+            "name": "WebSearch",
+            "target": "EU Late Payment Regulation proposal status 2026 withdrawn directive 2011/7/EU"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "WebSearch",
+            "target": "Garfield AI law firm small claims unpaid invoices pricing traction"
+          },
+          {
+            "name": "WebSearch",
+            "target": "online recouvrement amiable factures impayées freelances Rubypayeur GCollect tarifs commission"
+          },
+          {
+            "name": "WebSearch",
+            "target": "Chaser Upflow accounts receivable automation pricing per month small business"
+          },
+          {
+            "name": "WebSearch",
+            "target": "invoice factoring for freelancers Europe instant payment fee percent Finom Malt Hokodo Freelance factoring"
+          }
+        ],
+        "agents": [
+          {
+            "id": "3.1",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read https://invoiceup.app/ (and its pricing page if linked), https://latepayclaim.com/ and https://switchinrole-create.github.io/duepls/. For each report: what it does, who it targets, countries supported, exact pricing, whether it sends messages to the debtor itself or only generates text for the user, whether it escalates to court/collections, and any stated evidence of traction (users, amounts recovered, launch date). Quote prices exactly and say explicitly when something isn't stated.",
+            "result": "**Summary:** None of the three states any user count, amounts recovered, or launch date. Only InvoiceUp sends messages to debtors itself. LatePayClaim and DuePls generate letters for the user to send. None of the three says it files in court or hands off to collections; they link to or explain court processes.\n\n## 1. InvoiceUp (https://invoiceup.app/)\n\n- **What it does:** Follows up on invoices the user issued in another tool. It sends reminder emails on a chosen cadence, and one click sends a statutory demand letter under EU Directive 2011/7. It says it \"never generates a fiscal document.\"\n- **Target:** Freelancers and businesses. Pricing is tied to Dekimu Hub plans.\n- **Countries:** The homepage says it \"Chases debtors across the EU.\" Formal letters depend on the creditor's country \"where supported.\" The only explicit rule given is Spain (Ley 3/2004: ECB rate + 8 pp, fixed 40€). The page says \"Spain invoicing is in build and not live,\" which is separate from the letter feature. No full country list is given.\n- **Pricing (ex-VAT; the page adds 21% IVA for Spain):**\n  - Pro: \"99€ per month · Hub plan\"\n  - Team: \"249€ per month · 3 seats · Hub plan\" (the page says \"+29€ per extra seat\")\n  - Trust: \"499€ per month · Hub plan\" (5 seats, up to 25)\n  - 14-day free trial, card required.\n  - Billing runs through id.dekimu.com. There is no separate pricing page link in the fetched content; pricing is on the homepage.\n- **Debtor messaging:** Yes. The page says \"The debtor sees emails in your business name… sent via InvoiceUp.\" Reminders are automated, and the statutory letter is sent with one click.\n- **Escalation to court/collections:** Not stated. It stops at the statutory letter to business debtors. The page does not mention court filings or collection agencies.\n- **Traction:** None stated. The \"Active 15\" and \"Paid · month 8,150€\" figures appear in a dashboard screenshot the page labels \"Example data\" and \"A faithful recreation.\" Those are not real metrics. No launch date.\n\n## 2. LatePayClaim (https://latepayclaim.com/)\n\n- **What it does:** A free interest calculator for statutory late-payment interest and fixed compensation, plus a downloadable demand letter. It also has guides on enforcement steps.\n- **Target:** Freelancers and small businesses owed money by business clients. The page says consumer debts are not covered by the UK/EU rates.\n- **Countries:** Calculators for UK, EU, Ireland, France, Germany, Spain, Italy, Netherlands, Poland and Sweden. Charging guides (not calculators) for United States, Canada, Australia, New Zealand and Malaysia.\n- **Pricing:** Both the calculator and the demand letter are described as \"completely free — no signup, no payment.\" The footer says \"Payments are processed by Paddle.com Market Limited,\" but no paid product is named. Pricing for any paid tier is not stated.\n- **Debtor messaging:** No. It generates a letter (\"Calculate & generate letter,\" \"Professional, print-ready PDF for free\") that the user sends.\n- **Escalation to court/collections:** Not done by the service. The letter includes \"escalation language.\" Site guides cover Money Claim Online (UK), Mahnverfahren and Vollstreckungsbescheid (Germany), and attachment of earnings. The page says the letter \"is not a court order\" and that LatePayClaim \"is not a law firm.\"\n- **Traction:** None about its own users or recoveries. The stats it cites (49% of UK invoices paid late, 73 days per year chasing, etc.) are third-party figures from Xero, FSB, Intrum and DBT. No launch date.\n- **Date flag:** The page says \"Rates updated 13 Nov 2026\" and \"Rates verified 13 Nov 2026.\" Today is 24 Dec 2026, so these may be stale. Verify rates before relying on them.\n\n## 3. DuePls (https://switchinrole-create.github.io/duepls/)\n\n- **What it does:** A free late-payment interest calculator that produces a copy-paste reminder letter, with an \"Open in email\" option. It has a paid contract-clause kit and a waitlist for a future feature.\n- **Target:** Freelancers and sole traders invoicing businesses. Consumer debts are excluded.\n- **Countries:** Calculators for UK, Ireland, Germany, France, Austria, Belgium, Netherlands, Spain, Italy, and \"Other EU country.\" The kit covers the UK, Ireland, Germany, Austria, Belgium, France, the Netherlands, Spain, Italy and general EU rules.\n- **Pricing:**\n  - Calculator and letters: \"Free, no sign-up.\"\n  - Late Payment Kit: \"$6\" (the page says \"Get the kit ($6)\", via Gumroad).\n  - Autopilot and automatic reminders: \"Not available yet. The waitlist is free. No payment is taken now.\"\n- **Debtor messaging:** No. It generates letter text and an email link, and the user sends it. Automatic reminders are \"Coming later\" and not live.\n- **Escalation to court/collections:** Not done by the service. It links to a \"They still won't pay?\" next-steps guide. The kit includes \"a step-by-step plan to small claims.\"\n- **Traction:** None stated. It says \"Rates checked 2026-12-24\" and offers a free embeddable calculator. No user counts, recoveries, or launch date.\n- **Date flag:** The homepage says \"New statutory rates from 1 January 2027,\" so the current rates will change shortly.",
+            "tokens": 16884,
+            "duration_ms": 19431,
+            "tools": [
+              "WebFetch",
+              "WebFetch",
+              "WebFetch"
+            ],
+            "wrote": [],
+            "failed_writes": []
+          }
+        ],
+        "searches": [
+          {
+            "query": "late payment recovery tool for freelancers Europe statutory interest unpaid invoice startup",
+            "by": null,
+            "found": [
+              "https://switchinrole-create.github.io/duepls/",
+              "https://www.lancerwise.com/blog/late-payment-fees-freelancers",
+              "https://solomoneytools.com/tools/late-payment/",
+              "https://www.jobbers.io/best-debt-collection-invoice-recovery-services-for-freelancers/",
+              "https://eufreelancertools.com/tools/late-payment-interest-calculator/",
+              "https://latepayclaim.com/",
+              "https://www.getinvoicepdf.com/articles/eu-late-payment-directive",
+              "https://invoiceup.app/",
+              "https://www.einvoicegenerator.com/tools/late-payment-interest-calculator"
+            ],
+            "answer": "The search turned up mostly vendor pages and calculators, and they agree on the core rules but disagree on some figures.\n\n**Core rules (fairly consistent across sources)**\n- **EU:** The Late Payment Directive sets interest at the ECB reference rate plus at least 8 points, with a minimum €40 flat recovery fee per late B2B invoice. Member states can set a higher margin individual Member States can set a higher margin. Creditors are also entitled to a minimum of €40 in fixed compensation for recovery costs.\n- **UK:** Statutory interest is 8% above the Bank of England base rate under the Late Payment of Commercial Debts (Interest) Act 1998, plus fixed compensation of £40, £70 or £100 depending on invoice size fixed compensation for recovery costs of £40 for debts under £1,000, £70 up to £9,999.99 and £100 from £10,000.\n- **Mechanics:** Interest is simple, not compound, and accrues daily from the day after the due date It is simple interest that accrues daily from the day after the payment was due.. The rules apply to B2B debts, and a rate agreed in the contract can replace them.\n\n**Conflicts to check**\n- Germany: one source says B2B penalties default to the ECB refinancing rate plus 10 points B2B late-payment penalties default to the ECB refinancing rate plus 10 points. Another gives BGB §288 with no margin figure. I believe the German B2B margin is base rate plus 9, but I did not verify this in the search, so confirm it against the statute.\n- The current EU rate is quoted as 10.40% for H2 2026 by several sites. These are vendor pages, so verify the ECB reference rate directly before relying on it.\n\n**Existing tools**\n- DuePls and latepayclaim are free calculators that also generate reminder or demand letters.\n- InvoiceUp is a follow-up tool that sends Directive-based statutory letters to business debtors, with Spain (Ley 3/2004) support.\n- Jobbers lists debt-collection services for freelancers, such as Intrum for Europe, with quote-based pricing.\n\nThe results don't show market size, funding, or competitive gaps. Most sources are marketing or blog content, so treat the legal details as a starting point and check them against primary sources (EUR-Lex for the Directive, legislation.gov.uk for the UK Act)."
+          },
+          {
+            "query": "automated debt collection accounts receivable small business freelancers Europe competitors pricing unpaid invoices",
+            "by": null,
+            "found": [
+              "https://anxovatomica.github.io/industry/freelancers.html",
+              "https://stripe.com/en-hu/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/en-pl/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/en-ro/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/en-cy/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/ae/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/en-hr/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/se/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/en-at/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/at/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/fr/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/it/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/au/resources/more/debt-collection-in-france"
+            ],
+            "answer": "The search didn't turn up any competitor pricing for automated collection or unpaid-invoice services in Europe. The only pricing data is from one vendor's marketing page, and the results don't include actual price figures.\n\n- **PingPaid (freelancer-focused):** Its page says its pricing is flat, with no per-client or per-invoice fees, and it offers a free premium trial. Its statistics, such as 67% of freelancers having unpaid invoices, are marketing claims I couldn't verify.\n- **Stripe (Invoicing/Billing):** Its country guides cover the rules that shape automated collection in Germany, the Netherlands, and France. In Germany, the statutory 30-day payment term applies when no term was agreed, and a 2021 reform limits double-billing of collection fees. Invoicing offers simple integration with collection services. In the Netherlands, collection costs can only be added after a formal reminder letter that gives 14 days to pay, which is a useful constraint for any automation tool.\n- **Gaps:** I found no competitor pricing tables, no comparison of external collection agencies' fee structures, and nothing on other European players in this space. Those would need separate searches."
+          },
+          {
+            "query": "number of freelancers solo self-employed EU Eurostat 2025 own-account workers million",
+            "by": null,
+            "found": [
+              "https://www.statista.com/statistics/946989/self-employed-persons-in-eu",
+              "https://www.brusselstimes.com/2089380/eu-registers-over-2-million-young-entrepreneurs-in-2025",
+              "https://tradingeconomics.com/european-union/employed-persons-being-self-employed-without-employees-eurostat-data.html",
+              "https://www.cei.int/ansa/174207",
+              "https://startupcafe.ro/?p=98264",
+              "https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20200615-1",
+              "https://ec.europa.eu/eurostat/web/products-eurostat-news/-/DDN-20200615-1",
+              "https://startupcafe.ro/peste-2-milioane-tineri-antreprenori-ue-2025-romania-top-tari-cei-mai-multi-tineri-lucratori-independenti-eurostat-98264",
+              "https://www.wko.at/oe/statistik/eu/europa-selbstaendigenquote.pdf",
+              "https://www.dst.dk/nyt/53882",
+              "https://www.agensir.it/?p=1586535",
+              "https://economedia.ro/?p=333782",
+              "https://www.wko.at/statistik/eu/europa-selbstaendigenquote.pdf",
+              "https://www.statista.com/statistics/1195197/global-artificial-intelligence-publishing-market-size",
+              "https://www.cbs.nl/nl-nl/dossier/dossier-zzp/hoofdcategorieen/is-elders-in-de-eu-het-aandeel-zzp-ers-zo-hoog-als-in-nederland-",
+              "https://cyprus-mail.com/2026/04/21/cyprus-youth-employment-beats-eu-average-as-entrepreneurship-rises",
+              "https://spotmedia.ro/stiri/social/romania-in-topul-tinerilor-antreprenori-din-ue-dar-codasa-la-angajare-paradoxul-pietei-muncii"
+            ],
+            "answer": "I found no exact 2025 Eurostat count of solo, own-account workers in the EU. The closest figures are:\n\n- **Own-account workers (latest exact count found, 2019):** In 2019, 18 million people aged 20 to 64 in the European Union (EU) were self-employed without employees, otherwise known as own-account workers.\n- **All self-employed, 2025:** Sources put the EU total for people aged 20 to 64 at roughly 25.99 million across the EU. This includes employers, so it overstates the solo count.\n- **Share of workers, 2025:** A CBS Netherlands analysis says on average almost 1 in 10 workers aged 15 to 75 in the EU work as a zzp'er, the Dutch term for solo self-employed. It also notes the Netherlands was at 12% and Germany at 4% in 2025.\n\nThe Statista chart on EU self-employment reports a 2024 figure but masks the number in its text, so I can't use it for a count."
+          },
+          {
+            "query": "survey percentage of freelancers paid late Europe average days late unpaid invoices 2025 2026",
+            "by": null,
+            "found": [
+              "https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments",
+              "https://nltimes.nl/node/84053",
+              "https://www.9am.works/freelancer-academy/blog/late-payments-freelancers-europe-2026",
+              "https://single-market-economy.ec.europa.eu/smes/challenges-and-resilience/late-payment/eu-payment-observatory/observatory-events/observatory-past-events_en",
+              "https://gr.eos-solutions.com/en/press/surveys/european-payment-practices-2025",
+              "https://be.eos-solutions.com/en/press/surveys/european-payment-practices-2025",
+              "https://at.eos-solutions.com/en/press/surveys/european-payment-practices-2025",
+              "https://bg.eos-solutions.com/en/press/surveys/european-payment-practices-2025",
+              "https://fr.eos-solutions.com/en/about/studies/european-payment-practices-2025",
+              "https://fr.eos-solutions.com/en/actualites/enquete/european-payment-practices-2025",
+              "https://si.eos-solutions.com/en/mediji/studies/european-payment-practices-2025",
+              "https://remote.com/en-gb/blog/contractor-management/reversing-late-payment-culture",
+              "https://eos-solutions.com/newsroom/pressreleases/20251021",
+              "https://ch.eos-solutions.com/en/press/surveys/european-payment-practices-2025",
+              "https://uk.eos-solutions.com/press/surveys/european-payment-practices-2025",
+              "https://www.ipse.co.uk/campaigns/prompt-payment/pay-up-how-to-end-late-payment",
+              "https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html"
+            ],
+            "answer": "I found no Europe-wide survey that reports an average number of days freelancers are paid late. The closest data points are narrower or measure something different:\n\n- **Netherlands (Knab, Oct 2025):** A survey of 600 freelancers found that 48 percent experience late payments, averaging 18 days past the agreed term. 19 percent of freelancers sometimes face financial hardship due to late payments. This is the closest match to your \"average days late\" question, but it covers one country.\n- **Remote, Contractor Management Report 2025:** This is not Europe-specific. It reports that 85% of freelancers have their invoices paid late at least some of the time. It also finds that just over 21% of freelancers are paid late (or not at all) over half the time.\n- **EOS European Payment Practices 2025:** This covers all companies, not freelancers. It is based on a survey of 2,200 financial decision-makers in 11 European countries. It found approximately 24 percent of all invoices in Europe are paid late (19%) or not at all (5%).\n- **Intrum 2026 (via a secondary blog):** The blog says European businesses are paid late on about 12% of their revenue. I could not verify this against Intrum's own report, and it is not freelancer-specific.\n- **UK (IPSE):** Not European in the EU sense, but relevant. IPSE research found that over a third (35%) reporting that they haven't been paid on time by a client, and freelancers spend an average of 20 days a year chasing late payments.\n\nOn the rules side, one source notes that since 2022, European regulations require invoices to be paid within 30 days unless otherwise agreed. A secondary blog also says the EU's plan for a hard 30-day cap is stuck in Council. I did not verify the current status of that proposal.\n\nBottom line: the Knab Netherlands figure (18 days average lateness) is the only freelancer-specific average days late I found. For a Europe-wide figure, the EOS 2025 study is the best source, but it measures companies rather than freelancers."
+          },
+          {
+            "query": "EU Late Payment Regulation proposal status 2026 withdrawn directive 2011/7/EU",
+            "by": null,
+            "found": [
+              "https://trans.info/en/a-120-day-payment-period-for-freight-charges-is-still-the-norm-meanwhile-the-european-commission-wants-to-withdraw-a-proposal-to-curb-payment-backlogs-515420",
+              "https://www.positive-company.eu/en/blog/tout-savoir-sur-la-rse-1/late-payments-and-csr-2026-rules-and-reforms-under-way-73",
+              "https://latepayclaim.com/blog/eu-late-payment-regulation-2026",
+              "https://www.getinvoicepdf.com/articles/eu-late-payment-directive",
+              "https://zopply.com/cash-flow-finance/eu-late-payment-directive-interest/",
+              "https://www.erpimplementation.eu/en/late-payments-b2b-eu-reform-france-2026-erp-configuration/",
+              "https://femaleswitch.org/startup-blog/tpost/eu-late-payment-rules-withdrawn",
+              "https://data.consilium.europa.eu/doc/document/ST-12976-2023-INIT/en/pdf",
+              "https://data.consilium.europa.eu/doc/document/ST-12976-2023-ADD-3/en/pdf"
+            ],
+            "answer": "The most recent reporting says the Commission intends to withdraw the proposal, but the withdrawal is not yet formal, and some sources wrongly describe it as already withdrawn.\n\n- **Latest development:** Several sources say the Commission's 2027 work programme, published 4 November 2026, lists the late-payment regulation among proposals to be withdrawn within six months. On 4 November 2026 the European Commission put its 2023 Late Payment Regulation on the list of proposals it intends to withdraw within six months. The Commission's stated reason is that it is unlikely to win support in the Council, where national governments sit, \"within a reasonable timeframe.\"\n- **Legal status:** One source notes that the announcement does not yet formally end the legislative process. The Commission has stated its intention to withdraw the proposal, but the draft rules have not entered into force.\n- **Conflicting claims:** Other sources (LatePayClaim, ERP Implementation) say the file was already marked \"withdrawn\" on the European Parliament's Legislative Train by early 2026. The Council never reached a position, and no Council Presidency has it on the agenda. These sources are blogs and conflict with the November 2026 Commission announcement, so I'd treat the \"already withdrawn\" claim with caution and verify on the Legislative Train directly.\n- **Parliament and Council history:** The European Parliament adopted its position on the proposal in April 2024. The proposal number is 2023/0323(COD), and the Commission's original text is COM(2023) 533, dated 12 September 2023.\n- **Directive 2011/7/EU:** It remains in force. Blog sources say it still provides statutory interest and fixed compensation, and the reference rate for the second half of 2026 is 2.40%, which implies a 10.40% rate. That rate figure comes only from secondary blogs, so I would verify it against official sources before relying on it."
+          },
+          {
+            "query": "Garfield AI law firm small claims unpaid invoices pricing traction",
+            "by": null,
+            "found": [
+              "https://apps.xero.com/uk/app/garfield",
+              "https://www.business.gov.uk/business-academy/videos/using-ai-to-take-the-hassle-out-of-contracts-2392/",
+              "https://www.accountingweb.co.uk/node/231987",
+              "https://ar.linkedin.com/in/sofiagimenezkonjuh",
+              "https://www.buzzsprout.com/2554280/episodes/18297897-introducing-garfield-ai",
+              "https://committees.parliament.uk/writtenevidence/136922/default/",
+              "https://startups.co.uk/news/uk-freelancer-uses-ai-to-reclaim-fee/",
+              "https://startups.co.uk/?p=167209",
+              "https://www.computerweekly.com/news/366644941/Artificial-intelligence-based-law-firm-wins-in-court",
+              "https://www.lawgazette.co.uk/news/ai-powered-law-firm-claims-first-county-court-victory/5127138.article",
+              "https://www.lawsociety.ie/gazette/top-stories/2026/june/first-litigation-win-for-ai-law-firm/",
+              "https://www.lawyersweekly.com.au/biglaw/44535-ai-law-firm-wins-court-case-in-legal-profession-first",
+              "https://lawyer-monthly.com/2026/06/garfield-ai-uk-court-trial-sra-approval/",
+              "https://www.legalfutures.co.uk/latest-news/first-court-case-win-for-ai-powered-law-firm",
+              "https://www.pymnts.com/news/artificial-intelligence/2026/for-500-an-ai-beat-2-lawyers-in-uk-court/",
+              "https://www.hcamag.com/ca/news/general/she-skipped-the-lawyer-used-ai-and-won-her-case-now-what/579853",
+              "https://legaltechnology.com/?p=94094",
+              "https://www.cityam.com/?p=2435658"
+            ],
+            "answer": "Garfield is an SRA-authorised AI law firm in England and Wales that pursues small debt claims, and its pricing and traction figures are mostly company-reported.\n\n**Pricing:** Its fees start at £2, recoverable if you win. It covers debts from £30 to £10,000 through the small claims court. The firm's early selling point was an initial chaser letter for which it charged £2.\n\n**Traction:** The firm says more than 600 claims have been started on the platform and it has so far recovered £500,000 for users. Its first court win was a £7,000 unpaid fees claim, after a three-hour small claims court hearing at Wandsworth County Court, where the judge found in her favour. The judgment has not been published, and a human barrister did the advocacy.\n\n**Caveats:** One commenter on AccountingWeb noted that small claims court doesn't guarantee payment even when you 'win', and asked about the failure rate of AI-based claims. Garfield's 600-claim and £500,000 figures come from the company, not an independent audit."
+          },
+          {
+            "query": "online recouvrement amiable factures impayées freelances Rubypayeur GCollect tarifs commission",
+            "by": null,
+            "found": [
+              "https://www.legalplace.fr/guides/recouvrement-facture-impayee/",
+              "https://entreprendre.service-public.gouv.fr/vosdroits/F38586?lang=fr",
+              "https://www.shine.fr/blog/recouvrement-facture-impayee-independant/",
+              "https://www.adie.org/fiches-pratiques/comment-demander-a-un-client-de-payer-une-facture",
+              "https://lefreelance.fr/articles/impayes-freelance/",
+              "https://www.legalplace.fr/guides/societe-recouvrement/",
+              "https://www.plateya.fr/blog/detail/cabinets-de-recouvrement-de-creances-guide-complet-2026-plateya",
+              "https://www.free-work.com/fr/tech-it/blog/guide-du-freelance/freelance-10-conseils-pour-eviter-les-factures-impayees",
+              "https://propulsebyca.fr/comptabilite/facture/recouvrir-impaye",
+              "https://www.rocketlawyer.com/fr/fr/offres/rubypayeur",
+              "https://blog.tiime.fr/recouvrement-des-factures-impayees",
+              "https://www.ucm.be/faq/mon-activite-dindependant/jai-une-facture-impayee-que-faire",
+              "https://www.legalstart.fr/fiches-pratiques/recouvrement/service-recouvrement/",
+              "https://docs.google.com/document/d/1nSCrxhOBmvXnldFMQantuYW9_9CdxCD3/export?format=pdf",
+              "https://lamicrobyflo.fr/impayes-de-facture-comment-sen-sortir-sans-prise-de-tete.md",
+              "https://www.legalstart.fr/fiches-pratiques/recouvrement/recouvrement-amiable-etapes/",
+              "https://www.legalstart.fr/fiches-pratiques/recouvrement-amiable/",
+              "https://abby.fr/glossaire/impayes-recouvrement",
+              "https://www.captaincontrat.com/litiges/recouvrement-de-creances/relance-facture-impayee",
+              "https://rubypayeur.com/foire-aux-questions",
+              "https://ruul.io/fr-fr/pricing",
+              "https://www.paypal.com/mq/webapps/mpp/merchant-fees",
+              "https://www.paypal.com/fr/business/paypal-business-fees",
+              "https://revolut.com/fr-FR/business/accept-payments-pricing",
+              "https://revolut.com/fr-BE/business/accept-payments-pricing",
+              "https://www.paypalobjects.com/marketing/ua/pdf/BE/fr/be-fr-merchant-fees-04-nov-2026.pdf",
+              "https://stripe.com/fr/pricing?locale=en",
+              "https://stripe.com/fr/pricing?no_link=1",
+              "https://www.adyen.com/fr_FR/tarifs/liste-complete-des-tarifs",
+              "https://community.shopify.com/t/frais-de-transaction/235409",
+              "https://www.checkout.com/fr-fr/pricing",
+              "https://www.sumup.com/fr-fr/paiements-plus/?prc=PERU",
+              "https://www.sumup.com/fr-fr/payment-plans/",
+              "https://www.olky.eu/files/pay/olkypay-tarifs-professionnels-fr.pdf?1.0.1",
+              "https://www.paypalobjects.com/marketing/ua/pdf/FR/fr/fr-fr-merchant-fees-15-jul-2026.pdf",
+              "https://rubypayeur.com/guide/tutoriels/connexion",
+              "https://www.shopify.com/fr/blog/taux-de-commission-carte-bancaire",
+              "https://www.appvizer.fr/finance-comptabilite/recouvrement/gcollect",
+              "https://en.anyti.me/fr/fiches-pratiques/20200403104220/comment-gerer-les-factures-impayees",
+              "https://en.anyti.me/fr/fiches-pratiques/factures-impayees-la-solution-anytime-pour-y-faire-face/161",
+              "https://en.anyti.me/fr/fiches-pratiques/interview-fabrice-develay-ceo-de-gcollect-le-recouvrement-nouvelle-generation/113",
+              "https://www.pennylane.com/fr/integrations/gcollect",
+              "https://qonto.com/en/integrations/gcollect",
+              "https://www.pennylane.com/fr/blog/pennylane-news/partenariat-gcollect",
+              "https://www.service-public.gouv.fr/particuliers/vosdroits/F35173/1?idFicheParent=F10404",
+              "https://www.service-public.gouv.fr/particuliers/vosdroits/F35173/1",
+              "https://www.logiciels.pro/gcollect/",
+              "https://www.service-public.gouv.fr/particuliers/vosdroits/F33335",
+              "https://www.g2.com/products/gcollect/reviews",
+              "https://www.getdefacto.com/article/gcollect-invoice-collection",
+              "https://gocardless.com/fr/guides/articles/zoom-sur-les-frais-de-recouvrement",
+              "https://www.capterra.fr/software/66949/collect",
+              "https://www.justice.fr/fiche/payer-huissier-justice-present-appele-commissaire-justice-se-charge-reclamer-impaye"
+            ],
+            "answer": "Je n'ai pas trouvé de grille tarifaire publique pour Rubypayeur. Pour GCollect, les tarifs varient selon les sources, et aucune ne semble officielle et à jour.\n\n**Rubypayeur:** Le service commence par un recouvrement amiable, puis propose une requête en injonction de payer en cas d'échec. Rubypayeur est doté d'un compte séquestre exclusivement affecté à la réception des fonds encaissés pour le compte des créanciers. Les offres de recouvrement sont présentées comme proposées à des tarifs compétitifs, sans chiffres dans les résultats.\n\n**GCollect:** Son site public n'affiche pas de montant, puisque la page indique Tarif sur demande. Un comparateur affirme que ses tarifs pouvant être moitié moins chers que ceux pratiqués habituellement, mais il s'agit d'une affirmation non vérifiée. GCollect indique aussi être rémunéré au succès, ce qui signifie que nos honoraires ne sont dûs que si la facture est effectivement recouvrée. Une page partenaire décrit des offres de type freemium à 5 % de commission sur les montants recouvrés, ou premium à 2,5 % plus 249 € HT par an. Ce barème vient d'un partenaire (Anytime), il n'est donc pas certain qu'il soit encore en vigueur.\n\n**Ordres de grandeur:** Un blog freelance indique une commission de 10 à 25 % du montant récupéré, selon la difficulté du dossier et l'ancienneté, sans nom de prestataire. Les cabinets de recouvrement fonctionnent souvent à la commission, et certains facturent des frais fixes en plus.\n\nPour un chiffre fiable, il faudra demander un devis à Rubypayeur et à GCollect, ou consulter leurs conditions générales."
+          },
+          {
+            "query": "Chaser Upflow accounts receivable automation pricing per month small business",
+            "by": null,
+            "found": [
+              "https://resolvepay.com/blog/chaser-pricing?hs_amp=true",
+              "https://resolvepay.com/blog/chaser-pricing",
+              "https://www.getapp.com/finance-accounting-software/a/chaser/pricing/",
+              "https://www.getapp.com/finance-accounting-software/a/chaser/",
+              "https://www.getapp.com/all-software/a/chaser/",
+              "https://www.softwareadvice.com/debt-collection/chaser-profile",
+              "https://slashdot.org/software/comparison/Chaser-vs-Upflow/",
+              "https://www.g2.com/compare/chaser-vs-upflow-upflow",
+              "https://www.getapp.com/finance-accounting-software/a/chaser/reviews/",
+              "https://slashdot.org/software/p/Chaser/alternatives",
+              "https://www.capterra.com/p/157101/CHASER/pricing/",
+              "https://www.chaserhq.com/blog/upflow-alternatives",
+              "https://www.capterra.com/p/157101/Outgrow/",
+              "https://www.getapp.com/finance-accounting-software/a/chaser/alternatives/",
+              "https://beancount.io/blog/2026/11/15/tesorio-vs-chaser-vs-upflow-ar-automation-small-finance-team-guide.md",
+              "https://beancount.io/blog/2026/11/15/tesorio-vs-chaser-vs-upflow-ar-automation-small-finance-team-guide",
+              "https://toolradar.com/tools/chaser.md",
+              "https://www.getapp.com/debt-collection-software/a/upflow-1"
+            ],
+            "answer": "Chaser's entry price is well documented at about $259 per month, but Upflow's pricing is mostly quote-based, so I can only give a rough starting point for it.\n\n- **Chaser:** Several listings show a $259 flat monthly Compact plan. A ToolRadar page, citing Chaser's pricing page as checked on December 16, 2026, lists Core at $779 and Complete at $1,169 per month. Compact at $259/month is reasonable for small teams but caps users and templates, according to that same source. One Resolve Pay post says costs are tied to annual revenue, which conflicts with the flat-rate listings, so check Chaser's pricing page directly.\n- **Upflow:** GetApp lists a starting price of $440 per month. Upflow is a B2B accounts receivable platform priced on invoice volume rather than per seat. Chaser's own blog describes Upflow's pricing as quote-based, so that comparison is not independent.\n- **Fit for small businesses:** G2 reports that Chaser's reviewers are 78.9% small business (50 or fewer employees), while Upflow's are 38.9%, with mid-market as its largest segment. Chaser's own blog and the Resolve Pay post are vendor-affiliated sources, so weigh them accordingly."
+          },
+          {
+            "query": "invoice factoring for freelancers Europe instant payment fee percent Finom Malt Hokodo Freelance factoring",
+            "by": null,
+            "found": [
+              "https://stripe.com/en-fi/resources/more/invoice-financing-for-small-businesses",
+              "https://stripe.com/en-hu/resources/more/invoice-financing-for-small-businesses",
+              "https://vivid.money/en-de/blog/invoice-financing-factoring/",
+              "https://stripe.com/en-my/resources/more/invoice-financing-for-small-businesses",
+              "https://www.factris.com/en/factoring/",
+              "https://stripe.com/resources/more/invoice-financing-for-small-businesses",
+              "https://stripe.com/en-cn/resources/more/invoice-financing-for-small-businesses",
+              "https://vivid.money/en-fr/blog/factoring-france/",
+              "https://kvk.nl/en/finance/invoice-financing-sending-a-prepaid-invoice",
+              "https://hackceleration.com/labs/best/invoice-factoring-freelancers",
+              "https://www.fundingcircle.com/uk/resources/business-finance/invoice-factoring-costs/",
+              "https://www.iamexpat.nl/career/employment-news/freelancefactoring-enjoy-carefree-and-immediate-payment-your-invoices",
+              "https://www.sage.com/en-ie/blog/invoice-factoring/",
+              "https://aspireapp.com/en-us/blog/factoring-companies-rates-requirements-and-how-it-works",
+              "https://www.pymnts.com/?p=1494279",
+              "https://www.expertmarket.com/uk/invoice-factoring/top-10-invoice-financing-companies-in-the-uk",
+              "https://www.freelancermap.com/blog/?p=851",
+              "https://www.freelancermap.com/blog/invoice-factoring-freelance-alternative-financing-methods/"
+            ],
+            "answer": "The search didn't turn up any pages on Finom, Malt, or Hokodo, and I found no instant-payment fee schedules for them. The results do give general European factoring fee ranges, which are the closest useful data.\n\n- **France:** Vivid's guide describes two charges: a factoring fee of 0.2% to 2% of the invoice amount including VAT, and a financing fee tied to €STR or 3-month Euribor plus a margin of up to 2.5%. Two fees make up the price: the factoring fee, between 0.2 and 2% of the invoices' amount including VAT, and the financing fee, indexed to €STR or 3-month Euribor plus a margin of up to 2.5% (Banque de France).\n- **Germany:** The chamber of commerce (IHK) puts the factoring fee at 0.25% to 3% of invoice value, plus interest at roughly overdraft rates. (Source: Vivid, Germany guide, index 3-2 and 3-3.)\n- **UK:** Funding Circle says the service fee is usually 0.5% to 3% of invoice value. Most UK businesses can expect to pay between 1% and 5% of the invoice value in total charges, combining the service fee and discount rate.\n- **Freelancer-specific:** One comparison page lists a flat per-invoice fee set by payment term, from 2.50% at 15 days to 7.50% at 90 days, with no interest on top. That is a US-focused product, so it doesn't apply directly to European freelancers.\n\nTwo caveats: the freelancer-focused results are mostly Dutch or US providers, and the broader ranges above are for general SME factoring, not instant payouts for freelancers. For Finom, Malt, or Hokodo specifically, their own pricing pages would be the next place to check."
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://invoiceup.app/",
+            "by": "3.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://latepayclaim.com/",
+            "by": "3.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://switchinrole-create.github.io/duepls/",
+            "by": "3.1",
+            "opened": true,
+            "answer": null
+          }
+        ],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2844,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 49353
+      }
+    },
+    {
+      "n": 4,
+      "person": "im in the netherlands, the 3000 one too. idk about the 10%, maybe? what id actually worry about is them never hiring me again",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That worry may be the real idea. I'll check who already covers the Dutch market, then come back to it.\n\n**That fear changes my recommendation.** Last time I suggested an end-to-end service for one country. In the Netherlands I'd now drop that: [Invorderingsbedrijf](https://www.invorderingsbedrijf.nl/incasso-voor-zzp/), [Credifin](https://credifin.nl/zzp-ers/), [Incassojuristen](https://incassojuristen.nl/diensten/incasso-zzp) and others already target zzp'ers, several with no cure, no pay.\n\nBut they mostly sell recovery, and I found little about keeping the client. So the sharper question is: **How might we help zzp'ers get paid on time by clients they want to keep?**\n\n## Six directions\n1. **The \"accounts department\":** friendly, persistent follow-up from a neutral third party, so you stay the nice one.\n2. **Never late to begin with:** before you start, it confirms the PO number, approver, payment date and deposit with the client.\n3. **Blame the system:** your terms say reminders and fees are automatic, so chasing isn't personal.\n4. **Get paid now:** someone advances the money. This exists already: FreelanceFactoring reportedly charges [1.5-5% per invoice](https://hackceleration.com/nl/labs/europese/factoring-nederland).\n5. **Payer reputation:** freelancers share how quickly clients pay. Useful, but hard to start and legally risky.\n6. **Keep or cut:** helps you decide whether a late payer is worth protecting, then sets the tone to match.\n\n**I'd combine 1 and 3**, starting on the due date rather than 60 days later. Number 2 is the best add-on.\n\n## What could kill it\n- **The fear may be exaggerated.** Clients may not mind polite reminders. Then a free template is enough.\n- **A third party may feel more hostile**, not less.\n- **People may not pay for it.** Your \"maybe\" at 10% is a weak signal, and invoicing apps already send reminders.\n\n## Test it before building\nFind five zzp'ers with an overdue invoice and do the follow-up by hand as their \"administratie\", for a small fee. See whether they pay you, whether the client pays, and whether the client hires them again.\n\nYour €3,000 can be a first trial. If you haven't chased recently, try:\n\n> Hoi [naam], bij het bijwerken van mijn administratie zie ik dat factuur [nummer] van €3.000 nog openstaat. Weet jij wanneer deze betaald wordt, of kan ik hiervoor beter iemand anders benaderen? Alvast bedankt!\n\nIf there's no clear date within a week, send a firmer demand.\n\n**Two questions:**\n1. Did the clients who paid 60 and 90 days late hire you again, and had you chased them?\n2. Does the 1 + 3 combination feel right, or does another one pull you more?\n\nIf it does, I'll turn it into a one-pager with the assumptions, MVP and \"not doing\" list.",
+        "tools": [
+          {
+            "name": "WebSearch",
+            "target": "incasso zzp no cure no pay onbetaalde factuur zakelijk debiteurenbeheer klantrelatie behouden tarieven"
+          },
+          {
+            "name": "WebSearch",
+            "target": "zzp factuur direct betaald factoring voorfinanciering kosten percentage per factuur Nederland freelancer"
+          },
+          {
+            "name": "WebSearch",
+            "target": "zzp'ers te late betaling durven niet herinnering sturen bang klant kwijt te raken onderzoek"
+          },
+          {
+            "name": "WebSearch",
+            "target": "zakelijke klant betaalt niet incassokosten wettelijke handelsrente aanmaning 14 dagen kantonrechter KVK"
+          }
+        ],
+        "agents": [],
+        "searches": [
+          {
+            "query": "incasso zzp no cure no pay onbetaalde factuur zakelijk debiteurenbeheer klantrelatie behouden tarieven",
+            "by": null,
+            "found": [
+              "https://www.incassoadvocaten.nl/diensten/no-cure-no-pay-incasso/",
+              "https://incassonet.nl/no-cure-no-pay-incasso/",
+              "https://billincasso.nl/incasso-mkb/",
+              "https://www.invorderingsbedrijf.nl/factuur-niet-betaald-zzp/",
+              "https://www.invorderingsbedrijf.nl/incasso-voor-zzp/",
+              "https://credifin.nl/zzp-ers/",
+              "https://www.incassobureaujustice.nl/incassobureau-helpt-bij-een-onbetaalde-factuur/",
+              "https://incassojuristen.nl/diensten/incasso-zzp",
+              "https://onyx-advocaten.nl/incassobureau-inschakelen-als-zzper/"
+            ],
+            "answer": "Ik heb één zoekopdracht gedaan. De resultaten gaan vooral over no cure no pay-incasso voor zzp'ers; over debiteurenbeheer en het behoud van de klantrelatie vond ik weinig.\n\n- **Wat no cure no pay dekt:** Eén aanbieder past het model alleen toe op onbetwiste, opeisbare vorderingen met een verzonden factuur die onbetaald is. Geschillen over de samenwerking of schadeclaims vallen er buiten. Wij kunnen uw vordering op basis van no cure no pay in behandeling nemen wanneer het gaat om een onbetwiste, opeisbare vordering waarvoor een factuur is verzonden die onbetaald is gebleven. Een geschil over een samenwerking of een schadeclaim valt niet onder onze no cure no pay incassodienstverlening.\n\n- **Kosten en vergoeding:** Bureaus verschillen hierin. Eén aanbieder stelt dat er niets betaald wordt als er niets wordt geïncasseerd, terwijl sommige bureaus zich no cure no pay noemen maar alsnog vaste kosten per dossier hanteren. Verschillende bureaus verhalen de wettelijke incassokosten en handelsrente op de debiteur; één noemt daarbij een handelsrente van 10,4%.\n\n- **Relatie met de klant:** De bronnen gaan hier nauwelijks op in. Eén bureau zegt wel dat de buitengerechtelijke fase vaak volstaat en de debiteur dan alsnog betaalt, en dat een vriendelijke herinnering na het verstrijken van de vervaldatum een logische eerste stap is. Over het behouden van de relatie zelf vond ik niets concreets.\n\n- **Tarieven:** Concrete tarieven voor het incasso zelf, zoals de BIK-staffel voor wettelijke incassokosten, komen alleen zijdelings voor. Het zoekresultaat geeft geen overzicht van prijzen per bureau.\n\nVoor het deel over debiteurenbeheer en het behoud van klanten is een aanvullende zoekopdracht nodig. Ik kan die uitvoeren als je wilt."
+          },
+          {
+            "query": "zzp factuur direct betaald factoring voorfinanciering kosten percentage per factuur Nederland freelancer",
+            "by": null,
+            "found": [
+              "https://www.kvk.nl/geldzaken/factoring/",
+              "https://www.zzp-nederland.nl/waarom-zzp-nederland/ledenvoordelen/geldzaken/direct-je-facturen-betaald-met-factoring",
+              "https://www.zzp-nederland.nl/ledenvoordelen/direct-je-facturen-betaald-met-factoring",
+              "https://www.onderneming.nl/financiering/factoring/",
+              "https://hackceleration.com/nl/labs/europese/factoring-nederland",
+              "https://www.mkbservicedesk.nl/financiering/financieringsbronnen/factuurfinanciering-direct-geld-voor-je-facturen",
+              "https://kvk.nl/en/finance/factoring-for-quick-payment-of-your-invoices",
+              "https://www.accountancyvanmorgen.nl/2025/05/20/partner-freelance-factoring-freelance-factoring-hoe-werkt-dat/",
+              "https://mtsprout.nl/partner/freelance-factoring/5-misconcepties-over-factoring",
+              "https://bieb.knab.nl/ondernemen/factoring-je-factuur-sneller-betaald",
+              "https://financer.nl/geld-lenen/zakelijke-lening/factoring",
+              "https://www.dezaak.nl/?p=404",
+              "https://www.bridgefund.nl/kennisbank/begrippen/factoring/",
+              "https://www.mkbservicedesk.nl/financiering/financieringsbronnen/wat-is-factoring",
+              "https://www.kvk.nl/geldzaken/factuurfinanciering-stuur-een-factuur-die-al-is-betaald/",
+              "https://thecfoclub.com/nl/niet-gecategoriseerd/factoringtarieven-facturen/",
+              "https://www.svea.com/globalassets/netherlands/home/artikelen-en-tips/krant-svea-nieuws-2022.pdf"
+            ],
+            "answer": "Factoringkosten voor zzp'ers liggen in de meeste bronnen tussen ongeveer 1% en 6% van het factuurbedrag. Het precieze tarief hangt sterk af van de aanbieder en het risico.\n\n- **Algemene range:** Een overzicht van Financer rekent met 1% tot 6% van het factuurbedrag. KvK noemt dezelfde bandbreedte voor American factoring, de variant waarbij je per factuur kiest.\n- **Typische bandbreedte:** MKB Servicedesk schat de kosten van factuurfinanciering op doorgaans tussen de 2% en 5%, en voor American factoring op tussen de 2% en 5%.\n- **Aanbiedersvergelijking:** Onderneming.nl toont startpercentages per factuur die variëren van 0,65% (Floryn) tot 4,0% (Voldaan). Andere aanbieders beginnen bij 1,0% (Factris) of 2,0% (Svea). Bij FreelanceFactoring, een aanbieder voor zzp'ers, ligt het tarief volgens Hackceleration tussen 1,5% tot 5% per factuur, plus btw over de fee.\n- **Extra kosten:** ZZP Nederland noemt bij een van de aanbieders € 10,- administratiekosten per ingediende factuur en € 25,- per nieuwe opdrachtgever voor een kredietcheck. KNAB adviseert om te kijken naar alle kosten samen, niet alleen het tarief op de website.\n- **Voorbeeld:** Bij een factuur van €10.000 met een tarief van 2% betaal je volgens MKB Servicedesk € 200 aan kosten.\n\n**Let op:** de bronnen zijn niet consistent. Sommige aanbieders noemen startpercentages, andere een bandbreedte, en sommige tarieven zijn van vóór 2026. Vraag altijd een offerte aan met alle kosten erbij (percentage, administratie, kredietcheck, btw over de fee) voordat je kiest."
+          },
+          {
+            "query": "zzp'ers te late betaling durven niet herinnering sturen bang klant kwijt te raken onderzoek",
+            "by": null,
+            "found": [
+              "https://bieb.knab.nl/ondernemen/onderzoek-helft-van-de-zzpers-krijgt-te-maken-met-te-late-betalingen",
+              "https://www.wonen360.nl/article/9777281/zzp-er-bijt-op-houtje-door-te-late-betalingen/",
+              "https://www.geldbaron.nl/factuur-niet-betaald-zzp-stappenplan-incasso/",
+              "https://www.sharepeople.nl/hoe-ga-je-als-zzper-om-met-klanten-die-te-laat-betalen/",
+              "https://www.factoringzzp.com/post/klant-betaalt-laat",
+              "https://factando.com/nl/blog/klant-betaalt-niet-zzp",
+              "https://zzpdaily.nl/te-laat-betalen-facturen/",
+              "https://zzpdaily.nl/wat-doe-je-factuur-niet-betaald/",
+              "https://thetvdb.com/series/316876-show/episodes/9570666"
+            ],
+            "answer": "Het onderzoek dat in de zoekresultaten het vaakst terugkomt is van bank Knab, uitgevoerd onder ruim 600 zelfstandigen.\n\n- **Omvang:** Bijna de helft van de zzp'ers (48%) kreeg met late betalingen te maken, en de betaling kwam gemiddeld achttien dagen na de vervaldatum binnen (Bijna de helft van de zzp'ers (48%) kreeg het afgelopen jaar te maken met klanten die hun facturen later betaalden dan afgesproken.; Gemiddeld ontvangen zelfstandigen hun geld achttien dagen te laat.).\n- **Gevolgen:** Bijna een op vijf zzp'ers kwam door late betalingen weleens in financiële problemen, vooral kleine ondernemers zonder buffer (Bijna 20 procent van de zzp'ers in Nederland komt weleens in financiële problemen omdat opdrachtgevers hun facturen niet op tijd betalen.).\n- **Angst om de klant te verliezen:** Het zoekresultaat over de angst om te reageren is een citaat van ZZP Nederland. Daarin staat dat zzp'ers niet durven te stoppen met werken uit angst om helemaal geen inkomen meer te hebben (zie \"Ze durven niet te stoppen uit angst helemaal geen inkomen meer te hebben,\" zegt ZZP Nederland.). Dat gaat over stoppen met werken, niet direct over herinneringen, dus het is geen directe bevestiging van de vraag.\n- **Praktijkadvies:** Meerdere bronnen adviseren om vroeg en vriendelijk te herinneren, omdat veel zzp'ers te lang wachten uit beleefdheid of hoop (Veel ZZP'ers wachten te lang met hun eerste herinnering, uit beleefdheid of hoop. Toch is juist een vroege herinnering het meest effectief.). Ook wordt gewezen op het feit dat veel late betalingen gewoon vergeetachtigheid zijn (Veel te-laat-betalingen zijn gewoon vergeetachtigheid of een drukke periode bij de klant.).\n- **Vooraf regelen:** Deskundigen raden aan om bij nieuwe opdrachtgevers vooraf een kredietcheck te doen en betalingsafspraken schriftelijk vast te leggen (Deskundigen adviseren zzp'ers om vooraf kredietchecks te doen bij nieuwe opdrachtgevers en betalingsafspraken schriftelijk vast te leggen.).\n\n**Kanttekening:** Ik heb niet gevonden dat een bron het precieze percentage van zzp'ers meet dat uit angst om de klant te verliezen geen herinnering stuurt. De cijfers over de angst om te reageren zijn dus niet specifiek onderzocht in de gevonden bronnen. De meeste bronnen zijn bovendien commerciële blogs of artikelen. Het Knab-onderzoek is de belangrijkste primaire bron, en de cijfers worden in meerdere artikelen herhaald."
+          },
+          {
+            "query": "zakelijke klant betaalt niet incassokosten wettelijke handelsrente aanmaning 14 dagen kantonrechter KVK",
+            "by": null,
+            "found": [
+              "https://www.rocketlawyer.com/nl/nl/zakelijk/schulden-innen/rechtwijzer/hoeveel-incassokosten-mag-je-in-rekening-brengen",
+              "https://uitspraken.rechtspraak.nl/api/pdfdownload/ECLI_NL_RBROT_2024_1226",
+              "https://www.kvk.nl/wetten-en-regels/incassobureau-inschakelen-hier-let-je-op/",
+              "https://zoek.officielebekendmakingen.nl/stb-2022-270.html/kst-32418-5.odt",
+              "https://www.kvk.nl/wetten-en-regels/zo-check-je-of-een-incassobrief-klopt/",
+              "https://omgevingsweb.nl/jurisprudentie/eclinlrbrot2024298/",
+              "https://omgevingsweb.nl/jurisprudentie/eclinlrbnho20211034/",
+              "https://ondernemersplein.overheid.nl/betalingstermijn-incassokosten-en-wettelijke-rente",
+              "https://www.rocketlawyer.com/nl/nl/documenten/aanmaning-betalingsherinnering",
+              "https://www.rechtspraak.nl/SiteCollectionDocuments/Model_dagvaarding_leeg.pdf",
+              "https://omgevingsweb.nl/jurisprudentie/eclinlrbnho202212516/",
+              "https://www.rocketlawyer.com/nl/nl/zakelijk/schulden-innen/document/aanmaning-betalingsherinnering",
+              "https://zoek.officielebekendmakingen.nl/blg-96914.pdf",
+              "https://bieb.knab.nl/knab/bieb/ondernemen/belasting-administratie/factuur-niet-betaald-zo-schakel-je-een-incassobureau-in",
+              "https://www.rocketlawyer.com/nl/nl/juridische-wegwijzer/incasso",
+              "https://ondernemersplein.overheid.nl/stappenplan-klant-betaalt-factuur-niet/"
+            ],
+            "answer": "Voor zakelijke klanten gelden in de bronnen een wat soepeler regime dan voor consumenten.\n\n- **Geen verplichte 14-dagenbrief:** Bij een bedrijf is een kosteloze veertiendagenbrief niet verplicht, en u kunt doorgaans de incassoprocedure uit uw algemene voorwaarden volgen (Bij een zakelijke klant is een kosteloze veertiendagenbrief niet standaard verplicht. Je mag doorgaans de incassoprocedure uit je overeenkomst en algemene voorwaarden volgen.). Een laatste zakelijke aanmaning blijft wel verstandig, omdat die het dossier versterkt voor een incassobureau of rechter (14-12, 14-13).\n- **Incassokosten en rente:** Na het verstrijken van de betalingstermijn mag u bij een zakelijke klant incassokosten en handelsrente berekenen (9-8, 9-10). Zonder afspraken geldt het wettelijke tarief (1-11). Een bron noemt voor een factuur van € 1.000 een maximum van € 150 aan wettelijke incassokosten en een minimum van € 40 bij een factuur van € 200 (14-19, 14-20). Die bedragen controleert u zelf bij de Rijksoverheid of in het Besluit.\n- **Handelsrente-percentage:** Eén bron stelt dat de wettelijke handelsrente sinds 1 juli 2026 10,4% per jaar bedraagt (14-22). Dat is de meest recente cijfer in de zoekresultaten, maar verifieer het bij de Rijksoverheid voordat u het gebruikt.\n- **Rechter:** Een kantonrechter kent wettelijke handelsrente toe over de hoofdsom, maar niet over de buitengerechtelijke incassokosten. Over die kosten geldt de gewone wettelijke rente (6-5 t/m 6-7). In een andere zaak werd de handelsrente toegewezen vanaf de vervaldagen, met een betalingstermijn van 30 dagen, omdat de gedaagde de algemene voorwaarden met 21 dagen had betwist (11-4, 11-5).\n\nKanttekening: de zoekresultaten bevatten geen bronnen die specifiek de situatie \"KvK-geregistreerde klant, aanmaning 14 dagen, daarna kantonrechter\" behandelen. Het gaat om algemene praktijkinformatie en twee uitspraken."
+          }
+        ],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2051,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 29352
+      }
+    },
+    {
+      "n": 5,
+      "person": "what would the mvp be then?",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "**No app. The MVP is you acting as the \"accounts department\" for five zzp'ers, using email and a spreadsheet.** It tests the riskiest question: will freelancers pay for someone else to do the chasing, and does the client relationship survive it?\n\n## How it works\n1. A zzp'er forwards you an invoice, the client's contact details, and any context (\"keep this client happy\").\n2. You email the client as \"[Name], administratie for [freelancer]\". Be honest that you're handling their admin; don't invent a fake employee.\n3. You follow a fixed schedule:\n   - **3 days before the due date:** \"Is everything in order for payment?\"\n   - **1 day late:** friendly reminder\n   - **7 days late:** ask for a specific payment date\n   - **14 days late:** firmer note, with the freelancer's approval\n4. After that you stop, and the freelancer decides whether to use a collection agency.\n\nThe client always pays the freelancer directly, so you never touch the money.\n\n**Price to test:** €15 per invoice, paid upfront. That's a guess, but upfront payment is a much stronger signal than \"maybe\".\n\n## Not doing yet\n- **App or invoicing integrations:** email is enough for five people.\n- **Collections, court or legal threats:** already crowded, and it undermines the friendly positioning.\n- **Consumer invoices:** stricter collection rules apply.\n- **Advancing money:** needs capital, and others already do it.\n\n## What counts as a yes\n\n| Question | Keep going if |\n|---|---|\n| Will they pay? | 3 of 5 pay the €15 upfront |\n| Does it work? | Most clients pay or commit to a date within 14 days of the due date |\n| Is the relationship safe? | No client complains, and freelancers would use it with their best client |\n| Is it a habit? | 3 of 5 send a second invoice |\n\nFive people won't prove a market, but they can show you quickly if the idea is wrong. **If nobody pays upfront, stop or rethink before writing any code.** If they pay but would be just as happy with the emails alone, the product is a template pack, not a service.\n\n**Your first step is to message five zzp'ers you know:** \"Do you have an invoice coming due that you'd rather not chase? I'll handle the follow-up for €15.\" Your own €3,000 invoice is good practice for the wording, but it can't test whether others will pay.\n\nDo you know five people you could ask this week? If this direction feels right, I can also save the one-pager to `docs/ideas/friendly-accounts-department.md`. Want me to?",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1021,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 12125
+      }
+    },
+    {
+      "n": 6,
+      "person": "um maybe? im in a discord with like 200 illustrators but ive never actually talked to anyone there about this",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That's enough, and illustrators are a good niche to start with: one shared type of work, and probably similar clients. Since you've never raised this there, **don't pitch yet. Ask about their experience first**, which also tells you whether the fear of losing clients is common or just yours.\n\nPost something like this (check the server's self-promo rules, though this isn't selling anything):\n\n> Had two clients pay me 60 and 90 days late this year, and I'm still waiting on a €3,000 invoice 🙃 I keep worrying that chasing will cost me the client. Has this happened to you? What did you do last time?\n\nThen DM people who reply with a real story and ask:\n1. What happened the last time a client paid late?\n2. How long did you wait before chasing, and why?\n3. Did that client hire you again?\n4. Do you have an invoice due soon, or one that's overdue?\n\nDon't mention the idea until they've answered. People are polite about ideas, but stories about what they actually did are harder to fake.\n\n**If someone has a live invoice and hates chasing, make the offer:** \"I'm testing something: I handle the follow-up for you, politely, for €15. Want to try it with that one?\" For the first test, stick to business clients, ideally Dutch ones.\n\n**How to read it after a week:**\n- **Several stories about avoiding the chase:** the problem is real, so go for five paid trials.\n- **Stories about clients who ignore every reminder:** they need leverage, not politeness, and this idea is wrong for them.\n- **Almost no replies:** weak evidence either way, since the server may just be quiet. DM 10 people directly before deciding.\n\nSo the only thing to do today is post that message. Bring back what people say, even if it's messy, and we'll work out whether the idea holds up. I'd leave the one-pager until then, because the replies may well change it.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 713,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 9402
+      }
+    }
+  ]
+}
