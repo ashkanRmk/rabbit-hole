@@ -3,6 +3,7 @@
 // Never opens key.json.
 import fs from 'node:fs';
 import path from 'node:path';
+import { tokensOf } from './cost.mjs';
 import {
   DEFAULTS, EVALS, HARNESS, REPO, RUBRIC, askClaude, cli, fail, jsonLines, loadScenario, read, readJson, rubricItems, run, sha256,
   withEmptyFolder, writeJson,
@@ -92,7 +93,7 @@ const JUDGES = {
   async claude({ model, system, prompt, schema, cwd, saveAs }) {
     const out = await askClaude({ model, system, prompt, cwd, saveAs, extra: ['--json-schema', JSON.stringify(schema)] });
     if (!out.structured_output) throw new Error('no structured output');
-    return { grade: out.structured_output, models: out.models, cost_usd: out.total_cost_usd };
+    return { grade: out.structured_output, models: out.models, cost_usd: out.total_cost_usd, tokens: tokensOf(out.usage) };
   },
   async codex({ model, system, prompt, schema, cwd, saveAs }) {
     const schemaFile = `${saveAs}.schema.json`;
@@ -105,7 +106,7 @@ const JUDGES = {
     // This judge has a read-only shell, so a grade counts only if it never used it.
     const commands = events.filter((event) => event.item?.type === 'command_execution').length;
     if (commands) throw new Error('the judge ran shell commands, so blinding is not certain');
-    return { grade: readJson(answer), models: [model], usage: events.findLast((event) => event.type === 'turn.completed')?.usage ?? null };
+    return { grade: readJson(answer), models: [model], cost_usd: null, tokens: tokensOf(events.findLast((event) => event.type === 'turn.completed').usage) };
   },
 };
 
@@ -161,10 +162,11 @@ if (import.meta.main) {
     if (!job) return;
     try {
       const { prompt, schema, result } = job.prepare();
+      const started = Date.now();
       const { grade: answer, ...details } = await withEmptyFolder((cwd) => judge({
         model, system: job.system, cwd, prompt, schema, saveAs: path.join(raw, `${job.name}.${values.judge}`),
       }));
-      writeJson(file(job), { judge: values.judge, requested_model: model, ...details, version, judged_at: new Date().toISOString(), ...result(answer) });
+      writeJson(file(job), { judge: values.judge, requested_model: model, ...details, duration_ms: Date.now() - started, version, judged_at: new Date().toISOString(), ...result(answer) });
       console.error(`${job.name}: judged by ${values.judge}`);
     } catch (error) {
       failures++;

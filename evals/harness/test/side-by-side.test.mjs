@@ -63,6 +63,7 @@ test('two conversations are read in both orders by both judges, and reported per
   const { stdout, stderr } = box.grade('report.mjs', []);
   const section = (judge) => stdout.split('## Side by side')[1]?.split(`### Judge: ${judge}`)[1]?.split('###')[0] ?? stderr;
   assert.match(section('claude'), /\| smoke \| no-skill \| rabbit-hole \| rabbit-hole \| rabbit-hole \| \*\*rabbit-hole\*\* \|/);
+  assert.match(stdout, /## Cost[\s\S]*\| Conversing \| no-skill \| 1 \|[\s\S]*\| Grading \| claude \| 2 \| 100 \| 40 \| 9 \| 0\.010 \|[\s\S]*\| Side by side \| codex \| 2 \| 100 \| 40 \| 7 \| not stated \|/);
   assert.match(section('codex'), /\| smoke \| no-skill \| rabbit-hole \| no-skill \| rabbit-hole \| \*\*neither\*\* \|/);
 });
 

@@ -11,7 +11,7 @@ if (args.includes('--version')) {
 }
 const input = fs.readFileSync(0, 'utf8');
 const log = process.env.STANDIN_LOG;
-const usage = { total_cost_usd: 0.01, modelUsage: { [value('--model')]: {} } };
+const usage = { usage: { input_tokens: 10, cache_creation_input_tokens: 50, cache_read_input_tokens: 40, output_tokens: 9 }, total_cost_usd: 0.01, modelUsage: { [value('--model')]: {} } };
 
 if (value('--output-format') === 'json') {
   const schema = value('--json-schema');
@@ -51,5 +51,5 @@ if (/save/i.test(input)) {
 for (const event of [
   { type: 'system', subtype: 'init', tools: ['Read'], skills: fs.existsSync('.claude/skills') ? fs.readdirSync('.claude/skills') : [], mcp_servers: [] },
   { type: 'assistant', message: { content } },
-  { type: 'result', session_id: session, usage: { output_tokens: 9 }, ...usage },
+  { type: 'result', session_id: session, ...usage },
 ]) console.log(JSON.stringify(event));

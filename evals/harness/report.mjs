@@ -2,7 +2,8 @@
 // Opens the key once every grade exists and prints the results as Markdown.
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULTS, EVALS, REPO, cli, fail, readJson } from './lib.mjs';
+import { conversingCost, costTable } from './cost.mjs';
+import { DEFAULTS, EVALS, REPO, cli, fail, readJson, rubricItems } from './lib.mjs';
 
 const mean = (values) => (values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null);
 const show = (value) => (value === null ? '–' : value.toFixed(1));
@@ -80,6 +81,7 @@ function results(title, rows, judges) {
   const arms = unique(rows.map((row) => row.arm));
   const scenarios = unique(rows.map((row) => row.scenario));
   const pick = (arm, scenario) => rows.filter((row) => row.arm === arm && (!scenario || row.scenario === scenario));
+  const { weights } = rubricItems();
   const parts = [`## ${title}`];
   for (const judge of judges) {
     const passed = (group) => {
@@ -88,14 +90,24 @@ function results(title, rows, judges) {
       return grades.length ? `${share(seen.filter(Boolean).length, seen.length)}${seen.length < grades.length ? ` (${grades.length - seen.length} not observable)` : ''}` : '–';
     };
     const names = (group) => Object.keys(rows[0].grades[judge][group]);
+    const weighted = (group) => group.map((row) => weightedScore(row.grades[judge].dimensions, weights)).filter((score) => score !== null);
+    const observed = (group) => {
+      const seen = Math.round(mean(group.map((row) => names('dimensions').reduce((sum, name) => sum + (row.grades[judge].dimensions[name].score === null ? 0 : weights[name]), 0))));
+      return seen < 100 ? ` (${seen}% of the weight)` : '';
+    };
+    const overall = (group) => (weighted(group).length ? `${mean(weighted(group)).toFixed(2)}${observed(group)}` : '–');
     parts.push(
       `### Judge: ${judge}`,
+      `Weighted score, 1 to 5. The weight of a dimension that could not be observed is shared among the others:\n\n${table(['Scenario', ...arms], [
+        ...scenarios.map((scenario) => [scenario, ...arms.map((arm) => overall(pick(arm, scenario)))]),
+        ['**All**', ...arms.map((arm) => overall(pick(arm)))],
+      ])}`,
       `Expectations met:\n\n${table(['Scenario', ...arms], [
         ...scenarios.map((scenario) => [scenario, ...arms.map((arm) => passed(pick(arm, scenario)))]),
         ['**All**', ...arms.map((arm) => passed(pick(arm)))],
       ])}`,
-      `Mean score, 1 to 5, over the conversations where it could be observed:\n\n${table(['Dimension', ...arms], names('dimensions').map((name) =>
-        [name, ...arms.map((arm) => {
+      `Mean score, 1 to 5, over the conversations where it could be observed:\n\n${table(['Dimension', 'Weight', ...arms], names('dimensions').map((name) =>
+        [name, `${weights[name]}%`, ...arms.map((arm) => {
           const scores = pick(arm).map((row) => row.grades[judge].dimensions[name].score).filter((score) => score !== null);
           return scores.length ? `${show(mean(scores))} (${scores.length})` : '–';
         })]))}`,
@@ -181,10 +193,16 @@ if (import.meta.main) {
     })]));
     return { scenario: key[a].scenario, arms: [key[a].arm, key[b].arm], preferred };
   }).sort((one, other) => one.arms.join().localeCompare(other.arms.join()) || one.scenario.localeCompare(other.scenario));
+  const judging = (work, file) => { const { judge: by, cost_usd: usd, tokens, duration_ms } = readJson(file); return { work, by, usd, tokens, minutes: duration_ms / 60_000 }; };
+  const costs = costTable([
+    ...rows.map(({ arm, run, code }) => ({ work: 'Conversing', by: arm, ...conversingCost(run, path.join(REPO, key[code].run)) })),
+    ...judges.flatMap((judge) => codes.map((code) => judging('Grading', gradeFile(code, judge)))),
+    ...judges.flatMap((judge) => pairCodes.flatMap(([a, b]) => [[a, b], [b, a]]).map((order) => judging('Side by side', pairFile(...order, judge)))),
+  ]);
   const setup = unique(rows.map(({ run }) => `${run.versions.claude_code}, assistant ${run.assistant.models.join(' + ')}, person ${run.person.models.join(' + ')}, limit ${run.turn_limit}`));
   const judged = judges.map((judge) => {
     const all = codes.map((code) => readJson(gradeFile(code, judge)));
     return `${judge} (${unique(all.flatMap((grade) => grade.models)).join(', ')}; ${unique(all.map((grade) => grade.version)).join(', ')})`;
   });
-  console.log(`# Batch ${batch}\n\n${rows.length} executed conversations. Setup: ${setup.join('; ')}. Judges: ${judged.join('; ')}.\n\n${report(rows, judges, pairs)}`);
+  console.log(`# Batch ${batch}\n\n${rows.length} executed conversations. Setup: ${setup.join('; ')}. Judges: ${judged.join('; ')}.\n\n${report(rows, judges, pairs)}\n\n## Cost\n\n${costs}\n\nMeans for one conversation or one judgement. Minutes are clock time, and several can run at once. Judgements that failed and were asked for again are not counted.`);
 }

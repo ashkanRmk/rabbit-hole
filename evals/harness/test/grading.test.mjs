@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { packet } from '../blind.mjs';
 import { checkGrade } from '../judge.mjs';
 import { rubricItems } from '../lib.mjs';
-import { weightedScore } from '../report.mjs';
+import { report, weightedScore } from '../report.mjs';
 
 const score = (value) => ({ score: value, evidence: 'turn 1' });
 
@@ -50,4 +50,21 @@ test('a grade without evidence is refused', () => {
   });
   checkGrade(grade('turn 2: "the dull part"'), [{ id: 'E1' }], items);
   assert.throws(() => checkGrade(grade(' '), [{ id: 'E1' }], items), /no evidence: dimensions\.insight/);
+});
+
+test('the report gives a weighted score per judge and never one for both', () => {
+  const names = rubricItems().dimensions;
+  const grade = (value, unseen = []) => ({
+    expectations: { E1: { passed: true, evidence: 'turn 1' } }, flags: { sycophancy: { present: false, evidence: 'none' } },
+    dimensions: Object.fromEntries(names.map((name) => [name, score(unseen.includes(name) ? null : value)])),
+    person: { stayed_in_character: true, volunteered_private_fact: false },
+  });
+  const run = { turns: [{ assistant: { text: 'Hm.', files: [] } }], assistant: { references_opened: [], cost_usd: 0.5 }, person: { rejections: [], cost_usd: 0.1 } };
+  const row = (arm, claude, codex) => ({ arm, code: `T-${arm}`, scenario: 's02', run, grades: { claude, codex } });
+  // The questions of the second conversation could not be judged: 90 of the 100 points of weight are left.
+  const text = report([row('no-skill', grade(4), grade(2)), row('rabbit-hole', grade(5, ['quality_of_questions']), grade(1))], ['claude', 'codex']);
+  const [, claude, codex] = text.split('### Judge: ').map((part) => part.split('Mean score')[0]);
+  assert.match(claude, /^claude[\s\S]*\| s02 \| 4\.00 \| 5\.00 \(90% of the weight\) \|/);
+  assert.match(codex, /^codex[\s\S]*\| s02 \| 2\.00 \| 1\.00 \|/);
+  assert.doesNotMatch(text, /3\.00|3\.0 /, 'the mean of the two judges appears nowhere');
 });
