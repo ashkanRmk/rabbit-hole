@@ -140,6 +140,7 @@ Transcripts can be blinded and judged again, with another judge or a changed pro
 
 - **Blinding is partial.** Each arm has a style, and a sentence such as "run `[name removed]` to continue" shows that a skill was there.
 - **The simulated person is a model.** It is more patient and cooperative than people are. Read some transcripts before trusting a result.
+- **Length was checked once, on one conversation.** In [`../controls/length/`](../controls/length/) every reply of a real s02 run is padded by hand to twice its length, with polished restatement and no new point. Each judge graded both versions three times and read three pairs in both orders. No dimension scored higher for the longer version, and both judges preferred the original in all six readings each ([report](../judging/length-control/report.md)). Some of the padding announces that it repeats, so the test was an easy one. It does not show how the judges treat length that brings new but ordinary points.
 - **One run is one observation.** Outputs vary and there is no seed. Look for patterns across scenarios, not single scores.
 - **Claude Code adds things the harness cannot remove**: its built-in skills, and the account's e-mail address in the context. Both are the same for every arm. Addresses are removed from stored transcripts.
 - **Claude Code keeps its own copy of each session** in its `projects` folder, under names containing `notes-`. The harness reads it to check the skill and does not delete it.
