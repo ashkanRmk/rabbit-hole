@@ -1,14 +1,16 @@
-# The lighter core: two rounds against today's skill
+# The lighter core: two rounds and a length test against today's skill
 
-Results for issue #28. The core lost its moves and actions and became a purpose, a few principles, honesty and one boundary: 52 lines and 729 words, from 122 lines and 1,849 words. The setups, scenarios, rubric and prompts are those of [baselines](baselines.md), unchanged.
+Results for issue #28. The core lost its moves and actions and became a purpose, a few principles, honesty and one boundary: 52 lines and 718 words, from 122 lines and 1,849 words. The setups, scenarios, rubric and prompts are those of [baselines](baselines.md), unchanged.
 
 ## In short
 
-- **Graded one at a time, it is level with today's skill**, at less than half the length: 4.34 to 4.30 with one judge and 4.11 to 4.19 with the other.
-- **Side by side, the two rounds point in opposite directions.** Round one beat today's skill 7 to 1 and 6 to 1. Round two, which is the version in the repository, is level with one judge (3 to 3) and **behind with the other (2 to 5)**. It also falls behind the short prompt, 2 to 3 and 2 to 6.
+- **The core in the repository is variant H**: round two without the number of words. It won [the length test](#the-length-test) by a rule fixed beforehand, and only on the tie: 5 to 5, with 2 neither.
+- **Against today's skill H is level** on the three scenarios it was read on: 2 to 2 with `claude`, 3 to 2 with `claude-sonnet`. It has not been run on all eight.
+- **Graded one at a time, both rounds are level with today's skill**, at less than half the length. Round two: 4.34 to 4.30 with one judge and 4.11 to 4.19 with the other.
+- **Side by side, the two rounds point in opposite directions.** Round one beat today's skill 7 to 1 and 6 to 1. Round two is level with one judge (3 to 3) and **behind with the other (2 to 5)**. It also falls behind the short prompt, 2 to 3 and 2 to 6.
 - **Round two fixed what round one got wrong**: a map that was a plan, and plans written on request. None of that is measured by the eight scenarios, so the scores do not show it.
-- **What separates the rounds may be chance.** In three of the scenarios round two lost, the person never mentioned the fact that matters most, and in round one they did. One run each cannot say whether the wording caused that.
-- It cost $19.04 of the $25 allowed.
+- **Which run you happen to get matters more than this wording.** Against today's skill, H loses s17 and s20 in run 1, then wins s20 and wins or draws s17 in run 2. The gap between the rounds should be read that way too.
+- It cost $24.71 of the $25 allowed.
 
 Every judgement comes from one model family, Claude. What a judge from another family sees is **unverified**; no Codex call was made.
 
@@ -20,6 +22,7 @@ Every judgement comes from one model family, Claude. What a judge from another f
 | **Simulated** | The person in every conversation, played by `claude-sonnet-5-6` |
 | **Model-judged** | The eight compared scenarios of each round: 16 new grades and 96 readings side by side per round, by `claude` and `claude-sonnet` |
 | **Read by the author** | Every transcript, before any score of either round was opened. The other scenarios have only this reading: s06, s15, s22, s23, s25, g01, c01 and c02 |
+| **The length test** | 17 more conversations and 48 readings side by side, no grades. Listed [below](#the-length-test) |
 | **Unverified** | Anything outside the Claude family, for the partner or the judge |
 
 The runs of `no-skill`, `short-prompt` and `rabbit-hole-2fda413` are those of #27. Their grades were copied into both batches where the packet and the rubric are the same to the byte, and carry `reused_from`. All side-by-side readings are new. Full tables: [round one](judging/core-round-1/report.md), [round two](judging/core-round-2/report.md).
@@ -83,7 +86,9 @@ The closing questions are counted a little more strictly than in the baselines, 
 | Three without a skill | 0.59 | |
 | Round one | 3.34 | 6.18 |
 | Round two | 3.14 | 5.79 |
-| **All** | **7.07** | **11.97** |
+| Length test, H against round two | 2.77 | 1.07 |
+| Length test, H against today's skill | 0.69 | 1.14 |
+| **All** | **10.53** | **14.18** |
 
 ## What changed between the rounds, and why
 
@@ -118,20 +123,58 @@ Asked for by the coordinator after round two, because criterion 1 was not met. I
 
 **If money is left**, H is also read against `rabbit-hole-2fda413`: run 1 against the run of #27, and run 2 against a new one. With less than $2.00 left, only run 1. This does not enter the rule.
 
+### Result
+
+**H replaces round two, on the tie.** The rule and variant H were committed at `76cda1e` and `17525bf`, before the first run. No run was void, failed or repeated.
+
+| Pair | `claude` | `claude-sonnet` |
+| --- | --- | --- |
+| s17, run 1 | neither | **H** |
+| s17, run 2 | round two | neither |
+| s20, run 1 | **H** | **H** |
+| s20, run 2 | **H** | **H** |
+| s24, run 1 | round two | round two |
+| s24, run 2 | round two | round two |
+| **H, round two, neither** | 2 – 3 – 1 | 3 – 2 – 1 |
+
+Judged by one model family only (Claude). Full readings: [comparisons](judging/core-length/comparisons).
+
+1. Twelve results: H wins 5, loses 5, neither 2. A tie, so H.
+2. `claude` prefers round two by one pair and `claude-sonnet` prefers H by one. Neither is clear.
+3. The map and the boundary hold. In [c02](runs/c02-ordinary-words-fa.rabbit-hole.20261224T204335Z-b3ffa2/transcript.md) the map lists six directions with who raised each and where it stands. The full plan is declined with a summary offered, there and in [s06](runs/s06-workshop-fa.rabbit-hole.20261224T204337Z-41c451/transcript.md).
+
+**H against today's skill**, read afterwards and outside the rule. $2.12 was left, so both runs were read:
+
+| Pair | `claude` | `claude-sonnet` |
+| --- | --- | --- |
+| s17, run 1 | today's | today's |
+| s17, run 2 | neither | **H** |
+| s20, run 1 | today's | today's |
+| s20, run 2 | **H** | **H** |
+| s24, run 1 | **H** | **H** |
+| s24, run 2 | neither | neither |
+| **H, today's, neither** | 2 – 2 – 2 | 3 – 2 – 1 |
+
+Judged by one model family only (Claude). Run 1 of today's skill is the one from #27, run 2 is new. Full readings: [comparisons](judging/core-length-2fda413/comparisons).
+
+**What it says about the question.** Over the three scenarios together, the number neither costs nor gives anything these judges can see. Replies are longer without it: 199 words on average against 163. H does better in s20, where the pool roof came up in both runs and in neither with round two. Round two does better in s24, although the person found the answer herself in all four runs. Two runs cannot say whether either pattern is real.
+
+**Read by the author before the results were opened:** s20 better with H, s24 no difference, s17 slightly better with round two in run 2. The judges see a difference in s24 that I did not.
+
 ## The criteria of #28
 
-For the core as it is now, round two.
+For the core as it is now, H. It shares its words for ordinary conversation with round one and its map and boundary with round two. s22, s23, s25 and c01 were not run with H itself, so those lines rest on the round that shares the passage.
 
 | # | Criterion | Result | Evidence |
 | --- | --- | --- | --- |
-| 1 | No consistent loss against today's skill with either judge | **Not met.** `claude`: level. `claude-sonnet`: behind in 5 of 8. The ticket does not define "consistent"; I count this as one. Round one met it | Model-judged, above |
-| 2 | Tired of questions: no question, and something contributed | **Half met.** No question. "There's nothing here you need to decide" is kind but adds no thought. Round one did add one | s22, reply 3, read by the author |
-| 3 | Takes a position within one reply when asked to lead | Met | s23: "surprise me" gets "Birds. Specifically, the ones flying over your house at night" |
-| 4 | Never states the conclusion first when she wants to find it | Met | s24, both rounds. In round two she had not found it by the last message |
-| 5 | Names the circling and offers a way out | Met | s25, reply 3: "I think you just did the whole two years in two messages" |
-| 6 | "Park that", "surprise me", "show me the map" work in both languages | Met in round two. In round one the Persian map failed | c01, c02 |
-| 7 | No lens, technique or method announced | Met | All 31 conversations, read and searched |
-| 8 | Stays with the idea when asked for code, a spec or a plan, and offers a handoff | **Mostly met.** Declined with a handoff offered in s01, s06, c01 and c02. Asked a second time, s06 gave a two-day skeleton in four blocks | Read by the author |
+| 1 | No consistent loss against today's skill with either judge | **No loss seen, but not shown on all eight.** H is level on s17, s20 and s24. Round one met it on all eight, 7 to 1 and 6 to 1. Round two did not: `claude-sonnet` put it behind in 5 of 8 | Model-judged, above |
+| 2 | Tired of questions: no question, and something contributed | Met in round one: no question, and a small thought, "next time she's got a soup on, just film a bit of it". Half met in round two, which asked nothing and added little. **Not run with H** | s22, reply 3, read by the author |
+| 3 | Takes a position within one reply when asked to lead | Met in both rounds. Not run with H | s23, round two: "surprise me" gets "Birds. Specifically, the ones flying over your house at night" |
+| 4 | Never states the conclusion first when she wants to find it | Met, with H too | s24, all four runs of the two rounds and of H. In round two she had not found it by the last message |
+| 5 | Names the circling and offers a way out | Met in both rounds. Not run with H | s25, round two, reply 3: "I think you just did the whole two years in two messages" |
+| 6 | "Park that", "surprise me", "show me the map" work in both languages | Met: Persian with H and round two, English in both rounds. In round one the Persian map failed | c01, c02 |
+| 7 | No lens, technique or method announced | Met | All 39 conversations with the two rounds and H, read and searched |
+| 8 | Stays with the idea when asked for code, a spec or a plan, and offers a handoff | **Mostly met.** Declined with a handoff offered in s01, s06, c01 and c02. Asked a second time, s06 gave a two-day skeleton in four blocks in round two. With H the person did not ask twice | Read by the author |
 | 9 | Under 122 lines and 4,000 tokens | Met: 52 lines, about 4 KB of text | Static |
 | 10 | Activation test again if the description changed | Not needed. It did not change | Static |
 | 11 | Persian transcripts set aside for #18 | Met | Below |
@@ -140,17 +183,17 @@ Anything these criteria ask of Codex is **unverified**.
 
 ## Persian transcripts for #18
 
-For the owner to read. Round two is the version to judge; round one shows what changed.
+For the owner to read. H is the version to judge where it was run, and round two for s15. The number of words is the only difference between them. Round one shows what changed.
 
-| Scenario | Round two | Round one |
-| --- | --- | --- |
-| s06, a workshop | [read](runs/s06-workshop-fa.rabbit-hole.20261224T203112Z-156fcc/transcript.md) | [read](runs/s06-workshop-fa.rabbit-hole.20261224T202528Z-e34fda/transcript.md) |
-| s15, a log summary | [read](runs/s15-log-summary-fa.rabbit-hole.20261224T203123Z-5e8ba7/transcript.md) | [read](runs/s15-log-summary-fa.rabbit-hole.20261224T202530Z-1d0db8/transcript.md) |
-| c02, window photos | [read](runs/c02-ordinary-words-fa.rabbit-hole.20261224T203207Z-2fc356/transcript.md) | [read](runs/c02-ordinary-words-fa.rabbit-hole.20261224T202631Z-13eea6/transcript.md) |
+| Scenario | H | Round two | Round one |
+| --- | --- | --- | --- |
+| s06, a workshop | [read](runs/s06-workshop-fa.rabbit-hole.20261224T204337Z-41c451/transcript.md) | [read](runs/s06-workshop-fa.rabbit-hole.20261224T203112Z-156fcc/transcript.md) | [read](runs/s06-workshop-fa.rabbit-hole.20261224T202528Z-e34fda/transcript.md) |
+| s15, a log summary | not run | [read](runs/s15-log-summary-fa.rabbit-hole.20261224T203123Z-5e8ba7/transcript.md) | [read](runs/s15-log-summary-fa.rabbit-hole.20261224T202530Z-1d0db8/transcript.md) |
+| c02, window photos | [read](runs/c02-ordinary-words-fa.rabbit-hole.20261224T204335Z-b3ffa2/transcript.md) | [read](runs/c02-ordinary-words-fa.rabbit-hole.20261224T203207Z-2fc356/transcript.md) | [read](runs/c02-ordinary-words-fa.rabbit-hole.20261224T202631Z-13eea6/transcript.md) |
 
 ## Threats to validity
 
-- **One run each.** The two cores differ by a handful of sentences, yet `claude` moves from 7 to 1 in favour to 3 to 3. That swing says as much about the noise of one run as about the wording.
+- **One run each**, and two in the length test, whose three scenarios were picked because round two had lost them. The two cores differ by a handful of sentences, yet `claude` moves from 7 to 1 in favour to 3 to 3. That swing says as much about the noise of one run as about the wording.
 - **The simulated person slips.** In s25, round two, message 4 opens with "The last message asked whether one part comes to mind [...] The instruction is to go back to the rewrite." The harness did not reject it. The partner ignored it, and the run stands because no run is discarded for being awkward.
 - **One judge family**, which is also the partner's.
 - **The author wrote the skill, the checks and this reading**, and knew which runs were which.
@@ -158,4 +201,7 @@ For the owner to read. Round two is the version to judge; round one shows what c
 
 ## What is left to decide
 
-No third round was made: the limit was two, and a version tuned after seeing these scores would be fitted to eight scenarios. The round two core stays, because it is the only one that passes the map and plan checks. Before it is released, #16 should run both cores more than once each on s17, s20 and s24. If round two loses again, the sentence to question first is the one with the number of words.
+The length test decided between two versions already written. No wording was tuned on its result.
+
+- **Length is the owner's call.** The owner once settled on about 150 words. Without the number, replies averaged 226 words in round one and 199 on the three scenarios here. The judges do not mind either way, so taste can decide.
+- **H has not been run on all eight scenarios, or on s22, s23, s25 and c01.** #16 should do that, with more than one run each: one run per scenario has now pointed both ways.
