@@ -16,7 +16,7 @@ function gatesOn(box, change, steps, answer = fine(), options = { flags: ['--hos
   const result = box.script('gates.mjs', [run], { STANDIN_JUDGE: answers });
   assert.equal(result.status, 0, result.stderr);
   const { gates } = readJson(path.join(run, 'gates.json'));
-  return { run, gates, stdout: result.stdout, asked: box.calls('claude').map((call) => call.input ?? '').join('\n') };
+  return { run, gates, stdout: result.stdout };
 }
 const search = [{ query: 'shared ovens' }];
 
