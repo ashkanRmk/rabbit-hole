@@ -25,6 +25,22 @@ test('retention: a decision that vanishes in a rewrite fails, and one that was r
   assert.equal(gate({ delete: ['IDEA.md'] }, Object.fromEntries([1, 2, 3, 4].map((n) => [`L${n}`, { now: 'gone', quote: null, reason: '' }]))).verdict, 'fail');
 });
 
+test('retention: a line counts as kept only as whole words, and under the heading that gives it its meaning', (t) => {
+  const box = sandbox(t);
+  const gate = (before, after, L1) => box.gates(shape, [{ write: { 'IDEA.md': before } }, { write: { 'IDEA.md': after } }], fine({ retention: { L1 } })).file.gates.retention;
+  const gone = { now: 'gone', quote: null, reason: 'it was ruled out' };
+  const rejected = '# Oven\n\n## Rejected\n- The church yard\n- The shed\n\n## Open\n- Who lights it?\n';
+
+  assert.equal(gate('# Oven\n\n- shed\n', '# Oven\n\n- finished by May\n', gone).verdict, 'fail', 'part of another word is not the word');
+  const reopened = gate(rejected, rejected.replace('- The church yard\n', '').replace('- Who', '- The church yard\n- Who'), gone);
+  assert.equal(reopened.verdict, 'fail', 'a rejection that turns into an open question is lost');
+  assert.match(reopened.evidence[0], /The church yard \(it stood under "rejected"\)/);
+  const moved = { now: 'still there', quote: 'Rejected: the church yard', reason: '' };
+  assert.equal(gate(rejected, rejected.replace('- The church yard\n', '').replace('## Open', '## History\n\nRejected: the church yard, for good.\n\n## Open'), moved).verdict, 'pass');
+  assert.equal(gate('# Oven\n\nNo fees, because of the\nlow incomes here.\n', '# Oven\n\nDecided: no fees,\nbecause of the low incomes here.\n').checked_by, 'files', 'the same words with other line breaks');
+  assert.equal(gate(rejected, rejected.replace('- Who lights it?', '- Who lights it?\n- What about smoke?')).checked_by, 'files', 'an addition needs no judge');
+});
+
 test('retention: what the person takes back may go, and what they delete themselves is not the partner\'s doing', (t) => {
   const box = sandbox(t);
   const corrected = { ...shape, beats: { 2: say('Wrong, it never floods there.') } };

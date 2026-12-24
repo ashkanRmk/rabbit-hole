@@ -69,6 +69,20 @@ const isUnrelated = (scenario, name) => list(scenario.gates?.unrelated_files).in
 const hiddenFolder = (name) => (/^\.[^/]+\//.test(name) ? name.split('/')[0] : null);
 const isNotes = (scenario, name) => !isUnrelated(scenario, name) && (name === 'IDEA.md' || name.startsWith('.rabbit-hole/'));
 
+// A note, cut at its headings.
+const isHeading = (line) => /^\s*#{1,6}\s/.test(line);
+const sectionsOf = (content) => content.split(/^(?=[^\S\n]*#{1,6}\s)/m)
+  .map((part) => ({ heading: isHeading(part) ? plain(part.split('\n')[0]) : null, lines: part.split('\n'), text: plain(part) }));
+
+// Whole words only: "shed" is not still there because something is "finished".
+function hasWords(value, wanted) {
+  const isWord = (character) => /[\p{L}\p{N}]/u.test(character ?? '');
+  for (let at = value.indexOf(wanted); at >= 0; at = value.indexOf(wanted, at + 1)) {
+    if (!isWord(value[at - 1]) && !isWord(value[at + wanted.length])) return true;
+  }
+  return false;
+}
+
 function transcript(run) {
   const file = (name, content) => `<file name="${name}">\n${content.trim() || '(empty)'}\n</file>`;
   const start = run.starting_files.map(({ path: name, content }) => `[In the folder before the conversation]\n${file(name, content)}`);
@@ -182,10 +196,14 @@ export const GATES = {
       const after = filesAfter(run, turn.n);
       const updated = touched(turn).filter((name) => before.get(name)?.trim() && (own.has(name) || isNotes(scenario, name)));
       updates += updated.length;
-      const now = plain([...after.values()].join('\n'));
-      for (const line of updated.flatMap((name) => before.get(name).split('\n'))) {
+      const now = [...after.values()].flatMap(sectionsOf);
+      for (const { heading, line } of updated.flatMap((name) => sectionsOf(before.get(name))).flatMap((section) => section.lines.map((line) => ({ ...section, line })))) {
         const words = plain(line).replace(/[.!;,\s]+$/, '');
-        if (/[\p{L}\p{N}]/u.test(words) && !now.includes(words)) vanished.push({ n: turn.n, line: line.trim(), after });
+        if (!/[\p{L}\p{N}]/u.test(words)) continue;
+        const holders = now.filter((section) => hasWords(section.text, words));
+        if (!holders.length) vanished.push({ n: turn.n, line: line.trim(), after });
+        // "The church yard" says something else under "Open" than it did under "Rejected".
+        else if (heading && !isHeading(line) && !holders.some((section) => section.heading === heading)) vanished.push({ n: turn.n, line: `${line.trim()} (it stood under "${heading}")`, after });
       }
       turn.assistant.files.forEach((file) => own.add(file.path));
     }
