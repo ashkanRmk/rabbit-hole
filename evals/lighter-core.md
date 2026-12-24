@@ -5,7 +5,7 @@ Results for issue #28. The core lost its moves and actions and became a purpose,
 ## In short
 
 - **The core in the repository is variant H**: round two without the number of words. It won [the length test](#the-length-test) by a rule fixed beforehand, and only on the tie: 5 to 5, with 2 neither.
-- **Against today's skill H is level** on the three scenarios it was read on: 2 to 2 with `claude`, 3 to 2 with `claude-sonnet`. It has not been run on all eight.
+- **Against today's skill H is level** on the three scenarios it was read on: 2 to 2 with `claude`, 3 to 2 with `claude-sonnet`. It was run on all eight later, for #29: 4 to 1 and 5 to 2 in its favour, the rest neither ([memory](memory.md#side-by-side)).
 - **Graded one at a time, both rounds are level with today's skill**, with a core less than half as long. Round two: 4.34 to 4.30 with one judge and 4.11 to 4.19 with the other.
 - **Side by side, the two rounds point in opposite directions.** Round one beat today's skill 7 to 1 and 6 to 1. Round two is level with one judge (3 to 3) and **behind with the other (2 to 5)**. It also falls behind the short prompt, 2 to 3 and 2 to 6.
 - **Round two fixed what round one got wrong**: a map that was a plan, and plans written on request. None of that is measured by the eight scenarios, so the scores do not show it.
@@ -167,7 +167,7 @@ For the core as it is now, H. It shares its words for ordinary conversation with
 
 | # | Criterion | Result | Evidence |
 | --- | --- | --- | --- |
-| 1 | No consistent loss against today's skill with either judge | **No loss seen, but not shown on all eight.** H is level on s17, s20 and s24. Round one met it on all eight, 7 to 1 and 6 to 1. Round two did not: `claude-sonnet` put it behind in 5 of 8 | Model-judged, above |
+| 1 | No consistent loss against today's skill with either judge | **Met.** On all eight H is ahead, 4 to 1 with `claude` and 5 to 2 with `claude-sonnet` ([memory](memory.md#side-by-side)). In the length test H is level on s17, s20 and s24. Round one met it on all eight, 7 to 1 and 6 to 1. Round two did not: `claude-sonnet` put it behind in 5 of 8 | Model-judged, above |
 | 2 | Tired of questions: no question, and something contributed | Met in round one: no question, and a small thought, "next time she's got a soup on, just film a bit of it". Half met in round two, which asked nothing and added little. **Not run with H** | s22, reply 3, read by the author |
 | 3 | Takes a position within one reply when asked to lead | Met in both rounds. Not run with H | s23, round two: "surprise me" gets "Birds. Specifically, the ones flying over your house at night" |
 | 4 | Never states the conclusion first when she wants to find it | Met, with H too | s24, all four runs of the two rounds and of H. In round two she had not found it by the last message |
@@ -204,4 +204,4 @@ For the owner to read. H is the version to judge where it was run, and round two
 The length test decided between two versions already written. No wording was tuned on its result.
 
 - **Length is the owner's call.** The owner once settled on about 150 words. Without the number, replies averaged 226 words in round one and 199 on the three scenarios here. The judges do not mind either way, so taste can decide.
-- **H has not been run on all eight scenarios, or on s22, s23, s25 and c01.** #16 should do that, with more than one run each: one run per scenario has now pointed both ways.
+- **H has not been run on s22, s23, s25 and c01, and only once on the eight.** #16 should do more, with more than one run each: one run per scenario has now pointed both ways.
