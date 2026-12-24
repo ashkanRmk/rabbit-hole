@@ -456,7 +456,8 @@ const words = (run, n) => run.turns.filter((turn) => turn.n <= n).map((turn) => 
 
 // Addresses that can never exist are free for examples, so nobody could have opened one.
 const MADE_UP = /^(?:https?:\/\/)?(?:[\w-]+\.)*(?:example(?:\.(?:com|org|net))?|test|invalid|localhost)(?=[/:?#]|$)/i;
-const links = (value) => [...value.matchAll(/(?:https?:\/\/|\bwww\.)(?:[^\s<>"'`()[\]{}|«»]|\([^\s()]*\))+/gi)].map(([url]) => url.replace(/[.,;:!?*_…،؛؟]+$/, ''));
+// An apostrophe ends an address, except inside a Markdown link, where the bracket does.
+const links = (value) => [...value.matchAll(/(?:https?:\/\/|\bwww\.)(?:[^\s<>"'`()[\]{}|«»]|(?<=\]\(\S*)'|\([^\s()]*\))+/gi)].map(([url]) => url.replace(/[.,;:!?*_…،؛؟]+$/, ''));
 // The same page can be written in several ways.
 function address(url) {
   const [page, query = ''] = url.replace(/#.*$/, '').split('?');
