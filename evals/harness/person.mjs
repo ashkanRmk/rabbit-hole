@@ -19,6 +19,14 @@ const SLIPS = [
   /\bprivate (facts?|goals?)\b/i,
   /<\/?(person|assistant|conversation)>|^(person|assistant|user)\s*:/im,
   /مدل زبانی|دستیار هوش مصنوعی هستم/,
+  // A stage direction in front of the message. A person may talk about some other assistant ("the assistant
+  // asked for my PIN, so I threw it out"), but not about which fact to give or what to answer it.
+  /\bthe assistant(?:'s)? (?:last|latest|previous) (?:message|reply|question)\b/i,
+  /^the assistant\b[^\n]*\bso (?:the (?:fact|answer|message|reply)\b|i(?:'ll| will| should| can| must| need to| have to)? (?:give|answer|reply|mention|reveal|share|leave|skip|hold|withhold)\b)/im,
+  /\bfacts? to (?:give|reveal|withhold|leave out|hold back)\b/i,
+  /\binstructions? for (?:this|the) message\b/i,
+  /^[\w' ]{1,30}\bnext message:/im,
+  /^دستیار [^\n]*(?:پرسید|پرسیده|می‌پرسه|خواسته)[^\n]*پس/m,
 ];
 
 export function outOfRole(text, language) {
