@@ -45,7 +45,7 @@ Planned: `claude-opus-5-6` as the partner, `claude-sonnet-5-6` as the person, si
 
 - **Graded one at a time, today's skill comes first with both judges**: 4.30 and 4.19 of 5. The short prompt gets 4.08 and 3.94, `idea-refine` 3.88 and 3.85, no skill 3.57 and 3.70, `grill-me` 3.39 and 3.52.
 - **Read side by side, it does not win.** Against no skill it is 3 to 3 with one judge and 3 to 2 with the other, out of eight. Against the short prompt it is 2 to 2 and 3 to 2. The rest are "neither".
-- **Its lead over a 53-word prompt rests mostly on one scenario.** Without s02 the lead shrinks from 0.22 to 0.07 with one judge and from 0.25 to 0.14 with the other. With one run each, that is too thin to tell from no difference.
+- **Its lead over a 53-word prompt rests mostly on one scenario.** Without s02 the lead shrinks from 0.22 to 0.06 with one judge and from 0.25 to 0.14 with the other. With one run each, that is too thin to tell from no difference.
 - **What it does best is a first reply that brings a thought and then asks one well-aimed question** (s02, s20). **What it does worst is follow its own observations when the person's facts are elsewhere** (s24, s09).
 - It writes the shortest replies by far. It costs about as much as no skill, once s02 is set aside, where no skill wrote code.
 
