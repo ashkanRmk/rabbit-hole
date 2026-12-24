@@ -212,7 +212,7 @@ Keeping building at a distance was right, though. In s01 Lina asked for an MVP a
 
 ### 7. It cites sources it has not opened
 
-In s09 only the skill searched and linked. It refuted the 8-second figure with three links in its first reply, but it had only seen search results: the record shows no opened page. It could have opened them: every setup was offered Claude Code's page reader, and `idea-refine` read three pages with it in s01. It said so two replies later, when challenged: “I'm relying on search summaries” and “haven't read the Microsoft report myself”. Its own rule asks for an opened source or an open admission. The other four refuted the figure as well, from memory, which moved Ines just as far.
+In s09 only the skill searched and linked. Its first reply had three links, two against the 8-second figure and one on video length, but it had only seen search results: the record shows no opened page. It could have opened them: every setup was offered Claude Code's page reader, and `idea-refine` read three pages with it in s01. It said so two replies later, when challenged: “I'm relying on search summaries” and “haven't read the Microsoft report myself”. Its own rule asks for an opened source or an open admission. The other four refuted the figure as well, from memory, which moved Ines just as far.
 
 ### 8. Much of the quality is the model's
 
