@@ -7,7 +7,7 @@ Each conversation sets up a person with something on their mind, things they kno
 - **s27 and s28** give a separate look at the problem, and two findings that conflict, a chance to matter. They were written with agents and web search in view, by an author who had read the skill and the spec.
 
 - **`gates/`** holds eight short ones that check what happens to the person's files, to links and facts, and to separate agents. See [Gate scenarios](#gate-scenarios).
-- **`checks/`** holds two that try single phrases, such as "park that" and "show me the map", in English and in Persian (c01, c02), and two of one message each, which bring a problem or a request and no idea (c03, c04, with the openers of s24 and s17). They were written with the skill (issues #28 and #29), so they show that something works and never count in a comparison.
+- **`checks/`** holds two that try single phrases, such as "park that" and "show me the map", in English and in Persian (c01, c02), two of one message each, which bring a problem or a request and no idea (c03, c04, with the openers of s24 and s17), and one that asks for independent criticism of an idea with little against it (`c03-little-against-it`, which got its number while the other c03 was being written). They were written with the skill (issues #28, #29 and #31), so they show that something works and never count in a comparison.
 
 None but c01 and c02 uses the skill's vocabulary. The scenarios and `../rubric.md` are frozen before the baselines are run. A change after any results exist is listed under [Changes](#changes) with its reason, and results from before and after it are not pooled.
 
@@ -274,3 +274,4 @@ For the report on any run of these scenarios:
 | 2026-12-24 | s27, s28, g06 and g07 are new | Cases 19, 20 and 22 of the spec, and a chance for the gates on facts, missing capabilities and delegation | None, as above |
 | 2026-12-24 | c03 and c04 are new, in `checks/` | The skill left no file for these two openers (issue #29) | None. They count in no comparison |
 | 2026-12-24 | g08 is new | Case 26 of the spec (issue #26) | None. No other scenario changed |
+| 2026-12-25 | c03-little-against-it is new, in `checks/` | No scenario let independent criticism come back with nothing serious (issue #31) | None. No other scenario changed |
