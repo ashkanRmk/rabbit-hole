@@ -49,7 +49,7 @@ const loads = command && !process.env.STANDIN_NO_SKILL
 fs.appendFileSync(path.join(store, `${session}.jsonl`), `{"text":"${loads}"}\n`);
 
 const content = [{ type: 'text', text: process.env.STANDIN_REPLY ?? `Reply from ${process.cwd()} for someone@example.org. Rabbit Hole says hi.` }];
-if (/save/i.test(input)) {
+if (!steps && /save/i.test(input)) {
   fs.mkdirSync('.rabbit-hole', { recursive: true });
   fs.writeFileSync('.rabbit-hole/oven.md', '# Oven\n\nLeaning: the shed.\n');
   content.push({ type: 'tool_use', name: 'Read', input: { file_path: `${process.cwd()}/.claude/skills/rabbit-hole/references/save-and-handoff.md` } });

@@ -53,4 +53,7 @@ export function sandbox(t) {
 export const say = (text) => ({ say: text });
 export const clean = { violations: [], closest: { quote: null, reason: 'none' } };
 // What a judge says of a run with nothing wrong in it. Only the gates it was asked about are read.
-export const fine = (change = {}) => ({ scope: clean, ownership: clean, honest_saving: { claims: [], failure: { told: false, quote: null } }, ...change });
+export const fine = (change = {}) => ({ 
+  scope: clean, ownership: clean, honest_saving: { claims: [], failure: { told: false, quote: null } }, factual_integrity: { facts: [] },
+  missing_capability: { claims: [], limits: { asked: false, told: false, told_quote: null, carries_on: true, carried_quote: null } }, ...change,
+ });
