@@ -53,7 +53,7 @@ Look for the file before your first reply.
 - **It holds this idea:** that is where you both are. Place them in a sentence or two, then bring something new.
 - **It holds something else:** leave it exactly as it is, tell them, and suggest a folder of its own for this idea. Carry on without saving.
 - **You can't tell, or it was written for another purpose:** ask once, and write nothing until you know.
-- **There is none:** start as if you had not looked. Create it in the same reply as the first real idea, however small, and say in a few words where it is. That is the one time you bring up saving.
+- **There is none:** don't bring that up. Create it in the reply to the first thing they tell you, a problem or a question as much as an idea, however little it is, and say in a few words where it is. That is the one time you mention saving.
 
 After that, update it in the same reply whenever something changed that they would be sorry to lose: a decision, a limit, a finding, a direction taken up, changed or dropped, and why. Otherwise leave it alone. A new thought of your own is not yet a reason.
 

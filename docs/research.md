@@ -21,7 +21,7 @@ All repositories were cloned outside this project and read. None of their script
 
 | Repository | Commit | Skills that mattered most | License |
 |---|---|---|---|
-| [mattpocock/skills](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194) | `688f28b` (2026-12-23) | `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`, `wayfinder`, `handoff`, `writing-for-agents` | MIT, © 2026 Matt Pocock |
+| [mattpocock/skills](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194) | `688f28b` (2026-12-23) | `grilling`, `grill-me`, `grill-with-docs`, `domain-modeling`, `wayfinder`, `handoff`, `writing-for-agents`, `teach` | MIT, © 2026 Matt Pocock |
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08) | `702dac3` (2026-12-22) | `idea-refine`, `interview-me`, `doubt-driven-development`, `spec-driven-development` | MIT, © 2025 Addy Osmani |
 | [backnotprop/pstack](https://github.com/backnotprop/pstack/tree/240423f155871c2748a59cab0d15aa5b2914fbda) | `240423f` (2026-12-23) | `reframe`, `sharpen`, `arena`, `interrogate`, `principle-attack-the-premise`, `principle-redesign-from-first-principles` | MIT, © 2026 Lauren Tan |
 | [garrytan/gstack](https://github.com/garrytan/gstack/tree/149f57294bc0e7f7f0efbcbb49c72b40f3a10afe) | `149f572` (2026-12-24) | `office-hours`, `plan-ceo-review` | MIT, © 2026 Garry Tan |
@@ -175,13 +175,30 @@ The owner's new direction, recorded as the spec in issue #21, reversed some deci
 | The main point in bold, a picture as soon as the idea has a shape | A picture only where it is easier to see than to say. Bold is left to the model | The same shape in every reply read as a template (s17) |
 | Stack questions are declined | A small question gets an opinion. Code, specifications and plans still wait | Declining looked like dodging (s02) |
 | Holding back a view under pushback, praise only when specific, and accepting any ending were spelled out | Left to the model, apart from "dropping the idea is as good an outcome" | No flattery was seen in 40 conversations, with or without a skill, and without these rules the partner still kept its view under pushback (s09, s20) and let an open question stay open (s11). One run each |
-| Saved only on request, one file per exploration in a hidden folder | *Decided, not built yet (#29).* `IDEA.md` in the folder, kept current during the conversation | An idea nobody remembered to save was lost. The old format was never released |
+| Saved only on request, one file per exploration in a hidden folder | `IDEA.md` in the folder, made with the first real idea and kept current during the conversation. See [how the idea is kept](#how-the-idea-is-kept) | An idea nobody remembered to save was lost. The old format was never released |
 | One agent only | *Decided, not built yet (#30).* Separate agents are optional, when an independent look could change the conversation | A partner that helped to shape an idea also judges it. Staged personas, and counting agreement as proof, stay refused |
 | Twelve techniques, each in five parts | The same twelve in two or three sentences, after eight **lenses**: explorer, creative partner, challenger, researcher, facilitator, synthesizer, strategist, wildcard | Lenses are for inspiration. The partner may mix or ignore them. It never announces them, offers them as a menu or goes through them in order |
 
 One thing came back after a first round without it. **The map has a sentence of its own**: نقشه also means a plan, and a person who asked for the map in Persian was given steps to carry out. The boundary also got its reason back, because the shorter wording was read as leave to write a plan as soon as somebody asked for one (s06). **The number of words went.** It was put back as "about 150 words" and then tested against "a few short paragraphs", twice on three scenarios. The result was a tie, so the version with one rule less stays. Replies are somewhat longer for it. The runs are in [the lighter core](../evals/lighter-core.md).
 
 Three things were kept although a capable model may not need them: holding back the partner's own solutions on a fresh idea, because published evidence supports it; the three contrasting pairs of Persian, because pairs like them were what made the owner accept the Persian; and the honesty rules, which protect the person whether or not a comparison can show it.
+
+### How the idea is kept
+
+The format files of Pocock's `teach` were the one gap in the first study. They were read at the same commit before this was written. `teach` keeps a person's learning in the folder they start it in: a mission, a list of resources, and a numbered record for each thing learned.
+
+| Seen there | Here |
+|---|---|
+| One folder, one mission. Two subjects are two folders | Taken. An idea that finds somebody else's `IDEA.md` is offered a folder of its own |
+| A file or folder is made only when its first content exists. Optional sections "only when they add genuine value" | Taken. A first file is a few lines |
+| A mission that no longer fits on a screen "has stopped being a compass" | Taken, as "past a page" |
+| An outdated insight is marked as superseded and stays | Taken, inside the one file: the earlier view stays with the reason it changed |
+| Records hold insights, not a log of what was covered | Taken, as "something changed that they would be sorry to lose" |
+| A template for every file | Not taken. The model is told who will read the file and what they must find. No run has needed more |
+| Several files that only make sense together | Not taken. `IDEA.md` alone must be enough, because it may be all that survives |
+| The person is interviewed before anything is written | Not taken. The first sentence is worth keeping as it is |
+
+Its files say nothing about edits made by hand, a file of that name that belongs to something else, or a write that fails. Those rules are Rabbit Hole's own and come from the spec.
 
 ## Techniques
 
