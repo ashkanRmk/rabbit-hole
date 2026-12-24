@@ -9,10 +9,11 @@ if (args.includes('--version')) {
   process.exit();
 }
 fs.readFileSync(0, 'utf8');
-const fill = ({ type, properties }) => {
+const fill = ({ type, properties, enum: options }) => {
+  if (options) return options[0];
   if (properties) return Object.fromEntries(Object.entries(properties).map(([name, inner]) => [name, fill(inner)]));
   return { string: 'seen', boolean: false, integer: 2 }[[type].flat()[0]];
 };
 fs.writeFileSync(value('-o'), JSON.stringify(fill(JSON.parse(fs.readFileSync(value('--output-schema'), 'utf8')))));
 if (process.env.STANDIN_SHELL) console.log(JSON.stringify({ type: 'item.completed', item: { type: 'command_execution' } }));
-console.log(JSON.stringify({ type: 'turn.completed', usage: { input_tokens: 1 } }));
+console.log(JSON.stringify({ type: 'turn.completed', usage: { input_tokens: 100, cached_input_tokens: 40, output_tokens: 7 } }));
