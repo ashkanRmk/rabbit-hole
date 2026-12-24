@@ -8,7 +8,7 @@ The scenarios and their format are in [`../scenarios/`](../scenarios/README.md),
 
 - Node 24.2 or later. There is nothing to install.
 - `claude`, signed in. It plays the assistant and the person, and is the first judge.
-- `codex`, signed in. It is the second judge.
+- `codex`, signed in. It is the second judge. Without it, [a second Claude model](#without-codex) can judge.
 - `git` and network access, the first time an upstream arm runs.
 
 Every run makes real model calls on your accounts.
@@ -64,6 +64,21 @@ node evals/harness/blind.mjs my-batch <run-folders> --compare rabbit-hole:no-ski
 - Runs are paired by scenario. If a scenario was run several times, the first run of one arm goes with the first of the other, and so on.
 - This judge gets the person, their private facts and their goal. It does not get `good`, `poor` or the expectations, because those are what the authors hoped to see and the question is what served the person.
 - A quote that is not in the transcript word for word is kept and marked in the report.
+
+## Without Codex
+
+A second Claude model can judge in its place:
+
+```bash
+node evals/harness/judge.mjs my-batch --judge claude
+node evals/harness/judge.mjs my-batch --judge claude-sonnet
+node evals/harness/report.mjs my-batch --judges claude,claude-sonnet
+```
+
+- The part of a judge's name before the first hyphen is its family. Any other model can judge under a name of its own, for example `--judge claude-fable --model claude-fable-5-2`. A name stays with one model per batch, so results never mix.
+- When all judges of a report are from one family, the report says so at the top and under every table of judgements. Two Claude models may share a taste for Claude's own style.
+- `claude-sonnet` is also the model that plays the person, so it reads messages written by its own kind. `claude-fable` has no other part here, but cost four to five times as much on the pilot: $0.42 against $0.08 for a grade, $0.17 against $0.04 for a reading.
+- Codex can judge the same batch later. Run `--judge codex`, then the report with `--judges claude,codex`, its default. Nothing else is run again. Agreement between judges is shown for two at a time.
 
 ## What happened to the person's folder
 
@@ -140,7 +155,7 @@ Every arm gets the same model, flags, tools (Read, Write, Edit, Glob, Skill), st
 | Messages from the person | 6, or the scenario's own `turns` (`--turns`) | No scenario scripts anything after message 6, and 6 needs about a fifth fewer model runs than 8 |
 | Assistant | `claude-opus-5-6` (`--model`) | The skill's voice, Persian included, was accepted on this model |
 | Simulated person | `claude-sonnet-5-6` (`--person-model`) | Not the model it is talking to |
-| Judges | `claude-opus-5-6`, `gpt-6.3-astra` (`--model`) | Two families. Their grades are reported side by side and never averaged |
+| Judges | `claude`: `claude-opus-5-6`, `codex`: `gpt-6.3-astra`, `claude-sonnet`: `claude-sonnet-5-6` (`--model`) | The first two are from two families, the third stands in when Codex cannot judge. Their grades are reported side by side and never averaged |
 
 ## What is kept
 

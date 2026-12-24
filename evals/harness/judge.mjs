@@ -111,21 +111,26 @@ const JUDGES = {
   },
 };
 
+// A judge is named after its family, with a suffix when one family has several: claude, claude-sonnet.
+export const familyOf = (judge) => judge.split('-')[0];
+
 if (import.meta.main) {
-  const usage = `usage: node evals/harness/judge.mjs <batch> --judge <${Object.keys(JUDGES).join('|')}> [--model <id>] [--jobs 4] [--out evals/judging]`;
+  const usage = `usage: node evals/harness/judge.mjs <batch> --judge <${Object.keys(DEFAULTS.judges).join('|')}> [--model <id>] [--jobs 4] [--out evals/judging]`;
   const { values, positionals: [batch] } = cli({
     judge: { type: 'string' }, model: { type: 'string' }, jobs: { type: 'string', default: '4' }, out: { type: 'string', default: path.join(EVALS, 'judging') },
   }, usage);
-  const judge = JUDGES[values.judge];
+  const family = familyOf(values.judge ?? '');
+  const judge = JUDGES[family];
   if (!batch || !judge) fail(usage);
   const model = values.model ?? DEFAULTS.judges[values.judge];
+  if (!model) fail(`${values.judge} has no default model. Name one with --model.`);
   const dir = path.resolve(values.out, batch);
   const [grades, comparisons, raw] = ['grades', 'comparisons', 'raw'].map((name) => path.join(dir, name));
   [grades, comparisons, raw].forEach((folder) => fs.mkdirSync(folder, { recursive: true }));
 
   const rubric = read(RUBRIC);
   const prompts = Object.fromEntries(['judge', 'compare'].map((name) => [name, read(path.join(HARNESS, `prompts/${name}.md`)).trim()]));
-  const version = (await run(values.judge, ['--version'])).trim();
+  const version = (await run(family, ['--version'])).trim();
   const index = readJson(path.join(dir, 'index.json'));
   const packet = (code) => {
     const scenario = loadScenario(path.join(REPO, index[code].scenario));
@@ -156,7 +161,10 @@ if (import.meta.main) {
 
   // What was already judged is skipped, so an interrupted batch picks up where it stopped.
   const file = ({ name, folder }) => path.join(folder, `${name}.${values.judge}.json`);
-  const waiting = [...grading, ...comparing].filter((job) => !fs.existsSync(file(job)));
+  const jobs = [...grading, ...comparing];
+  const waiting = jobs.filter((job) => !fs.existsSync(file(job)));
+  const other = jobs.filter((job) => !waiting.includes(job)).map((job) => readJson(file(job)).requested_model).find((used) => used !== model);
+  if (other) fail(`${values.judge} already judged here with ${other}. Give ${model} a name of its own, such as --judge ${family}-2.`);
   let failures = 0;
   const judgeNext = async () => {
     const job = waiting.shift();

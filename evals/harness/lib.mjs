@@ -15,7 +15,7 @@ export const DEFAULTS = {
   turns: 6,
   assistant: 'claude-opus-5-6',
   person: 'claude-sonnet-5-6',
-  judges: { claude: 'claude-opus-5-6', codex: 'gpt-6.3-astra' },
+  judges: { claude: 'claude-opus-5-6', 'claude-sonnet': 'claude-sonnet-5-6', codex: 'gpt-6.3-astra' },
 };
 
 export const read = (file) => fs.readFileSync(file, 'utf8');
