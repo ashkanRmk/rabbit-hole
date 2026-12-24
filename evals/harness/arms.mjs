@@ -24,7 +24,7 @@ export async function loadArm(name) {
 
 // The skill the command starts. A second skill, such as the one `grill-me` calls for, is the partner's to open or not:
 // a run is not discarded for what the partner did. Which ones were loaded is in the record.
-export const mustLoad = ({ invoke, skills }) => skills.map(({ name }) => name).filter((name) => invoke.trim() === `/${name}`);
+export const mustLoad = ({ invoke, skills }) => skills.map(({ name }) => name).filter((name) => invoke.split(/\s/)[0] === `/${name}`);
 
 async function fetchCommit({ repo = REPO, commit }) {
   const target = path.join(CACHE, commit);
