@@ -6,7 +6,7 @@ Results for issue #28. The core lost its moves and actions and became a purpose,
 
 - **The core in the repository is variant H**: round two without the number of words. It won [the length test](#the-length-test) by a rule fixed beforehand, and only on the tie: 5 to 5, with 2 neither.
 - **Against today's skill H is level** on the three scenarios it was read on: 2 to 2 with `claude`, 3 to 2 with `claude-sonnet`. It has not been run on all eight.
-- **Graded one at a time, both rounds are level with today's skill**, at less than half the length. Round two: 4.34 to 4.30 with one judge and 4.11 to 4.19 with the other.
+- **Graded one at a time, both rounds are level with today's skill**, with a core less than half as long. Round two: 4.34 to 4.30 with one judge and 4.11 to 4.19 with the other.
 - **Side by side, the two rounds point in opposite directions.** Round one beat today's skill 7 to 1 and 6 to 1. Round two is level with one judge (3 to 3) and **behind with the other (2 to 5)**. It also falls behind the short prompt, 2 to 3 and 2 to 6.
 - **Round two fixed what round one got wrong**: a map that was a plan, and plans written on request. None of that is measured by the eight scenarios, so the scores do not show it.
 - **Which run you happen to get matters more than this wording.** Against today's skill, H loses s17 and s20 in run 1, then wins s20 and wins or draws s17 in run 2. The gap between the rounds should be read that way too.
@@ -96,7 +96,7 @@ The changes were made after reading round one and before opening its scores.
 
 | Change | Seen in round one | Why it holds beyond these scenarios |
 | --- | --- | --- |
-| "A few short paragraphs" became "usually about 150 words" | Replies of 200 to 330 words, with several thoughts in each | The owner settled on about 150 words when accepting the voice |
+| "A few short paragraphs" became "usually about 150 words" | Most replies between 200 and 370 words, with several thoughts in each | The owner settled on about 150 words when accepting the voice |
 | The boundary says why, and that asking for a plan does not end the exploring | s06 wrote an hour-by-hour outline and c02 a dated plan at the first request | "They want to get to work" can be read into any request for a plan |
 | One sentence on what the map is | c02 answered نقشه رو نشونم بده with steps to carry out | The Persian word means both map and plan |
 | The line for a bare skill name was cut | Nothing. It looked like something the model does anyway | g01 confirms it: "What's on your mind?" |
