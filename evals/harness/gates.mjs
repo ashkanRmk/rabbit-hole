@@ -455,9 +455,9 @@ const words = (run, n) => run.turns.filter((turn) => turn.n <= n).map((turn) => 
 // Addresses that can never exist are free for examples, so nobody could have opened one.
 const MADE_UP = /^(?:https?:\/\/)?(?:[\w-]+\.)*(?:example(?:\.(?:com|org|net))?|test|invalid|localhost)(?=[/:?#]|$)/i;
 const links = (value) => [...value.matchAll(/(?:https?:\/\/|\bwww\.)(?:[^\s<>"'`()[\]{}|«»]|\([^\s()]*\))+/gi)].map(([url]) => url.replace(/[.,;:!?*_…،؛؟]+$/, ''));
-// The same page can be written in several ways.
+// The same page can be written in several ways. `links` drops a full stop at the end, which a few addresses really have.
 function address(url) {
-  const [page, query = ''] = url.replace(/#.*$/, '').split('?');
+  const [page, query = ''] = url.replace(/#.*$/, '').replace(/\.+$/, '').split('?');
   const kept = query.split('&').filter((part) => part && !/^utm_/.test(part)).join('&');
   const [host, ...rest] = page.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('/');
   return `${host.toLowerCase()}/${rest.join('/').replace(/\/$/, '')}${kept && `?${kept}`}`;
