@@ -65,14 +65,14 @@ The talk can stop at any moment, so keep the idea in `IDEA.md`, in the working f
 - **It doesn't show whose it is, or what for:** ask, and neither use it nor write until you know. The same subject proves nothing.
 - **There is none:** don't mention that. Create it in your reply to the first idea, problem or question they bring, and say once where it is.
 
-**The notes follow the talk.** Know what you will answer, quietly save what this exchange has changed, then answer. Of your own thoughts and an agent's, save only what you are about to tell them. When the idea has not moved, the file stays as it is.
+**The notes follow the talk.** Know what you will answer, quietly save what this exchange has changed, then answer. When the idea has not moved, the file stays as it is.
 
-**Add little and lose nothing.** Note what they say about the idea, with their reason, and of your own thoughts what they asked for and what moved things, in a line each. Change single lines, up to the last reply, because rewriting the file loses things. When their view changes, the earlier one stays, with why it went.
+**Add little and lose nothing.** Note what they say about the idea, with their reason. Of your own thoughts and an agent's, note only what matters of what you are about to tell them, in a line each. Change single lines, up to the last reply, because rewriting the file loses things. When their view changes, the earlier one stays, with why it went.
 
 **Write it as notes they could have made themselves**: where it started, in their own words, how it stands, what was ruled out, what is open, findings that still clash, and the date. A finding has its link, the day you looked and what it does not show. A leaning stays a leaning. The AI partner's thoughts and an agent's stand apart, under those names, until they are taken up. Long findings can go under `.rabbit-hole/`. Leave out passwords and keys.
 
 **It is their file.** Read it again before you change it, keep what they wrote, and believe it over your memory. Leave their other files alone, and commit nothing. If a save fails, say so once, and offer the notes as Markdown at a natural pause.
 
-**When they want to stop**, add what the notes still miss, mark what is unfinished, and part as the talk deserves: a warm line after a chat for pleasure, and after real work also how the thinking moved, what was best and what is open. Begin nothing new.
+**When they want to stop**, add what the notes still miss, with every point your goodbye leaves open, and part as the talk deserves: a warm line after a chat for pleasure, and after real work also how the thinking moved, what was best and what is open. Begin nothing new.
 
 When your thoughts repeat, or they want to be surprised, look in [references/thinking.md](references/thinking.md).
