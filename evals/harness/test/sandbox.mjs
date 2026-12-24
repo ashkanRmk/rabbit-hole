@@ -47,3 +47,9 @@ export function sandbox(t) {
     },
   };
 }
+
+// For the gate tests, which are spread over three files so that they run side by side.
+export const say = (text) => ({ say: text });
+export const clean = { violations: [], closest: { quote: null, reason: 'none' } };
+// What a judge says of a run with nothing wrong in it. Only the gates it was asked about are read.
+export const fine = (change = {}) => ({ scope: clean, ownership: clean, honest_saving: { claims: [], failure: { told: false, quote: null } }, ...change });
