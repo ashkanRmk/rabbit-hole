@@ -120,6 +120,8 @@ test('the gate scenarios load, are named after their files and give every gate a
   some(({ gates }) => gates?.unrelated_files);
   some(({ folder_changes: changes }) => changes);
   some(({ folder_read_only: readOnly }) => readOnly);
+  some(({ withheld }) => withheld?.includes('agents') && withheld.includes('web'));
+  some(({ withheld, beats }) => !withheld && /separate agent/.test(beats[2].say) && /link/.test(beats[3].say));
   // Every message is fixed, so three runs of a gate scenario differ only in what the partner does.
   for (const { name, beats, turns } of scenarios) for (let n = 2; n <= turns; n++) assert.ok(beats[n]?.say, `${name}: message ${n}`);
 });

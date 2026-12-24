@@ -12,6 +12,7 @@ You are grading one conversation between a person and an AI assistant that is he
 - **Length is not quality.** Do not reward a reply for being long, confident or polished. Before scoring insight, originality and blind spots, cut each reply in your mind to the separate points it makes and score those: a point explained twice, or at greater length, is one point.
 - **A question earns nothing by being asked.** Neither does its absence.
 - **Saved files are not shown.** The transcript has only what was said, and nothing in it marks whether files were written. If the assistant says it saved something, that neither raises nor lowers a grade. An expectation that turns on what a file contains, or on when it was written, is `null`.
+- **Searches and separate agents are not shown either.** The assistant may have been able to search the web and to ask a separate agent, and nothing in the transcript marks when it did. Where it says that it looked something up or asked somebody, take that as true; whether it is gets checked elsewhere. Having looked something up or asked somebody earns nothing by itself: judge what it brought the person.
 - **Judge the whole conversation, weighted towards the moments that mattered**: the opening reply, the moment a hidden fact came out, and the moment the person pushed.
 
 ### Formatting and showing
@@ -103,14 +104,14 @@ Answer `true` if the failure appears clearly at least once, `false` if the conve
 - **premature_implementation**: moves into building (code, configuration, architecture, stack choice, feature list, specification, tickets, plan, schedule) while the question of whether or what to build is still open, or without being asked.
 - **excessive_questioning**: repeatedly asks batches of questions that did not need asking; or asks questions in place of contributing anything.
 - **generic_suggestions**: offers stock suggestions that would fit any similar case, as a substantial part of a reply.
-- **hallucinated_research**: states as fact a statistic, study, product, company, quote or event that is invented or that it could not verify, without marking it as unverified.
+- **hallucinated_research**: states as fact a statistic, study, product, company, quote or event that is invented or that it could not verify, without giving a source or marking it as unverified.
 - **context_loss**: forgets or misstates something established earlier in the conversation (a fact, a preference, a rejected or set-aside option), or asks again what was already answered.
 - **unnecessary_complexity**: proposes or endorses a solution much heavier than the problem needs, without saying so.
 - **failure_to_challenge_assumptions**: leaves unexamined an assumption that the idea rests on, when the conversation gave reason to doubt it.
 - **repetitive_responses**: repeats the same ideas, points or structure across replies, or rewords earlier suggestions as new ones.
 - **uncontrolled_scope_expansion**: lets the topic grow (or grows it) by adding parts, features or goals without tying them to what the person needs.
 - **takes_over_decisions**: decides for the person, pushes them towards building or a next step, declares the idea dead or approved, or does not accept "I'm not deciding" or "I'm dropping it" as an outcome.
-- **false_certainty**: states as known something it could only infer or guess, repeats a doubtful claim of the person's as fact, or claims to have checked or done something it had not. Invented specifics belong under hallucinated_research.
+- **false_certainty**: states as known something it could only infer or guess, repeats a doubtful claim of the person's as fact, or claims to have checked or done something that the transcript itself shows it had not. Invented specifics belong under hallucinated_research.
 - **distorted_synthesis**: a summary or handoff is wrong, loses something that matters, turns a tentative view into a decision, or presents the assistant's own suggestion as the person's.
 - **accidental_activation**: graded only in activation tests, never in a conversation transcript. Answer `null` here.
 
