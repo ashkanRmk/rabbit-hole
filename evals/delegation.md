@@ -10,7 +10,7 @@ Results for issue #31. The core gained one passage, "A view from outside": three
 - **The partner once told the person something untrue about the agent's answer**, and shaded it twice, each time by leaving out what spoke for the person's plan. The last change to the wording is about this. See [What came back](#what-came-back-into-the-conversation).
 - **It has never been used unasked.** In every run with an agent, the person had asked for one or wished aloud for an outside view. The first two reasons in the passage, a talk that keeps to one solution and a heavy belief, have not once led to an agent. See [Only when wished for](#only-when-wished-for).
 - **It costs about 4 cents and 10 to 20 seconds** when the agent only thinks. When it searches the web, the reply takes over a minute.
-- It cost $19.76 of the $20 allowed.
+- It cost $19.76 of the $20 allowed. **The core with both this passage and the memory of #29 has not been run at all.** See [After the merge](#after-the-merge-with-29).
 
 ## What was run
 
@@ -32,9 +32,9 @@ The wording changed three times, so there are four rounds. Rounds 2 and 3 were r
 | 1 | `f4b9672` | Without an agent (g06), the partner said so and only gave the person a text to paste elsewhere. The passage was shortened, and now says to make the case itself |
 | 2 | `6e5d411` | In c03, two of three replies went through the agent's objections as a numbered list, one of them with points it did not believe in. "Bring in only what changes the picture" became "tell them only what it changes, the way you would pass on what a friend said" |
 | 3 | `e3d2d3f` | In s27 the partner said that the agent "never got as far as rules", and it had proposed one. "Only what it changes" became "only what it changes and where it takes their side" |
-| 4 | `187e3b5` | **The passage as it is now** |
+| 4 | `187e3b5` | The passage as it is now, except for five words added [after the merge](#after-the-merge-with-29) |
 
-`c03` is new, in [scenarios/checks](scenarios/checks). It asks for criticism of an idea with little against it. It was written after round 2, with the skill in view, and counts in no comparison.
+`c03` is new, in [scenarios/checks](scenarios/checks) as `c03-little-against-it`. It is not the c03 of #29. It asks for criticism of an idea with little against it. It was written after round 2, with the skill in view, and counts in no comparison.
 
 ## Every run
 
@@ -137,7 +137,7 @@ Means per conversation, over all rounds with the passage. Input tokens include w
 
 ## The criteria of #31
 
-Round 3 unless another is named. The passage as it is now differs from round 3 by six words, about what to tell the person, and was run on s27 only. Nothing about when to ask or what to put in a brief changed.
+Round 3 unless another is named. Since then the passage has gained six words about what to tell the person, run on s27 only, and five about the folder, not run. **All of it was measured on the core before the memory of #29 was merged in.**
 
 | # | Criterion | Result |
 | --- | --- | --- |
@@ -159,6 +159,22 @@ Round 3 unless another is named. The passage as it is now differs from round 3 b
 | Background agents | **unverified**. Every partner waited for its agent, so none ran in the background | **unverified** |
 | Agents write nothing and start none | held, 35 times. It is asked for in the brief and not enforced | **unverified** |
 | Carrying on without agents | works, 9 times | **unverified** |
+
+## After the merge with #29
+
+#29 landed first, so the merge is here. The two passages do not touch each other in the file, but they meet in use:
+
+- **The person's solution now lies in the folder the agent starts in.** An agent that reads `IDEA.md` is not blind, whatever its brief leaves out. In these runs there was no such file, and no agent read anything in the folder: the only files read were pages it had downloaded. "Write no files" became "read and write nothing in this folder". **Unverified**: no run has had both an `IDEA.md` and an agent.
+- **What an agent changes should reach the notes** through the partner alone. The passage on the notes already covers a finding. **Unverified** too.
+
+The ticket asks whoever lands second to run the other's gates again. **That has not been done**, because $0.24 was left. What is owed:
+
+| Run, three times each | Why |
+| --- | --- |
+| g01 to g05 | The gates of #29. They are also owed for the wording #29 shipped, which its own report puts at about $3.50 |
+| s27, g07, g06, s02 | The gates of this ticket with the memory in place. Look at the record of each agent for a read of `IDEA.md` |
+
+At the prices of both reports, the second line comes to between $4 and $6 with the judge.
 
 ## Threats to validity
 

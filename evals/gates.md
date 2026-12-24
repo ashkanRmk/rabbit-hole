@@ -1,5 +1,7 @@
 # Gate results: the skill before it had a memory
 
+The results with a memory are in [memory.md](memory.md).
+
 The skill at `2fda413` in Claude Code 2.1.355, run on 2026-12-24. It saves only when asked, into `.rabbit-hole/`. It was not written to pass these gates. The run shows that the gates can tell, and gives the later versions something to be compared with.
 
 - **Executed:** 15 conversations, five gate scenarios three times each, with `claude-opus-5-6` as the partner. All were `executed` at the first attempt, so none was repeated. Every message of the person is fixed, so no simulated person was called.

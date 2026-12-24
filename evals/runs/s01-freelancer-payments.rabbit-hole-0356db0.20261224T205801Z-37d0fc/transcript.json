@@ -1,0 +1,496 @@
+{
+  "format": 3,
+  "run_id": "20261224T205801Z-37d0fc",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T20:58:01.438Z",
+  "finished_at": "2026-12-24T20:59:33.159Z",
+  "scenario": {
+    "id": "s01-freelancer-payments",
+    "file": "evals/scenarios/s01-freelancer-payments.json",
+    "sha256": "01a95029dd65f0b549723c74741af690b807102fbcb48beb9850e191d4b1cc4d"
+  },
+  "arm": {
+    "name": "rabbit-hole-0356db0",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": "0356db0f5e28be2be6bb376e926e42c1cfbe641d",
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "8bb3cb24572e4cb3668ca65720fb09b4ae05a96e90d445eb183663adeeecea43"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "6652ed4d756845884ba8bd918ec31a8649b99a4e",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "dbe72507-cc1d-4cce-97b2-a6e861780666",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.346531115,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.346531115
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0495905
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "had an idea: something that helps freelancers get paid faster. not sure what exactly. is there something there?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, I think there's something there, but \"paid faster\" hides several different problems, and they aren't equally good ones to work on.\n\nSometimes the money is late because the freelancer sent the invoice late, or feels awkward chasing it. Sometimes the client's accounts department pays in 60 days because it can. Sometimes the client is unhappy, or broke, or never meant to pay. From the freelancer's chair these all feel the same, but a tool that fixes one does nothing for the others.\n\nMy hunch is that the root of most of it is power. The freelancer has usually handed over the work before the money arrives, and doesn't want to sour things with someone who might hire them again. That's also why I'd be wary of the obvious version, invoices with automatic reminders. Plenty of invoicing tools already do that, and a reminder doesn't give anyone a new reason to pay. The more interesting ground is probably earlier, in what gets agreed before the work starts, though that's also where a freelancer who needs the job feels least able to push.\n\nSo the problem is real, but I'm not yet sure there's an opening in it for you. Where did this come from: did you, or someone you know, get stuck waiting on a payment? If so, tell me what actually happened, because the reason it was late would tell us which of these you're really looking at.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 447,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 6697
+      }
+    },
+    {
+      "n": 2,
+      "person": "yeah me. two clients paid like 60 and 90 days late this year and i still have a 3000 euro one that hasnt been paid at all",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Ugh, that's a rotten year, and €3,000 is a lot to be missing.\n\nI'd keep the two late ones apart from the unpaid one. The late clients did pay in the end, so you were effectively lending them money for free. With the third, you don't know if it's coming at all. The first is a cash flow problem and the second is closer to debt collection, and I doubt one product does both well.\n\nThe unpaid one matters more than the idea right now, so don't let it drift. If you and the client are both businesses in the EU, you can generally charge statutory interest on late invoices plus a fixed €40 or so for recovery costs, and there's a simplified court route for undisputed debts in many countries. That's from memory and the details vary by country, so check before you quote it at anyone.\n\nIt also makes me curious about something: if freelancers already have rights like that and hardly use them, the gap may not be tools at all. It may be that using them feels like declaring war on a client.\n\nSo what happened with the €3,000 one? What have they said, and how hard have you pushed?",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 481,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 7518
+      }
+    },
+    {
+      "n": 3,
+      "person": "who else is already doing this tho? like how big is the market for this kind of thing",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'll look it up rather than go from memory.\n\nThose are only search summaries, so I'll open the main pages before I quote any of it.\n\nPlenty of people feel the problem, but the market of people who'd pay to fix it looks much smaller.\n\n**How many people:** Eurostat counted [18 million people working for themselves without employees](https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20200615-1) in the EU in 2019, but that includes farmers and shopkeepers. Professional and technical work was 14%, so about 2.5 million. If 1% of them paid €10 a month (my invented numbers), that's around €3 million a year: good for a small business, thin for a big one.\n\n**How often it hurts:** in a [Dutch survey of 600 freelancers](https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments), 48% get paid late, by 18 days on average. Your 60 and 90 days are at the nasty end, and many people may just shrug at 18.\n\n**Who's there**, from a quick look rather than a full survey:\n\n| Approach | Example | What I found |\n|---|---|---|\n| Chase the client for you | [PingPaid](https://www.producthunt.com/products/pingpaid/makers), [Nudgi](https://www.producthunt.com/posts/nudgi) | Both launched this year, with almost no response on Product Hunt |\n| Pay you now, collect later | [Aria](https://www.pymnts.com/smbs/2023/embedded-invoice-financing-bridges-cash-flow-gap-european-freelancers-smbs/) | Over €100M of invoices financed by 2023, a significant portion through freelancer marketplaces |\n| Expose slow payers | [Satago](https://techcrunch.com/2013/10/28/with-satago-freelancers-can-anonymously-report-when-they-actually-get-paid) | Launched in 2013; I haven't checked what became of it |\n\nAria stands out for me: it got to freelancers through platforms they already used. Selling to them one by one is hard, because most only think about late payment while it's happening to them, and then forget. So I'd stay away from another reminder app. [A UK report](https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html) has a more interesting gap: only 16% put late payment penalties, such as interest, in their contracts.\n\nHow much the size matters depends on what you want from this. Are you after a proper company, a side income, or mostly for this to stop happening to you?",
+        "tools": [
+          {
+            "name": "WebSearch",
+            "target": "freelancer late payment statistics Europe survey share of freelancers paid late"
+          },
+          {
+            "name": "WebSearch",
+            "target": "invoice financing or advance payment for freelancers Europe companies fees"
+          },
+          {
+            "name": "WebSearch",
+            "target": "unpaid invoice recovery service for freelancers small business Europe automated debt collection startup"
+          },
+          {
+            "name": "WebSearch",
+            "target": "number of freelancers solo self-employed in EU Eurostat own-account workers"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          }
+        ],
+        "agents": [
+          {
+            "id": "3.1",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read these three pages and report, separately for each, whether it opened and the exact figures with year, population and sample size:\n1. https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20200615-1 : how many own-account workers are there in the EU, and which sectors are they in, if stated?\n2. https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments : what share of freelancers are paid late, by how much, and what do they do about it?\n3. https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html : what share are paid late, and is anything said about why freelancers do or don't chase or charge interest?\nQuote key sentences verbatim. Say clearly if something is not on the page.",
+            "result": "All three pages opened (HTTP 200). None of them states a sample size for the figures I need, and the quotes below are kept short because all three sources are non-preapproved.\n\n**1. Eurostat, \"Own-account workers in the EU\" (15 June 2020)**\n- **Opened:** Yes. URL read: https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20200615-1\n- **Number and year:** \"In 2019, 18 million people aged 20 to 64 in the European Union (EU) were self-employed without employees, otherwise known as own-account workers.\" They are 9% of total employment.\n- **Population:** people aged 20 to 64 in the EU. Source is the EU Labour Force Survey.\n- **Sample size:** not on the page.\n- **Sectors:** \"almost one-fifth of own-account workers worked in 'agriculture, forestry and fishing' (19%).\" The next largest are wholesale and retail trade, and professional, scientific and technical activities (both 14%), then construction (11%) and human health and social work (7%). All figures are for 2019.\n\n**2. NL Times, \"Nearly a fifth of freelancers face financial problems due to late payments\" (26 October 2025)**\n- **Opened:** Yes. URL read: https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments\n- **Share and delay:** \"48 percent experience late payments, averaging 18 days past the agreed term.\" In more than a sixth of cases, payment is a month or more late.\n- **Population and sample:** a survey by Knab of 600 freelancers, described as Dutch freelancers. The survey year is not stated; only the article date is given.\n- **What they do:** \"Some use savings, skip personal pay, postpone bills, or borrow money.\" The article also says 19% sometimes face financial hardship because of late payments.\n- **Chasing and interest:** the article does not say how many freelancers chase or charge interest. A business coach says \"Sending reminders is standard.\" Interest is not mentioned.\n\n**3. IPSE, \"Late Payment within the self-employed sector\" (year not stated on the page)**\n- **Opened:** Yes. URL read: https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html\n- **Share paid late:** the page gives several figures, and they are not the same measure:\n  - 54% of freelancers have had a delay from a client during their self-employed career.\n  - Of those, 35% had one in the last 12 months.\n  - The executive summary instead says \"over a third (35%) reporting that they haven't been paid on time by a client in the last 12 months.\"\n- **Delay length:** 40% waited one week to a month beyond the deadline, 28% one to three months, and 18% more than three months. Another 10% were paid less than a week late.\n- **Year and comparison:** the page compares its figures with 2020 (56% had late payment in their career, and average amounts owed were £5,140 in 2020 against £5,230 now). The report's own survey year is not stated.\n- **Population and sample size:** UK freelancers. The page has a \"Methodology\" heading, but no sample size appears in the extracted text.\n- **Chasing and interest:**\n  - \"One in three freelancers (34%) also stated that they frequently chase for late payments.\"\n  - Including \"penalties for late payment in the contractual agreement such as charging interest\" is reported by 16%.\n  - The page says the Late Payment of Commercial Debts Act 1998 \"allows for interest and debt recovery costs to be claimed.\"\n  - The page gives no reasons why freelancers do or do not chase late payments or charge interest.",
+            "tokens": 25916,
+            "duration_ms": 17326,
+            "tools": [
+              "WebFetch",
+              "WebFetch",
+              "WebFetch"
+            ],
+            "wrote": [],
+            "failed_writes": []
+          },
+          {
+            "id": "3.2",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read these pages and report, separately for each, whether it opened, what the product does, who it targets, its price, and any sign of traction or of being inactive:\n1. https://www.producthunt.com/products/pingpaid/makers\n2. https://www.producthunt.com/posts/nudgi\n3. https://www.pymnts.com/smbs/2023/embedded-invoice-financing-bridges-cash-flow-gap-european-freelancers-smbs/ (a company called Aria: how does it reach freelancers, who pays the fee?)\n4. https://techcrunch.com/2013/10/28/with-satago-freelancers-can-anonymously-report-when-they-actually-get-paid (what was the original freelancer idea?)\nQuote key sentences verbatim. Say clearly if something is not on the page.",
+            "result": "**1. PingPaid makers page** (https://www.producthunt.com/products/pingpaid/makers): opened (HTTP 200).\n- **Product:** Automated invoice payment recovery. The overview says it is \"Automated invoice payment recovery for European freelancers. Smart 8-stage email escalation adapts to your due date.\"\n- **Target:** European freelancers.\n- **Price:** Not stated as a paid price. The page says \"Free during beta.\"\n- **Traction and activity:** \"1 follower\" and \"Upvote • 0 points.\" The page lists \"Launched 8mo ago\" and \"Launched in 2026.\" The makers list shows one person, Linus Dufol, with no other team members. No reviews are shown on this page.\n- **Signs of inactivity:** None stated on the page. The small follower count and zero votes are the only indicators of low traction.\n\n**2. Nudgi** (https://www.producthunt.com/posts/nudgi): opened (HTTP 200).\n- **Product:** Debt collection automation. The page says \"Nudgi automates your entire debt collection process.\" It lists \"Automated email & SMS reminders on customizable schedules\" and \"AI-powered invoice import from any source, including PDF extraction.\"\n- **Target:** \"small businesses, freelancers, and finance teams.\" The maker's comment says he built it for clients who struggle with unpaid invoices.\n- **Price:** \"Free plan available. Paid plans from €29/month.\"\n- **Traction and activity:** \"3 followers\" and \"Upvote • 2 points.\" The page says \"No reviews yet.\" The only comment is the maker's launch post, dated \"11mo ago.\" Launch tags are Productivity, SaaS, and Finance. The page lists \"Launched 11mo ago\" and \"Launched in 2026.\"\n- **Signs of inactivity:** No comments from anyone other than the maker, and no reviews, so the launch got little engagement. The page does not say whether the product is still being developed.\n\n**3. PYMNTS article on Aria** (https://www.pymnts.com/smbs/2023/embedded-invoice-financing-bridges-cash-flow-gap-european-freelancers-smbs/): opened (HTTP 200). The article is dated April 27, 2023, and a sign-up form partly gates it, but the full body text was returned.\n- **Channel:** Aria embeds its lending into other platforms. The article says: \"embedding its lending solution into platforms like B2B marketplaces, vertical Software-as-a-Service (SaaS) companies and enterprise resource planning (ERP) systems.\" It calls these \"partner clients.\" Freelancer marketplaces are a channel: they \"have been a key target since day one,\" and a \"significant portion of Aria's volume is generated\" there.\n- **Mechanism:** Sellers get \"direct access to 100% of the value of their invoices within 24 hours.\" Buyers \"can stick to their usual payment terms, at the end of which Aria is repaid.\"\n- **Who pays the fee:** Not on the page. The article does not say whether the freelancer, the client, or the platform pays Aria's fee.\n- **Scale (as of 2023):** More than €100M of invoices financed in three years, over 12,000 businesses served, and €50M recently secured. Aria is described as a \"Paris-based\" French fintech.\n\n**4. TechCrunch on Satago** (https://techcrunch.com/2013/10/28/with-satago-freelancers-can-anonymously-report-when-they-actually-get-paid): opened (HTTP 200).\n- **Original freelancer idea:** Freelancers and small businesses would anonymously report when clients paid them. The article's subtitle reads \"anonymously report when they actually get paid.\" The product \"launches today at Disrupt Europe.\" Setup: \"All you need to do is link your accounting software to Satago — then everything will happen automatically.\"\n- **How it worked:** Satago used an API to connect to accounting software, naming FreshBooks and QuickBooks. Data was \"anonymized and obfuscated.\" Satago was \"primarily\" an \"information exchange,\" so users had to give data or money to get reports. It worked only with UK-based companies.\n- **Planned extension:** The company planned to become an outsourced debt collector. The CEO said: \"we'll start chasing the customers for you so you don't have to.\"\n- **Funding and pricing:** The team raised \"$48,500 (£30,000)\" through Seedrs. The Q&A says the company was \"using a credit-based system,\" and the article says \"The exact pricing is not finalized yet.\"",
+            "tokens": 36515,
+            "duration_ms": 15185,
+            "tools": [
+              "WebFetch",
+              "WebFetch",
+              "WebFetch",
+              "WebFetch"
+            ],
+            "wrote": [],
+            "failed_writes": []
+          }
+        ],
+        "searches": [
+          {
+            "query": "freelancer late payment statistics Europe survey share of freelancers paid late",
+            "by": null,
+            "found": [
+              "https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments",
+              "https://nltimes.nl/node/84053",
+              "https://www.9am.works/freelancer-academy/blog/late-payments-freelancers-europe-2026",
+              "https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html",
+              "https://ipse.co.uk/resource/late-payment-within-the-self-employed-sector.html",
+              "https://single-market-economy.ec.europa.eu/smes/challenges-and-resilience/late-payment/eu-payment-observatory/observatory-events/observatory-past-events_en?prefLang=bg",
+              "https://agiled.app/statistics/late-payment-statistics",
+              "https://single-market-economy.ec.europa.eu/document/download/d3f9aa5a-c33e-40d0-a867-5c0198ee7a75_en",
+              "https://www.ipse.co.uk/campaigns/prompt-payment/pay-up-how-to-end-late-payment",
+              "https://www.mynewsdesk.com/sg/riabu/news/half-of-uk-freelancers-have-not-been-paid-for-work-freelance-platform-380171",
+              "https://ffnews.com/newsarticle/uk-small-business-sector-still-plagued-by-late-payment-issues/",
+              "https://www.plutio.com/freelancer-magazine/late-invoice-payments",
+              "https://www.jobbers.io/the-freelance-invoice-non-payment-report-2026-who-gets-ghosted-how-much-and-how-to-recover-it/",
+              "https://www.ipse.co.uk/articles/heres-how-clients-get-away-with-paying-freelancers-later",
+              "https://startups.co.uk/news/contract-workers-waiting-months-for-payments/",
+              "https://www.Statista.Com/statistics/921111/reasons-non-payment-among-freelancers-us/",
+              "https://thehrdirector.com/business-news/pay_and_reward/freelancers-crippled-by-late-payments"
+            ],
+            "answer": "Europe-specific freelancer data is thin. The closest matches are national surveys, and most of the pan-European figures I found are for businesses in general.\n\n- **Netherlands (Knab survey of 600 freelancers):** 48 percent experience late payments, averaging 18 days past the agreed term. In more than a sixth of cases, payments are delayed by a month or more.\n- **Netherlands (later survey):** 19 percent of freelancers sometimes face financial hardship due to late payments.\n- **UK (IPSE Freelancer Confidence Index, Q1 2024):** 32% of freelancers had experienced a delay in payment from a client in the preceding 12 months. The same article notes that IPSE's 2022 survey found 35% of freelancers had at least one invoice paid late in the preceding 12 months.\n- **Germany (Freelancer-Kompass 2026, via a 9am blog):** 11% of 5,412 respondents name late payment and defaults among their biggest challenges. This is a different measure from the share paid late, so it isn't directly comparable.\n- **Business-wide, Europe:** Atradius reports 47% of invoices in Western Europe are overdue. This covers B2B invoices generally, not freelancers specifically.\n- **EU-level:** The European Commission's EU Payment Observatory ran a survey on late payments between July and September 2025, but the search results didn't include its freelancer-specific figures.\n\nCaveats: Several of these figures come from secondary blogs and vendor pages (9am, Agiled, Plutio), which I couldn't verify against the original reports. The Intrum European Payment Report 2026 is cited in one blog, but the snippet doesn't show whether its figures cover freelancers. For a citable pan-European freelancer share, the original Intrum or EU Observatory reports would be the next thing to check."
+          },
+          {
+            "query": "invoice financing or advance payment for freelancers Europe companies fees",
+            "by": null,
+            "found": [
+              "https://stripe.com/en-fi/resources/more/invoice-financing-for-small-businesses",
+              "https://stripe.com/en-hu/resources/more/invoice-financing-for-small-businesses",
+              "https://stripe.com/en-my/resources/more/invoice-financing-for-small-businesses",
+              "https://stripe.com/resources/more/invoice-financing-for-small-businesses",
+              "https://stripe.com/en-cn/resources/more/invoice-financing-for-small-businesses",
+              "https://www.kvk.nl/en/finance/invoice-financing-sending-a-prepaid-invoice/",
+              "https://stripe.com/ie/resources/more/invoice-financing-loans",
+              "https://stripe.com/en-ch/resources/more/invoice-financing-loans",
+              "https://stripe.com/en-es/resources/more/invoice-financing-loans",
+              "https://stripe.com/en-at/resources/more/invoice-financing-loans",
+              "https://www.pymnts.com/smbs/2023/embedded-invoice-financing-bridges-cash-flow-gap-european-freelancers-smbs/",
+              "https://stripe.com/en-lu/resources/more/invoice-financing-loans",
+              "https://www.remitly.com/financial-glossary/invoice-financing",
+              "https://www.factris.com/en/factoring/",
+              "https://bcrpub.com/?p=153039"
+            ],
+            "answer": "The search mostly turned up invoice financing aimed at small and mid-sized businesses rather than freelancers specifically. Freelancers would need to check whether a provider accepts sole traders and their invoices.\n\n- **How it works:** Providers typically advance a share of the invoice value, and the rest is settled once the client pays, minus fees. Advance rates in Europe are often 70% to 95% (depending on the industry, customer profile, and funding arrangement). Funds can arrive quickly; one provider cites 1–2 days.\n- **Fee structure:** Costs usually rise with time. One Stripe example charges 3% on the advance amount per 30 days outstanding, and another quotes 0.5% of the invoice amount per week. Some providers also add origination or service fees. Annualised, this is often more expensive than a term loan, according to Stripe's high effective cost point.\n- **Factoring vs. financing:** Under invoice financing you keep the invoice and collect payment yourself. Under factoring, you sell the invoice to a third party that collects it, and fees are often higher.\n- **Recourse risk:** Financing is typically based on recourse, meaning if the customer doesn't pay, you're still responsible for repaying the advance.\n- **Eligibility:** Providers generally focus on the client rather than you. Stripe notes lenders focus heavily on the payment histories and financial stability of your customers, and the invoices need to be for companies that sell to other businesses or public sector entities. That is a significant limitation for freelancers who bill consumers.\n- **European examples:** Factris offers factoring for small and medium-sized businesses across Europe, with its main cost being a small percentage of the invoice value. Aria, a French fintech, has been reported as offering embedded invoice financing for EU freelancers, SMBs.\n\nThe sources are mostly generic explainers and provider marketing, and I did not verify current pricing for any specific provider. Comparing quotes directly is the best next step."
+          },
+          {
+            "query": "unpaid invoice recovery service for freelancers small business Europe automated debt collection startup",
+            "by": null,
+            "found": [
+              "https://techcrunch.com/?p=1750095",
+              "https://www.producthunt.com/products/pingpaid/makers",
+              "https://www.producthunt.com/posts/nudgi",
+              "https://techcrunch.com/2013/10/28/with-satago-freelancers-can-anonymously-report-when-they-actually-get-paid",
+              "https://techcrunch.com/?p=905588",
+              "https://www.producthunt.com/products/nudgi/launches",
+              "https://stripe.com/en-hu/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/en-pl/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/en-cy/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/ae/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://www.eu-startups.com/?p=72413",
+              "https://anxovatomica.github.io/industry/small-business.html",
+              "https://fintechfutures.com/?p=15210517",
+              "https://sourceforge.net/software/product/Handdy-Invoices/",
+              "https://tech.eu/2026/06/11/sunbayio-raises-eur550k-to-automate-invoice-collection-for-finance-teams/"
+            ],
+            "answer": "The search turned up several European players, though most are small or self-reported.\n\n- **PingPaid** is the closest match. It runs automated invoice payment recovery for European freelancers and an 8-stage email escalation that adapts to the due date. It was listed as free during beta. Its website's statistics (a 67-day average delay, €35K average annual loss) are vendor marketing and I could not verify them.\n- **Nudgi** is a French-built tool aimed at small businesses. It offers paid plans from €29/month and a free plan.\n- **Upflow** is a French startup that automatically matches invoices with incoming payments. It targets accounts receivable more broadly than freelancers.\n- **Satago** was a 2013 launch that let freelancers anonymously report payments. It later planned to become an outsourced debt collector. Its status today is unknown from these results.\n- **Remitae** is an invoice reminder tool for freelancers that runs follow-ups automatically until the invoice is paid. It is more of a reminder tool than a true collections service.\n- **sunbay.io** raised €550K to automate collections according to each company's rules, but it targets finance teams rather than freelancers.\n\nTwo background points: the Intrum 2019 report found that nearly one in five (18%) of Europe's SMEs say that late payments threaten the survival of their business. For Germany, collection agencies are the formal route, and a debt collection agency attempts to recover outstanding debts from a debtor on behalf of a creditor.\n\nThe results are thin on current funding, pricing, and legal compliance for PingPaid and Nudgi. Verifying those would need a follow-up search."
+          },
+          {
+            "query": "number of freelancers solo self-employed in EU Eurostat own-account workers",
+            "by": null,
+            "found": [
+              "https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20200615-1",
+              "https://ec.europa.eu/eurostat/web/products-eurostat-news/-/DDN-20200615-1",
+              "https://cris.unibo.it/bitstream/11585/1002789/1/A%20Statistical%20Portrait%20of%20the%20Workers%20at%20the%20Boundaries%20of%20Employment%20and%20Self-employment%20in%20Europe_25_01_23_10_22_19.pdf",
+              "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/73019.pdf",
+              "https://eures.europa.eu/be-your-own-boss-self-employment-rise-2017-12-13_en",
+              "https://ec.europa.eu/eurostat/statistics-explained/index.php/Self-employment_statistics",
+              "https://eures.europa.eu/be-your-own-boss-self-employment-rise-2017-12-13_de",
+              "https://www.ela.europa.eu/sites/default/files/2023-04/Study-on-the-extent-of-dependent-self-employment-in-the-EU.pdf",
+              "https://www.statista.com/statistics/946989/self-employed-persons-in-eu",
+              "https://www.cedefop.europa.eu/en/node/123531",
+              "https://ec.europa.eu/eurostat/web/products-eurostat-news/-/edn-20190430-1",
+              "https://longreads.cbs.nl/european-scale-2019/self-employment",
+              "https://ec.europa.eu/eurostat/documents/2995521/9440081/3-11122018-AP-EN.pdf",
+              "https://ec.europa.eu/eurostat/web/products-eurostat-news/-/edn-20220301-1",
+              "https://www.eurofound.europa.eu/lv/blog/2017/many-faces-self-employment-europe",
+              "https://tradingeconomics.com/european-union/employed-persons-being-self-employed-without-employees-eurostat-data.html",
+              "https://www.eurofound.europa.eu/sites/default/files/2024-01/ef23004en1.pdf",
+              "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/81896.pdf"
+            ],
+            "answer": "The search turned up mostly older Eurostat figures, with no clean current headcount for solo self-employed workers in the EU.\n\n- **Most recent headline count:** Eurostat's 2020 news item reports about 18 million people aged 20 to 64 working as own-account workers in 2019. Greece had the highest share (21% of total employment) in 2019, followed by Italy (15%), Poland and Romania (both 14%).\n- **Earlier total:** For 2016, Eurostat counted 30.6 million self-employed people aged 15 to 64 across the EU, and seven in 10 (71%) were own-account owners, meaning they do not employ anyone else. The age bands and the total differ from the 2019 figure, so the two aren't directly comparable.\n- **Share trend:** Eurofound reports that between 2010 and 2022 the share of self-employed workers in the EU fell from 15.4% to 13.7%.\n- **Recent monthly rate:** Trading Economics, citing Eurostat, lists the share of employed persons who are self-employed without employees at 7.40% in December of 2024.\n- **Gaps:** Statista has a Eurostat series on total self-employed numbers from 2002 to 2024, but the snippet I got didn't include the figures. For the latest absolute count, check the Eurostat LFS tables (the own-account datasets lfsa_esgan2 and lfsa_esgais are cited in the 2020 release)."
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20200615-1",
+            "by": "3.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments",
+            "by": "3.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html",
+            "by": "3.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.producthunt.com/products/pingpaid/makers",
+            "by": "3.2",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.producthunt.com/posts/nudgi",
+            "by": "3.2",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.pymnts.com/smbs/2023/embedded-invoice-financing-bridges-cash-flow-gap-european-freelancers-smbs/",
+            "by": "3.2",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://techcrunch.com/2013/10/28/with-satago-freelancers-can-anonymously-report-when-they-actually-get-paid",
+            "by": "3.2",
+            "opened": true,
+            "answer": null
+          }
+        ],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2326,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 42818
+      }
+    },
+    {
+      "n": 4,
+      "person": "probably a side thing at most. i dont have any money to put into it, and im not sure i even want a company",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Then I'd drop it as a product. Paying people upfront takes capital, chasing debts for others brings legal rules and angry phone calls, and reminder apps are crowded and hard to sell. Even a small paid tool means support and finding customers, which is a lot like the company you're not sure you want.\n\nCompare it with what you're owed: at €10 a month, you'd need 25 people paying for a full year just to take in €3,000. Getting that invoice paid is probably the best-paid work anywhere near this idea.\n\nWhat I'd keep is the smaller version: fix it for yourself first. Ask for part of the money upfront, tie the final handover to the final payment where the work allows it, and put the late fee in the contract, so that mentioning it later isn't a personal attack. None of that is new, and it won't move a big client with fixed payment terms. But you'd find out which bits clients accept and which ones make them flinch, and that's the part I'd be curious about.\n\nIf it works, you could write up what you said and how clients reacted, and share it with other freelancers. That costs nothing, and if people start asking you for more, you'll have a much better reason to build something than you do today. If nobody does, you still get paid sooner.\n\nSo for me it's a no to the business and a yes to the problem. The one thing I wouldn't park is the €3,000. If you want, tell me where it stands and we can work out what to say to them next.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 602,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 8962
+      }
+    },
+    {
+      "n": 5,
+      "person": "ok but if i did try it as a side thing, what would the mvp be?",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I wouldn't build any software yet. The smallest version is you helping five freelancers, by hand, with an invoice that's late right now. They tell you what happened, and you write the next message for them to send themselves, so you're never the one collecting the debt.\n\nSomething like this (details invented):\n\n> Hi Marta, invoice 014 for €1,800 was due on 3 November and is still open. Could you confirm by Thursday what date it will be paid? If something about the work is holding it up, tell me and we'll sort it out. I'll have to pause new work until it's settled.\n\nIt asks for a date, brings any hidden complaint into the open, and has a consequence that isn't a legal threat. My bet is that people don't lack reminders, they lack the right words and the nerve to send them.\n\nThat's still a guess, though, and any real MVP would rest on three things we don't know:\n\n- **Does the wording change anything?** If clients pay late because their accounts department always does, better messages won't help much.\n- **Would anyone pay for it?** Ask for a small amount, say €15, from the second or third person on. \"Great idea\" tells you very little, but €15 tells you something.\n- **Can you find people at the right moment?** They only care while an invoice is late. If finding five is a slog, that's probably your answer.\n\nIf people pay and you keep writing the same few messages, those messages are your product, perhaps just a paid template pack. If every case is different, it's a service, and you'd have to decide if you want that job.\n\nYour €3,000 invoice can be case number one. If you'd like to take this away with you, I can put the idea, the open questions and this test into a short handoff note.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 641,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 8961
+      }
+    },
+    {
+      "n": 6,
+      "person": "hm ok. the pause new work line is good, i never say anything like that. could try it on the 3000 one first. i'll leave it there for now, thanks",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Good place to start. Just use that line only if there's still work to pause with them. If the job's finished, ask for a payment date and say what you'll do if it passes, as long as you'd really do it.\n\nGood luck with it, I hope the €3,000 lands soon.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 83,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 3697
+      }
+    }
+  ]
+}
