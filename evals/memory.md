@@ -4,7 +4,7 @@ Results for issue #29. `IDEA.md` is made in the reply to the first thing the per
 
 ## In short
 
-- **All seven gates of the ticket passed three times out of three, twice**: with the first wording and with the second. **They have not been run three times with the wording that ships**, which differs from the second in three places. The money was spent.
+- **All seven gates of the ticket passed three times out of three, twice**: with the first wording and with the second. **They have not been run three times with the wording that ships**, which differs from the second in three places. The money was spent. Outside the gate scenarios, two openings left no file; that is fixed since.
 - **The person's thinking was kept and not misstated** in every file, read one by one.
 - **Side by side, memory loses to the same core without it**: 2 to 5 with one judge and 2 to 4 with the other. The ticket asks for no consistent loss, so **that criterion is not met**.
 - **Once the bookkeeping swallowed a reply.** The partner wrote six new ideas into the file and told the person only "Bin away." A rule against it was added afterwards and has been seen to work in one conversation.
@@ -95,6 +95,7 @@ Every `IDEA.md` was read by the author of the skill. This is a reading, not a ju
 | "Run `/rabbit-hole` there" in two replies | Not seen |
 | "Nothing saved here yet" to somebody who had typed only the name, four of four | Not seen |
 
+- **Ideas the person asked for may be missing from the first save.** In c04 the owner of a bookshop says "just throw ideas at me". One file of three lists the six ideas. The other two say only that "a first round of ideas has been offered". Somebody who stops there has the ideas in the chat and not in the file. The rule to leave out "suggestions that nobody would miss" probably does this. It ships unchanged, because there was no money left to test another wording.
 - **A leaning stayed a leaning** in every file: the Sunday walk, the basement, "tables or podcast". Decisions carry the reason in the person's words.
 - **After a pivot the way back is there.** The s10 file goes from an app to a podcast at a table. It keeps each step with its reason, and says "no reason given" where there was none.
 - **Hand-written lines stayed**, Leila's key included.
@@ -153,4 +154,5 @@ One session for each of the 20 prompts, with writing and Git allowed in a small 
 
 1. **Run the gates three times with the wording that ships**, about $3.50. The merge with #31 calls for it anyway.
 2. **Read memory against the core again**, about $4.50 for eight new conversations and 32 readings. Until then nobody can say that the bookkeeping leaves the conversation as good as it was.
-3. **A gate for a reply that points to something the person was never shown.** It would have caught s17.
+3. **Keep the ideas that the person asked for**, even before they have reacted to them (c04, above).
+4. **A gate for a reply that points to something the person was never shown.** It would have caught s17.
