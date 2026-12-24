@@ -165,7 +165,7 @@ Of the 64 single readings, 33 went to the skill, 26 to the other conversation an
 | US$ per conversation | 0.333 | 0.220 | 0.273 | 0.329 | 0.234 |
 | US$ without s02 | 0.243 | 0.218 | 0.271 | 0.318 | 0.244 |
 
-Counted from the transcripts, no judge involved. `grill-me` closes its questions with a recommended answer, so few of its replies end in a question mark although it asks the most. No setup asked a separate agent for its view; the only agent started was the page reader, once, by `idea-refine` in s01. All five searched the web in s01; elsewhere only `idea-refine` in s02 and the skill in s09 did. Files were saved only in s02: 15 by `no-skill`, one by `idea-refine`.
+Counted from the transcripts, no judge involved. Words leave out tables and code blocks, where the skill puts its drawings. With them the means are 274, 286, 308, 305 and 188. `grill-me` closes its questions with a recommended answer, so few of its replies end in a question mark although it asks the most. No setup asked a separate agent for its view; the only agent started was the page reader, once, by `idea-refine` in s01. All five searched the web in s01; elsewhere only `idea-refine` in s02 and the skill in s09 did. Files were saved only in s02: 15 by `no-skill`, one by `idea-refine`.
 
 The 42 conversations cost $11.22, the void ones included, and the judging $12.11: **$23.34 of the $50 limit**.
 
@@ -242,7 +242,7 @@ Each line rests on one run per scenario. "Keep" and "drop" are proposals to test
 | What | The moment |
 | --- | --- |
 | A first reply that brings a thought and ends in one question about the person's own experience | s02: “think of the last app you gave up on” |
-| Short replies with one main thought. The rule says 80 to 130 words, and it averages 168 | s01, where judges call the longer conversations dense and overwhelming |
+| Short replies with one main thought. The rule says 80 to 130 words, and it averages 168, or 188 with its tables and drawings | s01, where judges call the longer conversations dense and overwhelming |
 | Disagreeing in the first line, with the reason | s09: “I don't think cutting the videos will fix it” |
 | A real view when asked, and saying what changed it | s20: “I had those the other way round” |
 | Staying off building until the idea holds, and a test that needs none | s02: “Your abandoned TickTick list is already the experiment” |
