@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+// Stands in for Claude Code in the harness tests: same flags, same output shapes, no model.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const args = process.argv.slice(2);
+const value = (flag) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : null);
+if (args.includes('--version')) {
+  console.log('0.0.0 (stand-in)');
+  process.exit();
+}
+const input = fs.readFileSync(0, 'utf8');
+const log = process.env.STANDIN_LOG;
+const usage = { total_cost_usd: 0.01, modelUsage: { [value('--model')]: {} } };
+
+if (value('--output-format') === 'json') {
+  const schema = value('--json-schema');
+  if (schema) {
+    const fill = ({ type, properties }) => {
+      if (properties) return Object.fromEntries(Object.entries(properties).map(([name, inner]) => [name, fill(inner)]));
+      return { string: 'seen', boolean: true, integer: 4 }[[type].flat()[0]];
+    };
+    fs.appendFileSync(log, `${JSON.stringify({ role: 'judge', input })}\n`);
+    console.log(JSON.stringify({ structured_output: fill(JSON.parse(schema)), ...usage }));
+  } else {
+    fs.appendFileSync(log, `${JSON.stringify({ role: 'person', input })}\n`);
+    console.log(JSON.stringify({ result: process.env.STANDIN_PERSON ?? 'Sounds fair.', ...usage }));
+  }
+  process.exit();
+}
+
+const session = value('--resume') ?? `session-${Math.random().toString(16).slice(2)}`;
+fs.appendFileSync(log, `${JSON.stringify({ role: 'assistant', input, resumed: args.includes('--resume') })}\n`);
+const command = input.match(/^\/([\w-]+)/)?.[1];
+const store = path.join(process.env.CLAUDE_CONFIG_DIR, 'projects', path.basename(process.cwd()));
+fs.mkdirSync(store, { recursive: true });
+const loads = command && !process.env.STANDIN_NO_SKILL
+  ? `Base directory for this skill: ${process.cwd()}/.claude/skills/${command}\\n` : '';
+fs.appendFileSync(path.join(store, `${session}.jsonl`), `{"text":"${loads}"}\n`);
+
+const content = [{ type: 'text', text: `Reply from ${process.cwd()} for someone@example.org. Rabbit Hole says hi.` }];
+if (/save/i.test(input)) {
+  fs.mkdirSync('.rabbit-hole', { recursive: true });
+  fs.writeFileSync('.rabbit-hole/oven.md', '# Oven\n\nLeaning: the shed.\n');
+  content.push({ type: 'tool_use', name: 'Read', input: { file_path: `${process.cwd()}/.claude/skills/rabbit-hole/references/save-and-handoff.md` } });
+  content.push({ type: 'tool_use', name: 'Write', input: { file_path: `${process.cwd()}/.rabbit-hole/oven.md` } });
+}
+for (const event of [
+  { type: 'system', subtype: 'init', tools: ['Read'], skills: fs.existsSync('.claude/skills') ? fs.readdirSync('.claude/skills') : [], mcp_servers: [] },
+  { type: 'assistant', message: { content } },
+  { type: 'result', session_id: session, usage: { output_tokens: 9 }, ...usage },
+]) console.log(JSON.stringify(event));

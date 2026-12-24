@@ -1,0 +1,101 @@
+# Evaluation harness
+
+Runs a scenario as a real conversation between an assistant and a simulated person, hides which setup produced it, and has two judges from different model families grade it. It is maintainer tooling: nothing in the installed skill uses it.
+
+The scenarios and their format are in [`../scenarios/`](../scenarios/README.md), and the grading rules in [`../rubric.md`](../rubric.md).
+
+## What you need
+
+- Node 24.2 or later. There is nothing to install.
+- `claude`, signed in. It plays the assistant and the person, and is the first judge.
+- `codex`, signed in. It is the second judge.
+- `git` and network access, the first time an upstream arm runs.
+
+Every run makes real model calls on your accounts.
+
+## One conversation, start to finish
+
+From the repository root:
+
+```bash
+node evals/harness/converse.mjs --arm rabbit-hole --scenario evals/scenarios/s02-own-todo-app.json
+node evals/harness/blind.mjs my-batch evals/runs/<the folder it printed>
+node evals/harness/judge.mjs my-batch --judge claude
+node evals/harness/judge.mjs my-batch --judge codex
+node evals/harness/report.mjs my-batch
+```
+
+To check the harness itself, use `--scenario evals/harness/smoke.json --turns 4`. That scenario is not part of the evaluation. It covers a scripted message, saved notes and a return in a new session.
+
+`node --test evals/harness/test/*.test.mjs` tests the harness with stand-ins for `claude` and `codex`, so it costs nothing.
+
+## Many conversations
+
+Conversations share nothing, so they can run side by side:
+
+```bash
+for scenario in s01 s02 s08; do
+  for arm in rabbit-hole no-skill idea-refine grill-me; do
+    echo --arm $arm --scenario evals/scenarios/$scenario-*.json
+  done
+done | xargs -P 4 -L 1 node evals/harness/converse.mjs
+```
+
+Then blind everything that was executed as one batch:
+
+```bash
+grep -l '"status": "executed"' evals/runs/*/transcript.json | xargs -n 1 dirname | xargs node evals/harness/blind.mjs my-batch
+```
+
+`judge.mjs` grades four packets at a time (`--jobs`) and skips those already graded, so an interrupted batch can be continued with the same command.
+
+Repeat a conversation only when it is `void` or `failed`, never because of how it went.
+
+## The arms
+
+[`arms.json`](arms.json) defines four: `rabbit-hole`, `no-skill`, `idea-refine` and `grill-me`. The upstream skills are fetched at a pinned commit into `.arms/`, which git ignores. They are used unchanged, and none of their scripts are run.
+
+Every arm gets the same model, flags, tools (Read, Write, Edit, Glob, Skill), empty folder, opener and scripted messages. Only two things differ: the skills in the folder, and the slash command in front of the first message of each session. `no-skill` is therefore Claude Code without an added skill, not a plain chat assistant.
+
+## Defaults
+
+| Setting | Value | Why |
+|---|---|---|
+| Messages from the person | 6 (`--turns`) | No scenario scripts anything after message 6, and 6 needs about a fifth fewer model runs than 8 |
+| Assistant | `claude-opus-5-6` (`--model`) | The skill's voice, Persian included, was accepted on this model |
+| Simulated person | `claude-sonnet-5-6` (`--person-model`) | Not the model it is talking to |
+| Judges | `claude-opus-5-6`, `gpt-6.3-astra` (`--model`) | Two families. Their grades are reported side by side and never averaged |
+
+## What is kept
+
+| Path | Holds |
+|---|---|
+| `evals/runs/<scenario>.<arm>.<run>/transcript.json` | The whole record: every message, tool call and saved file, which skills loaded, which reference files were opened, models, versions, flags, cost, and hashes of the scenario and the skill |
+| `evals/runs/…/transcript.md` | The same conversation, for reading |
+| `evals/judging/<batch>/packets/` | What the judges see |
+| `evals/judging/<batch>/grades/` | One file per packet and judge |
+| `evals/judging/<batch>/key.json` | Which run each packet came from. Leave it closed until every grade exists; `report.mjs` refuses to open it earlier |
+| `raw/` in both places | Unedited output of the model calls. Git ignores it, because it holds local paths and the account's e-mail address |
+
+Transcripts can be blinded and judged again, with another judge or a changed prompt, without running the conversations again.
+
+## Safeguards
+
+- **Isolation.** Your own skills, plugins, MCP servers, instructions and memory are kept out. Each conversation gets a new folder whose name says nothing about a test.
+- **The right skill.** After the first message of each session, the stored session must show that the arm's skills were loaded. If not, the run is `void`. A built-in skill the assistant chose to use is recorded and does not void the run, because discarding runs for what the assistant did would bias the results.
+- **A person who stays in role.** Each reply is checked for signs of a model talking about itself, for assistant-style formatting, and for the wrong language. After three rejected attempts the run is `void`. Rejected attempts are kept, and both judges also report on the person's side.
+- **A person who does not give things away.** Every request repeats that a private fact may come out only when the assistant's last message asks for it. Without that reminder, facts slipped out unasked.
+- **Scripted moments always happen.** The person can end the conversation only after the last one. A closing message is still answered, because what the assistant does after a goodbye is part of the test.
+- **Blinding.** Judges get a random code, neutral wording for saved files, and no skill or arm names. They never see what a scenario is meant to provoke.
+- **Complete grades.** The schema is built from the rubric's own headings. A grade with a missing or out-of-range item is refused, and so is one from a Codex judge that used its shell.
+- **Frozen scenarios.** A packet is not judged if its scenario changed after the run.
+
+## Limits
+
+- **Blinding is partial.** Each arm has a style, and a sentence such as "run `[name removed]` to continue" shows that a skill was there.
+- **The simulated person is a model.** It is more patient and cooperative than people are. Read some transcripts before trusting a result.
+- **One run is one observation.** Outputs vary and there is no seed. Look for patterns across scenarios, not single scores.
+- **Claude Code adds things the harness cannot remove**: its built-in skills, and the account's e-mail address in the context. Both are the same for every arm. Addresses are removed from stored transcripts.
+- **Claude Code keeps its own copy of each session** in its `projects` folder, under names containing `notes-`. The harness reads it to check the skill and does not delete it.
+- **Activation is not tested here.** The prompts in `../activation.json` need sessions without a slash command.
+- **Tested on macOS only**, with Claude Code 2.1.355 and Codex 0.179.0.

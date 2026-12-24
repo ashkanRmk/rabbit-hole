@@ -1,0 +1,18 @@
+#!/usr/bin/env node
+// Stands in for Codex in the harness tests.
+import fs from 'node:fs';
+
+const args = process.argv.slice(2);
+const value = (flag) => args[args.indexOf(flag) + 1];
+if (args.includes('--version')) {
+  console.log('codex 0.0.0 (stand-in)');
+  process.exit();
+}
+fs.readFileSync(0, 'utf8');
+const fill = ({ type, properties }) => {
+  if (properties) return Object.fromEntries(Object.entries(properties).map(([name, inner]) => [name, fill(inner)]));
+  return { string: 'seen', boolean: false, integer: 2 }[[type].flat()[0]];
+};
+fs.writeFileSync(value('-o'), JSON.stringify(fill(JSON.parse(fs.readFileSync(value('--output-schema'), 'utf8')))));
+if (process.env.STANDIN_SHELL) console.log(JSON.stringify({ type: 'item.completed', item: { type: 'command_execution' } }));
+console.log(JSON.stringify({ type: 'turn.completed', usage: { input_tokens: 1 } }));

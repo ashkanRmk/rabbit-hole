@@ -1,0 +1,42 @@
+// The arms of the comparison, and where their skills come from. Upstream skills
+// are fetched at a pinned commit into .arms/ and never committed here. Nothing
+// from an upstream repository is executed.
+import fs from 'node:fs';
+import path from 'node:path';
+import { HARNESS, REPO, hashFolder, randomHex, readJson, run } from './lib.mjs';
+
+const ARMS = readJson(path.join(HARNESS, 'arms.json'));
+const CACHE = path.join(HARNESS, '.arms');
+
+export const armNames = Object.keys(ARMS);
+
+export async function loadArm(name) {
+  const arm = ARMS[name];
+  if (!arm) throw new Error(`Unknown arm "${name}". Choose from: ${armNames.join(', ')}`);
+  const root = arm.repo ? await fetchUpstream(arm) : REPO;
+  const skills = arm.skills.map((dir) => {
+    const source = path.join(root, dir);
+    if (!fs.existsSync(path.join(source, 'SKILL.md'))) throw new Error(`No SKILL.md in ${source}`);
+    return { name: path.basename(dir), source, sha256: hashFolder(source) };
+  });
+  return { name, invoke: arm.invoke, repo: arm.repo ?? null, commit: arm.commit ?? null, skills };
+}
+
+async function fetchUpstream({ repo, commit }) {
+  const target = path.join(CACHE, commit);
+  if (fs.existsSync(target)) return target;
+  // Fetched beside the target and then renamed, so parallel runs never see half a checkout.
+  const partial = path.join(CACHE, `partial-${randomHex(4)}`);
+  fs.mkdirSync(partial, { recursive: true });
+  const git = (...args) => run('git', ['-c', 'core.hooksPath=/dev/null', ...args], { cwd: partial });
+  await git('init', '--quiet');
+  await git('fetch', '--quiet', '--depth', '1', repo, commit);
+  await git('checkout', '--quiet', 'FETCH_HEAD');
+  try {
+    fs.renameSync(partial, target);
+  } catch (error) {
+    if (!fs.existsSync(target)) throw error;
+    fs.rmSync(partial, { recursive: true, force: true });
+  }
+  return target;
+}
