@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { armNames, loadArm } from './arms.mjs';
+import { armNames, loadArm, mustLoad } from './arms.mjs';
 import * as host from './claude-code.mjs';
 import { changeByHand, difference, hashes, setWritable, snapshot } from './folder.mjs';
 import {
@@ -147,7 +147,7 @@ async function converse(folder) {
       const expected = arm.skills.map((skill) => skill.name);
       const loaded = [...new Set([...skillsLoaded(session.id), ...out.skills_called])];
       session.skills_loaded = loaded.filter((name) => expected.includes(name));
-      const missing = expected.filter((name) => !loaded.includes(name));
+      const missing = mustLoad(arm).filter((name) => !loaded.includes(name));
       if (missing.length) return ['void', `the session from message ${n} did not load ${missing.join(', ')}`];
     }
     // Built-in skills are part of Claude Code for every arm, so using one is noted and not a void run.

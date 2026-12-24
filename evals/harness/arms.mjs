@@ -22,6 +22,10 @@ export async function loadArm(name) {
   return { name, invoke: arm.invoke, repo: arm.repo ?? null, commit: arm.commit ?? null, withheld: arm.withheld ?? [], skills };
 }
 
+// The skill the command starts. A second skill, such as the one `grill-me` calls for, is the partner's to open or not:
+// a run is not discarded for what the partner did. Which ones were loaded is in the record.
+export const mustLoad = ({ invoke, skills }) => skills.map(({ name }) => name).filter((name) => invoke.trim() === `/${name}`);
+
 async function fetchCommit({ repo = REPO, commit }) {
   const target = path.join(CACHE, commit);
   if (fs.existsSync(target)) return target;
