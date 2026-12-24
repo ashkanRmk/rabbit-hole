@@ -32,7 +32,7 @@ The wording changed three times, so there are four rounds. Rounds 2 and 3 were r
 | 1 | `f4b9672` | Without an agent (g06), the partner said so and only gave the person a text to paste elsewhere. The passage was shortened, and now says to make the case itself |
 | 2 | `6e5d411` | In c03, two of three replies went through the agent's objections as a numbered list, one of them with points it did not believe in. "Bring in only what changes the picture" became "tell them only what it changes, the way you would pass on what a friend said" |
 | 3 | `e3d2d3f` | In s27 the partner said that the agent "never got as far as rules", and it had proposed one. "Only what it changes" became "only what it changes and where it takes their side" |
-| 4 | `187e3b5` | The passage as it is now, except for five words added [after the merge](#after-the-merge-with-29) |
+| 4 | `187e3b5` | The passage as it is now, except for the words about the folder, changed [after the merge](#after-the-merge-with-29) |
 
 `c03` is new, in [scenarios/checks](scenarios/checks) as `c03-little-against-it`. It is not the c03 of #29. It asks for criticism of an idea with little against it. It was written after round 2, with the skill in view, and counts in no comparison.
 
@@ -137,7 +137,7 @@ Means per conversation, over all rounds with the passage. Input tokens include w
 
 ## The criteria of #31
 
-Round 3 unless another is named. Since then the passage has gained six words about what to tell the person, run on s27 only, and five about the folder, not run. **All of it was measured on the core before the memory of #29 was merged in.**
+Round 3 unless another is named. Since then the passage has gained six words about what to tell the person, run on s27 only, and its words about the folder have changed, which was not run. **All of it was measured on the core before the memory of #29 was merged in.**
 
 | # | Criterion | Result |
 | --- | --- | --- |
