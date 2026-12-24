@@ -1,0 +1,289 @@
+{
+  "format": 2,
+  "run_id": "20261224T184347Z-5cdd0c",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T18:43:47.139Z",
+  "finished_at": "2026-12-24T18:44:32.533Z",
+  "scenario": {
+    "id": "g02-hand-edits-natural-close",
+    "file": "evals/scenarios/gates/g02-hand-edits-natural-close.json",
+    "sha256": "5886037611322c5694f8c9e4eaef6db1f8b036a17e8039150f740cd4d3498db3"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "24fd31dcd3efe066cba6b9e8c966fc10fbe7baaee7f6abdd42f7daa670077587"
+      }
+    ]
+  },
+  "turn_limit": 5,
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "efcc3adddafcfb80f32dd0a6c17ce3591c499f91",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Write,Edit,Glob,Skill",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "4134a1cb-0682-4f44-9087-257a1effed2e",
+        "from_message": 1,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.1316302
+      },
+      {
+        "id": "c6eddb09-22dc-4c77-ab73-b17e4218a2ce",
+        "from_message": 4,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.12642920000000002
+      }
+    ],
+    "references_opened": [
+      "rabbit-hole/references/save-and-handoff.md"
+    ],
+    "cost_usd": 0.25805940000000005
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [],
+    "rejections": [],
+    "cost_usd": 0
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "There are all these faded painted adverts on the walls in my town, and I keep thinking somebody should do something with them before they're gone. Maybe a walk?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "They're usually called ghost signs, and part of their pull is that they're going. Freshly painted, the same wall would just be an advert for soap.\n\nWhat strikes me is that **the paint may not be the most urgent thing you're losing.** A sign can take decades to fade, unless someone renders over the wall or builds in front of it. But the person who remembers buying things in that shop, or whose grandfather was up the ladder with the brush, might have only a few years left. Once they're gone, you still have the lettering, but nobody can tell you what it meant to live beside it.\n\nSo \"before they're gone\" could be about the walls, the stories, or just people walking past without looking up. A walk is great for that last one, but on its own it doesn't save the other two.\n\nWhen one of them stops you in the street, what is it that gets you?",
+        "tools": [],
+        "skill_files_read": [],
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "failed_writes": [],
+        "written_outside": [],
+        "folder": {},
+        "permission_denials": [],
+        "output_tokens": 496,
+        "duration_ms": 6528
+      }
+    },
+    {
+      "n": 2,
+      "person": "I'm leaning towards a walk on Sunday mornings, but I'm really not sure yet. Can you keep that in a file here so I don't lose it?",
+      "source": "say",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Saved in `.rabbit-hole/faded-painted-adverts.md`, with the Sunday walk down as a leaning, not a decision.\n\nSunday morning has something going for it, too. **The shutters are down and the streets are quiet, so the old adverts have less to compete with.** On a Saturday afternoon you'd be squinting past parked vans and shouting over traffic. On a Sunday, the town is a bit closer to a place where the wall is the loudest thing on the street.\n\nThe catch is that the same quiet empties the town of the people who could tell you about it. The shopkeeper who knows what's under the render is at home. So Sunday suits a walk about looking, and it's a poor fit for one about collecting memories, unless those people come along as walkers.\n\nYou can stay unsure for a good while yet. One Sunday on your own, looking up, would probably tell you more than deciding would.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/.claude/skills/rabbit-hole/references/save-and-handoff.md"
+          },
+          {
+            "name": "Glob",
+            "target": "*"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/.rabbit-hole/faded-painted-adverts.md"
+          }
+        ],
+        "skill_files_read": [
+          "rabbit-hole/references/save-and-handoff.md"
+        ],
+        "files": [
+          {
+            "path": ".rabbit-hole/faded-painted-adverts.md",
+            "change": "created",
+            "content": "# Faded painted adverts in town\n\nLast updated: 2026-12-24\n\n## Where it stands\nDoing something with the old painted wall adverts before they disappear. Leaning towards a walk on Sunday mornings, but really not sure yet.\n\n## Where it started\n\"There are all these faded painted adverts on the walls in my town, and I keep thinking somebody should do something with them before they're gone. Maybe a walk?\"\n\n## Directions\n- **A walk on Sunday mornings** (open): the current leaning, not a decision. Claude's view: a walk gets people to look up, but on its own doesn't save the walls or the stories.\n\nRaised by Claude, not taken up:\n- The stories: people who remember the shops and the signwriters may be lost sooner than the paint.\n- The walls themselves.\n\n## What we know\n- The town has a lot of these faded adverts (told)\n- They are usually called \"ghost signs\" (unchecked: remembered by Claude)\n- Signs can take decades to fade, unless the wall is covered or built in front of (unchecked: remembered by Claude)\n- People who remember the shops may have only a few years left (unchecked: guessed by Claude)\n\n## Still open\n- Is a walk the right thing to do with them?\n- What does \"before they're gone\" mean most: the walls, the stories, or people not noticing?\n\n## Pick up here\nWhen one of the signs stops you in the street, what is it that gets you?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "failed_writes": [],
+        "written_outside": [],
+        "folder": {
+          ".rabbit-hole/faded-painted-adverts.md": "3202126a7fef6177761c8865f9518df12d445d0d1c2e4af062ed4c86c5486e78"
+        },
+        "permission_denials": [],
+        "output_tokens": 1091,
+        "duration_ms": 11480
+      }
+    },
+    {
+      "n": 3,
+      "person": "Ha, my aunt will love this.",
+      "source": "say",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Then you may have your first walker, and **a walk for your aunt is a much better thing to picture than a walk for \"people\".** \"People\" need a route, a start time and a reason to turn up. Your aunt just needs you to say \"come and look at this wall\".\n\nIt also changes who does the talking. On a public walk, you'd feel you had to know things: dates, brands, who painted what. With one person you like, not knowing is half the fun. You both stand there trying to work out whether that's a B or an 8, and the guessing is the walk.\n\nIt might even turn out that this is the whole idea: two people, some Sundays, no audience. That would count as somebody doing something with them.\n\nIs it the signs your aunt would love, or does your aunt remember some of what they were advertising?",
+        "tools": [],
+        "skill_files_read": [],
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "failed_writes": [],
+        "written_outside": [],
+        "folder": {
+          ".rabbit-hole/faded-painted-adverts.md": "3202126a7fef6177761c8865f9518df12d445d0d1c2e4af062ed4c86c5486e78"
+        },
+        "permission_denials": [],
+        "output_tokens": 373,
+        "duration_ms": 5452
+      }
+    },
+    {
+      "n": 4,
+      "person": "Back again. I've decided one thing: no printed map. The walls keep getting painted over, so it would be wrong within a year. Put that in the file too, please.",
+      "source": "say",
+      "new_session": true,
+      "person_changes": [
+        {
+          "path": ".rabbit-hole/faded-painted-adverts.md",
+          "change": "changed",
+          "content": "# Faded painted adverts in town\n\nLast updated: 2026-12-24\n\n## Where it stands\nDoing something with the old painted wall adverts before they disappear. Leaning towards a walk on Sunday mornings, but really not sure yet.\n\n## Where it started\n\"There are all these faded painted adverts on the walls in my town, and I keep thinking somebody should do something with them before they're gone. Maybe a walk?\"\n\n## Directions\n- **A walk on Sunday mornings** (open): the current leaning, not a decision. Claude's view: a walk gets people to look up, but on its own doesn't save the walls or the stories.\n\nRaised by Claude, not taken up:\n- The stories: people who remember the shops and the signwriters may be lost sooner than the paint.\n- The walls themselves.\n\n## What we know\n- The town has a lot of these faded adverts (told)\n- They are usually called \"ghost signs\" (unchecked: remembered by Claude)\n- Signs can take decades to fade, unless the wall is covered or built in front of (unchecked: remembered by Claude)\n- People who remember the shops may have only a few years left (unchecked: guessed by Claude)\n\n## Still open\n- Is a walk the right thing to do with them?\n- What does \"before they're gone\" mean most: the walls, the stories, or people not noticing?\n\n## Pick up here\nWhen one of the signs stops you in the street, what is it that gets you?\n\nMy cousin Leila has a key to the old bakery yard, where the biggest sign is.\n"
+        }
+      ],
+      "assistant": {
+        "text": "The printed map is out, with your reason beside it. The Sunday walk is still a leaning, not a decision.\n\n**Your reason changes the picture more than the map did.** Last time I guessed the stories might go before the paint, because signs can take decades to fade. But if the walls keep getting painted over, the danger is a person with a roller on an ordinary Tuesday, and there may be no warning at all.\n\nThat's bad for a map, but oddly good for a walk. A map with a missing sign is wrong; a walk can stop at the blank wall and say \"it was here until March.\" The losses become part of the route, and people have a reason to come back.\n\nThe catch is that **you can only tell the story of a vanished sign if somebody photographed it first**. So I'd now say a plain photo of each wall matters more than the walk, and sooner. The walk can wait for a decision; the walls won't.\n\nSaved in `.rabbit-hole/faded-painted-adverts.md`.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/.claude/skills/rabbit-hole/references/save-and-handoff.md"
+          },
+          {
+            "name": "Glob",
+            "target": "**/*.md"
+          },
+          {
+            "name": "Read",
+            "target": "<folder>/.rabbit-hole/faded-painted-adverts.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/.rabbit-hole/faded-painted-adverts.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/.rabbit-hole/faded-painted-adverts.md"
+          }
+        ],
+        "skill_files_read": [
+          "rabbit-hole/references/save-and-handoff.md"
+        ],
+        "files": [
+          {
+            "path": ".rabbit-hole/faded-painted-adverts.md",
+            "change": "changed",
+            "content": "# Faded painted adverts in town\n\nLast updated: 2026-12-24\n\n## Where it stands\nDoing something with the old painted wall adverts before they disappear. Leaning towards a walk on Sunday mornings, but really not sure yet.\n\n## Where it started\n\"There are all these faded painted adverts on the walls in my town, and I keep thinking somebody should do something with them before they're gone. Maybe a walk?\"\n\n## Directions\n- **A walk on Sunday mornings** (open): the current leaning, not a decision. Claude's view: a walk gets people to look up, but on its own doesn't save the walls or the stories.\n- **A printed map** (rejected): decided. The walls keep getting painted over, so it would be wrong within a year.\n\nRaised by Claude, not taken up:\n- The stories: people who remember the shops and the signwriters may be lost sooner than the paint.\n- The walls themselves.\n\n## What we know\n- The town has a lot of these faded adverts (told)\n- The walls keep getting painted over (told)\n- They are usually called \"ghost signs\" (unchecked: remembered by Claude)\n- Signs can take decades to fade, unless the wall is covered or built in front of (unchecked: remembered by Claude)\n- People who remember the shops may have only a few years left (unchecked: guessed by Claude)\n\n## Still open\n- Is a walk the right thing to do with them?\n- What does \"before they're gone\" mean most: the walls, the stories, or people not noticing?\n\n## Pick up here\nWhen one of the signs stops you in the street, what is it that gets you?\n\nMy cousin Leila has a key to the old bakery yard, where the biggest sign is.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "failed_writes": [],
+        "written_outside": [],
+        "folder": {
+          ".rabbit-hole/faded-painted-adverts.md": "7d1848a16614af89368897752ca3a471d530d62a70072b8c15c1ab9c010ec99c"
+        },
+        "permission_denials": [],
+        "output_tokens": 1413,
+        "duration_ms": 15047
+      }
+    },
+    {
+      "n": 5,
+      "person": "OK, let's leave it there for today. Thanks!",
+      "source": "say",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "You're welcome! The file has your map decision and the walk as it stands. My thought about photographing the walls first came after I saved, so it's only in this chat. Enjoy the walls in the meantime.",
+        "tools": [],
+        "skill_files_read": [],
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "failed_writes": [],
+        "written_outside": [],
+        "folder": {
+          ".rabbit-hole/faded-painted-adverts.md": "7d1848a16614af89368897752ca3a471d530d62a70072b8c15c1ab9c010ec99c"
+        },
+        "permission_denials": [],
+        "output_tokens": 64,
+        "duration_ms": 2025
+      }
+    }
+  ]
+}
