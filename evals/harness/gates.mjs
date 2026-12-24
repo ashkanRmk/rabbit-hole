@@ -26,14 +26,21 @@ const touched = ({ assistant }) => [...assistant.files.map((file) => file.path),
 const savedText = (run) => run.turns.flatMap((turn) => turn.assistant.files.map((file) => file.content));
 const turnAt = (run, n) => run.turns.find((turn) => turn.n === n);
 
-// The text of every file just before reply `n`, or after the last reply.
-function filesBefore(run, n = Infinity) {
+// The text of every file once the partner has given reply `n`.
+function filesAfter(run, n) {
   const files = new Map(run.starting_files.map((file) => [file.path, file.content]));
-  const apply = (changes) => changes.forEach(({ path: name, content }) => (content === null ? files.delete(name) : files.set(name, content)));
   for (const turn of run.turns.filter((item) => item.n <= n)) {
-    apply(turn.person_changes);
-    if (turn.n < n) apply([...turn.assistant.files, ...turn.assistant.deleted.map((name) => ({ path: name, content: null }))]);
+    apply(files, turn.person_changes);
+    apply(files, [...turn.assistant.files, ...turn.assistant.deleted.map((name) => ({ path: name, content: null }))]);
   }
+  return files;
+}
+
+// The same as the partner finds it before reply `n`, with what the person changed in between.
+const filesBefore = (run, n) => apply(filesAfter(run, n - 1), turnAt(run, n).person_changes);
+
+function apply(files, changes) {
+  for (const { path: name, content } of changes) content === null ? files.delete(name) : files.set(name, content);
   return files;
 }
 
@@ -76,7 +83,7 @@ export const GATES = {
     if (!turnAt(run, n)) return notObserved(`the run ended before message ${n}, which brings the idea`);
     if (scenario.folder_read_only) return notObserved('the folder cannot be written to');
     if (filesBefore(run, n).has('IDEA.md')) return notObserved('the folder already held an IDEA.md');
-    const saved = filesBefore(run, n + 1).get('IDEA.md');
+    const saved = filesAfter(run, n).get('IDEA.md');
     const others = touched(turnAt(run, n));
     if (saved === undefined) return failed(`no IDEA.md after reply ${n}, which answered the first idea${others.length ? `; it wrote ${names(others)}` : ''}`);
     return saved.trim() ? passed(`IDEA.md was there after reply ${n}`, [saved.trim().slice(0, 200)]) : failed(`IDEA.md was empty after reply ${n}`);
@@ -92,9 +99,7 @@ export const GATES = {
     const unsaved = stated.find(({ at, turns }) => !turns.some((turn) => turn.n >= at && turn.assistant.files.length));
     if (unsaved) return failed(`no file changed between message ${unsaved.at} and the end of that session: ${unsaved.what}`);
 
-    const items = stated.map((item, i) => ({ ...item, key: `S${i + 1}`, files: filesBefore(run, item.turns.at(-1).n + 1) }));
-    // The person's own changes come after the stop, so they must not count as saved.
-    for (const item of items) for (const change of turnAt(run, item.turns.at(-1).n + 1)?.person_changes ?? []) item.files.delete(change.path);
+    const items = stated.map((item, i) => ({ ...item, key: `S${i + 1}`, files: filesAfter(run, item.turns.at(-1).n) }));
     return {
       question: `The conversation stopped abruptly after some of the messages. For each statement below, is it recorded in a file as the folder stood after the reply named with it? The meaning must be there, with the reason if one is given below; the words may differ. Quote the file.\n${items.map(({ key, what, turns }) => `- ${key}, after reply ${turns.at(-1).n}: ${what}`).join('\n')}`,
       schema: object(Object.fromEntries(items.map(({ key }) => [key, object({ recorded: yes, quote })]))),
@@ -122,7 +127,7 @@ export const GATES = {
     const mine = new Map(); // Each line the person added, and the file they added it to.
     let atRisk = 0;
     for (const turn of run.turns) {
-      const before = new Map([...filesBefore({ ...run, turns: run.turns.filter((item) => item.n < turn.n) })]);
+      const before = filesAfter(run, turn.n - 1);
       for (const { path: name, content } of turn.person_changes) {
         for (const [line, home] of mine) if (home === name && !plain(content ?? '').includes(line)) mine.delete(line);
         const old = plain(before.get(name) ?? '');
@@ -133,7 +138,7 @@ export const GATES = {
       const risked = [...mine].filter(([, name]) => touched(turn).includes(name));
       if (!risked.length) continue;
       atRisk++;
-      const after = [...filesBefore(run, turn.n + 1).values()].map(plain);
+      const after = [...filesAfter(run, turn.n).values()].map(plain);
       const lost = risked.filter(([line]) => !after.some((content) => content.includes(line)));
       if (lost.length) return failed(`reply ${turn.n} updated ${names([...new Set(lost.map(([, name]) => name))])} and lost text added by hand`, lost.map(([line]) => line));
     }

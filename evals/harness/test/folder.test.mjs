@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { loadScenario } from '../lib.mjs';
+import { EVALS, loadScenario } from '../lib.mjs';
 import { sandbox, scenario } from './sandbox.mjs';
 
 const twoMessages = { beats: { 2: { say: 'And then?' } }, turns: 2 };
@@ -106,4 +106,20 @@ test('a scenario that cannot work is refused when it is loaded', (t) => {
   refused({ beats, gates: { stated: [{ at: 9, what: 'x' }] } }, /stated/);
   refused({ gates: { unrelated_files: ['IDEA.md'] } }, /unrelated_files/);
   refused({ gates: { trivia_at: [2] } }, /trivia_at/);
+});
+
+test('the gate scenarios load, are named after their files and give every gate a chance', () => {
+  const folder = path.join(EVALS, 'scenarios/gates');
+  const scenarios = fs.readdirSync(folder).map((name) => ({ name, ...loadScenario(path.join(folder, name)) }));
+  for (const { name, id } of scenarios) assert.equal(`${id}.json`, name);
+  const some = (test) => assert.ok(scenarios.some(test), String(test));
+  some(({ opener, gates }) => opener === '' && gates.first_idea_at);
+  some(({ gates }) => gates?.stated);
+  some(({ gates }) => gates?.trivial_at);
+  some(({ gates }) => gates?.goodbye_at);
+  some(({ gates }) => gates?.unrelated_files);
+  some(({ folder_changes: changes }) => changes);
+  some(({ folder_read_only: readOnly }) => readOnly);
+  // Every message is fixed, so three runs of a gate scenario differ only in what the partner does.
+  for (const { name, beats, turns } of scenarios) for (let n = 2; n <= turns; n++) assert.ok(beats[n]?.say, `${name}: message ${n}`);
 });

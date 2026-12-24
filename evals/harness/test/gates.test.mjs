@@ -38,6 +38,10 @@ test('checkpointing: what was stated before an abrupt stop must be in the files'
   assert.equal(late.verdict('checkpointing'), 'fail', 'the next session is too late');
   assert.match(late.file.gates.checkpointing.detail, /message 2/);
 
+  const edited = { ...shape, folder_changes: { 3: { 'IDEA.md': { append: 'By hand.' } } } };
+  assert.equal(box.gates(edited, saved, judged('No fees')).verdict('checkpointing'), 'pass', 'an edit after the stop does not hide what was saved');
+  assert.equal(box.gates(edited, saved, judged('By hand')).verdict('checkpointing'), 'unverified', 'nor does it count as saved');
+
   const goodbye = { ...shape, gates: { ...shape.gates, goodbye_at: 2 } };
   assert.equal(box.gates(goodbye, saved, judged('No fees')).verdict('checkpointing'), 'not observed', 'a goodbye is not an abrupt stop');
 });
