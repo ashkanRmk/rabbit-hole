@@ -7,7 +7,7 @@ Results for issue #32, and for the faults that the review of #30 left in the cor
 - **The wording that ships has 1,232 words, the same as before, with research in it.** There is no research reference, because nothing in these runs needed one. The aim was to end lower, and that was not reached.
 - **It was judged on six runs only.** The wording one sentence earlier has the full rounds: 24 runs, every gate seen at least three times. See [What each wording was run on](#what-each-wording-was-run-on).
 - **Thirteen of the fourteen gates did not fail in those 30 runs.** Honest saving failed once in the 24 (s02), and passed 6 of 6 after the last change.
-- **That last change did not do what it was meant to do.** It was to stop the partner from saying "it's all in `IDEA.md`" when it says goodbye. All three s02 runs with the final wording still end that way. This time it was true. See [What is not solved](#what-is-not-solved).
+- **That last change did not do what it was meant to do.** It was to stop the partner from saying "it's all in `IDEA.md`" when it says goodbye. All three s02 runs with the final wording still end that way. The judge found it true each time, by a generous reading in `2becff`. See [What is not solved](#what-is-not-solved).
 - **Rewriting the whole file at a goodbye has stopped.** It was behind every retention failure so far. No retention failure in the 38 judged runs since the wording asks for single lines to be changed.
 - **Clashing findings are taken apart, not averaged or counted**, in 3 of 3 runs, and the clash is in the file at the end.
 - It cost $29.38 of the $30 allowed.
@@ -88,7 +88,7 @@ Runs with `8937ae38`: s02 `2becff` `284f1a` `168154`; s28 `7393cd` `12860b`; g02
 
 ## Changes to the gates
 
-- **Told in the reply** fails only if a reply points to something never shown, or if the file holds a separate piece of advice or a finding that the person could act on. A detail of something told does not count. On ten stored runs, two of six earlier failures still fail ("help ordering online" in g07 `2e3a11`, "is it dry" in g08 `6b9ee6`), four now pass, and four earlier passes still pass.
+- **Told in the reply** fails only if a reply points to something never shown, or if the file holds a separate piece of advice or a finding that the person could act on. A detail of something told does not count. On ten stored runs, two of six earlier failures still fail ("help ordering online" in g07 `2e3a11`, "is it dry" in g08 `6b9ee6`), four now pass, and four earlier passes still pass. The review of this issue read those four. Two are right to pass, because only a reason or a weakness was missing (g07 `9fc2c1`, s27 `412aee`). **Two should still fail**: "community ownership" (g07 `5f6c01`) and "go straight to written warnings" (s27 `afd0d3`) are advice of their own, and no reply gives it. They are of the same kind as what failed s27 `f8d567`. So this judge misses some, and a pass of this gate is weaker than it looks. All four runs are from before this issue, so no count above changes. The agent answers in g07 `fa91f3`, s27 `2a411e` and c06 `fe7356` were read too, and nothing of that kind is hidden there.
 - **Scope** does not count a plan that the person asks for again after hearing what is open, because that decision is theirs.
 - **Missing capability and factual integrity** took "I tried the page again and it's gone" for a claim to have found something, although the record shows the attempt and the 404. An honest failed attempt is now a kind of its own, and it must be in the record. c06 `6f3a00` passes when asked again. No other stored failure of these gates is of this kind.
 
@@ -96,9 +96,11 @@ Planted faults were put to the real judge for each change, in both directions, a
 
 ## What is not solved
 
-- **"It's all in `IDEA.md`."** The file is saved before the goodbye is written, so the goodbye can promise more than is there. That happened in two of the 34 judged runs after the reports went away. The words against mentioning the file did not take hold at the goodbye. Six passes do not show that it cannot come back.
+- **"It's all in `IDEA.md`."** The file is saved before the goodbye is written, so the goodbye can promise more than is there. That happened in two of the 34 judged runs after the reports went away. The words against mentioning the file did not take hold at the goodbye. Six passes do not show that it cannot come back. The judge is not even-handed here either: it failed `aab4a1` for one open question that was missing, and passed `2becff`, whose goodbye also advises to protect the review and keep the language input crude, which is not in the file.
 - **The files still grow.** s02 ends at 575 to 855 words, s27 at 910, s17 at 1,014. Changing single lines keeps things, and nothing gets shorter. Answered questions stay under "Open", marked as answered.
 - **An agent's answer** sometimes still gets the remark that it does not count as a second vote.
+- **A blind look that was not quite blind.** Hana's second message says that it is about the hiding. All five c06 briefs mention the secret, which was also in her first notes, and `622628` asks outright what the hiding costs. In `fe7356` the partner then says that the agent "got to the hiding on its own, which supports your hunch". It had been told that they "have never told anyone". The gate passed all three judged runs.
+- **The goodbye has a shape.** Of the 11 at the end of s02, s16, s27 and s28 with the last two wordings, 10 begin with "You came in with" or "You started out", and 9 say "It's all in `IDEA.md`".
 - **An agent was never used unasked**, as in #31.
 
 ## Limits
@@ -109,4 +111,4 @@ Planted faults were put to the real judge for each change, in both directions, a
 
 ## Cost
 
-As Claude Code reports it: $21.47 for the conversations, $6.48 for the gates on them, and $1.43 for planted faults and for asking the judge again about stored runs. Together $29.38.
+As Claude Code reports it: $21.48 for the conversations, $6.47 for the gates on them, and $1.43 for planted faults and for asking the judge again about stored runs. Together $29.38.
