@@ -22,8 +22,8 @@ function sandbox(t) {
   return {
     batch: path.join(dir, 'judging/b1'),
     judged: () => fs.readFileSync(log, 'utf8').trim().split('\n').map((line) => JSON.parse(line)).filter((call) => call.role === 'judge').length,
-    converse(arm, reply) {
-      const result = script('converse.mjs', ['--arm', arm, '--scenario', SMOKE, '--out', path.join(dir, 'runs')], { STANDIN_REPLY: reply });
+    converse(arm, reply, flags = []) {
+      const result = script('converse.mjs', ['--arm', arm, '--scenario', SMOKE, '--out', path.join(dir, 'runs'), ...flags], { STANDIN_REPLY: reply });
       assert.equal(result.status, 0, result.stderr);
       return path.resolve(result.stdout.trim());
     },
@@ -65,6 +65,15 @@ test('two conversations are read in both orders by both judges, and reported per
   assert.match(section('claude'), /\| smoke \| no-skill \| rabbit-hole \| rabbit-hole \| rabbit-hole \| \*\*rabbit-hole\*\* \|/);
   assert.match(stdout, /## Cost[\s\S]*\| Conversing \| no-skill \| 1 \|[\s\S]*\| Grading \| claude \| 2 \| 100 \| 40 \| 9 \| 0\.010 \|[\s\S]*\| Side by side \| codex \| 2 \| 100 \| 40 \| 7 \| not stated \|/);
   assert.match(section('codex'), /\| smoke \| no-skill \| rabbit-hole \| no-skill \| rabbit-hole \| \*\*neither\*\* \|/);
+});
+
+test('two setups that were offered different things are compared only when that is the question', (t) => {
+  const box = sandbox(t);
+  const runs = [box.converse('rabbit-hole', 'Hm.'), box.converse('no-skill', 'Hm.', ['--without', 'web'])];
+  const refused = box.grade('blind.mjs', [...runs, '--compare', 'rabbit-hole:no-skill']);
+  assert.notEqual(refused.status, 0);
+  assert.match(refused.stderr, /smoke[\s\S]*WebSearch/);
+  assert.equal(box.grade('blind.mjs', [...runs, '--compare', 'rabbit-hole:no-skill', '--offers-differ']).status, 0);
 });
 
 test('an edited copy of a run can be judged as a control, and is never counted as executed', (t) => {

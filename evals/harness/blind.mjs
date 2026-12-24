@@ -47,9 +47,9 @@ function pairUp(key, [one, other]) {
 }
 
 if (import.meta.main) {
-  const usage = 'usage: node evals/harness/blind.mjs <batch> <run-folder>... [--compare <arm>:<arm>]... [--out evals/judging]';
+  const usage = 'usage: node evals/harness/blind.mjs <batch> <run-folder>... [--compare <arm>:<arm>]... [--offers-differ] [--out evals/judging]';
   const { values, positionals: [batch, ...runDirs] } = cli({
-    compare: { type: 'string', multiple: true, default: [] }, out: { type: 'string', default: path.join(EVALS, 'judging') },
+    compare: { type: 'string', multiple: true, default: [] }, 'offers-differ': { type: 'boolean' }, out: { type: 'string', default: path.join(EVALS, 'judging') },
   }, usage);
   if (!batch || !runDirs.length) fail(usage);
   const out = path.resolve(values.out, batch);
@@ -63,16 +63,21 @@ if (import.meta.main) {
   const index = {};
   const key = {};
   const packets = {};
+  const offers = {};
   for (const { dir, run } of runs) {
     const code = `T-${randomHex(4)}`;
     const { text, hidden } = packet(run);
     packets[code] = text;
+    offers[code] = run.assistant.tools_offered.toSorted().join(', ');
     index[code] = { scenario: run.scenario.file, scenario_sha256: run.scenario.sha256, packet_sha256: sha256(text) };
     key[code] = { run: path.relative(REPO, path.resolve(dir)), arm: run.arm.name, scenario: run.scenario.id, names_hidden: hidden };
   }
   const pairs = values.compare.flatMap((names) => {
     const found = pairUp(key, names.split(':'));
     if (!found.length) fail(`No scenario has a run of both ${names.split(':').join(' and ')}.`);
+    // A setup with web search beats one without for a reason that has nothing to do with either.
+    const uneven = found.find((pair) => new Set(pair.map((code) => offers[code])).size > 1);
+    if (uneven && !values['offers-differ']) fail(`Not compared on ${key[uneven[0]].scenario}, because the host offered them different tools:\n${uneven.map((code) => `  ${key[code].arm}: ${offers[code]}`).join('\n')}\nIf that difference is what you want to measure, add --offers-differ.`);
     return found;
   });
 
