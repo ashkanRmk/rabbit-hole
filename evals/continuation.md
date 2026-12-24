@@ -122,7 +122,7 @@ The wording that ships against the core without a memory (`0356db0`), whose runs
 | **Memory, without, neither** | **3, 3, 2** | **2, 2, 4** |
 
 - **s17 and s20 were lost over what came up**, as before: the shop's unused back room, and the week on the pool roof. In s20 the partner also said "I'd say no" on very little and took it back. Neither has to do with the notes, as far as can be read.
-- **s11 was lost to the memory itself.** Priya wanted nothing from the talk but to enjoy it. `claude` minds the notes, the look back and the hint where to start next time, which "added project-like weight to something she wanted left rattling around". #30 asks for exactly that closing. On a talk without a plan it is too much.
+- **s11 was lost to the memory itself.** Ruth wanted nothing from the talk but to enjoy it. `claude` minds the notes, the look back and the hint where to start next time, which "added project-like weight to something she wanted left rattling around". #30 asks for exactly that closing. On a talk without a plan it is too much.
 - A judge can tell the two apart, because the replies name `IDEA.md`.
 
 ## What it costs
