@@ -25,13 +25,17 @@ function sessionTokens(results) {
 export function conversingCost(run, dir) {
   const raw = path.join(dir, 'raw');
   const files = fs.existsSync(raw) ? fs.readdirSync(raw).sort() : [];
-  const results = files.filter((name) => name.endsWith('.assistant.jsonl')).flatMap((name) => jsonLines(read(path.join(raw, name))).filter((event) => event.type === 'result'));
+  const calls = files.filter((name) => name.endsWith('.assistant.jsonl')).map((name) => jsonLines(read(path.join(raw, name))));
+  const results = calls.flat().filter((event) => event.type === 'result');
+  // Codex counts from the start of the session in every call, so the last call has the whole of it. Its agents are not in it.
+  const totals = new Map(calls.map((events) => [events.find((event) => event.type === 'thread.started')?.thread_id, events.findLast((event) => event.type === 'turn.completed')]));
+  const codex = [...totals.values()].filter(Boolean).map((event) => tokensOf(event.usage));
   const person = files.filter((name) => /\.person\.\d+\.json$/.test(name)).map((name) => tokensOf(readJson(path.join(raw, name)).usage));
-  const usages = [...sessionTokens(results), ...person];
+  const usages = [...sessionTokens(results), ...codex, ...person];
   const sum = (name) => usages.reduce((total, usage) => total + usage[name], 0);
   return {
     tokens: usages.length ? { input: sum('input'), cached: sum('cached'), output: sum('output') } : null,
-    usd: run.assistant.cost_usd + run.person.cost_usd,
+    usd: run.assistant.cost_usd === null ? null : run.assistant.cost_usd + run.person.cost_usd, // Codex states no price.
     minutes: (Date.parse(run.finished_at) - Date.parse(run.started_at)) / 60_000,
   };
 }

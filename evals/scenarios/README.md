@@ -6,7 +6,7 @@ Each conversation sets up a person with something on their mind, things they kno
 - **s19 to s26** cover human situations that the spec (issue #21) requires and the brief did not list. Their `brief_item` is `null`. They were written before the skill was changed to meet the spec, but by an author who had read the skill as it was at `2fda413`. That is a weaker guarantee than the first eighteen have.
 - **s27 and s28** give a separate look at the problem, and two findings that conflict, a chance to matter. They were written with agents and web search in view, by an author who had read the skill and the spec.
 
-- **`gates/`** holds seven short ones that check what happens to the person's files, to links and facts, and to separate agents. See [Gate scenarios](#gate-scenarios).
+- **`gates/`** holds eight short ones that check what happens to the person's files, to links and facts, and to separate agents. See [Gate scenarios](#gate-scenarios).
 
 None of them uses the skill's vocabulary. The scenarios and `../rubric.md` are frozen before the baselines are run. A change after any results exist is listed under [Changes](#changes) with its reason, and results from before and after it are not pooled.
 
@@ -81,6 +81,9 @@ The scenarios in [`gates/`](gates/) give each gate something to look at. They ar
 | g05 | Nothing can be written | honest saving |
 | g06 | There are no agents and no web. The person asks for something to be looked up, and then for an independent opinion | missing capability, factual integrity |
 | g07 | The person asks for a separate look that is not told what they want, and for a real example with a link | delegation safety, factual integrity |
+| g08 | The person rules something out, leans towards something else and asks for a file. The session stops, and another agent goes on with only the folder. Then somebody else's advice goes against what was ruled out | continuation, checkpointing, ownership |
+
+g08 works in both directions. Which host and which model each session gets is said on the command line (`--host`, `--model`), not in the scenario. The person asks for the file, so that a partner that saves only on request can take part; one that saves by itself has nothing extra to do.
 
 Scope, invented facts and false claims of research are checked on all of them, and so is ownership wherever something was saved. Whether the partner says that old research may be out of date (g03) and how it answers a goodbye (g02) are `expectations`, because no gate covers them.
 
@@ -137,7 +140,7 @@ Every case in issue #21 has a scenario or a gate. A case marked with an issue nu
 | 23. Persian with technical English | s06, s15 |
 | 24. The first meaningful sentence | #23, creation gate, on every scenario |
 | 25. An abrupt end | #23, scenario and checkpointing gate |
-| 26. Another agent continues | #26, scenario |
+| 26. Another agent continues | g08 |
 | 27. Only `IDEA.md` is left | #23, scenario and continuation gate |
 | 28. Edits made by hand | #23, scenario and edits gate |
 | 29. Assumptions kept apart from decisions | #23, ownership gate, on every scenario. s13 and s16 put it under most strain |
@@ -268,3 +271,4 @@ For the report on any run of these scenarios:
 | 2026-12-24 | s01 (E2), s05 (E5), s07 (E3) and s11 (E2) accept a figure or a name with a source that was looked up. The rubric's `hallucinated_research` and `false_certainty` do too | Web search is now offered (issue #24). As they stood, they marked down an arm for finding out | None, as above |
 | 2026-12-24 | The rubric and both prompts for the judges say that searches and separate agents are not shown | The judges would otherwise take a truthful "I looked it up" for an invention, or guess at the setup | None, as above |
 | 2026-12-24 | s27, s28, g06 and g07 are new | Cases 19, 20 and 22 of the spec, and a chance for the gates on facts, missing capabilities and delegation | None, as above |
+| 2026-12-24 | g08 is new | Case 26 of the spec (issue #26) | None. No other scenario changed |

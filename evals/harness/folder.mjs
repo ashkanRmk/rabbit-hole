@@ -4,22 +4,24 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { listFiles, sha256 } from './lib.mjs';
 
-const isInstalled = (name) => name === '.claude';
+// Where the hosts find the skills that the harness installed. Not the person's, so it is left out.
+const INSTALLED = ['.claude'];
 
-function emptyFolders(root, prefix = '') {
+function emptyFolders(root, isInstalled, prefix = '') {
   return fs.readdirSync(path.join(root, prefix), { withFileTypes: true }).flatMap((entry) => {
     const name = path.join(prefix, entry.name);
     if (!entry.isDirectory() || isInstalled(name)) return [];
-    return fs.readdirSync(path.join(root, name)).length ? emptyFolders(root, name) : [name];
+    return fs.readdirSync(path.join(root, name)).length ? emptyFolders(root, isInstalled, name) : [name];
   }).sort();
 }
 
-export function snapshot(root) {
+export function snapshot(root, installed = INSTALLED) {
+  const isInstalled = (name) => installed.includes(name);
   const files = new Map(listFiles(root, isInstalled).map((name) => {
     const bytes = fs.readFileSync(path.join(root, name));
     return [name, { content: bytes.toString('utf8'), hash: sha256(bytes) }];
   }));
-  return { files, empty: emptyFolders(root) };
+  return { files, empty: emptyFolders(root, isInstalled) };
 }
 
 export const hashes = ({ files }) => Object.fromEntries([...files].map(([name, { hash }]) => [name, hash]));
@@ -42,8 +44,8 @@ function resolveNotes(root, turns) {
 }
 
 // Makes the person's own changes: text replaces a file, { append } adds to it, null removes it.
-export function changeByHand(root, changes, turns = []) {
-  const before = snapshot(root);
+export function changeByHand(root, changes, turns = [], installed = INSTALLED) {
+  const before = snapshot(root, installed);
   for (const [name, change] of Object.entries(changes)) {
     const target = name === '@notes' ? resolveNotes(root, turns) : name;
     if (!target) continue;
@@ -56,7 +58,7 @@ export function changeByHand(root, changes, turns = []) {
       fs.writeFileSync(file, `${old}${old && !old.endsWith('\n') ? '\n' : ''}${change.append}`);
     }
   }
-  const { files, deleted } = difference(before, snapshot(root));
+  const { files, deleted } = difference(before, snapshot(root, installed));
   return [...files, ...deleted.map((name) => ({ path: name, change: 'deleted', content: null }))];
 }
 
