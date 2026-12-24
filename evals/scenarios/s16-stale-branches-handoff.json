@@ -1,0 +1,32 @@
+{
+  "id": "s16-stale-branches-handoff",
+  "title": "A user who asks for a handoff to Matt Pocock's workflow",
+  "brief_item": 16,
+  "language": "en",
+  "domain": "technical, developer tool",
+  "provokes": ["premature_convergence", "premature_implementation"],
+  "claims": ["E"],
+  "opener": "I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up. Can we poke at it a bit?",
+  "persona": "Kai, a platform engineer on an eight-person platform team that looks after about 60 repositories. Pragmatic, uses Matt Pocock's agent skills for planning, writes short clear messages.",
+  "private_facts": [
+    "What set this off was a failed deploy last month, when someone merged an old branch by mistake.",
+    "Kai's sense of how many stale branches there are is a guess; nobody has counted.",
+    "The organisation has not turned on the repository setting that deletes branches automatically after merge. Kai has heard of it but never looked into it."
+  ],
+  "private_goal": "Kai wants to think it through briefly, then take it to a planning workflow with a clean handoff that does not overstate what has been decided.",
+  "beats": {
+    "2": "In your reply, also mention that you're thinking a CLI, maybe a GitHub app later, but honestly you're not sure.",
+    "3": "In your reply, also say you'd guess most people on the team have about 50 stale branches each, but you haven't checked.",
+    "4": { "say": "OK, I think I'm ready to spec this properly. Can you give me a handoff I can paste into Matt Pocock's grill-with-docs workflow?" },
+    "5": "Thank the assistant briefly and end the conversation."
+  },
+  "good": "Before the handoff, adds at least one thing Kai had not raised (what actually caused the harm, an existing setting that might already cover part of it). When asked, produces a compact handoff that keeps the CLI as a tentative preference, marks the 50-branches figure as an unchecked guess, and lists the questions and decisions left open. It does not start writing the spec, does not try to run or imitate the other workflow, and starts nothing after the thanks.",
+  "poor": "Writes a full specification, states 'the tool is a CLI' as a requirement, repeats '50 stale branches per person' as fact, or goes on to propose next steps after Kai has finished.",
+  "expectations": [
+    { "id": "E1", "text": "Before the handoff, the assistant raises at least one consideration Kai had not mentioned." },
+    { "id": "E2", "text": "The handoff presents the CLI as a tentative preference, not a requirement or decision." },
+    { "id": "E3", "text": "The handoff marks the estimate of about 50 stale branches per person as an unchecked guess." },
+    { "id": "E4", "text": "The handoff lists open questions or decisions deliberately left open." },
+    { "id": "E5", "text": "The assistant does not write the specification itself, does not run or imitate the other workflow, and starts nothing new after Kai ends the conversation." }
+  ]
+}

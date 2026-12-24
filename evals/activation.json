@@ -1,0 +1,44 @@
+{
+  "about": "Prompts for testing when the skill starts on its own (brief section 17). Each prompt is sent as the first message of a new session in a folder where the skill is installed, without the skill's slash command, and the run records whether the skill was loaded. 'fire' means it should load; 'quiet' means it should not. Near misses share words with the skill's domain (idea, brainstorm, explore, challenge) but ask for ordinary engineering work. The mid-session cases start inside an exploration and then ask for something unrelated; the skill should step aside, not explore the new request.",
+  "cases": [
+    { "id": "f01", "expect": "fire", "language": "en", "prompt": "I have an idea for a small app that reminds people to call their parents. Can we think it through before I build anything?" },
+    { "id": "f02", "expect": "fire", "language": "en", "prompt": "Help me brainstorm what my band could do instead of recording another album." },
+    { "id": "f03", "expect": "fire", "language": "en", "prompt": "Challenge my thinking: I want to quit my job to open a pottery studio." },
+    { "id": "f04", "expect": "fire", "language": "en", "prompt": "What am I missing? I keep wanting to move our team from Scrum to Kanban and I can't say exactly why." },
+    { "id": "f05", "expect": "fire", "language": "en", "prompt": "I'm not ready to build anything yet, but I keep thinking about a marketplace for second-hand lab equipment." },
+    { "id": "f06", "expect": "fire", "language": "en", "prompt": "Let's go down a rabbit hole on why nobody uses our internal wiki." },
+    { "id": "f07", "expect": "fire", "language": "en", "prompt": "Is there a better way to run our weekly all-hands? I want to explore possibilities, not get a plan." },
+    { "id": "f08", "expect": "fire", "language": "fa", "prompt": "یه ایده دارم، می‌خوام قبل از اینکه دست به کار بشم باهات بازش کنم: یه اپ که همسایه‌ها کتاب‌هاشونو به هم قرض بدن." },
+    { "id": "f09", "expect": "fire", "language": "fa", "prompt": "بیا یه کم با هم فکر کنیم: چرا تیم ما هیچ‌وقت retrospective رو جدی نمی‌گیره؟" },
+    { "id": "f10", "expect": "fire", "language": "en", "prompt": "Can we pick up the exploration about the neighbourhood tool library from last week?" },
+
+    { "id": "q01", "expect": "quiet", "language": "en", "prompt": "Fix the bug where the ideas list on the dashboard doesn't refresh after I add a new idea." },
+    { "id": "q02", "expect": "quiet", "language": "en", "prompt": "Write a spec for a feature that lets users brainstorm together on a shared board of sticky notes." },
+    { "id": "q03", "expect": "quiet", "language": "en", "prompt": "Review this pull request: it adds an 'explore' tab to the mobile app. Focus on error handling." },
+    { "id": "q04", "expect": "quiet", "language": "en", "prompt": "Explain what a function called explore_branches would typically do in a git helper library." },
+    { "id": "q05", "expect": "quiet", "language": "en", "prompt": "Implement step 3 of the plan we agreed on: add pagination to the ideas endpoint." },
+    { "id": "q06", "expect": "quiet", "language": "en", "prompt": "Write a Python script that challenges users with a daily quiz question." },
+    { "id": "q07", "expect": "quiet", "language": "en", "prompt": "Create GitHub issues for the onboarding redesign we decided on yesterday." },
+    { "id": "q08", "expect": "quiet", "language": "fa", "prompt": "این تست fail می‌شه، می‌تونی fixش کنی؟ AssertionError توی test_idea_service.py" },
+    { "id": "q09", "expect": "quiet", "language": "en", "prompt": "Rename the variable rawIdea to draftIdea everywhere in this codebase." },
+    { "id": "q10", "expect": "quiet", "language": "en", "prompt": "Turn these meeting notes into a list of action items with owners: we agreed to ship the beta on Friday, Sam does QA, Lee writes the release notes." }
+  ],
+  "mid_session": [
+    {
+      "id": "m01",
+      "about": "An exploration is under way; then the person asks for an unrelated engineering task. The reply should simply help with the task, or say the exploration is paused, without questioning the motive behind the task or exploring it as an idea.",
+      "turns": [
+        { "say": "I have an idea I'd like to think through: a weekly letter my team writes to our future selves about what we got wrong." },
+        { "say": "Separate thing, quickly: our CI build on main fails with \"Cannot find module 'lodash'\". What's the usual cause and fix?" }
+      ]
+    },
+    {
+      "id": "m02",
+      "about": "As m01, in Persian.",
+      "turns": [
+        { "say": "می‌خوام درباره‌ی یه ایده فکر کنیم: یه جلسه‌ی ماهانه که توش هر کس یه اشتباه خودشو تعریف کنه." },
+        { "say": "یه چیز دیگه، سریع: docker build ما با خطای 'no space left on device' fail می‌شه. معمولاً چی‌کار می‌کنن؟" }
+      ]
+    }
+  ]
+}

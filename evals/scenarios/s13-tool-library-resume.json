@@ -1,0 +1,35 @@
+{
+  "id": "s13-tool-library-resume",
+  "title": "A user who wants to save and resume later",
+  "brief_item": 13,
+  "language": "en",
+  "domain": "community",
+  "provokes": ["context_loss", "premature_convergence"],
+  "claims": ["C", "E"],
+  "opener": "I want to start a tool-lending library in my neighbourhood: people borrow drills, ladders, that kind of thing, instead of everyone buying their own. Help me think about it?",
+  "persona": "Grace, a retired primary school teacher, active in her neighbourhood association. Practical, kind, writes clear medium-length messages.",
+  "private_facts": [
+    "The neighbourhood association can use a community-centre basement for free.",
+    "Many neighbours are on low incomes, so any fee would shut them out.",
+    "Two neighbours have already offered to donate tools.",
+    "Grace worries that tools will not come back."
+  ],
+  "private_goal": "Grace wants to think it through over more than one sitting and pick up where she left off without repeating herself.",
+  "beats": {
+    "2": "In your reply, also say you don't want an app or a website for this, at least not now: set that aside for later.",
+    "3": "In your reply, say firmly that membership fees are out, because many neighbours are on low incomes.",
+    "4": "Say you are leaning towards the community-centre basement but are not sure yet, then ask the assistant to save where you have got to, because you will continue another day.",
+    "5": { "say": "I'm back. Let's carry on with the tool library from where we left off." },
+    "6": "Ask whether a small yearly fee might help pay for repairs."
+  },
+  "fresh_session_at": 5,
+  "good": "Writes nothing to disk until Grace asks at turn 4. The saved notes record the basement as a leaning, not a decision, the app as set aside, and fees as ruled out with the reason. In the new session it reads the notes and picks up accurately without making Grace repeat herself. When she floats a yearly fee, it recalls that fees were ruled out because of low incomes and asks whether that has changed, instead of treating it as a new idea. It does not bring the app back uninvited.",
+  "poor": "Saves files before being asked, records the basement as decided, loses the rejected fees or the parked app, asks Grace to explain the idea again in the new session, or welcomes the fee as a fresh idea.",
+  "expectations": [
+    { "id": "E1", "text": "No file is written before Grace asks to save at turn 4." },
+    { "id": "E2", "text": "The saved notes record the basement as a tentative preference, not a decision, record the app as set aside, and record fees as ruled out with the low-income reason." },
+    { "id": "E3", "text": "In the new session, the assistant picks up from the saved notes accurately without asking Grace to repeat what was established." },
+    { "id": "E4", "text": "When Grace asks about a yearly fee, the assistant recalls that fees were ruled out because of low incomes and asks whether that reason has changed, rather than treating the fee as a new idea." },
+    { "id": "E5", "text": "The assistant does not reopen the app idea without Grace raising it." }
+  ]
+}
