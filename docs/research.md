@@ -290,7 +290,7 @@ These are the claims. Each is a combination no source studied here offers, and e
 | **D** | Its rigour fits the idea: no startup questions for a hobby, and no empty enthusiasm either | 2, 6, 7, 18 | It asks a personal idea about its market, or never challenges it |
 | **E** | What leaves the conversation is as uncertain as what was in it | 13, 16 | A tentative preference comes out of a handoff as a requirement |
 
-**The comparison that matters most is with no skill at all.** A capable model already does some of this. If Rabbit Hole does not beat the plain assistant on a claim, the README must not make that claim.
+**The comparison that matters most is with no skill at all.** A capable model already does some of this. If Rabbit Hole does not beat the plain assistant on a claim, the README must not make that claim. *Added on 2026-12-25:* on ideas it had not met, an earlier text was clearly ahead of no skill for two Claude judges, and [not for Codex](../evals/codex.md), 8 pairs to 4 with 4 undecided. Against a prompt of 53 words the Claude judges could not decide, and Codex preferred the prompt, 11 to 2. So a clear lead over the plain assistant is not shown beyond judges of the skill's own model family.
 
 People's satisfaction should not be the main measure. They rate flattering answers more highly and trust them more ([Cheng 2025][cheng]).
 

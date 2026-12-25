@@ -110,6 +110,7 @@ node evals/harness/report.mjs my-batch --judges claude,claude-sonnet
 - When all judges of a report are from one family, the report says so at the top and under every table of judgements. Two Claude models may share a taste for Claude's own style.
 - `claude-sonnet` is also the model that plays the person, so it reads messages written by its own kind. `claude-fable` has no other part here, but cost four to five times as much on the pilot: $0.42 against $0.08 for a grade, $0.17 against $0.04 for a reading.
 - `claude-sonnet` and `claude` judge at Claude Code's own effort, which is not recorded. Codex judges at `medium`, which is in each grade and in the report.
+- `judge.mjs` and `activation.mjs` start nothing new once a usage limit is reached. For Codex `--quota 60` does the same when 60% of the account's five-hour allowance is used. The same judging command goes on from there. An activation test does not: give it another `--out`, or it writes over what it had.
 - Codex can judge the same batch later. Run `--judge codex`, then the report with `--judges claude,codex`, its default. Nothing else is run again. Agreement between judges is shown for two at a time.
 
 ## The gates: files, facts and separate agents

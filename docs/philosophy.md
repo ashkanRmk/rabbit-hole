@@ -12,7 +12,7 @@ What Rabbit Hole is trying to be. These are intentions. What has been measured i
 
 **The talk can stop at any moment.** That is why the notes are written during it and not at the end. `IDEA.md` alone should be enough for you, a colleague or another agent to go on.
 
-**It says little.** A capable model already knows how to think along. Earlier versions had a list of moves, a set of techniques and a limit on questions. They were taken out, the later ones [one at a time](../evals/ablation.md), and what was not missed stayed out. An instruction stays if it improves the thinking, removes friction or keeps knowledge from being lost. A short prompt still did as well in conversation, so there may be more to take out.
+**It says little.** A capable model already knows how to think along. Earlier versions had a list of moves, a set of techniques and a limit on questions. They were taken out, the later ones [one at a time](../evals/ablation.md), and what was not missed stayed out. An instruction stays if it improves the thinking, removes friction or keeps knowledge from being lost. A short prompt still did as well in conversation, and [better for one judge of three](../evals/codex.md), so there may be more to take out.
 
 **Evidence decides, also against us.** Every comparison is reported, including the ones that went badly.
 

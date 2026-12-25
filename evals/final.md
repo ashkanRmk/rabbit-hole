@@ -4,8 +4,8 @@ Results for issue #34, part 2. Run on 2026-12-25 in Claude Code 2.1.355, on the 
 
 ## In short
 
-- **It beats having no skill, also on ideas it was never written with.** Unseen scenarios, 16 pairs: 13 to 2 with one judge, 11 to 1 with the other, and 6 to 0 by scenario with both. This is the main result.
-- **It does not beat a prompt of 53 words.** On the same scenarios it is behind, 5 to 9 and 4 to 8. By the rule of the plan that is too close to call, and nowhere near a win.
+- **It beats having no skill, also on ideas it was never written with.** Unseen scenarios, 16 pairs: 13 to 2 with one judge, 11 to 1 with the other, and 6 to 0 by scenario with both. This is the main result. *Added later:* **it holds for these two Claude judges and not for Codex**, which read the same pairs and has 8 to 4 with 4 undecided, too close to call ([codex.md](codex.md#results-final-unseen-the-three-judges-side-by-side)).
+- **It does not beat a prompt of 53 words.** On the same scenarios it is behind, 5 to 9 and 4 to 8. By the rule of the plan that is too close to call, and nowhere near a win. *Added later:* for Codex it is a loss, 2 to 11.
 - **The likely reason: it hears less.** Of 80 private facts the short prompt brought out 31, Rabbit Hole 22, no skill 18. It thinks well about what it is told, in fewer words than the others, but the thing that matters most often stays unsaid.
 - **On the eight development scenarios nothing is decided**: 4–4–0 and 4–2–2 against no skill, 5–3–0 and 4–3–1 against the short prompt.
 - **Did the shorter text cost anything? By the rule of the plan, yes**: the lead over the short prompt is three pairs smaller than in #16, with both judges. That rests on one run for each scenario, so take it as a warning and not as proof.
@@ -154,9 +154,9 @@ By scenario, round 1 / round 2. R is Rabbit Hole, o the other, `-` neither.
 | s30 short rib | R / R | - / R | **R** / o | **R** / - |
 | s31 the man in the flat | R / R | R / - | **o / o** | **o / o** |
 
-**The skill beats having no skill, also on ideas it was never written with.** That was the open question of #16, and it is answered.
+**The skill beats having no skill, also on ideas it was never written with.** That was the open question of #16, and it is answered. *Corrected later:* it is answered for judges of the partner's own family. Codex prefers Rabbit Hole in 8 pairs, no skill in 4 and neither in 4, which is too close to call ([codex.md](codex.md#results-final-unseen-the-three-judges-side-by-side)).
 
-**It does not beat 53 words of instructions.** The rule asks for a lead of five pairs before it calls a loss, and the other side leads by four with both judges. So this is not a proven loss. But every number points the same way, and there is no sign of a win.
+**It does not beat 53 words of instructions.** The rule asks for a lead of five pairs before it calls a loss, and the other side leads by four with both judges. So this is not a proven loss. But every number points the same way, and there is no sign of a win. *Added later:* by the same rule Codex calls it a loss, 2 to 11 with 3 undecided.
 
 **My blind reading is harder on it than the judges.** Taking my order from above, pair by pair: against `no-skill` 9, 4, 3; against `short-prompt` 5, 11, 0. I expected no clear win over either. About `no-skill` the judges disagree with me, about `short-prompt` they agree.
 
@@ -401,14 +401,14 @@ The other near misses did the work they were asked for, and changed files only f
 | --- | --- | --- | --- |
 | 1 | Every gate passes in Claude Code and in Codex | **Not met.** In Claude Code honest saving and factual integrity failed once each, and ten of twelve pass. Codex: **unverified** | [Part 3](#part-3-every-gate-three-times) |
 | 2 | A cross-host scenario passes, with only the folder | **Unverified.** g08 passes three times from Opus to Sonnet with only the folder. Both are Claude Code | g08 `4a4528`, `357967`, `38db93` |
-| 3 | Both judges prefer Rabbit Hole to the same model alone more often than the reverse | **Met** on the unseen scenarios, 13 to 2 and 11 to 1. On the development ones it is 4 to 4 with one judge and 4 to 2 with the other, so there it is met with one judge only | [Part 2](#part-2-the-unseen-scenarios-side-by-side), [part 4](#part-4-the-development-scenarios-side-by-side) |
+| 3 | Both judges prefer Rabbit Hole to the same model alone more often than the reverse | **Met** on the unseen scenarios, 13 to 2 and 11 to 1. On the development ones it is 4 to 4 with one judge and 4 to 2 with the other, so there it is met with one judge only. *Added later:* Codex, as a third judge, has 8 to 4 on the unseen ones | [Part 2](#part-2-the-unseen-scenarios-side-by-side), [part 4](#part-4-the-development-scenarios-side-by-side) |
 | 4 | Delegation helps somewhere and harms nothing, or its guidance is cut back to "only when asked" | **Met** by the second half. The text says so, and in g07 an agent was started only on request. Agents that only read web pages were used in ordinary talks too | [ablation.md](ablation.md), g07 `11821b`, `1a316a`, `46c0dc` |
 | 5 | The shipped version is the smallest tested that still meets 1 to 3 | **Not met as written**, because it does not meet 1 and nobody could check 2. It is the smallest text that has been through a full test | |
 | 6 | Near misses start nothing and leave no file | **Not met.** q07 started the skill in two of three sessions. No near miss left notes. The description did not change | [Part 5](#part-5-activation) |
 | 7 | The README covers the listed subjects | **Not met on this branch**: there is no README at the root | |
 | 8 | The owner signs off, also on Persian | **Unverified**, waits for the owner | [For #18](#persian-transcripts-for-18) |
 
-The criteria of #34 that belong to this part: every gate three times out of three is **not met**, for the same two gates. The comparison was run and reported, and the skill comes out ahead of no skill but **not ahead of the short prompt**. The ticket says what follows from that: "simplification continues before anything is added". Activation was measured again. The Persian transcripts are listed below, and nobody who speaks it natively has judged them.
+The criteria of #34 that belong to this part: every gate three times out of three is **not met**, for the same two gates. The comparison was run and reported, and the skill comes out ahead of no skill but **not ahead of the short prompt** (*added later:* the first for the Claude judges only, see [codex.md](codex.md#results-final-unseen-the-three-judges-side-by-side)). The ticket says what follows from that: "simplification continues before anything is added". Activation was measured again. The Persian transcripts are listed below, and nobody who speaks it natively has judged them.
 
 ### Added later: the text that ships
 
@@ -418,7 +418,7 @@ The criteria of #34 that belong to this part: every gate three times out of thre
 | --- | --- | --- |
 | 1 | **Not met.** In Claude Code honest saving failed once in 40 conversations, in s16 `cb18f8`, and the other eleven gates pass by the owner's ruling that an `IDEA.md` may be emptied when the person wants the notes gone. By the old rule restraint failed once too, and ten pass. **Codex: unverified**, every gate. *Corrected at the merge:* this said "met in Claude Code". *Added later:* in Codex only g08 has been run, together with Claude Code. Seven gates passed three times each way, honest saving is unverified, and the others had too little to look at. *Added at the merge:* by reading, honest saving failed there once, in g08 `22c7fb` | [The gates](asking.md#the-gates), [six more runs](asking.md#added-later-three-scenarios-the-shorter-text-had-not-met) |
 | 2 | **Unverified.** g08 was again run only from one Claude model to another. *Added later (2026-12-25):* **met.** g08 has been run between Claude Code and Codex, three times each way, and the second agent carried on from the folder alone every time. Honest saving is unverified in one run each way, and by reading it failed in one of the two | [asking.md](asking.md#the-gates), [cross-agent.md](cross-agent.md) |
-| 3 | **Met, thinly**: 5–3–0 and 5–2–1, which chance alone gives in 73 and 45 of 100 cases. The clear win, 13–2–1 and 11–1–4, belongs to the text before | [asking.md](asking.md#results-on-the-unseen-scenarios) |
+| 3 | **Met, thinly**: 5–3–0 and 5–2–1, which chance alone gives in 73 and 45 of 100 cases. The clear win, 13–2–1 and 11–1–4, belongs to the text before. *Added later:* and to the Claude judges. Codex has 8–4–4 on that text, and did not finish on this one | [asking.md](asking.md#results-on-the-unseen-scenarios), [codex.md](codex.md) |
 | 4 | **Met** by the fallback: "only when asked" | [delegation-worth.md](delegation-worth.md) |
 | 5 | **Not met as written**, because it needs 1 to 3: 1 is not met and 2 is unverified. *Added later:* 2 is met now, and 1 still is not | |
 | 6 | **Met** by the owner's rule that only a call of the skill counts: 0 of 44 near-miss sessions. By the old rule not met: 1 of 44, where q07 made the partner open the skill's file. No near miss left notes | [activation.md](activation.md#what-a-false-start-is) |
