@@ -52,7 +52,9 @@ test('two conversations are read in both orders by both judges, and reported per
   box.grade('judge.mjs', ['--judge', 'claude']);
   assert.equal(box.judged(), 4, 'nothing is judged twice');
 
-  assert.equal(box.grade('judge.mjs', ['--judge', 'codex']).status, 0);
+  const given = path.join(path.dirname(box.batch), 'codex-args.json');
+  assert.equal(box.grade('judge.mjs', ['--judge', 'codex'], { STANDIN_ARGS: given }).status, 0);
+  assert.deepEqual(readJson(given).filter((_, i, args) => args[i - 1] === '--disable'), ['apps', 'plugins'], "a judge cannot reach the account's live connectors");
   const [pair] = readJson(path.join(box.batch, 'pairs.json'));
   const file = path.join(box.batch, 'comparisons', `${pair[0]}.${pair[1]}.codex.json`);
   const kept = fs.readFileSync(file);

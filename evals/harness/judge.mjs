@@ -100,7 +100,8 @@ const JUDGES = {
     const answer = `${saveAs}.answer.json`;
     writeJson(schemaFile, schema);
     const events = jsonLines(await run('codex', [
-      'exec', '--ignore-user-config', '--ephemeral', '--skip-git-repo-check', '-s', 'read-only',
+      // `apps` and `plugins` are the account's live connectors, and no conversation that is judged may reach them.
+      'exec', '--ignore-user-config', '--ephemeral', '--skip-git-repo-check', '-s', 'read-only', '--disable', 'apps', '--disable', 'plugins',
       '-C', cwd, '--output-schema', schemaFile, '-o', answer, '--json', '-m', model, '-',
     ], { input: `${system}\n\nDo not run commands or read files. Everything you need is below.\n\n${prompt}`, cwd, saveAs }));
     // This judge has a read-only shell, so a grade counts only if it never used it.
