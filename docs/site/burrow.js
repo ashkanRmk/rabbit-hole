@@ -117,10 +117,24 @@ float pathX(float d) {
   return k * uAmp * (.62 * sin(d * .55) + .38 * sin(d * .23 + 1.3))
     + uEnd * smoothstep(uDenD - 5.5, uDenD - 1., d);
 }
-float segment(vec2 p, vec2 a, vec2 b) {
+// Two hollows that run into each other, with the corners worn round.
+float merge(float a, float b, float k) {
+  float h = max(k - abs(a - b), 0.) / k;
+  return min(a, b) - h * h * k * .25;
+}
+// A side tunnel: wide where it leaves, bent on its way, and it opens into a room
+// with a low arched roof and an even floor.
+float sideTunnel(vec2 p, vec2 a, vec2 b, float r, float room, float turn) {
   vec2 pa = p - a, ba = b - a;
-  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-5), 0., 1.);
-  return length(pa - ba * h);
+  float l = max(length(ba), 1e-3), h = clamp(dot(pa, ba) / (l * l), 0., 1.);
+  vec2 bow = vec2(-ba.y, ba.x) / l * turn * min(.34, l * .13) * sin(h * 3.1416);
+  float way = length(pa - ba * h - bow) - r * (1. + .7 * exp(-h * l * 1.1) - .12 * sin(h * 3.1416));
+  vec2 q = p - b;
+  float hall = length(q * vec2(.80, 1.02)) - room * 1.06;
+  float ground = -q.y - room * .74;
+  float k = max(room * .55, 1e-3), e = max(k - abs(hall - ground), 0.) / k;
+  hall = max(hall, ground) + e * e * k * .25;
+  return room > .01 ? merge(way, hall, .5 * room + .1) : way;
 }
 
 // Signed distance to everything that has been dug. Negative is inside.
@@ -138,8 +152,7 @@ float dug(vec2 p) {
     vec3 pr = uBrP[i];
     if (pr.z <= 0.) continue;
     vec2 a = uBrA[i].xy, b = mix(a, uBrA[i].zw, pr.z);
-    t = min(t, segment(p, a, b) - pr.x);
-    t = min(t, length(p - b) - pr.y * smoothstep(.55, 1., pr.z));
+    t = merge(t, sideTunnel(p, a, b, pr.x, pr.y * smoothstep(.45, 1., pr.z), i % 2 == 0 ? 1. : -1.), .42);
   }
   for (int i = 0; i < NP; i++) {
     if (uPk[i].z > 0.) t = min(t, length(p - uPk[i].xy) - uPk[i].z);
@@ -1100,7 +1113,7 @@ function start() {
       else if (what === 'binky') { leap({ spin: 1, high: 0.7, time: 0.65 }); nextAct = clock + 3 + Math.random() * 4; }
       else begin(what, { groom: 2.8, periscope: 2.8, scratch: 1.7, sniff: 2.2, yawn: 2 }[what]);
     }
-    if (calm && !act && !sleeping && now - awake > 24000) sleeping = true;
+    if (calm && !act && !sleeping && now - awake > 8000) sleeping = true;
     if (sleeping && !calm) sleeping = false;
     s.sleep += ((sleeping ? 1 : 0) - s.sleep) * near(2.4);
     if (sleeping && s.sleep > 0.8 && clock > snoreAt) { snoreAt = clock + 1.3; snores.add(brow.x + 0.1, brow.y + 0.35 * size, 0.24, 0xffffff, 0.22, 0.5, 2.2); }
