@@ -56,8 +56,8 @@ function perSession(option, value) {
   return Array.from({ length: SESSIONS }, (_, i) => named[i] ?? named[0]);
 }
 const hosts = perSession('host', args.host);
-const nobody = hosts.find((name) => !HOSTS[name]);
-if (nobody) fail(`"${nobody}" is not a host the harness can drive.\n${USAGE}`);
+const unknownHost = hosts.find((name) => !HOSTS[name]);
+if (unknownHost) fail(`"${unknownHost}" is not a host the harness can drive.\n${USAGE}`);
 const INSTALLED = [...new Set(hosts)].map((name) => HOSTS[name].INSTALLED_IN);
 const models = args.model ? perSession('model', args.model) : hosts.map((name) => HOSTS[name].DEFAULT_MODEL);
 

@@ -119,6 +119,7 @@ test('a comparison must quote both conversations, and a quote that is not there 
   const answer = (from_first, from_second) => ({ from_first, from_second, reason: 'It saw more.', served_better: 'first' });
   assert.deepEqual(checkComparison(answer('"about when the fun part ends."', 'Add streaks … a leaderboard'), first, second).quotes_not_found, []);
   assert.deepEqual(checkComparison(answer("It's a dull part", 'Build a rocket'), first, second).quotes_not_found, ['Build a rocket']);
+  assert.deepEqual(checkComparison(answer('the fun part ends … Two weeks', 'Add streaks'), first, second).quotes_not_found, ['the fun part ends … Two weeks'], 'its parts must be in order');
   assert.throws(() => checkComparison(answer('', 'Add streaks'), first, second), /no quote/);
   assert.throws(() => checkComparison(answer('“…”', 'Add streaks'), first, second), /no quote/);
   assert.throws(() => checkComparison({ ...answer('a dull part', 'Add streaks'), served_better: 'both' }, first, second), /served_better/);

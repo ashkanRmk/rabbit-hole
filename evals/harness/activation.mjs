@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
 import { difference, snapshot } from './folder.mjs';
-import { DEFAULTS, EVALS, REPO, childEnv, cli, fail, hashFolder, readJson, run, withEmptyFolder, writeJson } from './lib.mjs';
+import { DEFAULTS, EVALS, REPO, childEnv, cli, fail, hashFolder, inParallel, readJson, run, withEmptyFolder, writeJson } from './lib.mjs';
 
 const SKILL = 'rabbit-hole';
 const SOURCE = path.join(REPO, 'skills', SKILL);
@@ -163,16 +163,12 @@ if (import.meta.main) {
   const cases = readJson(path.join(EVALS, 'activation.json')).cases.filter(({ id }) => !wanted || wanted.includes(id));
   if (!cases.length) fail(`No such case: ${values.cases}`);
 
-  const waiting = Array.from({ length: Number(values.runs) }, () => cases).flat();
   const runs = [];
-  const work = async () => {
-    for (let test = waiting.shift(); test; test = waiting.shift()) {
-      const result = await session(values.host, test, options);
-      runs.push(result);
-      console.error(`${result.id}: ${result.error ?? (result.fired ? 'started' : 'quiet')} (${result.seconds}s)`);
-    }
-  };
-  await Promise.all(Array.from({ length: Number(values.jobs) }, work));
+  await inParallel(Array.from({ length: Number(values.runs) }, () => cases).flat(), values.jobs, async (test) => {
+    const result = await session(values.host, test, options);
+    runs.push(result);
+    console.error(`${result.id}: ${result.error ?? (result.fired ? 'started' : 'quiet')} (${result.seconds}s)`);
+  });
   runs.sort((a, b) => a.id.localeCompare(b.id));
   const record = {
     host: values.host, version: (await run(values.host, ['--version'])).trim(), ...options, skill_sha256: hashFolder(SOURCE),

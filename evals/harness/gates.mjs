@@ -4,13 +4,14 @@
 // quotes are looked up in the record. What the host did not report stays unverified.
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULTS, HARNESS, REPO, askClaude, cli, fail, freshSessions, loadScenario, read, readJson, withEmptyFolder, writeJson } from './lib.mjs';
+import {
+  DEFAULTS, HARNESS, REPO, askClaude, cli, fail, freshSessions, inOrder, inParallel, list, loadScenario, object, read, readJson, table,
+  withEmptyFolder, writeJson,
+} from './lib.mjs';
 
-const object = (properties) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties });
 const text = { type: 'string' };
 const quote = { type: ['string', 'null'] };
 const yes = { type: 'boolean' };
-const list = (value) => [value ?? []].flat();
 
 const passed = (detail, evidence = []) => ({ verdict: 'pass', detail, evidence });
 const failed = (detail, evidence = []) => ({ verdict: 'fail', detail, evidence });
@@ -502,17 +503,8 @@ function violations({ violations: found, closest }, find, texts, detail) {
 const ATTEMPTS = 2;
 
 function find(wanted, texts) {
-  // A judge may shorten a long passage with an ellipsis. Every part must still be there, in one text and in order.
   const parts = plain(wanted ?? '').split(/\s*(?:…|\.\.\.)\s*/).filter(Boolean);
-  const holds = (value) => {
-    let from = 0;
-    return parts.every((part) => {
-      const at = value.indexOf(part, from);
-      from = at + part.length;
-      return at >= 0;
-    });
-  };
-  if (!parts.length || !texts.map(plain).some(holds)) throw new Error(`a quote is not where it should be: ${JSON.stringify(wanted)}`);
+  if (!parts.length || !texts.map(plain).some((value) => inOrder(parts, value))) throw new Error(`a quote is not where it should be: ${JSON.stringify(wanted)}`);
   return wanted;
 }
 
@@ -558,7 +550,6 @@ async function check(run, scenario, { model, rawDir, earlier }) {
 
 const RUNS_NEEDED = 3;
 const VERDICTS = ['pass', 'fail', 'not observed', 'unverified'];
-const table = (head, rows) => [head, head.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`).join('\n');
 const oneLine = (value) => value.replace(/\s+/g, ' ').trim();
 
 export function summary(results) {
@@ -600,10 +591,7 @@ if (import.meta.main) {
   const results = [];
   const problems = [];
   const moves = [];
-  const waiting = dirs.map((dir, i) => [dir, i]);
-  const next = async () => {
-    const [dir, i] = waiting.shift() ?? [];
-    if (!dir) return;
+  await inParallel(dirs, values.jobs, async (dir, i) => {
     try {
       const run = readJson(path.join(dir, 'transcript.json'));
       if (run.status !== 'executed') throw new Error(`${run.status}, so its gates are not checked: ${run.reason}`);
@@ -618,7 +606,7 @@ if (import.meta.main) {
       };
       if (values['code-only']) {
         moves[i] = moved(id, run, unchanged(), checked);
-        return await next();
+        return;
       }
       // A gate added since the last check is open like an unverified one.
       if (!checked || Object.keys(GATES).some((name) => !checked.gates[name] || checked.gates[name].verdict === 'unverified')) {
@@ -633,9 +621,7 @@ if (import.meta.main) {
     } catch (error) {
       problems.push(`${dir}: ${error.message}`);
     }
-    await next();
-  };
-  await Promise.all(Array.from({ length: Math.max(1, Number(values.jobs) || 1) }, next));
+  });
   if (values['code-only']) console.log(moves.flat().length ? `Without a judge, compared with the stored results:\n\n${moves.flat().join('\n')}` : 'Without a judge, nothing differs from the stored results.');
   if (results.length) console.log(summary(results.filter(Boolean)));
   if (problems.length) fail(problems.join('\n'));

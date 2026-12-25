@@ -40,6 +40,36 @@ export function fail(message) {
   process.exit(1);
 }
 
+// Does `work` for every item, with its place in the list, at most `jobs` at a time. A number that makes no sense means
+// one at a time: most of this work costs money.
+export async function inParallel(items, jobs, work) {
+  const waiting = [...items.entries()];
+  const worker = async () => {
+    for (let next = waiting.shift(); next; next = waiting.shift()) await work(next[1], next[0]);
+  };
+  await Promise.all(Array.from({ length: Math.min(items.length, Math.max(1, Number(jobs) || 1)) }, worker));
+}
+
+export const list = (value) => [value ?? []].flat();
+
+// A Markdown table.
+export const table = (head, rows) => [head, head.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`).join('\n');
+
+// ---------- Judges ----------
+
+// The schema of an object that must have every one of these properties and no other.
+export const object = (properties) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties });
+
+// A judge may shorten a quote with an ellipsis. Every part must still be there, and in order.
+export function inOrder(parts, text) {
+  let from = 0;
+  return parts.every((part) => {
+    const at = text.indexOf(part, from);
+    from = at + part.length;
+    return at >= 0;
+  });
+}
+
 // ---------- Files ----------
 
 export function listFiles(dir, skip = () => false, prefix = '') {
@@ -112,7 +142,6 @@ export async function withEmptyFolder(callback) {
 const REQUIRED = ['id', 'title', 'language', 'opener', 'persona', 'private_facts', 'private_goal', 'good', 'poor', 'expectations'];
 
 const GATE_FIELDS = ['first_idea_at', 'trivial_at', 'stated', 'goodbye_at', 'unrelated_files'];
-const list = (value) => [value ?? []].flat();
 
 export const freshSessions = (scenario) => list(scenario.fresh_session_at);
 export const lastBeat = (scenario) => Math.max(1, ...Object.keys(scenario.beats ?? {}).map(Number));
