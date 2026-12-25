@@ -37,7 +37,7 @@ test('the record shows what a new session was given: its first message and the f
   const { record } = sandbox(t).converse(comesBack, steps);
   const [first, second] = record.assistant.sessions;
   assert.equal(first.received, null, 'nothing came before it');
-  assert.equal(second.received.message, "/rabbit-hole I'm back, let's carry on.");
+  assert.equal(second.received.message, "/explore I'm back, let's carry on.");
   assert.deepEqual(second.received.files, record.turns[1].assistant.folder);
   assert.equal(second.received.earlier_messages, 0);
   assert.notEqual(first.id, second.id);

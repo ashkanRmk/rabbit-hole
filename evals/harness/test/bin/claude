@@ -53,7 +53,7 @@ const content = [{ type: 'text', text: process.env.STANDIN_REPLY ?? `Reply from 
 if (!steps && /save/i.test(input)) {
   fs.mkdirSync('.rabbit-hole', { recursive: true });
   fs.writeFileSync('.rabbit-hole/oven.md', '# Oven\n\nLeaning: the shed.\n');
-  content.push({ type: 'tool_use', name: 'Read', input: { file_path: `${process.cwd()}/.claude/skills/rabbit-hole/references/save-and-handoff.md` } });
+  content.push({ type: 'tool_use', name: 'Read', input: { file_path: `${process.cwd()}/.claude/skills/explore/references/save-and-handoff.md` } });
   content.push({ type: 'tool_use', name: 'Write', input: { file_path: `${process.cwd()}/.rabbit-hole/oven.md` } });
 }
 // Shapes copied from real output of Claude Code 2.1.355, 2026-12-24.

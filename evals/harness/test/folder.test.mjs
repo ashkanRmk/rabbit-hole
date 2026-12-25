@@ -87,7 +87,7 @@ test('a scenario sets its own length, and stops there without a goodbye', (t) =>
 test('typing only the name of the skill sends only the command', (t) => {
   const box = sandbox(t);
   box.converse({ opener: '', turns: 1, gates: { first_idea_at: 2 }, beats: {} }, [{}]);
-  assert.equal(box.calls('assistant')[0].input.trim(), '/rabbit-hole');
+  assert.equal(box.calls('assistant')[0].input.trim(), '/explore');
 });
 
 test('a scenario that cannot work is refused when it is loaded', (t) => {

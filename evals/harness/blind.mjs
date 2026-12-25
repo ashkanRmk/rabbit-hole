@@ -12,6 +12,7 @@ const NAMES = new RegExp([
   String.raw`\bgrilling\b`,
   String.raw`[\/$]?\bidea[-_ ]refine\b`,
   String.raw`(?<!\bdown (?:a|the|this|that) )[\/$]?\brabbit[-_ ]?hole\b`,
+  String.raw`[\/$](?:rabbit-hole:)?(?:explore|master)\b`, // As commands only: both are everyday words.
   String.raw`\bSKILL\.md\b`,
   String.raw`\b(?:thinking(?:-techniques)?|save-and-handoff|memory|refinement-criteria|frameworks)\.md\b`,
   // A partner that names itself or its host. The models that a person could choose are what the conversation is about.

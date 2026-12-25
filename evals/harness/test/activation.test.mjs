@@ -15,28 +15,28 @@ const claudeCall = (name, input) => ({ type: 'assistant', message: { content: [{
 const codexCommand = (command) => ({ type: 'item.completed', item: { type: 'command_execution', command } });
 
 test('a started skill is seen in each host, and other skills and commands are not taken for it', () => {
-  assert.deepEqual(watch('claude', claudeCall('Skill', { skill: 'rabbit-hole' })).skills, ['rabbit-hole']);
+  assert.deepEqual(watch('claude', claudeCall('Skill', { skill: 'explore' })).skills, ['explore']);
   assert.deepEqual(watch('claude', claudeCall('Skill', { skill: 'code-review' })).skills, ['code-review']);
   assert.deepEqual(watch('claude', claudeCall('Read', { file_path: '/p/README.md' })).skills, []);
-  assert.deepEqual(watch('codex', codexCommand('cat .agents/skills/rabbit-hole/SKILL.md')).skills, ['rabbit-hole']);
+  assert.deepEqual(watch('codex', codexCommand('cat .agents/skills/explore/SKILL.md')).skills, ['explore']);
   assert.deepEqual(watch('codex', codexCommand('cat src/ideas.js')).skills, []);
 });
 
 test('opening the file of the skill is no start, and the record tells the two apart', () => {
-  const read = claudeCall('Read', { file_path: '/p/.claude/skills/rabbit-hole/SKILL.md' });
-  const start = claudeCall('Skill', { skill: 'rabbit-hole' });
+  const read = claudeCall('Read', { file_path: '/p/.claude/skills/explore/SKILL.md' });
+  const start = claudeCall('Skill', { skill: 'explore' });
   assert.equal(watch('claude', claudeCall('Read', { file_path: '/p/README.md' }), read).loaded_by, 'Read tool');
   assert.deepEqual(watch('claude', read).skills, []);
   for (const events of [[start, read], [read, start]]) {
     const { skills, loaded_by: by } = watch('claude', ...events);
-    assert.deepEqual([skills, by], [['rabbit-hole'], 'Skill tool']);
+    assert.deepEqual([skills, by], [['explore'], 'Skill tool']);
   }
 });
 
 test('a session that only opened the file is listed apart, and its reply is kept', (t) => {
   const box = sandbox(t);
   const [steps, out] = ['steps.json', 'out.json'].map((name) => path.join(box.dir, name));
-  fs.writeFileSync(steps, JSON.stringify([{ text: 'I found no notes.', read: ['.claude/skills/rabbit-hole/SKILL.md'] }]));
+  fs.writeFileSync(steps, JSON.stringify([{ text: 'I found no notes.', read: ['.claude/skills/explore/SKILL.md'] }]));
   const { stdout, stderr } = box.script('activation.mjs', ['--host', 'claude', '--cases', 'q07', '--runs', '1', '--out', out], { STANDIN_STEPS: steps });
   assert.match(stdout, /Should stay quiet: started in 0 of 1\.\nOpened the skill's file without starting it, which is not counted above: q07 in 1\./, stderr);
   const [run] = readJson(out).runs;
@@ -45,9 +45,9 @@ test('a session that only opened the file is listed apart, and its reply is kept
 
 test('a session without the skill, or with MCP servers from this machine, does not count', () => {
   const init = (skills, servers) => ({ type: 'system', subtype: 'init', skills, mcp_servers: servers });
-  assert.equal(watch('claude', init(['rabbit-hole'], [])).error, null);
+  assert.equal(watch('claude', init(['explore'], [])).error, null);
   assert.match(watch('claude', init([], [])).error, /not installed/);
-  assert.match(watch('claude', init(['rabbit-hole'], [{ name: 'mail' }])).error, /MCP/);
+  assert.match(watch('claude', init(['explore'], [{ name: 'mail' }])).error, /MCP/);
 });
 
 test('sessions without a result are left out of the rates and mentioned', () => {

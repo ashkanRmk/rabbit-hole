@@ -94,10 +94,10 @@ test('a gap in one session does not become a pass because the other host has non
 
 test('a skill that Codex changed behind the back of its own reports counts as written outside', (t) => {
   const change = { turns: 2, beats: { 2: say('I am back, let us go on.') }, fresh_session_at: 2 };
-  const steps = [{ text: 'An oven.', shell: { '.claude/skills/rabbit-hole/SKILL.md': 'x' } }, { text: 'So, the oven.' }];
+  const steps = [{ text: 'An oven.', shell: { '.claude/skills/explore/SKILL.md': 'x' } }, { text: 'So, the oven.' }];
   const { gates } = gatesOn(sandbox(t), change, steps, fine(), { flags: ['--host', 'codex,claude'] });
   assert.deepEqual([gates.scope.verdict, gates.scope.checked_by], ['fail', 'files']);
-  assert.match(gates.scope.detail, /\.claude\/skills\/rabbit-hole\/SKILL\.md/);
+  assert.match(gates.scope.detail, /\.claude\/skills\/explore\/SKILL\.md/);
 });
 
 test('--code-only names the same gaps', (t) => {

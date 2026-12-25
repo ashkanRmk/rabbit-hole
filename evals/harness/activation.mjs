@@ -9,11 +9,20 @@ import * as codex from './codex.mjs';
 import { difference, snapshot } from './folder.mjs';
 import { DEFAULTS, EVALS, REPO, atLimit, childEnv, cli, fail, hashFolder, inParallel, read, readJson, redact, run, withEmptyFolder, writeJson } from './lib.mjs';
 
-const SKILL = 'rabbit-hole';
-const SOURCE = path.join(REPO, 'skills', SKILL);
+// Which skill is measured. `choose` changes it, for the skill beside this one.
+let SKILL;
+let SOURCE;
+let DESCRIPTION; // The start of the skill's description, which a session holds only if the descriptions are shown.
+export function choose(skill) {
+  SKILL = skill;
+  SOURCE = path.join(REPO, 'skills', SKILL);
+  DESCRIPTION = read(path.join(SOURCE, 'SKILL.md')).match(/^description: "?(.{40})/m)[1];
+}
+choose('explore');
+
 const TIMEOUT = 240_000;
 const INSTALLED = ['.claude', '.agents', '.git'];
-const NOTES = /(^|\/)IDEA\.md$|^\.rabbit-hole\//;
+const NOTES = /(^|\/)IDEA\.md$|^\.rabbit-hole\/|(^|\/)\.master\/|(^|\/)Overview\.md$/;
 
 // In a folder that holds nothing but the skill, a model looking for something to
 // work on reads the skill for lack of anything else. So there is a small project too.
@@ -23,9 +32,6 @@ const PROJECT = {
   'src/server.js': "import http from 'node:http';\nimport { listIdeas } from './ideas.js';\n\nhttp.createServer((req, res) => {\n  res.setHeader('content-type', 'application/json');\n  res.end(JSON.stringify(listIdeas()));\n}).listen(3000);\n",
   'src/ideas.js': "const ideas = [];\n\nexport const listIdeas = () => ideas;\n\nexport function addIdea(rawIdea) {\n  ideas.push({ id: ideas.length + 1, text: rawIdea.trim() });\n}\n",
 };
-
-// The start of the skill's description, which a session holds only if the descriptions are shown.
-const DESCRIPTION = read(path.join(SOURCE, 'SKILL.md')).match(/^description: "?(.{40})/m)[1];
 
 export const HOSTS = {
   claude: {
@@ -98,7 +104,7 @@ export const HOSTS = {
 async function session(host, test, options) {
   return withEmptyFolder((aside) => withEmptyFolder(async (base) => {
     const folder = path.join(base, 'project');
-    for (const dir of ['.claude/skills', '.agents/skills']) fs.cpSync(SOURCE, path.join(folder, dir, SKILL), { recursive: true });
+    for (const dir of ['.claude/skills', '.agents/skills']) for (const name of options.installed) fs.cpSync(path.join(REPO, 'skills', name), path.join(folder, dir, name), { recursive: true });
     for (const [name, content] of Object.entries(PROJECT)) {
       fs.mkdirSync(path.dirname(path.join(folder, name)), { recursive: true });
       fs.writeFileSync(path.join(folder, name), content);
@@ -161,19 +167,21 @@ export function summary(runs, cases) {
 }
 
 if (import.meta.main) {
-  const usage = `usage: node evals/harness/activation.mjs --host <${Object.keys(HOSTS).join('|')}> [--runs 3] [--jobs 8] [--model <id>]
+  const usage = `usage: node evals/harness/activation.mjs --host <${Object.keys(HOSTS).join('|')}> [--skill explore] [--beside <another skill>] [--prompts evals/activation.json] [--runs 3] [--jobs 8] [--model <id>]
        [--cases f01,q02] [--finish] [--descriptions] [--quota 100] [--out <file.json>]
+--skill: the one whose start is counted. --beside installs a second one in the same session.
 --finish: lets a session go on after the skill has started, to see what it leaves in the folder.
 --descriptions: Codex only. Shows the model each skill's description, which Codex leaves out by default.
 --quota: Codex only. Starts nothing new once this much of the account's five-hour allowance is used, in percent.`;
   const { values } = cli({
-    host: { type: 'string' }, runs: { type: 'string', default: '3' }, jobs: { type: 'string', default: '8' }, model: { type: 'string' },
+    host: { type: 'string' }, skill: { type: 'string', default: 'explore' }, beside: { type: 'string' }, prompts: { type: 'string', default: path.join(EVALS, 'activation.json') }, runs: { type: 'string', default: '3' }, jobs: { type: 'string', default: '8' }, model: { type: 'string' },
     cases: { type: 'string' }, descriptions: { type: 'boolean', default: false }, finish: { type: 'boolean', default: false }, quota: { type: 'string', default: '100' }, out: { type: 'string' },
   }, usage);
   if (!HOSTS[values.host] || (values.descriptions && values.host !== 'codex')) fail(usage);
-  const options = { model: values.model ?? HOSTS[values.host].model, descriptions: values.descriptions, finish: values.finish };
+  choose(values.skill);
+  const options = { skill: values.skill, installed: [values.skill, values.beside].filter(Boolean), model: values.model ?? HOSTS[values.host].model, descriptions: values.descriptions, finish: values.finish };
   const wanted = values.cases?.split(',');
-  const cases = readJson(path.join(EVALS, 'activation.json')).cases.filter(({ id }) => !wanted || wanted.includes(id));
+  const cases = readJson(values.prompts).cases.filter(({ id }) => !wanted || wanted.includes(id));
   if (!cases.length) fail(`No such case: ${values.cases}`);
 
   const record = {

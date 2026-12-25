@@ -45,7 +45,7 @@ function activation(t) {
     },
   };
 }
-const opens = { run: [{ command: 'cat .agents/skills/rabbit-hole/SKILL.md' }] };
+const opens = { run: [{ command: 'cat .agents/skills/explore/SKILL.md' }] };
 
 test('a test prompt reaches Codex in a home of its own, with names only or with descriptions', (t) => {
   const { box, start } = activation(t);

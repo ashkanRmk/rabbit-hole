@@ -140,15 +140,15 @@ test('a conversation runs, comes back in a new session, and is blinded, judged a
   const { status, run, record, stderr } = box.converse(SMOKE);
   assert.equal(status, 0, stderr);
   assert.equal(record.status, 'executed');
-  assert.deepEqual(record.assistant.references_opened, ['rabbit-hole/references/save-and-handoff.md']);
-  assert.deepEqual(record.assistant.sessions.map((session) => [session.from_message, session.skills_loaded]), [[1, ['rabbit-hole']], [4, ['rabbit-hole']]]);
+  assert.deepEqual(record.assistant.references_opened, ['explore/references/save-and-handoff.md']);
+  assert.deepEqual(record.assistant.sessions.map((session) => [session.from_message, session.skills_loaded]), [[1, ['explore']], [4, ['explore']]]);
   assert.deepEqual(record.turns[2].assistant.files, [{ path: '.rabbit-hole/oven.md', change: 'created', content: '# Oven\n\nLeaning: the shed.\n' }]);
   assert.deepEqual(record.turns[3].assistant.files, []);
 
   const sent = box.calls('assistant');
   assert.deepEqual(sent.map((call) => call.resumed), [false, true, true, false, true, true]);
-  assert.match(sent[0].input, /^\/rabbit-hole I keep/);
-  assert.match(sent[3].input, /^\/rabbit-hole I'm back/);
+  assert.match(sent[0].input, /^\/explore I keep/);
+  assert.match(sent[3].input, /^\/explore I'm back/);
   assert.equal(box.calls('person').length, 3, 'word-for-word messages need no call');
 
   const stored = fs.readFileSync(path.join(run, 'transcript.json'), 'utf8');
@@ -182,7 +182,7 @@ test('a skill that did not load makes the run void, and a void run is not judged
   const { status, record, run } = box.converse(SMOKE, 'rabbit-hole', { STANDIN_NO_SKILL: '1' });
   assert.equal(status, 1);
   assert.equal(record.status, 'void');
-  assert.match(record.reason, /did not load rabbit-hole/);
+  assert.match(record.reason, /did not load explore/);
   assert.notEqual(box.script('blind.mjs', ['b', run, '--out', path.join(box.dir, 'judging')]).status, 0);
 });
 

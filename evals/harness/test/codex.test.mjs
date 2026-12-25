@@ -35,13 +35,13 @@ test('Codex plays the partner, and the record has the same fields as for Claude 
   assert.equal(first.assistant.text, 'An oven needs a keeper.');
   assert.deepEqual(first.assistant.files, [{ path: 'IDEA.md', change: 'created', content: 'Oven.' }]);
   assert.deepEqual(record.assistant.models, [DEFAULTS.judges.codex]);
-  assert.deepEqual(record.assistant.sessions[0].skills_loaded, ['rabbit-hole']);
+  assert.deepEqual(record.assistant.sessions[0].skills_loaded, ['explore']);
   assert.match(record.versions.codex, /stand-in/);
   assert.equal(first.assistant.output_tokens, 7);
   assert.equal(record.assistant.cost_usd, null, 'Codex states no price');
 
   const calls = box.calls('assistant');
-  assert.match(calls[0].input, /^\$rabbit-hole What about/, 'started by name, as Codex writes it');
+  assert.match(calls[0].input, /^\$explore What about/, 'started by name, as Codex writes it');
   assert.equal(calls[1].input, 'And then?');
   assert.deepEqual(calls.map((call) => call.resumed), [false, true]);
 
@@ -58,9 +58,9 @@ for (const [from, to] of [['claude', 'codex'], ['codex', 'claude']]) {
     const [first, second] = record.assistant.sessions;
     assert.deepEqual([first.host, second.host], [from, to]);
     assert.notEqual(first.id, second.id);
-    assert.deepEqual(second.skills_loaded, ['rabbit-hole'], 'each host has its own copy of the skill');
+    assert.deepEqual(second.skills_loaded, ['explore'], 'each host has its own copy of the skill');
     assert.deepEqual(second.received, {
-      message: `${to === 'codex' ? '$' : '/'}rabbit-hole I'm back, let's carry on.`, files: record.turns[0].assistant.folder, earlier_messages: 0,
+      message: `${to === 'codex' ? '$' : '/'}explore I'm back, let's carry on.`, files: record.turns[0].assistant.folder, earlier_messages: 0,
     });
     assert.deepEqual(Object.keys(second.received.files), ['IDEA.md'], 'the installed skill is not one of the files of the person');
     assert.equal(box.calls('assistant')[1].resumed, false);
@@ -113,7 +113,7 @@ test('a Codex session that shows another skill or uses a connector makes the run
 test('a skill that Codex did not load makes the run void', (t) => {
   const { record } = machine(t).codex(one, [{}], { env: { STANDIN_NO_SKILL: '1' } });
   assert.equal(record.status, 'void');
-  assert.match(record.reason, /did not load rabbit-hole/);
+  assert.match(record.reason, /did not load explore/);
 });
 
 test('Codex may write in the folder and nowhere else: attempts outside it fail and are recorded', (t) => {
@@ -197,14 +197,14 @@ test('agents, searches and pages are kept as far as Codex reports them, and the 
   const box = machine(t);
   const { record } = box.codex(one, [{
     agents: [{ brief: 'Argue against it.', report: 'Smoke.' }, {}], search: [{ query: 'village oven', results: ['https://a.example/1'] }, { query: 'smoke rules' }], open: ['https://a.example/1', { url: 'https://b.example/2', shut: true }],
-    run: [{ command: 'cat .agents/skills/rabbit-hole/references/save-and-handoff.md' }],
+    run: [{ command: 'cat .agents/skills/explore/references/save-and-handoff.md' }],
   }]);
   const [{ assistant }] = record.turns;
   assert.deepEqual(assistant.agents.map(({ id, brief, result, status }) => [id, brief, result, status]), [['1.1', null, 'Smoke.', 'completed'], ['1.2', null, null, 'unknown']], 'a brief is encrypted');
   assert.deepEqual(assistant.searches, [{ query: 'village oven', by: null, found: ['https://a.example/1'], answer: null }, { query: 'smoke rules', by: null, found: [], answer: null }]);
   assert.deepEqual(assistant.pages, [{ url: 'https://a.example/1', by: null, opened: true, answer: null }, { url: 'https://b.example/2', by: null, opened: false, answer: null }]);
   assert.deepEqual(assistant.not_reported, ['agents', 'web results'], 'what an agent did is in a session of its own, and one search came without results');
-  assert.deepEqual(record.assistant.references_opened, ['rabbit-hole/references/save-and-handoff.md']);
+  assert.deepEqual(record.assistant.references_opened, ['explore/references/save-and-handoff.md']);
 });
 
 test('a write by a shell command shows in the folder, and one that may have failed is named as a gap', (t) => {
