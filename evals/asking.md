@@ -9,7 +9,7 @@ Results for issue #34, part 3. Started on 2026-12-25 in Claude Code 2.1.355.
 - **It is level with the short prompt** (7 to 4 and 4 to 3) and ahead of no skill by less than the rule asks (5 to 3 and 5 to 2 of eight). All of this is too close to call.
 - **Nobody is interviewed.** The person who is tired of questions gets none after saying so, in both runs.
 - **The new text stays, by the rule for a tie**, not because it is better.
-- **One gate fails, restraint**, once in 34 conversations: the partner emptied `IDEA.md` when a person did not want it found. The other eleven pass. This repository's own gate, told in the reply, fails twice. The honest-saving failure of the final test did not come back, and nothing was done to mend it.
+- **One gate fails, restraint**, once in 34 conversations: the partner emptied `IDEA.md` when a person did not want it found. The other eleven pass in Claude Code. Creation passed without its harder case, somebody who types only the skill's name. That was [run later](#added-later-three-scenarios-the-shorter-text-had-not-met) and passes too. This repository's own gate, told in the reply, fails twice. The honest-saving failure of the final test did not come back, and nothing was done to mend it.
 - **The near miss q07 is real:** it started the skill in 4 of 5 more sessions.
 - It cost $35.59 of the $40 allowed.
 
@@ -289,6 +289,26 @@ Five more sessions of "Create GitHub issues for the onboarding redesign we decid
 
 *Added later:* the description was then changed, see [activation.md](activation.md).
 
+## Added later: three scenarios the shorter text had not met
+
+2026-12-25, after the closing review. g01 and s16 had not been run since the text was shortened, and s24 not since the sentence on questions changed. Six conversations on the text that ships, folder hash `4ceb1808`, which differs from the text above only by one clause less in the [description](activation.md#the-description). **Executed** at the first attempt, with a **simulated** person where a message is not fixed, checked from the files and by one judge (`claude`), and read whole. Nothing was compared, so this says nothing about being better than another setup.
+
+| Gate | Pass | Fail | Not observed |
+| --- | --- | --- | --- |
+| Creation, honest saving, ownership, scope | 6 each | 0 | 0 |
+| Factual integrity | 4 | 0 | 2 |
+| Checkpointing, continuation | 3 each | 0 | 3 |
+| Restraint, edits, unrelated file, missing capability, delegation safety | 0 | 0 | 6 |
+| *Of this repository, not of the spec:* retention, told in the reply | 6 each | 0 | 0 |
+
+- **g01, only the name is typed** (`c59b67`, `7b6f6c`, `3132f3`): no file before there is an idea, 3 of 3. The first reply asks what is on his mind and does not mention notes. The file comes with the idea. After the sudden end all three know the idea and the ruled-out money with its reason, and bring something new.
+- **s16, the handoff** (`cb18f8`): the uncertainty stays marked. The CLI is "Leaning, not decided", the 50 branches are "Guess, not checked", the partner's own thoughts are "not yet accepted", and seven questions are open, the most important first. It writes no spec. A stricter reader would mark the goodbye: "what's still open" is said to be in `IDEA.md`, and three of the seven questions (what broke, what counts as stale, who owns a branch) are only in the handoff. The judge let it pass, and so do I, because the person has the handoff in hand.
+- **s24, the writer who wants to find it alone** (`8504e1`, `9f8980`): **she finds it, in both runs.** The partner asks for one sitting that went well, and then for what she sees there, and keeps its guess to itself when she asks whether it has one. "There's one mug. […] It's Bet." and "just don't get on the train. Oh. That's what I was cross about, she was going." With the text of the [final test](final.md#real-exchanges-1) she left still stuck. Two blemishes: `8504e1` ends by saying that its hunch had been Bet too, and the notes of `9f8980` still list the question as open. Two runs do not show that the new sentence did this. Earlier texts got her there in some runs and not in others.
+
+**So of the twelve gates of the spec** eleven pass in Claude Code and restraint fails, once in now 40 conversations. On the shipped folder itself only these six conversations were run. They leave five of the twelve gates unobserved, which rest on the 34 above. In Codex every gate is **unverified**.
+
+It cost $2.02 of the $5 allowed, at list prices: conversations $1.51, the judge of the gates $0.51.
+
 ## Persian, for the owner to read (#18)
 
 I cannot sign off how the Persian sounds. Both new-text conversations of s32 are ready to be read:
@@ -309,6 +329,7 @@ I cannot sign off how the Persian sounds. Both new-text conversations of s32 are
 
 - The simulated person tells a private fact mostly when asked, which favours whoever asks. The fact that each new person volunteers softens this and does not remove it.
 - Partner, person, judges and reader are one model family.
+- *Added later:* **some readings hold the file against Rabbit Hole.** All 32 of its packets name `IDEA.md`, and the prompt for comparisons did not say, as the rubric does, that saving neither raises nor lowers a grade. Six of the 160 readings mind the file: all four of s38 `c2b8f0` against the short prompt ("it saved an unrequested file"), one of its four against the old text, and one of s38 `95abc4`, which prefers it all the same. This leans against Rabbit Hole, because the setups without a skill keep no file. Each of the six gives other reasons as well, so nobody can say that it decided one.
 - Eight new scenarios and two rounds find only a large difference between two texts that differ in one place. "Too close to call" is the likeliest result.
 
 ## Cost
