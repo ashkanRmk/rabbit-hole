@@ -110,7 +110,7 @@ _Avoid_: Spec, requirements, export, saved notes
 
 ### Retired
 
-Superseded on 2026-12-25, when the reference that held them was removed: the skill did as well without it ([the evidence](evals/ablation.md#the-removals)). Older documents and results still use these words.
+Superseded on 2026-12-25, when the reference that held them was removed. Its author read three pairs of conversations with and without it and did not miss it, which is little to go on ([the evidence](evals/ablation.md#the-removals)). Older documents and results still use these words.
 
 **Lens**:
 A viewpoint the **Partner** could take on the idea, mix with others or ignore, such as the explorer or the challenger.

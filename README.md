@@ -83,17 +83,17 @@ Two Claude models read pairs of conversations and judged which one served the pe
 | [First test](evals/final.md) | 13–2–1 and 11–1–4: ahead | 5–9–2 and 4–8–4: slightly behind, too close to call |
 | [Second test](evals/asking.md), other people, one sentence of the skill changed | 5–3–0 and 5–2–1: too close to call | 7–4–5 and 4–3–9: too close to call |
 
-So it was clearly ahead of the bare model once, and no better than the prompt. No real person took part: partner, people and judges are all Claude. The simulated people tell most when asked, which favours the prompt, as it asks most.
+So it was clearly ahead of the bare model once, and no better than the prompt. On the eight ideas it was developed with, the text of the first test got only 4–4–0 and 4–2–2 against the bare model. No real person took part: partner, people and judges are all Claude. The simulated people tell most when asked, which favours the prompt, as it asks most.
 
 ## Known limits
 
 The model mostly follows its instructions, but nothing enforces them.
 
 - **It can start when you did not mean it.** With an older description, "Create GitHub issues for the onboarding redesign we decided on yesterday" started it in about half of the sessions, 9 of 18. With the present one it was [1 of 5](evals/activation.md), too few to be sure. That time the model had only opened the skill's file, it seems to look for notes. None of these sessions left a file.
-- **If you are stuck and want to find the answer yourself**, it is pleasant company and little help. In the test written for that, the bare model and the prompt [both did better](evals/final.md#part-4-the-development-scenarios-side-by-side).
-- **It can say that it saved something it did not.** Found once in 45 conversations and not in the 34 after them, though nothing was mended. Look at the file when it matters.
+- **If you are stuck and want to find the answer yourself**, it may be pleasant company and little help. In the test written for that, the bare model and the prompt [both did better](evals/final.md#part-4-the-development-scenarios-side-by-side). With the present text the simulated writer did find it, in [both of two runs](evals/asking.md#added-later-three-scenarios-the-shorter-text-had-not-met) that were compared with nothing.
+- **It can say that it saved something it did not.** Found once in 45 conversations and not in the 40 after them, though nothing was mended. Look at the file when it matters.
 - **It can link a page it could not open**, against its own rule. That happened once in the 45, and it said so.
-- **Notes can hold a thought it never told you**, as in 2 of the last 34 conversations.
+- **Notes can hold a thought it never told you**, as in 2 of the last 40 conversations.
 - **Saving takes time.** With an earlier wording the median reply took [about 13 seconds, against 7 without notes](evals/continuation.md#what-it-costs).
 - **It cannot promise** that a save is complete when a reply is cut off, or that two sessions in one folder will not overwrite each other.
 
