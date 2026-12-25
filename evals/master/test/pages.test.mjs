@@ -157,7 +157,8 @@ test('settings of Obsidian and files that are no notes stay as they are', (t) =>
 test('when the goal is reached the first page says so', (t) => {
   const { save, read } = filled(t);
   save(2, { finished: 'You wrote it from an empty file.', now: null }, day('2027-02-01'));
-  assert.match(read('Overview.md'), /You got there:\*\* Add up a list[\s\S]*from an empty file/);
+  assert.match(read('Overview.md'), /You got there:\*\* Add up a list[\s\S]*from an empty file[\s\S]*nothing has to follow/);
+  assert.doesNotMatch(read('Overview.md'), /Nothing is waiting/);
 });
 
 test('with a long history the first page and what a session reads stay small', (t) => {

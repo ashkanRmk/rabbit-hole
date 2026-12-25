@@ -27,7 +27,7 @@ The JSON may also come on standard input, for a shell that breaks the quotes. Cl
 | `facts` | What to remember about them, by name: time, equipment, wishes. `null` forgets one |
 | `decisions` | A list of what was decided and why |
 | `retract` | A list of `evidence` (its id) and `why`. It stays on record and no longer counts |
-| `finished` | What they can do now, and what is thin. `null` if they take the goal up again |
+| `finished` | What they can do now, what you saw of it, what is thin, and how to keep it. This is the first page from then on. `null` if they take the goal up again |
 
 `help` written in `now` is what this task has already had: keep adding to it, so that the next mentor does not begin again. Put into `private` what the next mentor must know and the learner should not read yet, such as where the error is.
 

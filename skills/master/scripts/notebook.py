@@ -38,7 +38,7 @@ LINK = re.compile(r"\]\((?:<([^>\n]+)>|([^)\s]+))\)")
 LABELS = {
     "en": {
         "goal": "What you're working towards", "met": "You got there", "left": "Where you left off", "next": "Next", "do": "Do this", "minutes": "About {} minutes",
-        "done": "You'll know it worked when", "why": "Why this one", "help": "Help you've had so far", "nothing": "Nothing is waiting. Pick a review, or say what you'd like next.",
+        "done": "You'll know it worked when", "why": "Why this one", "help": "Help you've had so far", "nothing": "Nothing is waiting. Pick a review, or say what you'd like next.", "rest": "You're done here, and nothing has to follow. A review now and then keeps it fresh.",
         "around": "Find your way", "progress": "What you can do so far", "review": "Review", "notes": "Notes", "practice": "Practice", "projects": "Projects", "roadmap": "The road ahead",
         "resources": "Good sources", "journal": "Journal", "mistakes": "Mistakes worth remembering", "first": "first one: {}", "updated": "Last updated {}. This part is kept up to date for you; the rest of the page is yours.",
         "home": "Back to the start page", "try": "Try each one before you open the note. Looking first feels like knowing, and isn't. Start at the top and stop when you've had enough.",
@@ -48,7 +48,7 @@ LABELS = {
     },
     "fa": {
         "goal": "هدفت", "met": "رسیدی به", "left": "کجا بودی", "next": "قدم بعدی", "do": "این کار رو بکن", "minutes": "حدود {} دقیقه",
-        "done": "وقتی درست شده که", "why": "چرا این", "help": "کمکی که تا حالا گرفتی", "nothing": "کار نیمه‌تمومی نداری. یه مرور انتخاب کن یا بگو بعدش چی می‌خوای.",
+        "done": "وقتی درست شده که", "why": "چرا این", "help": "کمکی که تا حالا گرفتی", "nothing": "کار نیمه‌تمومی نداری. یه مرور انتخاب کن یا بگو بعدش چی می‌خوای.", "rest": "کارت اینجا تمومه و لازم نیست چیزی دنبالش بیاد. هر از گاهی یه مرور کن که یادت بمونه.",
         "around": "بقیه‌ی دفتر", "progress": "چیزهایی که تا حالا بلدی", "review": "مرور", "notes": "یادداشت‌ها", "practice": "تمرین‌ها", "projects": "پروژه‌ها", "roadmap": "مسیر پیش رو",
         "resources": "منبع‌های خوب", "journal": "دفترچه‌ی خاطرات یادگیری", "mistakes": "اشتباه‌هایی که خوبه یادت بمونه", "first": "اولیش: {}", "updated": "آخرین به‌روزرسانی: {}. این قسمت خودش تازه می‌شه؛ بقیه‌ی صفحه مال خودته.",
         "home": "برگشت به صفحه‌ی اول", "try": "هر کدوم رو اول خودت امتحان کن، بعد یادداشتش رو باز کن. از بالا شروع کن و هر جا خسته شدی بس کن.",
@@ -395,7 +395,7 @@ class Notebook:
             if task.get("help"):
                 home.append(strong("help", "; ".join(task["help"])))
         else:
-            home.append(t("nothing"))
+            home.append(t("rest" if s["finished"] else "nothing"))
         around = []
         if any(skill["evidence"] for skill in s["skills"].values()):
             around.append(f"[{t('progress')}](Progress.md)")

@@ -57,6 +57,8 @@ test('the plugin and the marketplace agree', () => {
   const plugin = JSON.parse(read(SKILLS, '.claude-plugin/plugin.json'));
   const { plugins: [entry] } = JSON.parse(read(REPO, '.claude-plugin/marketplace.json'));
   assert.deepEqual([entry.name, entry.source, plugin.name, plugin.description], ['rabbit-hole', './skills', 'rabbit-hole', 'Explore possibilities. Master anything.']);
+  // Codex installs a plugin that says ["."] and then knows none of its skills. Named one by one, both hosts list them.
+  assert.deepEqual(plugin.skills, ['./explore', './master']);
 });
 
 test('Master stays short: what a session always reads is under about 2,000 tokens', () => {

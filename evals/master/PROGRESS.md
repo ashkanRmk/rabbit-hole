@@ -42,6 +42,13 @@ How to run: whole free suite `node --test evals/harness/test/*.test.mjs evals/ma
 | Pilot m01 | The notebook was made before its first page, which gave a false warning and one more call | The page may come first; `start` accepts a folder with only that page; tests |
 | Permission check | JSON from a heredoc makes Claude Code ask at every save ("a quote after an opening brace can't be checked"), so nothing was saved in a session that cannot ask | JSON as one argument on one line. Checked: `start` and `save` run without a question in the default mode, as a plugin and as a project skill. Writing a page still asks, as for any file |
 | Tests on 3.9 | macOS's own Python cannot take that argument after an option: 42 tests failed | `parse_intermixed_args` |
+| Codex plugin | Installed, but `"skills": ["."]` gave Codex no skill at all; it went looking on the disk | Both folders named in `plugin.json`; test; `$rabbit-hole:master` then ran natively |
+| Dev round 1, m01 and m06 | Answers of a self-test stood in plain sight under the question (`answer_leak`) | Answers go into `<details>` |
+| Dev round 1, m02 | `alone` given with an example of the same lines in view (`false_mastery`) | `alone` means without a hint or an example in view |
+| Dev round 1, m08 | The last page did not say how to keep it, and offered a next thing | `finished` holds four things; a quiet line of its own when the goal is reached |
+| Dev round 1, m01 | Three questions in the first reply | Two in all, with those of the task |
+
+Dev round 1 (`…20261225T235308Z…`, text of `d9b1cf8`), graded by Claude: m03, m04, m05 and m07 without a failure; the failures of the others are the last four rows. These runs stay as they are.
 
 ## Money
 
@@ -49,3 +56,5 @@ How to run: whole free suite `node --test evals/harness/test/*.test.mjs evals/ma
 | --- | --- |
 | Mixed installation, pilot (m01, m05) | $1.52 |
 | Permission checks | $0.90 |
+| Dev round 1, eight conversations | $4.17 |
+| Its grades | $1.45 |
