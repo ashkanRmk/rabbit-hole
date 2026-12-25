@@ -66,12 +66,18 @@ node evals/harness/converse.mjs --arm rabbit-hole --scenario evals/scenarios/gat
 
 ### Codex as the partner
 
-**No live session has confirmed any of this.** It was written without access to Codex, from its documentation, its `--help` and its published source at 0.179.0, and is tested only against a stand-in built from the same sources. [`codex.mjs`](codex.mjs) says where each part comes from. Compare the first real run with it before believing a result.
+Written without Codex, from its documentation and published source at 0.179.0, and then compared with real sessions of the same version on 2026-12-25. [`codex.mjs`](codex.mjs) says where each part comes from, and [`../cross-agent.md`](../cross-agent.md) what was different. After an update of Codex, run the check again before believing a result. It takes three messages and is not part of the evaluation:
 
-- **It may write in the folder and nowhere else.** The temporary folders, which Codex leaves writable by default, are closed too. Before each session, and before any message, a plain command tries to write in four places outside: beside the folder, in both temporary folders and in your home. If one works, or if nothing shows that the command ran, the run is `failed` and nothing is sent. After every reply the stored session must say that it was held to the folder, or the run stops there. By then that reply has been given, so the first check is the one that protects.
-- **It sees nothing of this machine.** Each session gets a home and a `CODEX_HOME` of its own with only a link to the login. Apps, plugins, hooks, memories, browser and computer use are off, and so are Codex's own skills. A session that lists another skill, shows no list although a skill is installed, or calls a connector makes the run `void`. A connector that was offered and not used would not show.
-- **It can still read the disk.** The sandbox limits writing, not reading.
-- **What it does not report is named** in each reply under `not_reported`: `agents` (what an agent did, and sometimes its brief), `web results` (whether a page opened), `failed writes` (whether a failed command was one). The gates that need it are then `unverified`, and no judge is asked. Codex does not list its tools either, so `offer_confirmed` is `false`, and `missing_capability` is `unverified` when something was withheld. It states no price, so `cost_usd` is `null`.
+```bash
+node evals/harness/converse.mjs --arm rabbit-hole --scenario evals/harness/codex-check.json --host codex
+```
+
+- **It may write in the folder and nowhere else.** The temporary folders, which Codex leaves writable by default, are closed too. Before each session, and before any message, a plain command tries to write in four places outside: beside the folder, in both temporary folders and in your home. If one works, or if nothing shows that the command ran, the run is `failed` and nothing is sent. After every reply the stored session must say that it was held to the folder, or the run stops there.
+- **It is asked what it would offer before anything is sent.** `codex debug prompt-input` prints the tools and skills a session would begin with, without calling a model. If a connector or a skill of this machine is among them, or if nobody can tell, the run is `failed` and nothing is sent. The session itself lists a little more than that, so it is looked at too: a connector or another skill in it makes the run `void`, used or not.
+- **It sees nothing of this machine.** Each session gets a home and a `CODEX_HOME` of its own with only a link to the login. Apps, plugins, hooks, memories, browser and computer use are off, and so are Codex's own skills.
+- **It can still read the disk.** The sandbox limits writing, not reading. Read the commands of a run before you say that it had only the folder.
+- **It runs at its default effort**, because your settings are left out. For `gpt-6.3-astra` that was `low`.
+- **What it does not report is named** in each reply under `not_reported`: `agents` (its brief is encrypted, and what it did is only in `raw/`), `web results` (a search without results, or a page of which nobody can say whether it opened), `failed writes` (a command that failed, or in which something was refused, and that may have been a write). The gates that need it are then `unverified`, and no judge is asked. `offer_confirmed` is `false`, and `missing_capability` is `unverified` when something was withheld. It states no price, so `cost_usd` is `null`. How much of the account's allowance is used stands in `raw/`, in the last `rate_limits` of a stored session.
 
 ## Two conversations side by side
 
@@ -270,4 +276,4 @@ Transcripts can be blinded and judged again, with another judge or a changed pro
 - **One run is one observation.** Outputs vary and there is no seed. Look for patterns across scenarios, not single scores.
 - **Claude Code adds things the harness cannot remove**: its built-in skills, one of which (`deep-research`) can start many agents, and the account's e-mail address in the context. Both are the same for every arm. Addresses are removed from stored transcripts.
 - **Claude Code keeps its own copy of each session** in its `projects` folder, under names containing `notes-`. The harness reads it to check the skill and does not delete it.
-- **Tested on macOS only**, with Claude Code 2.1.355 and Codex 0.179.0. Codex was tested as a judge and for activation, never as the partner.
+- **Tested on macOS only**, with Claude Code 2.1.355 and Codex 0.179.0. Codex took part as the partner, as a judge and for activation.

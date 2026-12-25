@@ -10,7 +10,8 @@ function codex(t) {
   fs.mkdirSync(path.join(box.dir, 'codex'));
   return (env) => {
     const { record } = box.converse({ turns: 1 }, [{}], { flags: ['--host', 'codex'], env: { CODEX_HOME: path.join(box.dir, 'codex'), ...env } });
-    return { ...record, sent: box.calls('assistant').length };
+    const calls = box.calls('assistant');
+    return { ...record, calls, sent: calls.length };
   };
 }
 
@@ -32,4 +33,9 @@ test('no message is sent when nobody can tell what is on offer', (t) => {
     assert.deepEqual([status, sent], ['failed', 0], answer);
     assert.match(reason, /cannot tell what Codex would be offered/);
   }
+});
+
+test('a here-document gets its temporary file in the folder, because every other place is closed', (t) => {
+  const { calls: [call] } = codex(t)({});
+  assert.equal(path.dirname(call.tmp_prefix), call.cwd);
 });

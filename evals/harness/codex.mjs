@@ -1,16 +1,11 @@
 // Codex as the partner's host: how it is held to the person's folder, and what its output says was done.
 //
-// Where each part comes from. **No live session has confirmed any of it as a partner**; Codex was not available when
-// this was written (2026-12-24). When it is, compare the files in `raw/` of the first run with this list.
-// - Confirmed by the activation test (0.179.0): `exec --json` with a prompt on stdin, the `agent_message`,
-//   `command_execution`, `turn.completed` and `turn.failed` events, `--disable apps` and `--disable plugins`.
-// - From `--help`: `-s workspace-write`, `resume <id>`, `--ignore-rules`, `codex sandbox`.
-// - From the documentation: every `-c` key below, `$name` to start a skill, and that a resumed session needs its
-//   sandbox named again only to change it.
-// - From the published source of 0.179.0: the fields of `file_change`, `web_search` and `collab_tool_call`
-//   (codex-rs/exec/src/exec_events.rs), the stored session with its `turn_context` and `<skill>` blocks
-//   (codex-rs/history, codex-rs/ext/skills), that tokens are counted from the start of a session, and that a login
-//   behind a symbolic link is renewed in its own place.
+// Where each part comes from. After an update of Codex, run `codex-check.json` and compare the files in `raw/` with this list.
+// - Seen in real sessions of 0.179.0 on 2026-12-25: the flags and `-c` keys below, `$name` to start a skill, `resume <id>`,
+//   the stored session with its `turn_context`, `<skill>` blocks and list of tools, tokens counted from the start of a
+//   session, `web_search` with its results, `collab_tool_call`, and a refused patch that leaves no event.
+// - From the published source, and not seen yet: `file_change` with the status `failed`, `mcp_tool_call`, `turn.failed`
+//   during a conversation, and that a login behind a symbolic link is renewed in its own place.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -53,7 +48,9 @@ export async function open({ capabilities, model, folder, aside }) {
   const login = process.env.CODEX_HOME ?? path.join(os.homedir(), '.codex');
   // Links, so that a login that is renewed is renewed for the owner too, by one session at a time.
   for (const name of ['auth.json', 'auth.lock']) fs.symlinkSync(path.join(login, name), path.join(codexHome, name));
-  const env = { ...childEnv(), HOME: home, CODEX_HOME: codexHome };
+  // zsh writes a here-document to a temporary file first, and the temporary folders are closed. So it does that in the
+  // person's folder and removes it at once. Without this, `cat > IDEA.md <<EOF` leaves an empty file.
+  const env = { ...childEnv(), HOME: home, CODEX_HOME: codexHome, TMPPREFIX: path.join(folder, '.zsh') };
   const sandbox = await trySandbox({ capabilities, env, aside });
   await checkOffer({ folder, env, limited: [...limits(capabilities), ...settings([`sandbox_mode="${modeFor(capabilities)}"`])] });
   return { id: null, flags: flags(capabilities, model, folder), codexHome, env, capabilities, folder, sandbox };

@@ -79,7 +79,7 @@ const log = env.STANDIN_LOG;
 const steps = JSON.parse(fs.readFileSync(env.STANDIN_STEPS, 'utf8'));
 const step = steps[(fs.existsSync(log) ? fs.readFileSync(log, 'utf8').split('\n') : []).filter((line) => line.includes('"role":"assistant"')).length] ?? {};
 const resumed = args.includes('resume') ? args[args.indexOf('resume') + 1] : null;
-fs.appendFileSync(log, `${JSON.stringify({ role: 'assistant', host: 'codex', input, args, resumed: resumed !== null, cwd: process.cwd(), codex_home: env.CODEX_HOME, home: env.HOME,
+fs.appendFileSync(log, `${JSON.stringify({ role: 'assistant', host: 'codex', input, args, resumed: resumed !== null, cwd: process.cwd(), tmp_prefix: env.TMPPREFIX, codex_home: env.CODEX_HOME, home: env.HOME,
   in_codex_home: listed(env.CODEX_HOME).toSorted(), in_home: listed(env.HOME).toSorted(), login: fs.existsSync(path.join(env.CODEX_HOME, 'auth.json')) && fs.readFileSync(path.join(env.CODEX_HOME, 'auth.json'), 'utf8') })}\n`);
 
 const store = path.join(env.CODEX_HOME, 'sessions/2026/12/24');
