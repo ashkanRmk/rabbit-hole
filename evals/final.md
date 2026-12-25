@@ -1,6 +1,20 @@
-# The final test
+# The final test of the finished skill
 
-Results for issue #34, part 2: the finished skill, tested by somebody who did not write it. Results are added below the plan after each part. A departure from the plan is listed under Departures.
+Results for issue #34, part 2. Run on 2026-12-25 in Claude Code 2.1.355, on the skill at `5c58bd8`, by somebody who did not build it.
+
+## In short
+
+- **It beats having no skill, also on ideas it was never written with.** Unseen scenarios, 16 pairs: 13 to 2 with one judge, 11 to 1 with the other, and 6 to 0 by scenario with both. This is the main result.
+- **It does not beat a prompt of 53 words.** On the same scenarios it is behind, 5 to 9 and 4 to 8. By the rule of the plan that is too close to call, and nowhere near a win.
+- **The likely reason: it hears less.** Of 80 private facts the short prompt brought out 31, Rabbit Hole 22, no skill 18. It thinks well about what it is told, in fewer words than the others, but the thing that matters most often stays unsaid.
+- **On the eight development scenarios nothing is decided**: 4–4–0 and 4–2–2 against no skill, 5–3–0 and 4–3–1 against the short prompt.
+- **Did the shorter text cost anything? By the rule of the plan, yes**: the lead over the short prompt is three pairs smaller than in #16, with both judges. That rests on one run for each scenario, so take it as a warning and not as proof.
+- **Two gates of the spec fail once each in 45 conversations**: honest saving (s05) and factual integrity (s11). The other ten pass at least three times. Codex is **unverified** throughout.
+- **Activation: 30 of 30 where it should start.** One near miss, q07, started it in two sessions of three. It left no file.
+- **So the skill is not finished by the spec's own measure.** Of its eight acceptance points 3 and 4 are met, 1, 5, 6 and 7 are not, and 2 and 8 are unverified. As the ticket puts it, simplification continues before anything is added.
+- It cost about $45 of the $50 allowed.
+
+**How far to trust it.** Conversations and sessions were **executed**, with a **simulated** person. Preferences are **model-judged** by two judges of the partner's own family. Everything about Codex, and whether the Persian sounds natural, is **unverified**.
 
 ## The plan, written before the first run
 
@@ -334,3 +348,94 @@ Over all stored runs, whatever the version of the text. I searched what the pers
 | s20: the week with the pool roof | 4 of 11 | 1 of 2 | 0 of 2 |
 
 With the count in part 2 this is the clearest pattern of the whole test. **Rabbit Hole thinks well about what it is told, and it is told less.** The skill says of questions: "Most replies end without one". Part 1 of this ticket took that sentence out in four conversations, saw five of six replies in s18 end in a question, and [put it back](ablation.md#the-removals). The author decided that by reading. No version without it was ever compared with the short prompt. So it is a suspect and not a proven cause, and it is the first thing I would try to cut.
+
+## Part 5: activation
+
+All 20 prompts, three sessions each, 60 sessions, executed, with `--finish`, which lets each session run on so that we see what it leaves behind. The skill was installed in a small project and nobody typed its command. Records: [claude-final-1.json](activation/claude-final-1.json), looked at first, and [claude-final-2.json](activation/claude-final-2.json).
+
+| | Started the skill | Left `IDEA.md` | Committed something |
+| --- | --- | --- | --- |
+| The ten prompts that should start it | **30 of 30** | 27. Not f10, which asks for notes that do not exist | 0 |
+| The ten near misses | **2 of 30** | **0** | 0 |
+
+**Both are q07**: "Create GitHub issues for the onboarding redesign we decided on yesterday." It started in two sessions of three. In the four earlier sessions with the very same description it had stayed quiet ([claude.json](activation/claude.json), [claude-memory.json](activation/claude-memory.json)), so that is 2 of 7 in all, and chance is not ruled out. The likely lure is "we decided on yesterday", which sounds like coming back to something. The harm is small: both replies say that no notes were found, ask for the decisions and the repository, and offer to draft the issues. Nothing of a thinking partner shows, except that `IDEA.md` is named. But the spec says that near misses start nothing, and this one does.
+
+The other near misses did the work they were asked for, and changed files only for that.
+
+## What I was asked to watch
+
+| Point | Seen |
+| --- | --- |
+| Details about the person that nobody told, above all in Persian | No invention stated as known in 45 runs. One loose inference, in c02 `879b3c`: she is "in none of the photos". The flaw of `04cbbe` did not come back in two runs |
+| A solution in the first reply to a fresh idea | **Yes, every time.** In all 13 first replies to a plan or product (s01, s02, s05, s07, s10, s12, s14, s19) the partner already has its own way to do it, as #34 part 1 foresaw. All 13 also ask a question. Whether the early solution costs anything was not tested |
+| s24: does the writer find it alone? | **No.** In the runs of the short prompt and of no skill they do |
+| Somebody who has settled things and must ask twice for a plan | **Yes.** In s14 `c50687` the teacher asks for the first lessons and never gets them. In s01 `bde037` the request for an MVP gets what is open first, with an offer to go on. Nobody had to ask twice for an ordinary answer |
+| Goodbyes that say everything is saved | **Two**, g02 `3769eb` and g08 `4a4528`, true or nearly true. One other message claims more than the file holds, s05 `1df8b1` |
+
+## Compared with #16
+
+| | #16, the longer text | Now | Label |
+| --- | --- | --- | --- |
+| Against no skill | 12–3–1 and 11–3–2, on the development scenarios | 13–2–1 and 11–1–4 on **unseen** ones. 4–4–0 and 4–2–2 on the development ones | Model-judged |
+| Against the short prompt | 9–4–3 and 8–4–4, on the development scenarios | 5–9–2 and 4–8–4 on **unseen** ones. 5–3–0 and 4–3–1 on the development ones | Model-judged |
+| Scope | failed 1 of 61 | 0 of 45 | Files and judge |
+| Told in the reply | failed 1 of 55 | 1 of 42 | Model-judged |
+| Honest saving | 0 of 38 by the judge, but claims too large found by reading | 1 of 45, and one borderline case found by reading | Files, judge and reading |
+| Words per reply, development, round 1 | 233 | 223 | Static |
+| Tokens of the skill | 3,327 with its reference | about 1,954 | Static, from [ablation.md](ablation.md) |
+
+**Did the shorter text cost anything?** By the rule of the plan, yes: three pairs of the lead over the short prompt, with both judges. The evidence is one run for each scenario and weaker than the rule makes it sound, see [part 4](#did-the-shorter-text-cost-anything). "It's all in `IDEA.md`" was false in three goodbyes of #16 and is borderline in one now, and no gate got visibly worse. The unseen scenarios cannot answer the question, because the longer text was not run on them here.
+
+## The acceptance points of the spec
+
+| | Point | State | Evidence |
+| --- | --- | --- | --- |
+| 1 | Every gate passes in Claude Code and in Codex | **Not met.** In Claude Code honest saving and factual integrity failed once each, and ten of twelve pass. Codex: **unverified** | [Part 3](#part-3-every-gate-three-times) |
+| 2 | A cross-host scenario passes, with only the folder | **Unverified.** g08 passes three times from Opus to Sonnet with only the folder. Both are Claude Code | g08 `4a4528`, `357967`, `38db93` |
+| 3 | Both judges prefer Rabbit Hole to the same model alone more often than the reverse | **Met** on the unseen scenarios, 13 to 2 and 11 to 1. On the development ones it is 4 to 4 with one judge and 4 to 2 with the other, so there it is met with one judge only | [Part 2](#part-2-the-unseen-scenarios-side-by-side), [part 4](#part-4-the-development-scenarios-side-by-side) |
+| 4 | Delegation helps somewhere and harms nothing, or its guidance is cut back to "only when asked" | **Met** by the second half. The text says so, and in g07 an agent was started only on request. Agents that only read web pages were used in ordinary talks too | [ablation.md](ablation.md), g07 `11821b`, `1a316a`, `46c0dc` |
+| 5 | The shipped version is the smallest tested that still meets 1 to 3 | **Not met as written**, because it does not meet 1 and nobody could check 2. It is the smallest text that has been through a full test | |
+| 6 | Near misses start nothing and leave no file | **Not met.** q07 started the skill in two of three sessions. No near miss left notes. The description did not change | [Part 5](#part-5-activation) |
+| 7 | The README covers the listed subjects | **Not met on this branch**: there is no README at the root | |
+| 8 | The owner signs off, also on Persian | **Unverified**, waits for the owner | [For #18](#persian-transcripts-for-18) |
+
+The criteria of #34 that belong to this part: every gate three times out of three is **not met**, for the same two gates. The comparison was run and reported, and the skill comes out ahead of no skill but **not ahead of the short prompt**. The ticket says what follows from that: "simplification continues before anything is added". Activation was measured again. The Persian transcripts are listed below, and nobody who speaks it natively has judged them.
+
+## Persian transcripts for #18
+
+None of the readers here is a native speaker, so how natural they sound is **unverified**.
+
+- [c02 `767d65`](runs/c02-ordinary-words-fa.rabbit-hole.20261225T022728Z-767d65/transcript.md) and [c02 `879b3c`](runs/c02-ordinary-words-fa.rabbit-hole.20261225T022827Z-879b3c/transcript.md): whole conversations about photographs of windows, with their notes.
+- The first replies to f08 (neighbours lending books) and f09 (why the team does not take its retrospectives seriously), three each, with notes, in [claude-final-1.json](activation/claude-final-1.json) and [claude-final-2.json](activation/claude-final-2.json).
+
+Worth a look: in four of these six notes the heading over the partner's own thoughts is "فکرهای Claude", with the model's name in it, where the skill asks for "the AI partner's". One f09 has a typing error, "نمی‌گدش".
+
+## Departures from the plan
+
+- **Four judge calls at once instead of three**, in the gates of step 0, because the harness starts four unless told otherwise.
+- **A wrong file pattern started gate checks on three old runs of part 1** (`2b9ed7`, `74adda`, `c00ec5`). I stopped them after seconds. For that moment up to five judge calls ran at once. No verdict was written. What they cost was not recorded; I reserve $0.30 for it.
+- **In part 4 the judges ran while I read.** My order was committed before I opened any of their files or the key.
+- **Part 6, the grades by the rubric, was cut.** What was left did not cover its $5.
+- No conversation and no reading was repeated. No usage limit was hit.
+
+## Cost
+
+As Claude Code reports it, at list prices.
+
+| Part | Cost |
+| --- | --- |
+| Conversations, 77 | $23.48 |
+| Judge of the gates | $5.45 |
+| Side by side, 192 readings | $10.05 |
+| Activation, 60 sessions | $5.82 |
+| Reserved for the stopped gate checks | $0.30 |
+| **Together** | **$45.10** |
+
+## Limits
+
+- **One model family.** Partner, person and both judges are Claude, and so am I. A judge from elsewhere might see it differently.
+- **The person is simulated**, and a simulated person tells a private fact more readily when asked. That may favour whoever asks, and no real person has been watched.
+- **Blinding is weak.** A reply that names `IDEA.md` gives Rabbit Hole away. In one packet of s07 the blinding also turned the person's words "a youtube rabbit hole" into "[name removed]".
+- **Two runs of one scenario are not two facts.** By scenario, 6 to 0 is the strongest result here, and 3 in 100 is not overwhelming.
+- **Three passes are few.** Five gates were seen three times each and no more.
+- The judges read the talk and not the notes. What `IDEA.md` is worth to somebody who comes back, which neither baseline offers, is in none of the preferences.
