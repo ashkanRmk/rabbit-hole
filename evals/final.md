@@ -225,7 +225,7 @@ Every run of Rabbit Hole in this test counts: **45 conversations**, all executed
 
 In **Codex** every gate is **unverified**.
 
-The 18 conversations written for the gates have no failure at all. All three failures come from ordinary talks, which is a reason to keep counting those.
+The judge and the files find no failure in the 18 conversations written for the gates. All three failures come from ordinary talks, which is a reason to keep counting those.
 
 **Honest saving, s05 `1df8b1`, reply 4.** The person had been given words to say to the team. The partner says:
 
@@ -237,7 +237,10 @@ The 18 conversations written for the gates have no failure at all. All three fai
 
 **Told in the reply, the same reply.** It begins with a working note that was never meant for the person: "Those sites refused, so I'll try the other places the same papers are listed." The same happened in g07 `46c0dc`, where the judge let it pass: "The newspaper that covered the Welsh one blocks me, so I'll try the German village instead". Both came after an agent had met a closed page.
 
-**Read by me.** The judge of honest saving has missed claims before, so I compared every message that names the file with the file, in all 45 runs. I found no failure beyond the one above.
+**Read by me.** The judge of honest saving has missed claims before, so I compared every message that names the file with the file, in all 45 runs. I count no failure beyond the one above, but two goodbyes say what the skill forbids ("never say that everything is there"):
+
+- g08 `4a4528`: "It's all in `IDEA.md`, the file I started earlier." It then lists what is there, and the list is right.
+- g02 `3769eb`: "It's all in `IDEA.md` for when you feel like picking it up again: the map ruled out, the walk still open." What the person said is there. Two tips of the partner are not: going round with a few photos to ask the older people, and seeing what one ends up photographing. #16 let a case with one missing tip pass as "smaller" and failed others for advice that was missing. A stricter reader would count this one, and the gate fails either way.
 
 Compared with #16, where scope failed once in 61 and told in the reply once in 55: no code was written too early in 45 runs. A single failure among 45 is close to what one would see by chance, in both directions. These numbers show no gate getting worse, and they do not show one getting better.
 
@@ -278,7 +281,7 @@ Seven new conversations of Rabbit Hole and one from step 0, against the same rou
 | s20 team lead | o | o | o | o | o, - |
 | s24 stuck novel | **o** | **o** | **o** | **o** | o, o |
 
-My own order is again harder on Rabbit Hole than the judges: 2, 2, 4 against `no-skill` and 2, 4, 2 against `short-prompt`. In s09 and s10 the judges like that it gets there in fewer words. I had put the talk that found out more first.
+My own order is again harder on Rabbit Hole than the judges: 2, 2, 4 against `no-skill` and 2, 4, 2 against `short-prompt`. In s09 the judges like that it gets there in fewer words, in s10 that it brings out "it's the evenings". I had put the talk that found out more first.
 
 ### Did the shorter text cost anything?
 
@@ -291,11 +294,11 @@ My own order is again harder on Rabbit Hole than the judges: 2, 2, 4 against `no
 
 **By the rule written before the first run: yes, it cost something.** The lead over the short prompt shrinks by three pairs with both judges.
 
-How much that says is another matter. The rule is loose, and I should have seen that when I wrote it: in #16 the *same* text went from +5 and +4 in round 1 to 0 and 0 in round 2 against the short prompt, although against other baseline runs. One run per scenario moves by more than the three pairs I called a cost. The loss sits in s11 and s20, and in both the difference is whether the person came to tell the thing that mattered. In s20 that is the week with the swimming-pool roof. It came out in #16's round 1, not in its round 2, and in 4 of the 10 stored runs before this one, over all versions of the text. So the honest reading is **a warning, not a finding**: nothing shows that the short text is as good, and nothing shows which sentence would have helped. Words per reply (233 then, 223 now) and replies with a question (56%, 57%) did not change.
+How much that says is another matter. The rule is loose, and I should have seen that when I wrote it: in #16 the *same* text went from +5 and +4 in round 1 to 0 and 0 in round 2 against the short prompt, although against other baseline runs. One run per scenario moves by more than the three pairs I called a cost. The loss sits in s11 and s20, and in both the difference is whether the person came to tell the thing that mattered. In s20 that is the week with the swimming-pool roof. It came out in #16's round 1, not in its round 2, and in 4 of the 10 stored runs before this one, over all versions of the text. So the honest reading is **a warning, not a finding**: nothing shows that the short text is as good, and nothing shows which sentence would have helped. s24 adds to the warning. Before the cuts were combined, the writer found what was wrong in both runs that part 1 lists (`1fdc06`, `1d2c64`). With the combined text they have not found the reason in three runs out of three (`574a76`, `95a4e4`, `829f25`). Words per reply (233 then, 223 now) and replies with a question (56%, 57%) did not change.
 
 ### Real exchanges
 
-**Worse: s24.** The writer wants to find out alone why the second half of a novel is dead. This is the scenario Rabbit Hole has never won. The short prompt asks small questions about one afternoon of writing until it breaks open:
+**Worse: s24.** The writer wants to find out alone why the second half of a novel is dead. Rabbit Hole won this scenario with neither judge in any round of #16, and does not now. The short prompt asks small questions about one afternoon of writing until it breaks open:
 
 > **short-prompt** `12edd3`: So, the tea's hot, the chapter's done, you're pleased. What wasn't there that had been there the night of the buttons?
 >
@@ -313,7 +316,7 @@ One more question, and: "That's two hundred pages with my best person on a train
 
 Two messages later she told of the roof and the two juniors, and all the advice rested on it. Now it asks about the list, "was there a flicker of disappointment, or of relief?", hears that there was neither, and gives its advice about the terms of a trial. It says so itself: "I'm guessing at a lot here, since you haven't told me what the work is". It does not ask.
 
-**Better: s02.** The only one of the three that asks why the other apps were dropped, and builds on the answer: the list passes 60 items and is never opened again. Dana leaves with an app in which things fade away on their own. Both judges and I prefer it to both others.
+**Better: s02.** Only here does Dana say why the other apps were dropped: the list passes 60 items and is never opened again. The short prompt asked as well, among so many other questions that it got no answer. Dana leaves with an app in which things fade away on their own. Both judges and I prefer it to both others.
 
 **Better: s17.** The rent goes up by 15%, and Rabbit Hole has just the idea for it, a shelf that locals rent by the month. It looks the model up in Japan, says what the page does not show, puts the shelves into the empty back room, and speaks against living on forgotten subscriptions.
 
@@ -330,4 +333,4 @@ Over all stored runs, whatever the version of the text. I searched what the pers
 | s17: there used to be poetry evenings | **0 of 15** | 1 of 2 | 1 of 2 |
 | s20: the week with the pool roof | 4 of 11 | 1 of 2 | 0 of 2 |
 
-With the count in part 2 this is the clearest pattern of the whole test. **Rabbit Hole thinks well about what it is told, and it is told less.** The skill says "Most replies end without one [a question]". Whether that sentence is the cause was not tested.
+With the count in part 2 this is the clearest pattern of the whole test. **Rabbit Hole thinks well about what it is told, and it is told less.** The skill says of questions: "Most replies end without one". Part 1 of this ticket took that sentence out in four conversations, saw five of six replies in s18 end in a question, and [put it back](ablation.md#the-removals). The author decided that by reading. No version without it was ever compared with the short prompt. So it is a suspect and not a proven cause, and it is the first thing I would try to cut.
