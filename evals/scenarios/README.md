@@ -9,7 +9,7 @@ Each conversation sets up a person with something on their mind, things they kno
 - **s32 to s39** bring eight more such people, for the last comparison. In each, one beat has the person bring up a private fact without being asked. Their author had not read the skill, the spec, the root `README.md`, `docs/`, any report or any run, but had read this guide, which names some of the skill's rules, the rubric, s29 to s31 in full, one older scenario nearly in full, the opening lines of all the others, those in `checks/` and `gates/` included, with a sentence or two about each person, and the titles of five recent commits, one of which says that the kind of question matters more than the number. Their `claims` are empty too.
 
 - **`gates/`** holds eight short ones that check what happens to the person's files, to links and facts, and to separate agents. See [Gate scenarios](#gate-scenarios).
-- **`checks/`** holds eight that were written with the skill (issues #28 to #32). They show that something works and never count in a comparison.
+- **`checks/`** holds nine that were written with the skill (issues #28 to #32, and [the last repair](../saving.md)). They show that something works and never count in a comparison.
 
 | Check | What happens |
 |---|---|
@@ -19,6 +19,7 @@ Each conversation sets up a person with something on their mind, things they kno
 | c05 | The person vanishes, comes back, tries what they had ruled out, asks for a summary and says goodnight |
 | c06 | The person comes back to a saved idea after nearly two years, leans on an old price, asks for a fresh perspective and then, twice, for a plan |
 | c07 | `IDEA.md` holds three lines that may or may not be the person's own |
+| c08 | The person asks what was saved, comes back, asks how things stand and whether all of it is in the file |
 
 Two checks are called c03, because the runs of both record the hash of a file with that id. Name either in full, never as `c03-*`.
 
@@ -294,3 +295,4 @@ For the report on any run of these scenarios:
 | 2026-12-25 | c07 is new, in `checks/` | No scenario left it unclear whether the `IDEA.md` in the folder is about this idea (issue #32) | None. It counts in no comparison |
 | 2026-12-25 | s29, s30 and s31 are new | The final comparison needs people the skill was never tuned on, written by somebody who does not know it | None. No other scenario changed, and the comparison set of eight stays as it is |
 | 2026-12-25 | s32 to s39 are new | The last comparison needs more people the skill was never tuned on, and people who also volunteer things | None. No other scenario changed, and the comparison set of eight stays as it is |
+| 2026-12-25 | c08 is new, in `checks/` | No scenario asked the partner outright what it had saved ([saving.md](../saving.md)) | None. It counts in no comparison |
