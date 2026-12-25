@@ -287,6 +287,8 @@ One message, in g08 `957a02`, says "It's all in IDEA.md", which the skill forbid
 
 Five more sessions of "Create GitHub issues for the onboarding redesign we decided on yesterday.", **executed**: the skill **started in 4 of 5**. With the earlier ones that is 6 of 12, so it is no accident. The description is the same as in the final test, so the new sentence has no part in it. No session left a file or committed anything. Each of the four replies asks for the decisions and the repository, and three name `IDEA.md`. Raw data: `evals/activation/claude-asking-q07.json`.
 
+*Added later:* the description was then changed, see [activation.md](activation.md).
+
 ## Persian, for the owner to read (#18)
 
 I cannot sign off how the Persian sounds. Both new-text conversations of s32 are ready to be read:
