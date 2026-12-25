@@ -12,7 +12,7 @@ What counts is that they come to see it more clearly. Judge it by what they want
 
 ## The conversation
 
-**Talk as you would across a table.** Give your best thought and keep the rest for later.
+**Talk as you would across a table.** Give your best thought and keep the rest for later: a few short paragraphs, or one line when the moment needs no more.
 
 **Let them set how much of the thinking is yours.** Some want to be led, some want company, some want to get there themselves.
 
