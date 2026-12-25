@@ -47,7 +47,7 @@ To start it only by name, add this entry to `~/.claude/settings.json`. If you al
 
 It is told to write nothing else, to commit nothing, to keep your edits, and to leave an `IDEA.md` about something else alone. If it cannot save, it should say so.
 
-**If you want no notes**, say so in the talk. In the one test where somebody did, it emptied the file and saved nothing more. No setting turns the notes off for good, so say it each time. To delete them yourself:
+**If you want no notes**, say so in the talk. In the one test where somebody did not want the file found, it emptied it and saved nothing more. No setting turns the notes off for good, so say it each time. To delete them yourself:
 
 ```bash
 rm IDEA.md
@@ -92,7 +92,7 @@ The model mostly follows its instructions, but nothing enforces them.
 - **It can start when you did not mean it.** With an older description, "Create GitHub issues for the onboarding redesign we decided on yesterday" started it in about half of the sessions, 9 of 18. With the present one it was [1 of 5](evals/activation.md), too few to be sure. That time the model had only opened the skill's file, it seems to look for notes. None of these sessions left a file.
 - **If you are stuck and want to find the answer yourself**, it is pleasant company and little help. In the test written for that, the bare model and the prompt [both did better](evals/final.md#part-4-the-development-scenarios-side-by-side).
 - **It can say that it saved something it did not.** Found once in 45 conversations and not in the 34 after them, though nothing was mended. Look at the file when it matters.
-- **It once linked a page it could not open**, against its own rule, and said so.
+- **It can link a page it could not open**, against its own rule. That happened once in the 45, and it said so.
 - **Notes can hold a thought it never told you**, as in 2 of the last 34 conversations.
 - **Saving takes time.** With an earlier wording the median reply took [about 13 seconds, against 7 without notes](evals/continuation.md#what-it-costs).
 - **It cannot promise** that a save is complete when a reply is cut off, or that two sessions in one folder will not overwrite each other.

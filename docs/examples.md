@@ -1,6 +1,6 @@
 # Examples
 
-Every example here is taken word for word from a stored run. `[…]` marks a cut. The person is always simulated by `claude-sonnet-5-6`, and the partner is `claude-opus-5-6`. All runs named here are from 2026-12-25. Those with the skill used the text with the folder hash `d40f5228`.
+Every example here is taken word for word from a stored run. `[…]` marks a cut. The person is always simulated by `claude-sonnet-5-6`, and the partner is `claude-opus-5-6`. All runs named here are from 2026-12-25. Those with the skill used the text with the folder hash `d40f5228`. Since then only the description in its header has changed.
 
 ## How they were chosen
 
@@ -55,6 +55,7 @@ Started 2026-12-25
 ## AI partner's thoughts (not taken up yet)
 […]
 - Since the singing: still leans towards telling her, but to reshape the party with her, not call it off. The full story of the 40th can wait.
+[…]
 ```
 
 ## Where the plain model did better
