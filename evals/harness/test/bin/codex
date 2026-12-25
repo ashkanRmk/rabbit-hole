@@ -114,12 +114,20 @@ if (!resumed && !env.STANDIN_NO_CATALOG) message('developer', catalog(env.STANDI
 // STANDIN_EFFORT is an effort that nobody asked for.
 if (!resumed) keep('response_item', offer([...(env.STANDIN_WEB || config.web_search !== '"disabled"' ? ['web__run'] : [])]));
 keep('response_item', { type: 'configuration_update', reasoning: { effort: env.STANDIN_EFFORT ?? JSON.parse(config.model_reasoning_effort ?? '"low"') } });
+// STANDIN_QUOTA is how much of the five-hour allowance is used, and with STANDIN_LIMIT it is all gone.
+if (env.STANDIN_QUOTA) keep('event_msg', { type: 'token_count', rate_limits: { limit_id: 'codex', primary: { used_percent: Number(env.STANDIN_QUOTA), window_minutes: 300 }, secondary: { used_percent: 99, window_minutes: 10080 } } });
 // A connector that only the session itself shows, and not the answer to `prompt-input`.
 if (!resumed && env.STANDIN_LATE_CONNECTOR) message('developer', `<tools>\nDeferred tool namespaces:\n- mcp__codex_apps__${env.STANDIN_LATE_CONNECTOR}: Reads and sends.\n</tools>`);
 if (env.STANDIN_LEAK) message('user', env.STANDIN_LEAK);
 message('user', input);
 const named = input.match(/^\$([\w-]+)/)?.[1];
 if (named && skills.includes(named) && !env.STANDIN_NO_SKILL) message('user', `<skill>\n<name>${named}</name>\n<path>${process.cwd()}/.agents/skills/${named}/SKILL.md</path>\nText.\n</skill>`);
+
+if (env.STANDIN_LIMIT) {
+  console.error('A warning about something else.');
+  emit({ type: 'turn.failed', error: { message: "You've hit your usage limit. Try again later." } });
+  process.exit(1);
+}
 
 // ---------- The judge ----------
 

@@ -42,14 +42,20 @@ export function fail(message) {
 }
 
 // Does `work` for every item, with its place in the list, at most `jobs` at a time. A number that makes no sense means
-// one at a time: most of this work costs money.
-export async function inParallel(items, jobs, work) {
+// one at a time: most of this work costs money. Once `full` says so, nothing new is started.
+export async function inParallel(items, jobs, work, full = () => false) {
   const waiting = [...items.entries()];
   const worker = async () => {
-    for (let next = waiting.shift(); next; next = waiting.shift()) await work(next[1], next[0]);
+    while (waiting.length && !full()) {
+      const [i, item] = waiting.shift();
+      await work(item, i);
+    }
   };
   await Promise.all(Array.from({ length: Math.min(items.length, Math.max(1, Number(jobs) || 1)) }, worker));
 }
+
+// Whether a call failed because the account may not make more of them for now, in the words of either host.
+export const atLimit = (message) => /usage limit|hit your [\w -]*limit|limit reached/i.test(message ?? '');
 
 export const list = (value) => [value ?? []].flat();
 
@@ -111,7 +117,7 @@ export async function run(command, args, { input = '', cwd, saveAs, env = childE
     fs.writeFileSync(saveAs, output.stdout);
     if (output.stderr) fs.writeFileSync(`${saveAs}.stderr`, output.stderr);
   }
-  if (status !== 0) throw new Error(`${command} exited with ${status}: ${(output.stderr || output.stdout).trim().slice(-600)}`);
+  if (status !== 0) throw new Error(`${command} exited with ${status}: ${`${output.stderr}\n${output.stdout}`.trim().slice(-600)}`);
   return output.stdout;
 }
 

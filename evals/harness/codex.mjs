@@ -178,6 +178,9 @@ function toolsOf({ entries }) {
 // How hard the model was told to think, as the session says for each message.
 export const effortOf = ({ entries }) => entries.findLast(({ payload }) => payload.type === 'configuration_update' && payload.reasoning?.effort)?.payload.reasoning.effort ?? null;
 
+// How much of the account's five-hour allowance is used, in percent. Codex rounds it, and counts whatever else the account does.
+export const quotaUsed = ({ entries }) => entries.flatMap(({ payload }) => Object.values(payload.rate_limits ?? {})).findLast((window) => window?.window_minutes === 300)?.used_percent ?? null;
+
 export const lists = ({ entries }, skill) => skillsShown(entries).includes(skill);
 
 export const usedTools = ({ entries }) => entries.some(({ type, payload }) => type === 'response_item' && /_call$/.test(payload.type));
