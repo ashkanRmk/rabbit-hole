@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabbit Hole: a thinking partner for ideas that aren't ready to be built</title>
+<meta name="description" content="Rabbit Hole is a skill for coding agents. It thinks an idea through with you before anything is built, disagrees when it should, and keeps notes in IDEA.md.">
+<meta property="og:title" content="Rabbit Hole">
+<meta property="og:description" content="A thinking partner for ideas that aren't ready to be built. A skill for Claude Code, Codex and other coding agents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ashkanrmk.github.io/rabbit-hole/">
+<meta property="og:image" content="https://ashkanrmk.github.io/rabbit-hole/site/hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cfe6e0">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+
+<canvas id="burrow" aria-hidden="true"></canvas>
+
+<header class="top wrap">
+  <a class="mark" href="#top">Rabbit Hole</a>
+  <nav aria-label="Sections">
+    <a href="#why">Why</a>
+    <a href="#how">How it helps</a>
+    <a href="#philosophy">Philosophy</a>
+    <a href="#start">Getting started</a>
+    <a href="https://github.com/ashkanRmk/rabbit-hole">GitHub</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="col">
+      <h1 aria-label="Rabbit Hole">
+        <span aria-hidden="true">Rabbit</span>
+        <span class="fall" aria-hidden="true"><i>H</i><i>o</i><i>l</i><i>e</i></span>
+      </h1>
+      <p class="lede">A thinking partner for ideas that aren't ready to be built.</p>
+      <p class="sub">It is a skill for coding agents. You bring a hunch, it thinks it through with you, and your notes are still there tomorrow.</p>
+      <p class="actions">
+        <a class="btn" href="#start">Install it</a>
+        <a class="quiet" href="https://github.com/ashkanRmk/rabbit-hole">See it on GitHub</a>
+      </p>
+    </div>
+  </div>
+  <div class="under">
+    <div id="ground" aria-hidden="true"></div>
+    <p class="hint wrap">Scroll down, and the rabbit digs.</p>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="col panel">
+      <h2>Most tools want you to build</h2>
+      <p>Ask a coding agent about a half-formed idea and you get a plan, a spec or a first version. That is right once you know what you want. Before that, it settles things too early.</p>
+      <p>Rabbit Hole is for the time before. It has nothing to deliver. Seeing the idea more clearly is the result, and dropping it is as good an outcome as pursuing it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="col panel">
+      <h2>How it helps</h2>
+      <p>A conversation with it goes roughly like this. Each step is a little deeper.</p>
+    </div>
+    <ol class="steps">
+      <li class="panel" data-step="bring">
+        <span class="num" aria-hidden="true">1</span>
+        <div>
+          <h3>You bring something unfinished</h3>
+          <p>An idea, a hunch, a frustration. Type <code>/rabbit-hole</code> and what is on your mind. No pitch and no template.</p>
+        </div>
+      </li>
+      <li class="panel" data-step="fan">
+        <span class="num" aria-hidden="true">2</span>
+        <div>
+          <h3>It opens the idea up</h3>
+          <p>Before it narrows anything, it shows what else the idea could be, who it could be for, and what people do today instead.</p>
+        </div>
+      </li>
+      <li class="panel" data-step="say">
+        <span class="num" aria-hidden="true">3</span>
+        <div>
+          <h3>It says what it thinks</h3>
+          <p>It has views of its own. It tells you plainly when it disagrees, and just as plainly when it sees no serious problem.</p>
+        </div>
+      </li>
+      <li class="panel" data-step="old">
+        <span class="num" aria-hidden="true">4</span>
+        <div>
+          <h3>It looks at what already exists</h3>
+          <p>Ask, and it surveys the field with several agents. It links only pages it has opened. A survey takes a while: the three we have seen took 6 to 18 minutes.</p>
+        </div>
+      </li>
+      <li class="panel" data-step="fork">
+        <span class="num" aria-hidden="true">5</span>
+        <div>
+          <h3>It leaves you directions to pick from</h3>
+          <p>A reply ends with two to four ways on. Pick one by its number, or ignore them all. It does not push you to build.</p>
+        </div>
+      </li>
+      <li class="panel" data-step="nook">
+        <span class="num" aria-hidden="true">6</span>
+        <div>
+          <h3>It keeps notes as you talk</h3>
+          <p>Your idea is written to <code>IDEA.md</code> in the folder you are in. Stop at any moment, and carry on another day or in another agent.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="talk">
+  <div class="wrap">
+    <div class="col panel">
+      <h2>What that sounds like</h2>
+      <p>Philip has found out that his wife is planning a surprise party. He cannot stand them, and thinks of having his daughter Jess get it called off quietly.</p>
+      <dl class="script">
+        <dt>Rabbit Hole</dt>
+        <dd>I wouldn't do that one. It puts Jess in a rotten spot […] What is it about telling her that you're most dreading: her being hurt about the 40th, or something else?</dd>
+        <dt>Philip</dt>
+        <dd>Partly the 40th. It's more that she was out of work from the fall, and it's only these last few weeks I've heard her singing in the house again […]</dd>
+        <dt>Rabbit Hole</dt>
+        <dd>Ah. So it isn't the garage again, and I was too quick to say so. You're looking after the singing. That changes my answer.</dd>
+      </dl>
+      <p class="small">Philip is simulated, and […] marks a cut. It is the clearest of seven such pairs, not a typical one. <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/examples.md">The whole conversation, and one where the plain model did better</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="philosophy">
+  <div class="wrap">
+    <div class="col panel">
+      <h2>What it is trying to be</h2>
+      <div class="beliefs">
+        <h3>A partner, not an interviewer</h3>
+        <p>It brings thoughts of its own. A question has to earn its place by asking for something only you can know.</p>
+        <h3>The idea stays yours</h3>
+        <p>Its suggestions stay suggestions until you take them up, and the notes keep its thoughts apart from yours.</p>
+        <h3>Honest about what it knows</h3>
+        <p>What you said, what it thinks and what a page says are worded differently. A link means the page was opened.</p>
+        <h3>It says little</h3>
+        <p>A capable model already knows how to think along. Instructions that nobody missed were taken out.</p>
+        <h3>Evidence decides, also against us</h3>
+        <p>Every comparison is reported, including the ones that went badly.</p>
+      </div>
+      <p><a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/philosophy.md">Read the whole philosophy</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="col panel">
+      <h2>Getting started</h2>
+      <p>The skill is one file, so one line installs it.</p>
+
+      <h3 id="cc">Claude Code</h3>
+      <div class="code">
+        <pre tabindex="0" aria-labelledby="cc"><code>mkdir -p ~/.claude/skills/rabbit-hole &amp;&amp; curl -fsSL https://raw.githubusercontent.com/ashkanRmk/rabbit-hole/main/skills/rabbit-hole/SKILL.md -o ~/.claude/skills/rabbit-hole/SKILL.md</code></pre>
+        <button type="button" class="copy">Copy</button>
+      </div>
+
+      <h3 id="cx">Codex</h3>
+      <div class="code">
+        <pre tabindex="0" aria-labelledby="cx"><code>mkdir -p ~/.agents/skills/rabbit-hole &amp;&amp; curl -fsSL https://raw.githubusercontent.com/ashkanRmk/rabbit-hole/main/skills/rabbit-hole/SKILL.md -o ~/.agents/skills/rabbit-hole/SKILL.md</code></pre>
+        <button type="button" class="copy">Copy</button>
+      </div>
+
+      <p>Then open your agent in an empty folder and type <code>/rabbit-hole</code> with what is on your mind. In Codex it is <code>$rabbit-hole</code>.</p>
+      <p>To come back to an idea, start it again in the same folder. To remove the skill, delete the folder it was copied to.</p>
+      <p><a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/usage.md">Everything about installing and using it</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="honest">
+  <div class="wrap">
+    <div class="col panel">
+      <h2>What you should know first</h2>
+      <ul class="plain">
+        <li><strong>It writes a file without asking.</strong> <code>IDEA.md</code> appears in the folder you are working in, and it is not added to <code>.gitignore</code>.</li>
+        <li><strong>You may not need it for the talk alone.</strong> In our tests an earlier text of it was no better than a short prompt, which keeps no notes. The present text has been compared with nothing.</li>
+        <li><strong>Nothing enforces its instructions.</strong> It has got a detail wrong, and its notes have held a thought it never told the person.</li>
+        <li><strong>It is tested in Claude Code on macOS,</strong> with simulated people. One real person has used it, its owner. In Codex only an earlier text was run.</li>
+      </ul>
+      <p><a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/evidence.md">Everything we measured, and every known limit</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="den">
+  <div class="wrap">
+    <div class="col panel">
+      <h2>That is the bottom of it</h2>
+      <p>The best test is an idea of your own. If a conversation goes badly, <a href="https://github.com/ashkanRmk/rabbit-hole/issues">tell us</a>. One honest report is worth a lot.</p>
+      <p class="actions">
+        <a class="btn" href="#start">Install it</a>
+        <a class="quiet" href="https://github.com/ashkanRmk/rabbit-hole">GitHub</a>
+        <a class="quiet" href="#top">Back to the surface</a>
+      </p>
+      <p class="small">MIT licence, © 2026 Ashkan Rahmani. The animation uses <a href="https://threejs.org">three.js</a>.</p>
+    </div>
+  </div>
+  <div id="den-mark" aria-hidden="true"></div>
+</footer>
+
+<script type="module" src="site/burrow.js"></script>
+</body>
+</html>

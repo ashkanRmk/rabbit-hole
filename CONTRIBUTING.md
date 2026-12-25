@@ -6,6 +6,7 @@ The skill is [`skills/rabbit-hole/SKILL.md`](skills/rabbit-hole/SKILL.md), and t
 | --- | --- |
 | [`docs/philosophy.md`](docs/philosophy.md) | What the skill is trying to be |
 | [`docs/research.md`](docs/research.md) | What was studied, taken, refused and reversed, with reasons |
+| [`docs/usage.md`](docs/usage.md), [`docs/evidence.md`](docs/evidence.md) | What the README leaves out: how to use it, what was measured, the known limits |
 | [`GLOSSARY.md`](GLOSSARY.md) | The words used here. *Person* and *partner*, for example, have a fixed meaning |
 | [`evals/harness/`](evals/harness/README.md) | How conversations are run, blinded, judged and checked |
 | [`evals/scenarios/`](evals/scenarios/README.md) | The simulated people and their ideas |
@@ -41,6 +42,13 @@ node --test evals/harness/test/*.test.mjs
 These tests use stand-ins for the models and cost nothing. `converse.mjs`, `judge.mjs`, `gates.mjs`, `activation.mjs` and `judge-check.mjs` make real calls on your account. One conversation has cost about $0.20 to $0.50. Read [the harness guide](evals/harness/README.md) first.
 
 Say of every result what it is: executed, simulated, model-judged, static or unverified. Never write down a result that no run produced. Raw output, local paths and e-mail addresses stay out of commits.
+
+## The website
+
+[ashkanrmk.github.io/rabbit-hole](https://ashkanrmk.github.io/rabbit-hole/) is `docs/index.html` with the files in `docs/site/`. GitHub Pages serves the `docs` folder of `main` as it is, so there is nothing to build. To see a change, run `python3 -m http.server` in `docs` and open the address it prints.
+
+- What the page says about the skill must agree with the README and with [`docs/evidence.md`](docs/evidence.md).
+- `site/vendor/three.min.js` is [three.js](https://threejs.org) 0.188.0, cut down to the parts named in `site/vendor/entry.js`. To make it again: `npm install three@0.188.0`, then `npx esbuild entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=three.min.js`.
 
 ## Style
 
