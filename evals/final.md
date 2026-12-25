@@ -414,6 +414,7 @@ Worth a look: in four of these six notes the heading over the partner's own thou
 
 - **Four judge calls at once instead of three**, in the gates of step 0, because the harness starts four unless told otherwise.
 - **A wrong file pattern started gate checks on three old runs of part 1** (`2b9ed7`, `74adda`, `c00ec5`). I stopped them after seconds. For that moment up to five judge calls ran at once. No verdict was written. What they cost was not recorded; I reserve $0.30 for it.
+- *Added at the merge:* **in part 2 the judges had started too** before the blind reading was committed. The first judgement is from 02:56:49 UTC, the commit from 02:58:39. The commit holds no judgement, and nothing suggests that one was opened.
 - **In part 4 the judges ran while I read.** My order was committed before I opened any of their files or the key.
 - **Part 6, the grades by the rubric, was cut.** What was left did not cover its $5.
 - No conversation and no reading was repeated. No usage limit was hit.
