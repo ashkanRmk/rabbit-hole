@@ -1,6 +1,6 @@
 # Examples
 
-Every example here is taken word for word from a stored run. `[…]` marks a cut. The person is always simulated by `claude-sonnet-5-6`, and the partner is `claude-opus-5-6`. All runs named here are from 2026-12-25. Those with the skill used the text with the folder hash `d40f5228`. Since then only the description in its header has changed.
+Every example here is taken word for word from a stored run. `[…]` marks a cut. The person is always simulated by `claude-sonnet-5-6`, and the partner is `claude-opus-5-6`. All runs named here are from 2026-12-25. Those with the skill used the text with the folder hash `d40f5228`. The skill has [changed a good deal](../evals/wide.md) since: it now opens wider and ends most replies with directions to pick from. These examples do not show that.
 
 ## How they were chosen
 

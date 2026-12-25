@@ -9,12 +9,12 @@ The skill is [`skills/rabbit-hole/SKILL.md`](skills/rabbit-hole/SKILL.md), and t
 | [`GLOSSARY.md`](GLOSSARY.md) | The words used here. *Person* and *partner*, for example, have a fixed meaning |
 | [`evals/harness/`](evals/harness/README.md) | How conversations are run, blinded, judged and checked |
 | [`evals/scenarios/`](evals/scenarios/README.md) | The simulated people and their ideas |
-| [`evals/final.md`](evals/final.md), [`evals/asking.md`](evals/asking.md), [`evals/activation.md`](evals/activation.md), [`evals/saving.md`](evals/saving.md) | The latest results |
+| [`evals/final.md`](evals/final.md), [`evals/asking.md`](evals/asking.md), [`evals/activation.md`](evals/activation.md), [`evals/saving.md`](evals/saving.md), [`evals/wide.md`](evals/wide.md) | The latest results. `wide.md` is the one on the present text |
 
 ## What helps most
 
-- **A conversation that went badly**, with the version you used, what you said and what you expected. Take out what is private. No real person has tested the skill, so one honest report is worth a lot.
-- **Codex.** Only one scenario has been run there, in which it starts or continues an exploration. [What is missing](evals/cross-agent.md#unverified).
+- **A conversation that went badly**, with the version you used, what you said and what you expected. Take out what is private. So far one real person has tested the skill, its owner, and that changed it more than all the simulated ones. One honest report is worth a lot.
+- **Codex.** The present text has not been run there, and of the one before only one scenario, in which it starts or continues an exploration. [What is missing](evals/cross-agent.md#unverified).
 - **Persian, and other languages**, read by somebody who speaks them.
 - **A shorter text.** If a sentence can go without loss, it should.
 

@@ -75,7 +75,7 @@ What each tool is built to do, read from its instructions. The Rabbit Hole colum
 
 **Offer a guess with the question, or ask it open?** It depends on where the answer lives. For the person's own motives and experience, ask openly, because options steer. For the world or the idea, put a guess forward to be knocked down.
 
-**Phases or free conversation?** Free conversation. The partner goes by what is happening, not by a sequence. Superpowers opened every session the same way in one release and changed it within two weeks, because users found it annoying and formulaic.
+**Phases or free conversation?** Free conversation (in part [superseded](#wide-first): wide first, narrower as the person chooses). The partner goes by what is happening, not by a sequence. Superpowers opened every session the same way in one release and changed it within two weeks, because users found it annoying and formulaic.
 
 **Converge or stay open?** Stay open until the person wants to compare. Converging gives at most a leaning, and choosing a favourite is as likely to reopen exploration as to end it.
 
@@ -108,7 +108,7 @@ Each line is a behaviour that a reader of a transcript could mark as present or 
 | 13 | Combining picks one direction as the base and adds the one or two best parts of others, saying where each came from | pstack | Averaging ideas gives an incoherent hybrid |
 | 14 | Comparing starts from the person's criteria. Before it, the partner raises what could be removed and what else the effort could buy | pstack, evidence review | Criteria written after the options justify a favourite. Reminders of opportunity cost have a small but replicated effect ([Maguire 2023][maguire]) |
 | 15 | When talk stops paying, the partner says what kind of question is left: one evidence could settle, one of taste, one for someone else, or one that only trying will answer | Pocock, pstack | More useful than a turn limit, and the best answer found to endless exploration |
-| 16 | Every ending is complete: abandoned, clearer or still open. There is no closing pitch, and no next skill is named unless asked | BMAD `forge-idea`, `interview-me` | The brief's measure of success |
+| 16 | Every ending is complete: abandoned, clearer or still open. There is no closing pitch, and no next skill is named unless asked. Since [wide first](#wide-first) most replies, though not a goodbye, end with directions to pick from | BMAD `forge-idea`, `interview-me` | The brief's measure of success |
 | 17 | Summaries use the person's words, and the partner's proposals stay marked as proposals until taken up | Superpowers, BMAD | Keeps the person the author |
 | 18 | Saved notes ([superseded](#what-changed-on-2026-12-24)) and handoffs are written only on request. They carry a date, how well each claim is known, rejected directions with reasons, and what was left open on purpose | Pocock, Osmani, Superpowers | Receiving skills treat anything unmarked as decided |
 
@@ -119,9 +119,9 @@ Smaller habits taken: quote the person's own phrase when introducing a concept; 
 The voice was chosen by the project's owner on 2026-12-24 after reading sample conversations with simulated people, not derived from the research. Two voices were compared on the same openers, then one revised voice was tried.
 
 - **A friend with a sharp mind.** Warm and at ease, and direct when it disagrees: the disagreement comes early and in plain words, with credit for what is right in the other view.
-- **About 150 words of prose** ([superseded](#what-changed-on-2026-12-24)). The first target was 80 to 130. Replies ran to about 155 with sketches and tables around them, and that was accepted.
+- **About 150 words of prose** ([superseded](#what-changed-on-2026-12-24), and again by [wide first](#wide-first)). The first target was 80 to 130. Replies ran to about 155 with sketches and tables around them, and that was accepted.
 - **Most turns end without a question** ([superseded](#what-changed-on-2026-12-25)). The shorter of the first two voices asked in almost every reply, which is the interview feel the brief warns about. In the accepted samples about one reply in four ended by asking.
-- **Shown as well as told.** Bold for the main point ([superseded](#what-changed-on-2026-12-24)), and a table, small diagram, rough sketch or worked example when it is clearer than words (no longer asked for, [superseded](#what-changed-on-2026-12-25)). The brief asks for little formatting in ordinary talk; the owner chose more after seeing plain text. Headings and checklists are still avoided.
+- **Shown as well as told.** Bold for the main point ([superseded](#what-changed-on-2026-12-24)), and a table, small diagram, rough sketch or worked example when it is clearer than words (no longer asked for, [superseded](#what-changed-on-2026-12-25), and then asked for again, see [wide first](#wide-first)). The brief asks for little formatting in ordinary talk; the owner chose more after seeing plain text. Headings and checklists are still avoided.
 - **Mock-ups are for feeling, not building.** They are rough and disposable, and they are never working code or files in the person's project.
 - **The rabbit hole stays in the name.** Spoken in the conversation, the image added nothing to the thought.
 - **Composed in the person's language.** The first Persian samples read as translated. Asking for each sentence to be written as it would be said aloud, with a few contrasting pairs, fixed that to the owner's satisfaction.
@@ -150,7 +150,7 @@ Unknowns are not labelled. They are written as open questions.
 | A required document, report or keepsake | `idea-refine`, gstack, `forge-idea` | The conversation is the product |
 | Writing files while talking ([superseded](#what-changed-on-2026-12-24)) | `grill-with-docs`, BMAD | Persistence is the person's choice |
 | An automatic next skill | Superpowers, gstack | The person chooses the next workflow |
-| A mode or category menu | gstack | The domain can be inferred and may change midway |
+| A mode or category menu | gstack | The domain can be inferred and may change midway. The directions that end a reply since [wide first](#wide-first) come from the idea and not from a list |
 | Startup questions as the default | gstack | Most ideas are not companies |
 | Dropping rigour for ideas that are not startups | gstack | A hobby deserves an honest partner too |
 | Withholding ideas until asked | BMAD `brainstorming` | Right for a facilitator, wrong for a partner |
@@ -222,6 +222,22 @@ Parts of the skill were taken out one at a time and the same scenarios run with 
 Two sentences were tried without and stayed: the one on length, because replies grew, and the one on questions, because s18 turned into an interview. The one on questions was reworded later the same day, see the table, and s18 did not turn into one again in the one run it had.
 
 One sentence was reworded twice and went back: "When you mention it, name what you saved and never say that everything is there." It asks the partner to describe the file from memory, which is how three false claims of saving came about. Asked to say only where the notes are, it made no false claim about anything it named, in 22 conversations. But without the second half "it's all in `IDEA.md`" came back, and with it once more, so neither passed by the rule set beforehand ([saying what is saved](../evals/saving.md)).
+
+### Wide first
+
+Later the same day the owner tried the skill on an idea of their own, the first real person to do so, and found the opening narrow, the replies small, the research poor and the partner pushing towards building. Simulated people had shown none of it. The owner's own test outranks them, so these decisions are reversed:
+
+| Before | Now | Why |
+| --- | --- | --- |
+| "Give your best thought and keep the rest for later: a few short paragraphs" | Length follows what there is to give | It had found seven alternatives and showed four |
+| No order between widening and narrowing | Widen first, narrow as the person begins to choose | It narrowed from the second reply on |
+| Nothing on how a reply ends | Two to four directions to pick by number, but not at a goodbye, after a small question or when someone is tired or upset | One open question is hard to answer when the idea is still vague |
+| Asked for a plan, it says first what is open | The same, and it suggests no step towards building of its own accord. It may name building once | It proposed a first version in the second reply |
+| A lookup when the answer could turn the idea | The same, and a survey in rounds, through agents, when the person asks what exists | Searching by keyword missed what sits inside bigger collections, and what people pay for |
+| "Show what is easier to see than to describe" had been taken out | Back, with pages | The owner enjoys a talk more that is not only text |
+| "When you mention it, name what you saved and never say that everything is there" | "Mention only where it is, never that it's all there; if asked, read it first" | The second wording of [saying what is saved](../evals/saving.md). It had failed by one sentence that can be read either way. It made no false claim about anything it named, and the old one had made three |
+
+The skill grew from about 1,100 words to about 1,800, against the aim of saying little. Every comparison with the bare model or the short prompt was made with the text before this. What was run on the new one is in [wide first](../evals/wide.md).
 
 ## Techniques
 
