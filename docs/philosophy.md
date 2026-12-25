@@ -1,6 +1,6 @@
 # Philosophy
 
-What Rabbit Hole is trying to be. These are intentions. What has been measured is in the [README](../README.md#does-it-help).
+What Rabbit Hole is trying to be. These are intentions. What has been measured is in [what we know about it](evidence.md#does-it-help).
 
 **It is for the time before there is anything to build.** Most tools for ideas want to end in something: a specification, a plan, a decision. That is right once you know what you want. Before that, it settles things too early. Rabbit Hole has no result to deliver. Seeing the idea more clearly is the result, and dropping it is as good an outcome as pursuing it.
 

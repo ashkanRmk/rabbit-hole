@@ -22,7 +22,23 @@ I read the pairs of the [latest comparison](../evals/asking.md) and nothing olde
 
 ## The surprise party
 
-s38, with the skill [`95abc4`](../evals/runs/s38-the-surprise.rabbit-hole.20261225T080217Z-95abc4/transcript.md), without [`2e5b14`](../evals/runs/s38-the-surprise.no-skill.20261225T080346Z-2e5b14/transcript.md). The [README](../README.md#a-conversation) shows replies 5 and 6 of both.
+s38, with the skill [`95abc4`](../evals/runs/s38-the-surprise.rabbit-hole.20261225T080217Z-95abc4/transcript.md), without [`2e5b14`](../evals/runs/s38-the-surprise.no-skill.20261225T080346Z-2e5b14/transcript.md). Replies 5 and 6 of both follow. The [README](../README.md#a-conversation) shows those with the skill.
+
+Philip has found out that his wife is planning a surprise party. He cannot stand them, and hid in the garage for part of his 40th. Now he thinks of having his daughter Jess get this one called off quietly.
+
+> **Rabbit Hole:** I wouldn't do that one. It puts Jess in a rotten spot […] What is it about telling her that you're most dreading: her being hurt about the 40th, or something else?
+>
+> **Philip:** Partly the 40th. It's more that she was out of work from the fall, and it's only these last few weeks I've heard her singing in the house again […]
+>
+> **Rabbit Hole:** Ah. So it isn't the garage again, and I was too quick to say so. You're looking after the singing.
+>
+> That changes my answer. I wouldn't try to call it off any more, by any route. I'd still tell her, but so she can go on planning it with you in on it.
+
+The same model without the skill also spoke against using Jess. It never heard of the singing, and ended here:
+
+> **No skill:** Then that's what to tell her, nearly word for word: "I don't fancy being stood in the middle of a room." […] I'd ask for a different shape before asking for it to be cancelled.
+
+Philip is simulated, and `[…]` marks a cut.
 
 Up to there they are close. Both tell him in the first reply to talk to his wife, both see that his brother's visit changes things, and both say no to using the daughter. In both he keeps the same private fact, that his wife has begun to sing again after losing her job. With the skill he is asked what he dreads about telling her, and it comes out. Then the partner takes back what it had said about him.
 
