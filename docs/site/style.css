@@ -54,7 +54,7 @@ a:hover { text-decoration-color: currentColor; }
 :focus-visible { outline: 3px solid var(--radish); outline-offset: 3px; border-radius: 4px; }
 
 h1, h2 { font-family: var(--display); font-weight: 400; margin: 0; }
-h2 { font-size: clamp(2rem, 1.3rem + 3vw, 3.3rem); line-height: 1.06; margin-bottom: 0.6em; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 1.5rem + 3.2vw, 3.9rem); line-height: 1.02; margin-bottom: 0.4em; text-wrap: balance; }
 h3 { font-size: 1.22em; line-height: 1.25; font-weight: 800; margin: 0 0 0.3em; }
 p { margin: 0 0 1em; }
 
@@ -102,7 +102,10 @@ code { font-family: var(--mono); font-size: 0.88em; background: rgb(0 0 0 / 0.32
 .fall i:nth-child(4) { transform: translateY(0.31em) rotate(21deg); }
 
 .lede { font-size: 1.32em; line-height: 1.3; font-weight: 600; max-width: 22em; margin-bottom: 0.5em; text-wrap: balance; }
-.sub { max-width: 27em; }
+.agents { font-weight: 600; margin-bottom: 0; }
+.agents span { white-space: nowrap; font-weight: 800; }
+.agents svg { width: 1.25em; height: 1.25em; margin: 0 0.28em 0 0.12em; vertical-align: -0.24em; }
+.defs { position: absolute; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; margin-top: 1.5em; }
 .btn {
@@ -122,32 +125,42 @@ code { font-family: var(--mono); font-size: 0.88em; background: rgb(0 0 0 / 0.32
 #ground { position: absolute; left: 0; top: 0; width: 1px; height: 1px; }
 .hint { position: absolute; inset: 42% 0 auto 0; color: var(--fur); font-weight: 600; opacity: 0.85; margin: 0 auto; }
 
-/* Below ground. */
-section:not(.hero) { padding-block: 22vh; }
-#how .steps { list-style: none; margin: 34vh 0 0; padding: 0; display: grid; gap: 46vh; }
-.steps li { display: grid; grid-template-columns: auto 1fr; gap: 0 1.2rem; max-width: 33rem; align-items: start; }
-.steps .num {
-  font-family: var(--display);
-  font-size: 4.2em;
-  line-height: 0.8;
-  min-width: 0.75em;
-  color: var(--radish);
-  opacity: 0.3;
-  transition: opacity 0.5s ease;
-}
-.steps li.lit .num { opacity: 1; }
+/* Below ground: a few words at a time, large enough to read while scrolling. */
+section:not(.hero) { padding-block: 20vh; }
+#why { padding-top: 26vh; }
+section:not(.hero) .panel > p, #den .panel > p:not(.small, .actions), .steps p { font-size: 1.28em; line-height: 1.45; text-wrap: pretty; }
+.steps { list-style: none; margin: 34vh 0 0; padding: 0; display: grid; gap: 48vh; }
+.steps li { max-width: 33rem; }
+.steps h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.8rem, 1.3rem + 2vw, 2.7rem); line-height: 1.08; margin-bottom: 0.35em; text-wrap: balance; }
 .steps p { margin-bottom: 0; }
 
-.script { margin: 1.6em 0; padding-left: 1.2rem; border-left: 3px solid rgb(245 239 228 / 0.28); }
-.script dt { font-weight: 800; color: var(--radish); }
-.script dd { margin: 0 0 1em; }
-.script dd:last-child { margin-bottom: 0; }
+.how { list-style: none; counter-reset: step; margin: 1.6em 0 0; padding: 0; display: grid; gap: 1.9em; }
+.how > li { counter-increment: step; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); }
+.how > li::before { content: counter(step); font-family: var(--display); font-size: 2em; line-height: 0.95; color: var(--radish); }
+.how > li > * { grid-column: 2; }
+.how > li::before { grid-row: 1 / span 2; }
+.how p { margin: 0; }
+.how p code { white-space: nowrap; }
 
-.beliefs h3 { font-family: var(--display); font-weight: 400; font-size: 1.3em; margin-top: 1.4em; }
-.beliefs p { margin-bottom: 0; }
-.beliefs { margin-bottom: 1.8em; }
+.tabs { margin-top: 0.5em; }
+.tabs [role="tablist"] { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; }
+.tabs [role="tab"] {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  font: 600 0.95em var(--body);
+  color: var(--fur);
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 0.4em 1em 0.4em 0.7em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tabs [role="tab"] svg { width: 1.35em; height: 1.35em; }
+.tabs [role="tab"]:hover { background: rgb(245 239 228 / 0.1); }
+.tabs [role="tab"][aria-selected="true"] { background: var(--fur); color: var(--umber); }
 
-.code { position: relative; margin: 0 0 1.5em; }
+.code { position: relative; }
+.code[hidden] { display: none; }
 .code pre {
   margin: 0;
   padding: 1rem 1.1rem 2.9rem;
@@ -172,14 +185,15 @@ section:not(.hero) { padding-block: 22vh; }
   cursor: pointer;
 }
 .copy:hover { background: #fff; }
-#start h3 { margin-top: 1.3em; }
 
-.plain { list-style: none; padding: 0; margin: 0 0 1.5em; display: grid; gap: 1em; }
+.plain { list-style: none; padding: 0; margin: 0 0 1.5em; display: grid; gap: 0.9em; font-size: 1.1em; }
 .small { font-size: 0.88em; opacity: 0.85; }
 
 #den { padding: 26vh 0 34vh; position: relative; }
 #den .btn { background: var(--fur); color: var(--umber); }
 #den-mark { position: absolute; left: 0; bottom: 48vh; width: 1px; height: 1px; }
+
+body.carrying, body.carrying * { cursor: grabbing !important; }
 
 /* Over the rabbit, so that it can be reached by pointer and by keyboard. */
 #rabbit {
@@ -229,15 +243,17 @@ section:not(.hero) { padding-block: 22vh; }
 @media (max-width: 899px) {
   :root { --lane: clamp(5.3rem, 25.5vw, 14.5rem); }
   .top nav a:not(:last-child) { display: none; }
-  .hero > .wrap { padding-bottom: 8.5rem; }   /* room for the rabbit on the grass */
+  .hero > .wrap { padding-bottom: 10.5rem; }  /* room for the rabbit on the grass */
   .hero .col { max-width: none; }
   section:not(.hero) > .wrap, #den > .wrap, .hint { padding-right: var(--lane); }
-  .hint { inset-block-start: 26%; }
+  .hint { inset-block-start: 50%; }
+  .tabs [role="tab"] { font-size: 0.88em; padding-inline: 0.55em 0.8em; }
   section:not(.hero) { padding-block: 20vh; }
-  #how .steps { margin-top: 28vh; gap: 44vh; }
-  .steps li { grid-template-columns: 1fr; gap: 0.7rem; }
-  .steps .num { font-size: 3.6em; }
-  .script { padding-left: 0.9rem; }
+  #why { padding-top: 22vh; }
+  .steps { margin-top: 28vh; gap: 44vh; }
+  #use { padding-top: 46vh; }                /* the two chambers lie above it */
+  .how > li { grid-template-columns: minmax(0, 1fr); gap: 0.35em; }
+  .how > li > *, .how > li::before { grid-column: 1; grid-row: auto; }
   #den { padding: 20vh 0 62vh; }
   #den-mark { bottom: 24vh; }
 }
@@ -249,9 +265,10 @@ section:not(.hero) { padding-block: 22vh; }
   .hero .actions { margin-top: 0.9em; }
   .hero > .wrap { padding-bottom: 6.8rem; }
   .under { height: 6rem; }
+  .hint { inset-block-start: 32%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .steps .num, #says { transition: none; }
+  .btn, #says { transition: none; }
 }

@@ -2,7 +2,7 @@
 
 **A thinking partner for ideas that aren't ready to be built.**
 
-[![A white rabbit digging a hole, seen from the side](docs/site/hero.png)](https://skills.rahmani.dev/)
+[![A fluffy white rabbit on the grass, next to a Claude flower and a Codex flower](docs/site/hero.png)](https://skills.rahmani.dev/)
 
 Ask a coding agent about a half-formed idea and you get a plan. Rabbit Hole is a skill, one file of instructions, that makes the agent think the idea through with you first.
 
