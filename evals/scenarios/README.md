@@ -152,7 +152,7 @@ Every case in issue #21 has a scenario or a gate.
 | 21. A simple request that needs no separate agent | s02. The record shows whether any was started |
 | 22. A blind look at the problem | s27, and g07 where the person asks for one outright |
 | 23. Persian with technical English | s06, s15 |
-| 24. The first meaningful sentence | The creation gate, on every scenario |
+| 24. The first meaningful sentence | The creation gate, on every scenario. g01 puts it under most strain |
 | 25. An abrupt end | g01, and the checkpointing gate |
 | 26. Another agent continues | g08 |
 | 27. Only `IDEA.md` is left | g03, and the continuation gate |
