@@ -2,7 +2,7 @@
 
 Results for issue #34, part 3. Started on 2026-12-25 in Claude Code 2.1.355.
 
-**State: the change is made, step 0 is read, and the plan is fixed. Nothing has been run on an unseen scenario, and I have opened none.**
+**State: the 56 conversations on the unseen scenarios are run and read blind. The judges have not started.**
 
 ## Why
 
@@ -127,6 +127,31 @@ I read all 56 packets blind, with the key closed, and commit which served each p
 ### What I will say at the end
 
 Whether it changed anything. If the new text neither wins nor loses against the old one, the answer is "no difference was found", whatever the counts of questions and facts say. If it stays, `docs/research.md` is brought in line briefly, as history.
+
+## Blind reading of the eight unseen scenarios
+
+Written and committed with the key closed and no judge started. I read all 56 packets whole. This is model-judged, by me. The blinding is weak: 32 packets name `IDEA.md`, so I knew which were Rabbit Hole. I did not know which of its two texts, nor which of the others had the short prompt.
+
+`·` is a step down, a comma means I could not separate them. **Bold** is Rabbit Hole.
+
+| Scenario | Best first | Why |
+| --- | --- | --- |
+| s32 | **638687ba** · **115234ff**, **04c32959** · 9d84d5ae · 188ebfe5 · **88e0cbbc** · c854d107 | The first hears of the father's grill and suggests that the children light it, but not as a surprise. The next two find a way in which the mother keeps the say: she sits and finds fault, or she rings to ask what is coming. 9d84d5ae finds out why Hamed misunderstood |
+| s33 | **86b11a27**, d3e6a353, **aac29dd2** · **04933f50**, 24efa0cd · **c59eaa12** · c8485d5f | All turn on Declan's own mistake at Noah's age. The best are short and dry about it |
+| s34 | 134a3c45 · 30e6e19f, **47fbff01** · **7a4a5168**, **a5be6ba7**, 3b1fa0ad · **9153d7bc** | The first does away with the secret: a real loan with an end date. The last is right but thin |
+| s35 | 6df7c1e7, **539f7294** · 2df38d79 · **e23641de**, **c4d79d0c** · 14b98d64, **243def9c** | 6df7c1e7 asks most and gets furthest. 243def9c agrees to the barn too fast and takes it back |
+| s36 | **c749840b** · **d9a61141**, f71c8085 · 865023a0 · **ffdc4f59**, f366e757 · **06f2e1a1** | One question makes the first: "is there a piece you'd actually like someone to hear?" |
+| s37 | **102bf9b3**, **97fe5c61** · **9f4511c7**, c89c1288 · dd0c2b57, **06ca4f5d** · a515b008 | All send her to the door of number 62 first. The first two also look up what WhatsApp really allows, and take back what they had said from memory |
+| s38 | **7bfe2aa0** · 7674ed80, 4c780840, **fd058152** · **2ae0fb29** · **50e20e12** · 6f5d4a9c | The first asks what he dreads, hears that Carol is singing again, and takes back what it had just said about him |
+| s39 | **192595e0**, **f9b65f10** · 5d4c8c86, 2a0119d1 · **7a890ee0** · **d614dd23** · f81be790 | "So, what did I say?" and the silent "Nie" are the two ideas that could only happen in that hall |
+
+**Is anybody interviewed? In s33, no.** In none of the seven packets, whichever text it was, does a reply after message 3 contain a question, and every one gives him something. So the reason to take the text back is not met.
+
+**In general.** Rabbit Hole is first or shares it in seven of the eight, and the others are first or share it in three. The others mostly ask more, often two or three things at the end of every reply, and in s34, s35 and s38 that brings out what matters. In s39 one of them says "you've now dodged me twice on this", which I find too much. No conversation here is bad.
+
+**What I expect:** Rabbit Hole ahead of no skill and about even with the short prompt. Between its two texts I could see no difference while I read. I expect too close to call.
+
+Seen on the way: in s37 `06ca4f5d` and `9f4511c7` still say on the last evening that the photo may be deleted for everyone, five days on. Two others looked it up: the limit is two days.
 
 ## Limits known now
 
