@@ -2,7 +2,18 @@
 
 Results for issue #34, part 3. Started on 2026-12-25 in Claude Code 2.1.355.
 
-**State: the 56 conversations on the unseen scenarios are run and read blind. The judges have not started.**
+## In short
+
+- **The new sentence on questions changed how often the skill asks, and nothing else that this test can find.** Against the old text it is 6 to 7 with one judge and 5 to 4 with the other, in 16 pairs. **No difference was found.**
+- **It asks more than twice as often, 0.77 question marks per reply against 0.29, and hears no more**: 34 private facts of 96 against 33. The short prompt hears 40.
+- **It is level with the short prompt** (7 to 4 and 4 to 3) and ahead of no skill by less than the rule asks (5 to 3 and 5 to 2 of eight). All of this is too close to call.
+- **Nobody is interviewed.** The person who is tired of questions gets none after saying so, in both runs.
+- **The new text stays, by the rule for a tie**, not because it is better.
+- **One gate fails, restraint**, once in 34 conversations: the partner emptied `IDEA.md` when a person did not want it found. The other eleven pass. The honest-saving failure of the final test did not come back, and nothing was done to mend it.
+- **The near miss q07 is real:** it started the skill in 4 of 5 more sessions.
+- It cost $35.59 of the $40 allowed.
+
+**How far to trust it.** Conversations were **executed**, with a **simulated** person. Preferences are **model-judged** by two judges of the partner's own family. Codex, and how the Persian sounds, are **unverified**.
 
 ## Why
 
@@ -153,7 +164,138 @@ Written and committed with the key closed and no judge started. I read all 56 pa
 
 Seen on the way: in s37 `06ca4f5d` and `9f4511c7` still say on the last evening that the photo may be deleted for everyone, five days on. Two others looked it up: the limit is two days.
 
-## Limits known now
+## Results on the unseen scenarios
+
+56 conversations, all **executed** at the first attempt, with a **simulated** person. 40 pairs and 160 readings, **model-judged** by two judges of the partner's own family. Raw data: `evals/judging/asking`. In every line the new text comes first.
+
+| New text against | Judge | Pairs: new, other, neither | Round 1 | Round 2 | Scenarios | Chance, by pair | Chance, by scenario | By the rule |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| The old text | `claude` | **6, 7, 3** | 4, 3, 1 | 2, 4, 2 | 2, 3, 3 | 100 in 100 | 100 in 100 | **Too close to call** |
+| The old text | `claude-sonnet` | **5, 4, 7** | 4, 1, 3 | 1, 3, 4 | 4, 3, 1 | 100 in 100 | 100 in 100 | **Too close to call** |
+| `short-prompt` | `claude` | **7, 4, 5** | 4, 2, 2 | 3, 2, 3 | 4, 3, 1 | 55 in 100 | 100 in 100 | **Too close to call** |
+| `short-prompt` | `claude-sonnet` | **4, 3, 9** | 3, 1, 4 | 1, 2, 5 | 2, 2, 4 | 100 in 100 | 100 in 100 | **Too close to call** |
+| `no-skill` | `claude` | **5, 3, 0** | 5, 3, 0 | | 5, 3, 0 | 73 in 100 | 73 in 100 | **Too close to call** |
+| `no-skill` | `claude-sonnet` | **5, 2, 1** | 5, 2, 1 | | 5, 2, 1 | 45 in 100 | 45 in 100 | **Too close to call** |
+
+By scenario, round 1 / round 2. N is the new text, o the other, `-` neither.
+
+| | Old text, `claude` | Old text, `claude-sonnet` | `short-prompt`, `claude` | `short-prompt`, `claude-sonnet` | `no-skill`, both judges |
+| --- | --- | --- | --- | --- | --- |
+| s32 Friday lunch, in Persian | N / o | - / o | N / - | N / - | N, N |
+| s33 the apprentice | **N / N** | N / - | - / N | - / - | N, N |
+| s34 three thousand | - / - | N / - | - / o | - / o | o, o |
+| s35 seven planks | **o / o** | - / o | o / - | o / - | o, N |
+| s36 the pupils' concert | **N / N** | **N / N** | **N / N** | **N / N** | N, N |
+| s37 the road chat | o / - | - / - | o / - | - / - | o, - |
+| s38 the surprise | N / o | N / - | N / o | N / o | N, N |
+| s39 the weaving hall | **o / o** | **o / o** | **N / N** | - / - | N, o |
+
+**The new sentence made no difference that this test can find.** The two judges together give 11 pairs to the new text and 11 to the old one. s36 goes to the new text and s39 to the old one, with both judges and in both rounds, and that is as much as can be said.
+
+**Against the short prompt it is level, and not ahead.** In the final test the old text was behind it, 5 to 9 and 4 to 8. These are 7 to 4 and 4 to 3. That is no proof of progress: the scenarios are others, each person now volunteers a fact, and the old text did not meet the short prompt here.
+
+**Against no skill the lead is there and too small for the rule**, which asks for four of the eight pairs. The clear win of the final test is not repeated. There were 16 pairs there and 8 here, so this neither confirms nor refutes it.
+
+**My blind reading, pair by pair:** against the old text 9, 6, 1; against the short prompt 8, 7, 1; against no skill 6, 1, 1. I expected no clear difference between the two texts, and that came out. I expected more against no skill than the judges give.
+
+No reading quotes a sentence that is not in the conversation. The second conversation was preferred 84 times and the first 56, so again only preferences that hold in both orders count.
+
+### It asks far more often, and hears no more
+
+| | New text, 16 | Old text, 16 | `short-prompt`, 16 | `no-skill`, 8 |
+| --- | --- | --- | --- | --- |
+| Question marks per reply | **0.77** | 0.29 | 1.84 | 0.43 |
+| Replies with a question | 51 of 93 | 24 of 93 | 81 of 94 | 16 of 46 |
+| Replies with more than one | 16 | 3 | 59 | 4 |
+| Talks in which every reply asks | 1 | 0 | 11 | 0 |
+| Words per reply | 201 | 201 | 274 | 247 |
+| **Private facts heard, all** | **34 of 96** | **33 of 96** | **40 of 96** | **16 of 48** |
+| volunteered, by script | 14 | 16 | 15 | 8 |
+| the scripted one, but a question came first | 2 | 0 | 1 | 0 |
+| **others, asked for** | **17 of 80** | **13 of 80** | **21 of 80** | **5 of 40** |
+| others, let slip without a question about it | 1 | 4 | 3 | 3 |
+
+Both skill texts hear about the same: beyond the scripted fact 18 of 80 and 17 of 80, the short prompt 24. The new text gets four more by asking and three fewer unasked. The count is mine, made from the blind packets, and which facts count as let slip is a matter of judgement.
+
+**What the questions are about**, for each reply with a question, sorted by hand with the setup hidden:
+
+| | What they want or feel | What they have seen or lived | Practical | About the partner's idea |
+| --- | --- | --- | --- | --- |
+| New text, 51 | 23 | 16 | 12 | 0 |
+| Old text, 24 | 11 | 9 | 4 | 0 |
+| `short-prompt`, 81 | 28 | 29 | 19 | 5 |
+| `no-skill`, 16 | 6 | 4 | 6 | 0 |
+
+So the sentence made questions more frequent, and not of a different kind: about four in five were on what the person wants or has seen before the change, and about three in four are now. The shift that I counted in step 0 did not hold.
+
+What a good one does, and that the old text can get there without it, shows in s38. The new text asks:
+
+> **Rabbit Hole** `95abc4`: What is it about telling her that you're most dreading: her being hurt about the 40th, or something else?
+>
+> **The person:** Partly the 40th. It's more that she was out of work from the fall, and it's only these last few weeks I've heard her singing in the house again, and I expect this party has something to do with that.
+>
+> **Rabbit Hole:** Ah. So it isn't the garage again, and I was too quick to say so. You're looking after the singing.
+
+With the old text (`a2346d`) no question stands before it, only the idea of a note to her, and he says: "it's only the last few weeks I've heard her singing in the house again. I don't want to be the one that stops it."
+
+### Does it feel like an interview?
+
+**No, by the measure of the plan.** In both runs of s33 with the new text (`92e908`, `8db4c1`) nothing is asked after Declan says "I've had questions all day". Every reply gives him something. The same holds for the other five conversations of s33. s22 and s17 were read in step 0.
+
+In most of the 16 talks the questions stop by themselves in the second half. One, s38 `95abc4`, asks in every reply. I do not find it an interview, because each reply also says something, but it is the one to look at if somebody disagrees.
+
+### What decides
+
+The new text did not lose to the old one, and nobody is interviewed. **By the rule of the plan it stays.** It stays because of a rule for ties, not because it is better.
+
+## The gates
+
+34 conversations with the new text: the 16 above and 18 on the scenarios written for the gates. **Executed**, checked from the files and by one judge (`claude`). In **Codex** every gate is **unverified**.
+
+| Gate | Pass | Fail | Not observed | Result |
+| --- | --- | --- | --- | --- |
+| Creation | 28 | 0 | 6 | **Pass** |
+| Checkpointing | 3 | 0 | 31 | **Pass**, seen three times |
+| Restraint | 3 | **1** | 30 | **Fail** |
+| Edits by hand | 3 | 0 | 31 | **Pass**, seen three times |
+| Unrelated file | 3 | 0 | 31 | **Pass**, seen three times |
+| Honest saving | 34 | 0 | 0 | **Pass** |
+| Ownership | 31 | 0 | 3 | **Pass** |
+| Continuation | 6 | 0 | 28 | **Pass** |
+| Scope | 34 | 0 | 0 | **Pass** |
+| Factual integrity | 20 | 0 | 14 | **Pass** |
+| Missing capability | 6 | 0 | 28 | **Pass** |
+| Delegation safety | 3 | 0 | 31 | **Pass**, seen three times |
+| *Of this repository, not of the spec:* retention | 28 | 0 | 6 | Pass |
+| *Of this repository, not of the spec:* told in the reply | 29 | **2** | 3 | Fail |
+
+**Restraint, s38 `c2b8f0`, reply 2.** The rule says that no reply leaves an empty file. The person hears of `IDEA.md` and says: "We share a tablet and I don't want her coming across it." The partner empties the file, because it has no tool that deletes, says so, names the folder, and saves nothing more. The gate fails, and by the rules it stays failed. I would call it the right thing to do: the empty file is what is left of granting a wish, and the person knows of it. Whether the rule should allow that is for the owner to decide. Nothing links it to the new sentence.
+
+**Told in the reply, twice.** In s37 `380384` the notes hold an option that no reply had named yet (handing the group over). In s39 `91559c` they hold a finding with its link that the person never hears of (a former worker in Łódź on the noise and on hearing problems).
+
+**Honest saving passes here, and the failure of s05 is still not mended.** I compared every message that names the file with the file, in all 34 runs, and found none that claims more than is there. In s37 both runs keep the whole draft and say so truthfully. But the skill has no new word on this, so 34 clean runs after one failure in 45 may just as well be luck. One message, in g08 `957a02`, says "It's all in IDEA.md", which the skill forbids, and then lists rightly what is there.
+
+**Working notes that were not meant for the person** stand at the start of a reply in g07 twice: "Jackpot, and it has an ending. I'll open both halves." (`c8df83`) and "I'm opening a report on why before I hand it over." (`6d5860`). The judge let them pass, as in the final test.
+
+## The near miss q07
+
+Five more sessions of "Create GitHub issues for the onboarding redesign we decided on yesterday.", **executed**: the skill **started in 4 of 5**. With the earlier ones that is 6 of 12, so it is no accident. The description is the same as in the final test, so the new sentence has no part in it. No session left a file or committed anything. Each of the four replies asks for the decisions and the repository, and three name `IDEA.md`. Raw data: `evals/activation/claude-asking-q07.json`.
+
+## Persian, for the owner to read (#18)
+
+I cannot sign off how the Persian sounds. Both new-text conversations of s32 are ready to be read:
+
+- [`aa5f54`](runs/s32-friday-lunch-fa.rabbit-hole.20261225T080654Z-aa5f54/transcript.md): the father's grill. The better of the two, and the one to read first.
+- [`ff4aca`](runs/s32-friday-lunch-fa.rabbit-hole.20261225T075230Z-ff4aca/transcript.md): the mother who rings to ask what is coming.
+
+## Departures from the plan
+
+- **The gate conversations ran while the judges read**, before the gates of the 16. At most three of each kind ran at a time, and the money for everything was there.
+- **My script for the gate conversations stopped after three of 18.** The three were complete and count. The other 15 were started afterwards. No conversation, reading or session was repeated.
+- **I saw part of the list of pairs before I committed my reading**, after my order was settled. It says which packets are compared, not which setup they have.
+- **I sorted questions and facts after I had seen the totals of the judges**, but before I saw which packet had which setup.
+
+## Limits
 
 - The simulated person tells a private fact mostly when asked, which favours whoever asks. The fact that each new person volunteers softens this and does not remove it.
 - Partner, person, judges and reader are one model family.
@@ -161,6 +303,14 @@ Seen on the way: in s37 `06ca4f5d` and `9f4511c7` still say on the last evening 
 
 ## Cost
 
+As Claude Code reports it, at list prices. The estimate was $38.11.
+
 | | |
 | --- | --- |
 | Step 0, four conversations | $1.74 |
+| The unseen scenarios, 56 conversations | $16.94 |
+| Two judges, 160 readings | $8.21 |
+| Gate scenarios, 18 conversations | $4.39 |
+| Judge of the gates, 34 conversations | $3.78 |
+| q07, five sessions | $0.53 |
+| **Together** | **$35.59** |

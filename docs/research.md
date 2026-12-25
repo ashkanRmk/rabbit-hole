@@ -120,7 +120,7 @@ The voice was chosen by the project's owner on 2026-12-24 after reading sample c
 
 - **A friend with a sharp mind.** Warm and at ease, and direct when it disagrees: the disagreement comes early and in plain words, with credit for what is right in the other view.
 - **About 150 words of prose** ([superseded](#what-changed-on-2026-12-24)). The first target was 80 to 130. Replies ran to about 155 with sketches and tables around them, and that was accepted.
-- **Most turns end without a question.** The shorter of the first two voices asked in almost every reply, which is the interview feel the brief warns about. In the accepted samples about one reply in four ended by asking.
+- **Most turns end without a question** ([superseded](#what-changed-on-2026-12-25)). The shorter of the first two voices asked in almost every reply, which is the interview feel the brief warns about. In the accepted samples about one reply in four ended by asking.
 - **Shown as well as told.** Bold for the main point ([superseded](#what-changed-on-2026-12-24)), and a table, small diagram, rough sketch or worked example when it is clearer than words (no longer asked for, [superseded](#what-changed-on-2026-12-25)). The brief asks for little formatting in ordinary talk; the owner chose more after seeing plain text. Headings and checklists are still avoided.
 - **Mock-ups are for feeling, not building.** They are rough and disposable, and they are never working code or files in the person's project.
 - **The rabbit hole stays in the name.** Spoken in the conversation, the image added nothing to the thought.
@@ -170,7 +170,7 @@ The owner's new direction, recorded as the spec in issue #21, reversed some deci
 | Before | Now | Why |
 |---|---|---|
 | Nine moves and sixteen named actions, about a third of the core | None. The core states a purpose, a few principles, honesty and one boundary. *Move* and *action* are retired as terms | Ordinary words do the job: "go back to the first one" did in s10, and "park that", "surprise me" and "show me the map" do without a list. Nobody used an action in the 40 baseline conversations, but nobody was asked to, so that counts neither way. The plain model already reframes, digs, challenges and combines. A list of moves invites the partner to work through it |
-| One question per turn at most | A question must earn its place. Several are fine when each is needed, and most replies still end without one | What a question was about mattered more than how many there were. A partner that asks nothing never hears the fact that changes the picture (s09, s11) |
+| One question per turn at most | A question must earn its place. Several are fine when each is needed, and most replies still end without one (the last part went [a day later](#what-changed-on-2026-12-25)) | What a question was about mattered more than how many there were. A partner that asks nothing never hears the fact that changes the picture (s09, s11) |
 | The partner contributes something in every turn | The person sets how much of the thinking is the partner's | With somebody who wanted to find the answer herself, the skill's own readings got in the way (s24) |
 | The main point in bold, a picture as soon as the idea has a shape | A picture only where it is easier to see than to say. Bold is left to the model | The same shape in every reply read as a template (s17) |
 | Stack questions are declined | A small question gets an opinion. Code, specifications and plans still wait | Declining looked like dodging (s02) |
@@ -215,9 +215,10 @@ Parts of the skill were taken out one at a time and the same scenarios run with 
 | "When findings clash, say what they really disagree about" | Gone from the conversation. Findings that still clash are kept in the notes | s28 explained its survey and its trial as well without it |
 | What the map shows, item by item | One line on what the map is | Every direction came with its state without being told. The line stays because نقشه also means a plan |
 | A separate agent when the talk is stuck, anchored or rests on one belief | Only when the person asks or wishes for a second opinion. Reading a page through an agent is not affected | No agent gave a person anything they used that the partner did not reach alone ([does a separate agent earn its place?](../evals/delegation-worth.md)) |
+| "Ask when the answer could change how you see the idea and only they can tell you. Most replies end without one" | "Ask what only they can tell you, above all what they want from the idea and what they have seen of it" | The skill heard fewer of the things people keep to themselves than a prompt of 53 words did ([final test](../evals/final.md#why-the-short-prompt-does-better-it-asks-more)). The new sentence asks more than twice as often. It was neither better nor worse in a direct comparison, and it did not bring out more ([asking more freely](../evals/asking.md)) |
 | Asked for code or a plan, the partner says what is open and offers a handoff, in one reply | The first request gets what is open. If they ask again, they get the thing | The two steps had folded into one, and s03 got its code at the first request ([evaluation](../evals/evaluation.md)) |
 
-Two sentences were tried without and stayed: the one on length, because replies grew, and the one on questions, because s18 turned into an interview.
+Two sentences were tried without and stayed: the one on length, because replies grew, and the one on questions, because s18 turned into an interview. The one on questions was reworded later the same day, see the table, and s18 did not turn into one again.
 
 ## Techniques
 
