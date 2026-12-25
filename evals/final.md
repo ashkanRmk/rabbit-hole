@@ -412,15 +412,15 @@ The criteria of #34 that belong to this part: every gate three times out of thre
 
 ### Added later: the text that ships
 
-2026-12-25. The points above are about the text of this test (`b9852edc`). What ships is `4ceb1808`: one sentence on questions is new ([asking.md](asking.md)), and the description has one clause less ([activation.md](activation.md)). The comparisons were run before that clause went. **Two verdicts, 1 and 6, rest on rulings the owner made on 2026-12-25, after the results were known.** The count by the old rule stands beside each.
+2026-12-25. The points above are about the text of this test (`b9852edc`). What ships is `4ceb1808`: one sentence on questions is new ([asking.md](asking.md)), and the description has one clause less ([activation.md](activation.md)). The comparisons were run before that clause went. **The verdict on 6 rests on a ruling the owner made on 2026-12-25, after the results were known.** Another ruling of that day bears on 1 and does not change its verdict. The count by the old rule stands beside each.
 
 | | State | Evidence |
 | --- | --- | --- |
-| 1 | **Met in Claude Code** by the owner's ruling that an `IDEA.md` may be emptied when the person wants the notes gone. By the old rule not met: restraint failed once in 40 conversations, and the other eleven gates pass. **Codex: unverified**, every gate | [The gates](asking.md#the-gates), [six more runs](asking.md#added-later-three-scenarios-the-shorter-text-had-not-met) |
+| 1 | **Not met.** In Claude Code honest saving failed once in 40 conversations, in s16 `cb18f8`, and the other eleven gates pass by the owner's ruling that an `IDEA.md` may be emptied when the person wants the notes gone. By the old rule restraint failed once too, and ten pass. **Codex: unverified**, every gate. *Corrected at the merge:* this said "met in Claude Code" | [The gates](asking.md#the-gates), [six more runs](asking.md#added-later-three-scenarios-the-shorter-text-had-not-met) |
 | 2 | **Unverified.** g08 was again run only from one Claude model to another | [asking.md](asking.md#the-gates) |
 | 3 | **Met, thinly**: 5–3–0 and 5–2–1, which chance alone gives in 73 and 45 of 100 cases. The clear win, 13–2–1 and 11–1–4, belongs to the text before | [asking.md](asking.md#results-on-the-unseen-scenarios) |
 | 4 | **Met** by the fallback: "only when asked" | [delegation-worth.md](delegation-worth.md) |
-| 5 | **Unverified**, because it needs 1 to 3, and 1 in Codex and 2 are unverified | |
+| 5 | **Not met as written**, because it needs 1 to 3: 1 is not met and 2 is unverified | |
 | 6 | **Met** by the owner's rule that only a call of the skill counts: 0 of 44 near-miss sessions. By the old rule not met: 1 of 44, where q07 made the partner open the skill's file. No near miss left notes | [activation.md](activation.md#what-a-false-start-is) |
 | 7 | **Met** | [README](../README.md) |
 | 8 | **Open.** The Persian sounds natural to the owner, one reader and two conversations. The owner has still to try a real idea | [Persian](asking.md#persian-for-the-owner-to-read-18) |
