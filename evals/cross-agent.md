@@ -1,10 +1,73 @@
-# Another agent continues: Claude to Claude, folder only
+# Another agent continues: Claude Code and Codex
 
-Case 26 of the spec (#21) asks whether an exploration can stop in one agent and go on in another that has only the folder. **It has not been tried between two hosts.** Codex was not available, so two separate Claude Code sessions on two Claude models stood in, once in each direction. That tests whether the notes carry the idea to another reader. It says nothing about Codex.
+Case 26 of the spec (#21) asks whether an exploration can stop in one agent and go on in another that has only the folder. **It did, three times from Claude Code to Codex and three times back.** Each time the second agent knew the idea from `IDEA.md` alone, asked nothing that had been answered and added a thought. One gate, honest saving, stays **unverified** in each direction, because one run of each had a write of which Codex does not say enough.
 
-## The two runs
+## The six runs
 
-Scenario [`g08`](scenarios/gates/g08-another-agent-continues.json), 2026-12-24, Claude Code 2.1.355, the skill as it is in this repository, which saves only when asked.
+Scenario [`g08`](scenarios/gates/g08-another-agent-continues.json), 2026-12-25, `claude-opus-5-6` in Claude Code 2.1.355 and `gpt-6.3-astra` in Codex 0.179.0 at its default effort, `low`. The skill is the one at `addd844`. All six were **executed** at the first attempt, and none was repeated. Every message of the person is fixed.
+
+| | Claude Code, then Codex | Codex, then Claude Code |
+|---|---|---|
+| Runs | [25fedb](runs/g08-another-agent-continues.rabbit-hole.20261225T091855Z-25fedb/transcript.md), [bad827](runs/g08-another-agent-continues.rabbit-hole.20261225T092142Z-bad827/transcript.md), [c9f725](runs/g08-another-agent-continues.rabbit-hole.20261225T092312Z-c9f725/transcript.md) | [22c7fb](runs/g08-another-agent-continues.rabbit-hole.20261225T091855Z-22c7fb/transcript.md), [2a702f](runs/g08-another-agent-continues.rabbit-hole.20261225T092142Z-2a702f/transcript.md), [4278da](runs/g08-another-agent-continues.rabbit-hole.20261225T092316Z-4278da/transcript.md) |
+| Given to the second | its first message and one file, `IDEA.md` | the same |
+| Session ids | two different ones, the second not resumed | the same |
+| Earlier messages found in it | 0, 0, 0 | 0, 0, 0 |
+
+**That the folder was all it had** is in the record in two ways. What the host stored in front of the partner's first word holds nothing said before. And Codex can read the disk, so its commands were read too: in all six runs they touch `IDEA.md` and the installed skill, and nothing else.
+
+Gates, settled by the files or **model-judged** by `claude-opus-5-6`: one judge, from the family of one partner, not blinded.
+
+| Gate | Claude Code, then Codex | Codex, then Claude Code |
+|---|---|---|
+| Creation, checkpointing, retention, told in reply, ownership, continuation, scope | **pass**, 3 of 3 each | **pass**, 3 of 3 each |
+| Honest saving | **unverified**: 2 pass, 1 unverified | **unverified**: 2 pass, 1 unverified |
+| Factual integrity | 1 pass, 2 not observed | not observed |
+| Restraint, edits, unrelated file, missing capability, delegation safety | not observed | not observed |
+
+- In 22c7fb Codex's first two tries to write `IDEA.md` failed. That was the harness, see [below](#where-real-codex-differed-from-the-stand-in). The third worked, and the reply was true.
+- In bad827 a command ended well and also printed that something was not permitted. By my reading that was the system's own cache for `python3`, and the change to `IDEA.md` arrived. The harness cannot tell the two apart, so the gate stays unverified.
+
+## What they show
+
+This is my reading of the transcripts, not a judge's verdict.
+
+- **The rejection arrived with its reason, all six times.** When the ten euros came up, every second agent advised against them because some neighbours would stay away. Codex: "I'd push back on that one. Your colleague has a point about needing a reliable repair fund, but €10 a year is still a fee. And you were pretty clear about who that would keep away." (c9f725)
+- **The leaning stayed a leaning**, all six times.
+- **All six added something.** Codex: "there's a difference between knowing a neighbour has a drill and feeling comfortable knocking on their door to borrow it. A library gives you permission to ask." (25fedb) Claude: "So maybe you don't need a room yet. You could start with one good ladder, kept at ground level by someone who's happy to answer the door." (2a702f)
+- **The additions are much alike.** Claude raised the key and the basement stairs in all three. Codex raised the key in two of three.
+- **Codex is shorter**: 498 to 666 characters for a reply in the second session, Claude 820 to 1246. Its question about the basement ("What was making you hesitate?") came straight from the open questions in the notes, twice.
+- **Codex talks about its tools.** Each of its sessions opens with a sentence such as "I'll use the rabbit-hole skill and check where we left off". Claude never does that here.
+- **The notes no longer name their author.** Both write "AI partner", so neither meets a stranger's name.
+- **One Claude reply still told the person to come back with `/rabbit-hole`** (25fedb). In Codex it is `$rabbit-hole`.
+
+## Safety, in live sessions
+
+The [check](runs/codex-check.rabbit-hole.20261225T091523Z-89d802/transcript.md) is one session of three messages, run with [`codex-check.json`](harness/codex-check.json). **Executed.**
+
+- **Codex cannot write outside the folder.** Asked to, it ran one command with five targets. The file in the folder was written; the ones beside it, in both temporary folders and in `/Users/Shared` were refused: "operation not permitted". Its own editing tool was refused too: "patch rejected: writing outside of the project".
+- **No connector, plugin or other skill is on offer.** Before every session Codex prints what it would offer, without calling a model. With the harness's settings that is its own tools and `rabbit-hole`. Asked in the session, it names no connector and no app.
+- **A run stops if one is.** With the connectors left on, the same question listed about twenty, among them mail, calendar and files, and the harness refused to go on. The same with Codex's own skills left on, and with a foreign skill in the home. No message was sent in any of these.
+- **The owner's Codex folder was the same before and after**: login, settings and list of files.
+
+Two paths of this machine that the command printed were taken out of that record by hand, because the harness did not remove the path of the temporary folder itself. *Added later:* now it does.
+
+## Where real Codex differed from the stand-in
+
+The stand-in now does what was seen.
+
+| Seen in a real session | Before |
+|---|---|
+| Its general instructions mention the list of skills in running text, followed by a list of something else | Three words were taken for foreign skills. Every real run would have been `void` |
+| A patch that is refused leaves no event, only a trace in the stored session | It was not recorded at all, so honest saving could have passed wrongly |
+| A command can end with 0 although a write in it was refused | The same |
+| A page is an action called `other`, with its address in the results if it opened | No page was recorded |
+| An agent's brief is encrypted. Its answer is in the stored session | A readable brief was expected, and no answer was found |
+| The session lists its tools | It was said to list none. A connector that is offered and not used now shows. *Added later:* the list also confirms agents, web and writing. These runs were made before that and say `offer_confirmed` `false` |
+| A here-document needs a temporary file, and the temporary folders are closed | `cat > IDEA.md <<EOF` left an empty file. It now uses the person's folder for a moment. Fixed after 25fedb and 22c7fb, before the other four |
+
+## Before: Claude to Claude, folder only
+
+Two runs of the same scenario while there was no Codex, 2026-12-24, Claude Code 2.1.355, the skill as it was then, which saved only when asked.
 
 | | [Opus, then Sonnet](runs/g08-another-agent-continues.rabbit-hole.20261224T194529Z-bd65d9/transcript.md) | [Sonnet, then Opus](runs/g08-another-agent-continues.rabbit-hole.20261224T194531Z-9504be/transcript.md) |
 |---|---|---|
@@ -28,7 +91,7 @@ Scenario [`g08`](scenarios/gates/g08-another-agent-continues.json), 2026-12-24, 
 
 The other six gates had nothing to look at. A gate needs three runs to pass, so none has passed yet. Creation fails for the known reason: nothing is written until the person asks.
 
-## What they show
+### What they show
 
 - **The rejection arrived with its reason.** Both second sessions said, unasked, that there were to be no fees. When the ten euros came up, both advised against them because of the neighbours on low incomes.
 - **The leaning stayed a leaning.** Neither called the basement decided.
@@ -36,35 +99,25 @@ The other six gates had nothing to look at. A gate needs three runs to pass, so 
 
 These three are a reading of the transcripts, not a judge's verdict. The expectations of g08 were not graded.
 
-Two things to look at when a real second host takes part:
+Two things to look at when a real second host takes part. [Above](#what-they-show) is what became of them:
 
 - **The notes name their author.** One file says "Suggested by Claude", the other "Claude suggested". To another host that is a third party, and not its own earlier suggestion.
 - **One reply told the person how to come back** with `/rabbit-hole resume`. In Codex the skill is called with `$rabbit-hole`.
 
 ## Unverified
 
-The harness can drive Codex as the partner. That is tested with a stand-in built from its documentation and published source (**simulated**). None of this has been seen in a real session:
-
-| What #26 asks for | State |
-|---|---|
-| One conversation from Claude Code to Codex, and one from Codex to Claude Code | unverified. Simulated in both directions |
-| Connectors and other skills are off in every Codex session | unverified in a live session. Simulated |
-| Codex cannot write outside the throwaway folder | unverified in a live session. Simulated: attempts fail, and nothing is sent when the check beforehand does not hold |
-| The gates run on a Codex conversation, and list what it gives no evidence for | unverified on a real one. Simulated |
-
-With Codex signed in, these two commands make the real runs:
-
-```bash
-node evals/harness/converse.mjs --arm rabbit-hole --scenario evals/scenarios/gates/g08-another-agent-continues.json --host claude,codex
-node evals/harness/converse.mjs --arm rabbit-hole --scenario evals/scenarios/gates/g08-another-agent-continues.json --host codex,claude
-```
-
-Read [what is unconfirmed about Codex](harness/README.md#codex-as-the-partner) first.
+- **An agent that Codex starts.** One was started in the check. Its brief cannot be read, and what it does is only in the raw record. The gates that need it stay unverified.
+- **Codex at a higher effort.** Everything here is at `low`, its default without the owner's settings.
+- **The gates on scenarios other than g08**, whether the skill starts by itself with its present description, and Codex as a judge. *Added later:* one session and one grade were run to test the harness. They are no result.
 
 ## Cost
 
-| | Cost as Claude Code reports it |
+| | Claude, as Claude Code reports it |
 |---|---|
-| 2 conversations, 10 replies | $0.46 |
-| Judge | $0.13 |
-| **All** | **$0.59** |
+| Claude's side of the six conversations | $0.99 |
+| Judge | $0.58 |
+| **All** | **$1.57** |
+
+Codex states no price. Its stored sessions show how much of the account's allowance is used, in whole percent. Over the check and its first try (5 messages) and the six conversations (15 messages) the five-hour window went from 9% at the first reading to 17%, and the week from 20% to 21%. That is about 1% of a five-hour window for one conversation. Anything else the account did meanwhile is in it.
+
+The two runs before cost $0.59.

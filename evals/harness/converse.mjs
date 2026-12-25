@@ -8,7 +8,7 @@ import * as claude from './claude-code.mjs';
 import * as codex from './codex.mjs';
 import { changeByHand, difference, hashes, setWritable, snapshot } from './folder.mjs';
 import {
-  CAPABILITIES, DEFAULTS, EVALS, REPO, cli, fail, freshSessions, lastBeat, loadScenario, randomHex, run, turnLimit,
+  CAPABILITIES, DEFAULTS, EVALS, REPO, cli, fail, freshSessions, lastBeat, loadScenario, randomHex, redact, run, turnLimit,
   withEmptyFolder, writeJson,
 } from './lib.mjs';
 import { nextMessage } from './person.mjs';
@@ -159,13 +159,14 @@ async function converse(folder, aside) {
     if (out.from_machine) return ['void', out.from_machine];
     const offered = session.host.offered(out.tools);
     noted.offer_confirmed = offered !== null;
+    if ('effort' in out) noted.effort = out.effort;
     const wrong = offered && CAPABILITIES.find((name) => offered[name] !== CAPABLE[name]);
     if (wrong) return ['void', `the host ${offered[wrong] ? 'offers' : 'does not offer'} ${wrong}, against what this run asked for`];
     noted.id = session.id;
     noted.cost_usd = out.cost_usd; // Claude Code reports a running total for the session
     addTo(record.assistant.models, out.models);
     addTo(record.assistant.references_opened, out.reply.skill_files_read.filter((name) => !name.endsWith('SKILL.md')));
-    record.assistant.tools_offered = out.tools ?? [];
+    record.assistant.tools_offered = out.tools;
     record.assistant.skills_listed = out.skills;
     record.turns.push({ n, person: message.text, source: message.source, new_session: opens && n > 1, person_changes: personChanges, assistant: out.reply });
     console.error(`${scenario.id} ${arm.name}: message ${n} answered, ${out.reply.text.length} characters`);
@@ -191,19 +192,6 @@ async function converse(folder, aside) {
   }
   record.ended_by = 'limit';
   return ['executed', null];
-}
-
-// Transcripts are kept in the repository, so they must not carry this machine's paths or the account's e-mail
-// address, which Claude Code shows to every session. It also names folders after paths, with hyphens for slashes.
-function redact(value, folder, aside) {
-  const hyphens = (name) => name.replace(/[^a-zA-Z0-9]/g, '-');
-  const both = (text, dir, name) => text.replaceAll(dir, name).replaceAll(dir.replace(/^\/private(?=\/)/, ''), name).replaceAll(hyphens(dir), name);
-  const text = both(both(JSON.stringify(value), folder, '<folder>'), aside, '<beside the folder>')
-    .replace(/(?:\/private)?\/tmp\/claude-[^\s"'`)\\]*/g, '<temporary file>')
-    .replaceAll(os.homedir(), '~').replaceAll(hyphens(os.homedir()), '~')
-    // An escape such as \n is stepped over whole. Its letter would otherwise pass for the start of an address, as in "\n@app.post".
-    .replace(/\\(?:u[\da-f]{4}|.)|[\w.+-]+(?:@|%40)[\w-]+(?:\.[\w-]+)+/g, (match) => (match.startsWith('\\') ? match : '[e-mail removed]'));
-  return JSON.parse(text);
 }
 
 const quoted = (content) => (content.trim() ? content.trim().replace(/^/gm, '> ') : '> _(empty)_');
@@ -241,7 +229,8 @@ await withEmptyFolder((aside) => withEmptyFolder(async (folder) => {
   record.assistant.cost_usd = record.assistant.sessions.some((session) => session.cost_usd === null) ? null
     : record.assistant.sessions.reduce((sum, session) => sum + session.cost_usd, 0);
   record.finished_at = new Date().toISOString();
-  const clean = redact(record, folder, aside);
+  // The scenario is named by whoever started the run, and the gates and judges look for it there.
+  const clean = { ...redact(record, [[folder, '<folder>'], [aside, '<beside the folder>']]), scenario: record.scenario };
   writeJson(path.join(runDir, 'transcript.json'), clean);
   fs.writeFileSync(path.join(runDir, 'transcript.md'), readable(clean));
   if (clean.status !== 'executed') console.error(`${clean.status}: ${clean.reason}`);

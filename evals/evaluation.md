@@ -16,6 +16,7 @@ Added after the last result. The plan below it is as it was committed.
    The other ten gates of the spec that could be seen in enough runs hold in every counted run, in Claude Code. The memory works: no file was damaged, no saved knowledge was lost, and a new session carried on from the folder alone each time.
 4. **It is worse for somebody who is stuck and wants to find the way out alone** (s24). It lost all four pairs there with both judges, as in #27. It is pleasant company and does not ask the question that would help.
 5. **Everything about Codex is unverified**, and all judges are from one family, which is also the partner's.
+   *Added later (2026-12-25):* an exploration has since moved between Claude Code and Codex, three times each way, with a later text of the skill ([cross-agent.md](cross-agent.md)). The rest of Codex is still unverified.
 
 All of it cost $44.75 of $45.
 
@@ -125,7 +126,7 @@ A comma means I could not separate them.
 | **Simulated** | The person, by `claude-sonnet-5-6`, in every s scenario. In g and c02 the messages are fixed |
 | **Model-judged** | 96 grades (32 of them from #27) and 128 readings side by side for the comparison, and 31 grades of the 20 other scenarios, by `claude` (`claude-opus-5-6`) and `claude-sonnet` (`claude-sonnet-5-6`). The gates, by `claude-opus-5-6`, not blinded |
 | **Static** | Length, questions, visuals, searches, references, tokens, time, and the gates that only code checks |
-| **Unverified** | Everything about Codex, and what a judge or partner of another family would show |
+| **Unverified** | Everything about Codex, and what a judge or partner of another family would show. *Added later:* one scenario has since been run in Codex, [cross-agent.md](cross-agent.md) |
 
 The key was opened after all 224 judgements of the comparison existed and after [my reading](#my-reading-before-any-score) had been committed (`40bb4da`). The full report of the batch is in [judging/evaluation/report.md](judging/evaluation/report.md), and that of the other scenarios, with `claude-sonnet` alone, in [judging/evaluation-others/report.md](judging/evaluation-others/report.md).
 
@@ -514,7 +515,7 @@ What cannot be ruled out: **length**. Rabbit Hole is shorter in 14 of the 16 pai
 | --- | --- | --- |
 | 1 | Preferences per judge | **met**, [Side by side](#side-by-side) |
 | 2 | Weighted scores per judge for all five setups, with findings | **met**, [Scores](#scores). `grill-me`, `idea-refine` and the skill before the redesign have one run each |
-| 3 | A gate table for both hosts, every run counted | **met for Claude Code**, [The gates](#the-gates). **Codex unverified** |
+| 3 | A gate table for both hosts, every run counted | **met for Claude Code**, [The gates](#the-gates). **Codex unverified**. *Added later:* on g08 alone the gates have since been checked in Codex, [cross-agent.md](cross-agent.md) |
 | 4 | Every result labelled | **met**, [What was run](#what-was-run) |
 | 5 | Length, questions and visuals against the samples | **met**, [above](#length-questions-and-visuals) |
 | 6 | References, tokens and time per conversation | **met**, [above](#every-rabbit-hole-conversation) |
@@ -526,7 +527,7 @@ And of the spec's acceptance, what this ticket can speak to:
 | | Point | |
 | --- | --- | --- |
 | 1 | Every gate passes on both hosts | **not met**: scope fails, honest saving does not hold by my reading, Codex is unverified |
-| 2 | The scenario across hosts, with only the folder | **unverified**. Claude to Claude, folder only, passed 6 of 6 new runs |
+| 2 | The scenario across hosts, with only the folder | **unverified**. Claude to Claude, folder only, passed 6 of 6 new runs. *Added later:* **met** with a later text, three times each way between Claude Code and Codex. Honest saving is unverified in one run each way, [cross-agent.md](cross-agent.md) |
 | 3 | Both judges prefer it to the same model alone | **met** |
 
 ## Weaknesses, most serious first

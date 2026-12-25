@@ -3,9 +3,10 @@
 // Never opens key.json.
 import fs from 'node:fs';
 import path from 'node:path';
+import * as host from './codex.mjs';
 import { tokensOf } from './cost.mjs';
 import {
-  DEFAULTS, EVALS, HARNESS, REPO, RUBRIC, askClaude, cli, fail, inOrder, inParallel, jsonLines, loadScenario, object, read, readJson,
+  DEFAULTS, EVALS, HARNESS, REPO, RUBRIC, askClaude, cli, fail, inOrder, inParallel, loadScenario, object, read, readJson,
   rubricItems, run, sha256, withEmptyFolder, writeJson,
 } from './lib.mjs';
 
@@ -95,20 +96,22 @@ const JUDGES = {
     if (!out.structured_output) throw new Error('no structured output');
     return { grade: out.structured_output, models: out.models, cost_usd: out.total_cost_usd, tokens: tokensOf(out.usage) };
   },
-  async codex({ model, system, prompt, schema, cwd, saveAs }) {
+  // In a home of its own, as the partner has. What the owner of this machine set up must not have a say in a grade.
+  codex: ({ model, system, prompt, schema, cwd, saveAs, effort }) => withEmptyFolder(async (aside) => {
     const schemaFile = `${saveAs}.schema.json`;
     const answer = `${saveAs}.answer.json`;
     writeJson(schemaFile, schema);
-    const events = jsonLines(await run('codex', [
-      // `apps` and `plugins` are the account's live connectors, and no conversation that is judged may reach them.
-      'exec', '--ignore-user-config', '--ephemeral', '--skip-git-repo-check', '-s', 'read-only', '--disable', 'apps', '--disable', 'plugins',
-      '-C', cwd, '--output-schema', schemaFile, '-o', answer, '--json', '-m', model, '-',
-    ], { input: `${system}\n\nDo not run commands or read files. Everything you need is below.\n\n${prompt}`, cwd, saveAs }));
+    const session = await host.open({ capabilities: { agents: false, web: false, writing: false }, model, folder: cwd, aside, effort });
+    session.flags.push('--output-schema', schemaFile, '-o', answer);
+    const events = await host.send(session, `${system}\n\nDo not run commands or read files. Everything you need is below.\n\n${prompt}`, { folder: cwd, saveAs });
+    const foreign = host.fromMachine(session);
+    if (foreign) throw new Error(foreign);
     // This judge has a read-only shell, so a grade counts only if it never used it.
-    const commands = events.filter((event) => event.item?.type === 'command_execution').length;
-    if (commands) throw new Error('the judge ran shell commands, so blinding is not certain');
-    return { grade: readJson(answer), models: [model], cost_usd: null, tokens: tokensOf(events.findLast((event) => event.type === 'turn.completed').usage) };
-  },
+    if (host.usedTools(session) || events.some((event) => event.item?.type === 'command_execution')) throw new Error('the judge used a tool, so blinding is not certain');
+    const used = host.effortOf(session);
+    if (used !== effort) throw new Error(`the judge was to think with ${effort} effort, and its session says ${used}`);
+    return { grade: readJson(answer), models: [model], effort, cost_usd: null, tokens: tokensOf(events.findLast((event) => event.type === 'turn.completed').usage) };
+  }),
 };
 
 // A judge is named after its family, with a suffix when one family has several: claude, claude-sonnet.
@@ -123,6 +126,7 @@ if (import.meta.main) {
   const judge = JUDGES[family];
   if (!batch || !judge) fail(usage);
   const model = values.model ?? DEFAULTS.judges[values.judge];
+  const effort = family === 'codex' ? DEFAULTS.codexJudgeEffort : undefined; // The Claude judges keep their own.
   if (!model) fail(`${values.judge} has no default model. Name one with --model.`);
   const dir = path.resolve(values.out, batch);
   const [grades, comparisons, raw] = ['grades', 'comparisons', 'raw'].map((name) => path.join(dir, name));
@@ -163,15 +167,16 @@ if (import.meta.main) {
   const file = ({ name, folder }) => path.join(folder, `${name}.${values.judge}.json`);
   const jobs = values['pairs-only'] ? comparing : [...grading, ...comparing];
   const waiting = jobs.filter((job) => !fs.existsSync(file(job)));
-  const other = jobs.filter((job) => !waiting.includes(job)).map((job) => readJson(file(job)).requested_model).find((used) => used !== model);
-  if (other) fail(`${values.judge} already judged here with ${other}. Give ${model} a name of its own, such as --judge ${family}-2.`);
+  const setup = (requested, how) => `${requested}${how ? `, ${how} effort` : ''}`;
+  const other = jobs.filter((job) => !waiting.includes(job)).map((job) => readJson(file(job))).map((done) => setup(done.requested_model, done.effort)).find((used) => used !== setup(model, effort));
+  if (other) fail(`${values.judge} already judged here with ${other}. Give ${setup(model, effort)} a name of its own, such as --judge ${family}-2.`);
   let failures = 0;
   await inParallel(waiting, values.jobs, async (job) => {
     try {
       const { prompt, schema, result } = job.prepare();
       const started = Date.now();
       const { grade: answer, ...details } = await withEmptyFolder((cwd) => judge({
-        model, system: job.system, cwd, prompt, schema, saveAs: path.join(raw, `${job.name}.${values.judge}`),
+        model, effort, system: job.system, cwd, prompt, schema, saveAs: path.join(raw, `${job.name}.${values.judge}`),
       }));
       writeJson(file(job), { judge: values.judge, requested_model: model, ...details, duration_ms: Date.now() - started, version, judged_at: new Date().toISOString(), ...result(answer) });
       console.error(`${job.name}: judged by ${values.judge}`);

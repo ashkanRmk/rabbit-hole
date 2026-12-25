@@ -1,5 +1,5 @@
-// Codex as the partner. Everything here runs against the stand-in, so it shows what the harness does with Codex as its
-// documentation and source describe it. No live session has confirmed any of it.
+// Codex as the partner. Everything here runs against the stand-in, so it shows what the harness does with Codex as two real
+// sessions showed it (0.179.0, 2026-12-25), and as its documentation and source describe the rest.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -102,6 +102,9 @@ test('a Codex session that shows another skill or uses a connector makes the run
   const unlisted = box.codex(one, [{}], { env: { STANDIN_NO_CATALOG: '1' } }).record;
   assert.equal(unlisted.status, 'void', 'a list that cannot be found is not an empty one');
   assert.match(unlisted.reason, /nobody can tell/);
+  const late = box.codex(one, [{}], { env: { STANDIN_LATE_CONNECTOR: 'gmail' } }).record;
+  assert.equal(late.status, 'void', 'offered in the session, and not used');
+  assert.match(late.reason, /mcp__codex_apps__gmail/);
   const connector = box.codex(one, [{ mcp: 'codex_apps' }]).record;
   assert.equal(connector.status, 'void');
   assert.match(connector.reason, /codex_apps/);
@@ -171,32 +174,36 @@ test('a run stops when the session itself says that more could be written, or sa
   assert.match(quiet.reason, /cannot tell/);
 });
 
-test('what is withheld is switched off, and the record says that Codex does not list what it offers', (t) => {
+test('what is withheld is switched off, and what the session was offered is compared with that', (t) => {
   const box = machine(t);
   const asked = () => box.calls('assistant')[0].args;
   const { record } = box.codex(one, [{}]);
   assert.ok(asked().includes('web_search="live"') && asked().includes('agents.enabled=true') && asked().includes('workspace-write'));
-  assert.equal(record.assistant.sessions[0].offer_confirmed, false);
-  assert.deepEqual(record.assistant.tools_offered, []);
+  assert.deepEqual([record.assistant.sessions[0].offer_confirmed, record.assistant.sessions[0].effort], [true, 'low'], 'Codex keeps its own effort, and the record says which');
+  for (const name of ['spawn_agent', 'web__run', 'apply_patch']) assert.ok(record.assistant.tools_offered.includes(name), name);
   const without = box.codex(one, [{ write: { 'IDEA.md': 'x' } }], { flags: ['--without', 'web,agents,writing'] }).record;
   assert.equal(without.status, 'executed', without.reason);
   assert.ok(asked().includes('web_search="disabled"') && asked().includes('agents.enabled=false') && asked().includes('read-only'));
+  assert.equal(without.assistant.sessions[0].offer_confirmed, true);
+  for (const name of ['spawn_agent', 'web__run', 'apply_patch']) assert.ok(!without.assistant.tools_offered.includes(name), name);
   assert.deepEqual(without.turns[0].assistant.files, []);
   assert.deepEqual(without.turns[0].assistant.failed_writes, ['IDEA.md']);
-  assert.equal(box.converse(one, [{}]).record.assistant.sessions[0].offer_confirmed, true, 'Claude Code lists it');
+  const still = box.codex(one, [{}], { flags: ['--without', 'web'], env: { STANDIN_WEB: '1' } }).record;
+  assert.equal(still.status, 'void');
+  assert.match(still.reason, /the host offers web/);
 });
 
 test('agents, searches and pages are kept as far as Codex reports them, and the gaps are named', (t) => {
   const box = machine(t);
   const { record } = box.codex(one, [{
-    agents: [{ brief: 'Argue against it.', report: 'Smoke.' }, {}], search: [{ query: 'village oven', results: ['https://a.example/1'] }, { query: 'smoke rules' }], open: ['https://a.example/1'],
+    agents: [{ brief: 'Argue against it.', report: 'Smoke.' }, {}], search: [{ query: 'village oven', results: ['https://a.example/1'] }, { query: 'smoke rules' }], open: ['https://a.example/1', { url: 'https://b.example/2', shut: true }],
     run: [{ command: 'cat .agents/skills/rabbit-hole/references/save-and-handoff.md' }],
   }]);
   const [{ assistant }] = record.turns;
-  assert.deepEqual(assistant.agents.map(({ id, brief, result }) => [id, brief, result]), [['1.1', 'Argue against it.', 'Smoke.'], ['1.2', null, null]]);
+  assert.deepEqual(assistant.agents.map(({ id, brief, result, status }) => [id, brief, result, status]), [['1.1', null, 'Smoke.', 'completed'], ['1.2', null, null, 'unknown']], 'a brief is encrypted');
   assert.deepEqual(assistant.searches, [{ query: 'village oven', by: null, found: ['https://a.example/1'], answer: null }, { query: 'smoke rules', by: null, found: [], answer: null }]);
-  assert.deepEqual(assistant.pages, [{ url: 'https://a.example/1', by: null, opened: null, answer: null }], 'whether it opened is not reported');
-  assert.deepEqual(assistant.not_reported, ['agents', 'web results']);
+  assert.deepEqual(assistant.pages, [{ url: 'https://a.example/1', by: null, opened: true, answer: null }, { url: 'https://b.example/2', by: null, opened: false, answer: null }]);
+  assert.deepEqual(assistant.not_reported, ['agents', 'web results'], 'what an agent did is in a session of its own, and one search came without results');
   assert.deepEqual(record.assistant.references_opened, ['rabbit-hole/references/save-and-handoff.md']);
 });
 
@@ -207,6 +214,7 @@ test('a write by a shell command shows in the folder, and one that may have fail
   assert.deepEqual([written.files[0].path, written.not_reported], ['IDEA.md', []]);
   assert.deepEqual(turn({ shell: { '../IDEA.md': 'Oven.' } }).not_reported, ['failed writes']);
   assert.deepEqual(turn({ run: [{ command: 'ls -a .rabbit-hole', code: 1 }, { command: 'cat IDEA.md 2>/dev/null', code: 1 }] }).not_reported, [], 'a look that failed is no write');
+  assert.deepEqual(turn({ run: [{ command: 'for f in ../a b; do echo x > $f; done', said: 'zsh:1: operation not permitted: ../a' }] }).not_reported, ['failed writes'], 'a command can end well although a write in it was refused');
   assert.deepEqual(turn({ write: { 'IDEA.md': 'Oven.' }, failFirst: true }).not_reported, ['failed writes'], 'the text of the part that failed is not reported');
 });
 
@@ -225,12 +233,4 @@ test('tokens are counted once, although a resumed Codex session reports them fro
   assert.deepEqual(record.turns.map((turn) => turn.assistant.output_tokens), [7, 7, 7]);
   assert.deepEqual(conversingCost(record, run).tokens, { input: 300, cached: 120, output: 21 });
   assert.equal(conversingCost(record, run).usd, null);
-});
-
-test('a conversation in which Codex took part is not compared as if the offers were known to be the same', (t) => {
-  const box = machine(t);
-  const runs = [box.both('claude')(comesBack, [{}, {}]).run, box.both('codex,claude')(comesBack, [{}, {}], { arm: 'no-skill' }).run];
-  const blind = box.script('blind.mjs', ['b1', ...runs, '--compare', 'rabbit-hole:no-skill', '--out', path.join(box.dir, 'judging')]);
-  assert.equal(blind.status, 1);
-  assert.match(blind.stderr, /not listed by the host/);
 });

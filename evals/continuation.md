@@ -12,7 +12,7 @@ Results for issue #30, the second pass over the memory wording that #29 left ope
 - **A reply takes 13 seconds at the median**, against 7 without a memory. That has not improved since #29.
 - It cost $29.29 of the $30 allowed.
 
-Every judgement comes from one model family, Claude. No Codex call was made, and everything about Codex is **unverified**.
+Every judgement comes from one model family, Claude. No Codex call was made, and everything about Codex is **unverified**. *Added later (2026-12-25):* the move between Claude Code and Codex has since been run, three times each way, with a later text of the skill ([cross-agent.md](cross-agent.md)).
 
 ## The principle
 
@@ -147,7 +147,7 @@ In the eight gate scenarios (g01 to g08) the median is 11.3 seconds. Over all 20
 | Criterion | Result |
 | --- | --- |
 | The continuation gate three of three in Claude Code | **Met**, 18 of 18 |
-| The same in Codex, and from each to the other | **Unverified**. Claude to Claude, folder only: 3 of 3 from Opus to Sonnet and 3 of 3 back. That is not a cross-host result |
+| The same in Codex, and from each to the other | **Unverified**. Claude to Claude, folder only: 3 of 3 from Opus to Sonnet and 3 of 3 back. That is not a cross-host result. *Added later:* from each to the other the continuation gate passed 3 of 3 with a later text, [cross-agent.md](cross-agent.md). Codex alone, from one session to the next, is still unverified |
 | After an abrupt stop, everything stated before it is known | **Met** (c05, g01, g08), gate and author |
 | Only `IDEA.md` left, and missing files are not a problem | **Met**, 3 of 3. The missing file is named in passing |
 | The first reply orients and adds something new | **Met**, 18 of 18 |
@@ -188,4 +188,4 @@ And what was still open from the others:
 1. **Details that reach only the notes**, above. Either try answering before saving, host by host, or accept it.
 2. **A lighter goodbye for a talk that has no plan** (s11).
 3. **The waiting.** Most of it is writing the file. Saving less often would shorten it and would weaken the promise about a sudden stop.
-4. **Codex**, for all of it.
+4. **Codex**, for all of it. *Added later:* the move between the two hosts has been tested since, [cross-agent.md](cross-agent.md).

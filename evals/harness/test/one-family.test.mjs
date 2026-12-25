@@ -14,7 +14,7 @@ function batch(t) {
   const log = path.join(dir, 'calls.jsonl');
   const script = (name, ...args) => spawnSync(process.execPath, [path.join(HARNESS, name), ...args], {
     encoding: 'utf8',
-    env: { ...process.env, PATH: `${path.join(HARNESS, 'test/bin')}${path.delimiter}${process.env.PATH}`, CLAUDE_CONFIG_DIR: path.join(dir, 'config'), STANDIN_LOG: log },
+    env: { ...process.env, PATH: `${path.join(HARNESS, 'test/bin')}${path.delimiter}${process.env.PATH}`, CLAUDE_CONFIG_DIR: path.join(dir, 'config'), CODEX_HOME: path.join(dir, 'codex'), STANDIN_LOG: log },
   });
   const out = ['--out', path.join(dir, 'judging')];
   const runs = ['rabbit-hole', 'no-skill'].map((arm) => {

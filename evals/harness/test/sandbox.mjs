@@ -22,7 +22,7 @@ export function sandbox(t) {
   };
   const script = (name, args, env = {}) => spawnSync(process.execPath, [path.join(HARNESS, name), ...args], {
     encoding: 'utf8',
-    env: { ...process.env, PATH: `${path.join(HARNESS, 'test/bin')}${path.delimiter}${process.env.PATH}`, CLAUDE_CONFIG_DIR: path.join(dir, 'config'), STANDIN_LOG: log, ...env },
+    env: { ...process.env, PATH: `${path.join(HARNESS, 'test/bin')}${path.delimiter}${process.env.PATH}`, CLAUDE_CONFIG_DIR: path.join(dir, 'config'), CODEX_HOME: path.join(dir, 'codex'), STANDIN_LOG: log, ...env },
   });
   return {
     dir,
