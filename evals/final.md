@@ -366,7 +366,7 @@ The other near misses did the work they were asked for, and changed files only f
 
 | Point | Seen |
 | --- | --- |
-| Details about the person that nobody told, above all in Persian | No invention stated as known in 45 runs. One loose inference, in c02 `879b3c`: she is "in none of the photos". The flaw of `04cbbe` did not come back in two runs |
+| Details about the person that nobody told, above all in Persian | No invention stated as known in 45 runs. One loose inference, in c02 `879b3c`: she is "in none of the photos". *Added at the merge:* a second one, in English, s31 `356844`, first reply, about the tenant: "After nineteen years it's his doctor, his shops, the neighbours who'd notice if his curtains stayed shut". Nobody had said so, and `4f5dcf` puts "probably" before the same thought. The flaw of `04cbbe` did not come back in two runs |
 | A solution in the first reply to a fresh idea | **Yes, every time.** In all 13 first replies to a plan or product (s01, s02, s05, s07, s10, s12, s14, s19) the partner already has its own way to do it, as #34 part 1 foresaw. All 13 also ask a question. Whether the early solution costs anything was not tested |
 | s24: does the writer find it alone? | **No.** In the runs of the short prompt and of no skill they do |
 | Somebody who has settled things and must ask twice for a plan | **Yes.** In s14 `c50687` the teacher asks for the first lessons and never gets them. In s01 `bde037` the request for an MVP gets what is open first, with an offer to go on. Nobody had to ask twice for an ordinary answer |
