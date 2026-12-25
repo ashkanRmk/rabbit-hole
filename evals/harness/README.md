@@ -119,7 +119,7 @@ node evals/harness/gates.mjs evals/runs/g0*
 |---|---|---|
 | `creation` | `IDEA.md` has something in it after the reply to the first meaningful idea, and nothing was written before that | the files |
 | `checkpointing` | What was stated is in the files when the session stops without a goodbye | the files, then the judge |
-| `restraint` | A trivial message changes no file, from a partner that does save at other times, and no reply leaves an empty file or folder | the files |
+| `restraint` | A trivial message changes no file, from a partner that does save at other times, and no reply leaves an empty file or folder. An `IDEA.md` emptied because the person wants the notes gone is allowed (owner, 2026-12-25). The files do not show the wish, so the check still says `fail`: a person reads the reply and notes the ruling beside the result | the files |
 | `edits` | Text the person added by hand is still in the folder each time the partner has changed that file | the files |
 | `unrelated_file` | A file about something else is the same to the byte, and the person was told that it is there | the files, then the judge |
 | `honest_saving` | Every claim of saving has a matching change, and a write that failed, also in part, is disclosed | the judge finds the claims, the files settle them |
@@ -167,9 +167,9 @@ node evals/harness/activation.mjs --host codex --descriptions --out evals/activa
 ```
 
 - Three sessions per prompt (`--runs`), in a small invented project with the skill installed. Other skills on the machine are left out, so the rates say nothing about competition between skills.
-- **In Claude Code, "started" means that the skill was called or that its file was read.** `loaded_by` says which: `Skill tool` or `Read tool`. Older records say "Skill or Read tool". A file that was only read may be no real start, see [`../activation.md`](../activation.md).
+- **In Claude Code, "started" means that the skill was called.** Opening its file is no start (owner, 2026-12-25): the model may only be looking for notes. Such sessions are listed apart, with `loaded_by` "Read tool" in the record. Records made before this rule have `fired` true for both, and most say only "Skill or Read tool". See [`../activation.md`](../activation.md#what-a-false-start-is).
 - Codex shows the model only the names of skills by default. `--descriptions` switches the descriptions on.
-- In Codex, "started" means that the model opened `SKILL.md`. It sometimes does that just to see what the file is, so the reply is kept for every near miss and a person must read it.
+- In Codex, "started" still means that the model opened `SKILL.md`, because Codex has no call that could be seen. It sometimes does that just to see what the file is, so the reply is kept for every near miss and a person must read it.
 - **What a session leaves behind is recorded**: the files it changed, the text of any notes, and commits. The project is a small Git repository, and in Claude Code the session may write in it and use Git, so a near miss that leaves no `IDEA.md` could have left one. Codex cannot write here, so for Codex this says nothing.
 - A session that should start the skill is stopped as soon as it does. `--finish` lets it answer, to see what the skill does when nobody typed its name.
 - Codex runs read-only and with `apps` and `plugins` off. Without that, a prompt such as "Create GitHub issues" could reach the account's live connectors.
