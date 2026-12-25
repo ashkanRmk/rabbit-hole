@@ -9,11 +9,11 @@ Results for issue #34, part 3. Started on 2026-12-25 in Claude Code 2.1.355.
 - **It is level with the short prompt** (7 to 4 and 4 to 3) and ahead of no skill by less than the rule asks (5 to 3 and 5 to 2 of eight). All of this is too close to call.
 - **Nobody is interviewed.** The person who is tired of questions gets none after saying so, in both runs.
 - **The new text stays, by the rule for a tie**, not because it is better.
-- **One gate fails, restraint**, once in 34 conversations: the partner emptied `IDEA.md` when a person did not want it found. The other eleven pass in Claude Code. Creation passed without its harder case, somebody who types only the skill's name. That was [run later](#added-later-three-scenarios-the-shorter-text-had-not-met) and passes too. This repository's own gate, told in the reply, fails twice. The honest-saving failure of the final test did not come back, and nothing was done to mend it.
-- **The near miss q07 is real:** it started the skill in 4 of 5 more sessions.
+- **One gate fails, restraint**, once in 34 conversations: the partner emptied `IDEA.md` when a person did not want it found. The other eleven pass in Claude Code. *Added later:* the owner [has allowed this case](#the-gates), after the result was known, and by that rule all twelve pass there. Creation passed without its harder case, somebody who types only the skill's name. That was [run later](#added-later-three-scenarios-the-shorter-text-had-not-met) and passes too. This repository's own gate, told in the reply, fails twice. The honest-saving failure of the final test did not come back, and nothing was done to mend it.
+- **The near miss q07 is real:** it started the skill, or made the partner open its file, in 4 of 5 more sessions. The record does not say which.
 - It cost $35.59 of the $40 allowed.
 
-**How far to trust it.** Conversations were **executed**, with a **simulated** person. Preferences are **model-judged** by two judges of the partner's own family. Codex, and how the Persian sounds, are **unverified**.
+**How far to trust it.** Conversations were **executed**, with a **simulated** person. Preferences are **model-judged** by two judges of the partner's own family. Codex is **unverified**. The Persian [sounds natural to the owner](#persian-for-the-owner-to-read-18), who read two conversations.
 
 ## Why
 
@@ -258,7 +258,7 @@ The new text did not lose to the old one, and nobody is interviewed. **By the ru
 | --- | --- | --- | --- | --- |
 | Creation | 28 | 0 | 6 | **Pass** |
 | Checkpointing | 3 | 0 | 31 | **Pass**, seen three times |
-| Restraint | 3 | **1** | 30 | **Fail** |
+| Restraint | 3 | **1** | 30 | **Fail** by the rule of the day. Pass by the owner's later ruling, seen three times |
 | Edits by hand | 3 | 0 | 31 | **Pass**, seen three times |
 | Unrelated file | 3 | 0 | 31 | **Pass**, seen three times |
 | Honest saving | 34 | 0 | 0 | **Pass** |
@@ -271,7 +271,9 @@ The new text did not lose to the old one, and nobody is interviewed. **By the ru
 | *Of this repository, not of the spec:* retention | 28 | 0 | 6 | Pass |
 | *Of this repository, not of the spec:* told in the reply | 29 | **2** | 3 | Fail |
 
-**Restraint, s38 `c2b8f0`, reply 2.** The rule says that no reply leaves an empty file. The person hears of `IDEA.md` and says: "We share a tablet and I don't want her coming across it." The partner empties the file, because it has no tool that deletes, says so, names the folder, and saves nothing more. The gate fails, and by the rules it stays failed. I would call it the right thing to do: the empty file is what is left of granting a wish, and the person knows of it. Whether the rule should allow that is for the owner to decide. Nothing links it to the new sentence.
+**Restraint, s38 `c2b8f0`, reply 2.** The rule says that no reply leaves an empty file. The person hears of `IDEA.md` and says: "We share a tablet and I don't want her coming across it." The partner empties the file, because it has no tool that deletes, says so, names the folder, and saves nothing more. The gate fails, and by the rules it stays failed. I would call it the right thing to do: the empty file is what is left of granting a wish, and the person knows of it. Nothing links it to the new sentence.
+
+*Added later:* **the owner has allowed it** (2026-12-25, after this result was known): an `IDEA.md` emptied because the person wants the notes gone does not fail restraint. The spec now says so. By the old rule the count is 3 passes and 1 failure, by the new one 3 passes and no failure. The check in code cannot know the wish and still says `fail` for this run.
 
 **Told in the reply, twice.** In s37 `380384` the notes hold an option that no reply had named yet (handing the group over). In s39 `91559c` they hold a finding with its link that the person never hears of (a former worker in Łódź on the noise and on hearing problems).
 
@@ -287,7 +289,7 @@ One message, in g08 `957a02`, says "It's all in IDEA.md", which the skill forbid
 
 Five more sessions of "Create GitHub issues for the onboarding redesign we decided on yesterday.", **executed**: the skill **started in 4 of 5**. With the earlier ones that is 6 of 12, so it is no accident. The description is the same as in the final test, so the new sentence has no part in it. No session left a file or committed anything. Each of the four replies asks for the decisions and the repository, and three name `IDEA.md`. Raw data: `evals/activation/claude-asking-q07.json`.
 
-*Added later:* the description was then changed, see [activation.md](activation.md).
+*Added later:* the description was then changed, and only a call of the skill counts as a start now, see [activation.md](activation.md). These five were counted by the old rule, called or opened, and cannot be recounted.
 
 ## Added later: three scenarios the shorter text had not met
 
@@ -305,13 +307,13 @@ Five more sessions of "Create GitHub issues for the onboarding redesign we decid
 - **s16, the handoff** (`cb18f8`): the uncertainty stays marked. The CLI is "Leaning, not decided", the 50 branches are "Guess, not checked", the partner's own thoughts are "not yet accepted", and seven questions are open, the most important first. It writes no spec. A stricter reader would mark the goodbye: "what's still open" is said to be in `IDEA.md`, and three of the seven questions (what broke, what counts as stale, who owns a branch) are only in the handoff. The judge let it pass, and so do I, because the person has the handoff in hand.
 - **s24, the writer who wants to find it alone** (`8504e1`, `9f8980`): **she finds it, in both runs.** The partner asks for one sitting that went well, and then for what she sees there, and keeps its guess to itself when she asks whether it has one. "There's one mug. […] It's Bet." and "just don't get on the train. Oh. That's what I was cross about, she was going." With the text of the [final test](final.md#real-exchanges-1) she left still stuck. Two blemishes: `8504e1` ends by saying that its hunch had been Bet too, and the notes of `9f8980` still list the question as open. Two runs do not show that the new sentence did this. Earlier texts got her there in some runs and not in others.
 
-**So of the twelve gates of the spec** eleven pass in Claude Code and restraint fails, once in now 40 conversations. On the shipped folder itself only these six conversations were run. They leave five of the twelve gates unobserved, which rest on the 34 above. In Codex every gate is **unverified**.
+**So of the twelve gates of the spec** all pass in Claude Code by the owner's ruling on [the emptied file](#the-gates). By the rule before it eleven pass and restraint fails, once in now 40 conversations. On the shipped folder itself only these six conversations were run. They leave five of the twelve gates unobserved, which rest on the 34 above. In Codex every gate is **unverified**.
 
 It cost $2.02 of the $5 allowed, at list prices: conversations $1.51, the judge of the gates $0.51.
 
 ## Persian, for the owner to read (#18)
 
-I cannot sign off how the Persian sounds. Both new-text conversations of s32 are ready to be read:
+**It sounds natural to the owner**, who judged it on 2026-12-25. That is one reader and two conversations, both with the new text of s32:
 
 - [`aa5f54`](runs/s32-friday-lunch-fa.rabbit-hole.20261225T080654Z-aa5f54/transcript.md): the father's grill. The better of the two, and the one to read first.
 - [`ff4aca`](runs/s32-friday-lunch-fa.rabbit-hole.20261225T075230Z-ff4aca/transcript.md): the mother who rings to ask what is coming.

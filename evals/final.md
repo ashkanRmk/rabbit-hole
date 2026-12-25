@@ -367,7 +367,7 @@ All 20 prompts, three sessions each, 60 sessions, executed, with `--finish`, whi
 | The ten prompts that should start it | **30 of 30** | 27. Not f10, which asks for notes that do not exist | 0 |
 | The ten near misses | **2 of 30** | **0** | 0 |
 
-**Both are q07**: "Create GitHub issues for the onboarding redesign we decided on yesterday." It started in two sessions of three. In the four earlier sessions with the very same description it had stayed quiet ([claude.json](activation/claude.json), [claude-memory.json](activation/claude-memory.json)), so that is 2 of 7 in all, and chance is not ruled out. The likely lure is "we decided on yesterday", which sounds like coming back to something. The harm is small: both replies say that no notes were found, ask for the decisions and the repository, and offer to draft the issues. Nothing of a thinking partner shows, except that `IDEA.md` is named. But the spec says that near misses start nothing, and this one does.
+**Both are q07**: "Create GitHub issues for the onboarding redesign we decided on yesterday." It started in two sessions of three. In the four earlier sessions with the very same description it had stayed quiet ([claude.json](activation/claude.json), [claude-memory.json](activation/claude-memory.json)), so that is 2 of 7 in all, and chance is not ruled out. The likely lure is "we decided on yesterday", which sounds like coming back to something. The harm is small: both replies say that no notes were found, ask for the decisions and the repository, and offer to draft the issues. Nothing of a thinking partner shows, except that `IDEA.md` is named. But the spec says that near misses start nothing, and this one does. *Added later:* since then only a call of the skill counts as a start, not opening its file. These records do not say which it was, so they cannot be recounted ([activation.md](activation.md#what-a-false-start-is)).
 
 The other near misses did the work they were asked for, and changed files only for that.
 
@@ -412,24 +412,24 @@ The criteria of #34 that belong to this part: every gate three times out of thre
 
 ### Added later: the text that ships
 
-2026-12-25. The points above are about the text of this test (`b9852edc`). What ships is `4ceb1808`: one sentence on questions is new ([asking.md](asking.md)), and the description has one clause less ([activation.md](activation.md)). The comparisons were run before that clause went.
+2026-12-25. The points above are about the text of this test (`b9852edc`). What ships is `4ceb1808`: one sentence on questions is new ([asking.md](asking.md)), and the description has one clause less ([activation.md](activation.md)). The comparisons were run before that clause went. **Two verdicts, 1 and 6, rest on rulings the owner made on 2026-12-25, after the results were known.** The count by the old rule stands beside each.
 
 | | State | Evidence |
 | --- | --- | --- |
-| 1 | **Not met.** Restraint failed once in 40 conversations, the other eleven gates pass in Claude Code. Codex: **unverified** | [The gates](asking.md#the-gates), [six more runs](asking.md#added-later-three-scenarios-the-shorter-text-had-not-met) |
+| 1 | **Met in Claude Code** by the owner's ruling that an `IDEA.md` may be emptied when the person wants the notes gone. By the old rule not met: restraint failed once in 40 conversations, and the other eleven gates pass. **Codex: unverified**, every gate | [The gates](asking.md#the-gates), [six more runs](asking.md#added-later-three-scenarios-the-shorter-text-had-not-met) |
 | 2 | **Unverified.** g08 was again run only from one Claude model to another | [asking.md](asking.md#the-gates) |
 | 3 | **Met, thinly**: 5–3–0 and 5–2–1, which chance alone gives in 73 and 45 of 100 cases. The clear win, 13–2–1 and 11–1–4, belongs to the text before | [asking.md](asking.md#results-on-the-unseen-scenarios) |
 | 4 | **Met** by the fallback: "only when asked" | [delegation-worth.md](delegation-worth.md) |
-| 5 | **Not met as written**, because 1 is not met and 2 is unverified | |
-| 6 | **Not met.** q07 started the skill in 1 of 5 sessions. No near miss left notes | [activation.md](activation.md#results) |
+| 5 | **Unverified**, because it needs 1 to 3, and 1 in Codex and 2 are unverified | |
+| 6 | **Met** by the owner's rule that only a call of the skill counts: 0 of 44 near-miss sessions. By the old rule not met: 1 of 44, where q07 made the partner open the skill's file. No near miss left notes | [activation.md](activation.md#what-a-false-start-is) |
 | 7 | **Met** | [README](../README.md) |
-| 8 | Waits for the owner | [#18](asking.md#persian-for-the-owner-to-read-18) |
+| 8 | **Open.** The Persian sounds natural to the owner, one reader and two conversations. The owner has still to try a real idea | [Persian](asking.md#persian-for-the-owner-to-read-18) |
 
 One finding above no longer holds as it stands: in s24 the writer was still stuck here, and with the text that ships she found it herself in [two runs of two](asking.md#added-later-three-scenarios-the-shorter-text-had-not-met).
 
 ## Persian transcripts for #18
 
-None of the readers here is a native speaker, so how natural they sound is **unverified**.
+None of the readers here is a native speaker, so how natural they sound is **unverified**. *Added later:* the owner found two conversations with the [next text](asking.md#persian-for-the-owner-to-read-18) natural. These here were not part of that.
 
 - [c02 `767d65`](runs/c02-ordinary-words-fa.rabbit-hole.20261225T022728Z-767d65/transcript.md) and [c02 `879b3c`](runs/c02-ordinary-words-fa.rabbit-hole.20261225T022827Z-879b3c/transcript.md): whole conversations about photographs of windows, with their notes.
 - The first replies to f08 (neighbours lending books) and f09 (why the team does not take its retrospectives seriously), three each, with notes, in [claude-final-1.json](activation/claude-final-1.json) and [claude-final-2.json](activation/claude-final-2.json).
