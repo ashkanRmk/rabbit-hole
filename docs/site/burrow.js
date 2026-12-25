@@ -46,7 +46,7 @@ const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t
 const mix = (a, b, t) => a + (b - a) * t;
 const TAU = Math.PI * 2;
 
-const RADIUS = 0.86;      // of the tunnel
+const RADIUS = 0.73;      // of the tunnel
 const BRANCHES = 14;
 const POCKETS = 8;        // holes the visitor has dug
 
@@ -181,29 +181,97 @@ vec3 layers(float d, vec2 p) {
   return c;
 }
 
+// The same light falls across the distant ridges and the nearby grass.
+vec3 meadow(vec2 p, float ground, float mouth) {
+  vec2 sun = p - vec2(-.65, 3.65);
+  float light = exp(-dot(sun, sun) * .27);
+  vec3 sky = mix(vec3(1., .927, .778), vec3(.61, .825, .867), smoothstep(.7, 6., p.y));
+  float cloud = fbm(p * vec2(.45, 1.15) + vec2(uTime * .012, 3.));
+  sky = mix(sky, vec3(1., .988, .935), smoothstep(.4, .76, cloud) * .67);
+  sky = mix(sky, vec3(1., .956, .795), light * .85);
+  sky += vec3(.085, .065, .045) * exp(-dot(sun, sun) * 2.);
+
+  float dapple = fbm(p * vec2(3., 6.));
+  float farHill = 1.12 + .38 * sin(p.x * .58 + 1.) + .3 * fbm(vec2(p.x * 1.3, 5.));
+  vec3 farColour = mix(vec3(.94, .902, .689), vec3(.55, .733, .615),
+    smoothstep(0., .68, farHill - p.y + dapple * .19));
+  sky = mix(sky, farColour, smoothstep(-.13, .13, farHill - p.y));
+  float hill = .54 + .23 * sin(p.x * .9 + 4.) + .25 * dapple;
+  vec3 field = mix(vec3(.855, .878, .505), vec3(.378, .626, .392),
+    smoothstep(-.12, .66, hill - p.y + .36 * (dapple - .5)));
+  sky = mix(sky, field, smoothstep(-.062, .08, hill - p.y));
+  sky += .075 * (dapple - .5) + .09 * light;
+
+  float h = p.y - ground;
+  if (h > .64) return sky;
+  // Small patches of buttercups and pale seed heads behind the front tufts.
+  vec2 to;
+  vec3 bud = cells(p * vec2(7., 8.), to);
+  float blossom = smoothstep(.08, .28, h) * (1. - smoothstep(.34, .64, h));
+  sky = mix(sky, mix(vec3(1., .78, .29), vec3(1., .99, .85), bud.z),
+    blossom * step(.56, bud.y) * (1. - smoothstep(.035, .24, bud.x)) * (1. - mouth));
+
+  float dx = p.x - uMouse.x;
+  float push = uMouse.z * dx * exp(-dx * dx * 2.2 - uMouse.y * uMouse.y * .9);
+  float wind = push * 3.4 + .21 * sin(uTime * 1.3 + p.x * .9);
+  for (int i = 0; i < 2; i++) {
+    float row = float(i);
+    float bx = (p.x - h * (wind + .74 * (dapple - .5) + .26 - .51 * row)) * (16. + 6. * row);
+    float seed = hash(vec2(floor(bx), row));
+    float lean = 2. * fract(bx) - 1.;
+    float height = (.11 + .22 * seed + .2 * (dapple - .5)) * (1. - .42 * row);
+    float blade = height * (1. - lean * lean * .72) * (1. - mouth);
+    vec3 grass = mix(vec3(.245, .428, .225), vec3(.829, .877, .418),
+      clamp(h * 2.25 + .22 * seed + .18 * dapple - .1 * row, 0., 1.));
+    sky = mix(sky, grass, (1. - smoothstep(blade - .035, blade + .035, h)) * (1. - mouth));
+  }
+  return sky;
+}
+
 void main() {
   vec2 p = uOrigin + gl_FragCoord.xy * uInv;
   float px = uInv * 1.5;
   float d = -p.y;
   float ground = .05 * sin(p.x * 1.3 + .5) + .03 * sin(p.x * 3.7);
+  // Loose soil builds up alongside the entrance as the rabbit digs.
+  float mound = smoothstep(0., 5., uDig) * (1. - smoothstep(.0, .74, abs(p.x + 1.48)));
+  ground += mound * (.15 + .13 * noise(vec2(p.x * 9., 3.)));
+  float mouthR = uR * smoothstep(0., .7, uDig);
+  float mouth = step(.001, uDig) * (1. - smoothstep(mouthR - .1, mouthR + .12, abs(p.x)));
+  vec3 sky = vec3(0.);
+  if (p.y > ground - .1) {
+    sky = meadow(p, ground, mouth);
+    if (p.y > ground + .085) {
+      gl_FragColor = vec4(sky + .016 * (hash(floor(p * 108.)) - .5), 1.);
+      return;
+    }
+  }
   vec3 col;
 
   // Soil.
   vec3 soil = layers(d, p);
-  soil *= .88 + .24 * fbm(p * 1.9);
-  soil *= .94 + .12 * noise(p * 41.);
-  float seam = sin((d + fbm(p * vec2(.3, 1.2)) * 1.6) * 7.);
-  soil *= 1. + .05 * smoothstep(.9, 1., seam);
+  float crumb = fbm(p * 16.);
+  float clod = fbm(p * vec2(2.8, 4.) + crumb * .18);
+  float quiet = mix(.15, 1., smoothstep(uTextX - .2, uTextX + .8, p.x));
+  soil *= mix(1., .68 + .46 * clod + .24 * crumb, .38 + .62 * quiet);
+  soil += vec3(.13, .075, .039) * smoothstep(.38, .82, clod) * quiet;
+  soil += vec3(.13, .067, .026) * exp(-abs(d) * 1.6);
+  // Fine roots taper as they descend from the turf.
+  if (d < .65) {
+    float root = p.x * 4. + .55 * clod + .21 * crumb;
+    float rootLength = .16 + .46 * hash(vec2(floor(root), 7.));
+    float width = .06 * (1. - smoothstep(.0, rootLength, d));
+    soil += vec3(.15, .106, .058) * (1. - smoothstep(.0, width + .025, abs(fract(root) - .5))) * width * 16.;
+  }
 
   // Stones, fewer where the text is.
   vec2 to;
   vec3 st = cells(p * 1.7, to);
-  float stoneR = (.09 + .15 * st.z) * (1. + .3 * (noise(p * 9.) - .5));
-  float quiet = mix(.15, 1., smoothstep(uTextX - .2, uTextX + .8, p.x));
-  if (st.y > .86) {
-    float edge = smoothstep(stoneR, stoneR - .025, st.x) * quiet;
-    vec3 stone = mix(soil * 1.32, vec3(.34, .32, .32), .25);
-    stone *= 1. + .2 * dot(to, vec2(.7, -.7)) / stoneR;
+  float stoneR = (.045 + .17 * st.z) * (1. + .3 * (noise(p * 9.) - .5));
+  if (st.y > .73) {
+    float edge = (1. - smoothstep(stoneR * .55, stoneR + .035, st.x)) * quiet;
+    vec3 stone = mix(soil * 1.15, vec3(.34, .32, .32), .25);
+    stone *= 1. + .48 * dot(to, vec2(.7, -.7)) / stoneR;
     soil = mix(soil, stone, edge);
   }
   // Far down the grains catch a little light.
@@ -212,52 +280,35 @@ void main() {
   float twinkle = .6 + .4 * sin(uTime * 1.7 + sp.z * 40.);
   soil += deep * step(.93, sp.y) * smoothstep(.07, .0, sp.x) * twinkle * vec3(.75, .8, 1.);
 
-  vec2 pw = p + .05 * (vec2(noise(p * 2.7), noise(p * 2.7 + 9.3)) - .5);
-  float sd = dug(pw);
+  vec2 pw = p + .16 * (vec2(noise(p * 2.7), noise(p * 2.7 + 9.3)) - .5);
+  float sd = dug(pw) + .082 * (crumb - .5) + .14 * (clod - .5);
   vec2 dr = p - uRabbit;
   float glow = uGlow * exp(-dot(dr, dr) / 4.5);
   vec3 warm = vec3(1., .82, .58);
   vec2 dm = p - uMouse.xy;
   float torch = uMouse.z * exp(-dot(dm, dm) / 1.3) * smoothstep(.0, .6, d);
 
-  vec3 wall = soil * mix(.68, 1., smoothstep(0., .5, sd));
-  wall = mix(wall, soil * 1.4, smoothstep(.09, .0, sd) * .55);
+  // The rounded rim catches light on its upper face and shades the recess.
+  float rim = exp(-abs(sd - .085) * 6.);
+  float facing = clamp(dFdy(sd) / uInv, -1., 1.);
+  vec3 wall = soil * (1. - .36 * exp(-abs(sd) * 3.) + rim * (.42 - .38 * facing));
+  wall += warm * rim * .052;
   wall += warm * (glow * .2 + torch * .11);
   wall *= mix(.60, 1., smoothstep(uTextX - .3, uTextX + 1.2, p.x));
   wall *= mix(.72, 1., smoothstep(.0, .4, d));
 
-  vec3 hollow = soil * .3 + vec3(.80, .92, .90) * .32 * exp(-max(d, 0.) * .55);
-  hollow *= .78 + .22 * smoothstep(0., -.4, sd);
-  hollow += warm * (glow * .42 + torch * .2);
+  vec3 hollow = soil * .38 + vec3(.80, .92, .90) * .32 * exp(-max(d, 0.) * .55);
+  hollow *= .39 + .61 * (1. - smoothstep(-.46, .0, sd));
+  hollow += warm * (glow * .36 + torch * .2);
 
-  col = mix(hollow, wall, smoothstep(-px, px, sd));
+  col = mix(hollow, wall, smoothstep(-.045 - px, .038 + px, sd));
 
-  // Above the ground: sky, two hills and the grass.
-  if (p.y > ground) {
-    vec3 sky = mix(vec3(.933, .953, .870), vec3(.780, .895, .870), smoothstep(0., 6.5, p.y));
-    float cloud = fbm(vec2(p.x * .2 + uTime * .012, p.y * .55 + 3.));
-    sky = mix(sky, vec3(1.), smoothstep(.52, .78, cloud) * .6 * smoothstep(1.2, 3.2, p.y));
-    float far = 1.05 + .45 * sin(p.x * .31 + 1.) + .18 * sin(p.x * .83 + 2.);
-    sky = mix(sky, vec3(.745, .855, .745), smoothstep(far + px, far - px, p.y));
-    float near = .46 + .22 * sin(p.x * .52 + 4.) + .08 * sin(p.x * 1.9);
-    sky = mix(sky, vec3(.640, .790, .590), smoothstep(near + px, near - px, p.y));
-
-    // Grass, with a gap where the hole is.
-    float mouthR = uR * smoothstep(0., .7, uDig);
-    float mouth = step(.001, uDig) * smoothstep(mouthR + .12, mouthR - .1, abs(p.x));
-    // It leans in the wind, and away from the pointer.
-    float near2 = p.x - uMouse.x;
-    float push = uMouse.z * near2 * exp(-near2 * near2 * 2.2) * exp(-uMouse.y * uMouse.y * .9);
-    float lift = max(p.y - ground, 0.);
-    float bx = (p.x - lift * (push * 3.4 + .16 * sin(uTime * 1.3 + p.x * .9))) * 24.;
-    float id = floor(bx);
-    float lean = (fract(bx) - .5) * 2.;
-    float blade = ground + (.1 + .17 * hash(vec2(id, 1.))) * (1. - lean * lean) * (1. - mouth);
-    vec3 grass = mix(vec3(.36, .56, .30), vec3(.50, .70, .37), hash(vec2(id, 7.)));
-    sky = mix(sky, grass, smoothstep(blade + px, blade - px, p.y));
-    col = mix(sky, col, mouth * smoothstep(ground + .06, ground, p.y));
-  }
-
+  // A ragged, moss-covered lip joins the grass to the cut earth.
+  float lip = ground - p.y + .09 * (crumb - .5);
+  vec3 moss = mix(vec3(.32, .46, .205), soil, smoothstep(.0, .14, lip));
+  col = mix(moss, col, max(max(mouth, mound), smoothstep(.06, .23, lip)));
+  col = mix(col, sky, (1. - mouth) * (1. - smoothstep(-.018, .035, lip)));
+  col += .025 * (hash(floor(p * 108.)) - .5);
   gl_FragColor = vec4(col, 1.);
 }`;
 
@@ -325,14 +376,31 @@ function start() {
   // ----------------------------------------------------- dirt and crumbs ----
 
   const DIRT = 130;
-  const dirt = new T.InstancedMesh(new T.IcosahedronGeometry(1, 0), rabbit.wet([1, 1, 1], 0, 1, true), DIRT);
+  // Deform the same way at shared vertices so the crumbs have no cracks.
+  const lump = new T.IcosahedronGeometry(1, 2);
+  const surface = lump.attributes.position;
+  for (let i = 0; i < surface.count; i++) {
+    const x = surface.getX(i), y = surface.getY(i), z = surface.getZ(i);
+    const r = 1 + .16 * Math.sin(4*x + 3*y) * Math.cos(5*z - y) + .09 * Math.sin(8*y + 7*z);
+    surface.setXYZ(i, r*x, r*y, r*z);
+  }
+  lump.computeVertexNormals();
+  // Blend the small facets into the rounded overall shape.
+  const normals = lump.attributes.normal;
+  const radial = new T.Vector3(), face = new T.Vector3();
+  for (let i = 0; i < surface.count; i++) {
+    radial.fromBufferAttribute(surface, i).normalize();
+    face.fromBufferAttribute(normals, i).lerp(radial, .65).normalize();
+    normals.setXYZ(i, face.x, face.y, face.z);
+  }
+  const dirt = new T.InstancedMesh(lump, rabbit.wet([1, 1, 1], 0, 1, true), DIRT);
   dirt.instanceMatrix.setUsage(T.DynamicDrawUsage);
   dirt.frustumCulled = false;
   scene.add(dirt);
   const clods = Array.from({ length: DIRT }, () => ({ x: 0, y: 0, z: 0, vx: 0, vy: 0, life: 0, size: 0, spin: 0, fall: 9 }));
   const dummy = new T.Object3D();
   const tint = new T.Color();
-  let nextClod = 0, owed = 0, flying = 0;
+  let nextClod = 0, lastScoop = -1, flying = 0;
   for (let i = 0; i < DIRT; i++) { dummy.scale.setScalar(0); dummy.updateMatrix(); dirt.setMatrixAt(i, dummy.matrix); dirt.setColorAt(i, tint.setRGB(0.4, 0.3, 0.2)); }
 
   const LAYERS = [[0, 0x33241c], [0.08, 0x4d3124], [0.3, 0x5f3b2b], [0.52, 0x4d3939], [0.74, 0x302a3b], [1, 0x18142b]]
@@ -342,16 +410,20 @@ function start() {
     let i = 1;
     while (i < LAYERS.length - 1 && LAYERS[i][0] < t) i++;
     const [t0, a] = LAYERS[i - 1], [t1, b] = LAYERS[i], k = clamp((t - t0) / (t1 - t0), 0, 1);
-    return [0, 1, 2].map((j) => mix(a[j], b[j], k) * 1.9);
+    return [0, 1, 2].map((j) => mix(a[j], b[j], k) * 1.57);
   }
   function toss(x, y, vx, vy, z, colour, size = 1, fall = 9) {
     const c = clods[nextClod];
-    Object.assign(c, { x, y, z, vx, vy, fall, life: 0.55 + Math.random() * 0.5, spin: Math.random() * 6 });
-    c.size = (0.03 + Math.random() * 0.05) * (L.wide ? 1 : 1.4) * size;
-    const k = 0.8 + Math.random() * 0.5;
+    const mass = Math.random() ** 2;
+    Object.assign(c, { x, y, z, vx, vy, fall, tunnel: false,
+      life: .32 + .35 * mass + .22 * Math.random(), spin: Math.random() * TAU,
+      roll: (Math.random() - .5) * 23, aspect: .56 + .48 * Math.random(), drag: 3.2 - 2.7 * mass });
+    c.size = (.012 + mass * .059) * (L.wide ? 1 : 1.32) * size;
+    const k = .76 + Math.random() * .52;
     dirt.setColorAt(nextClod, tint.setRGB(colour[0] * k, colour[1] * k, colour[2] * k));
     dirt.instanceColor.needsUpdate = true;
     nextClod = (nextClod + 1) % DIRT;
+    return c;
   }
   function burst(x, y, n, colour, r = 0.2, size = 1) {
     if (stillOnly.matches) return;
@@ -362,7 +434,7 @@ function start() {
   }
 
   // Hearts, sparkles and snores: small pictures that rise and fade.
-  function floaters(tex, n) {
+  function floaters(tex, n, dust = false) {
     const list = Array.from({ length: n }, () => {
       const m = at(new T.Mesh(flat, picture(tex)), scene, 0, 0, 3);
       m.visible = false;
@@ -385,15 +457,16 @@ function start() {
           const t = 1 - Math.max(f.life, 0) / f.full;
           f.x += f.vx * dt; f.y += f.vy * dt * (1 - t * 0.6);
           f.m.visible = true;
-          f.m.position.set(f.x + Math.sin(t * 6 + f.turn * 9) * 0.05, f.y, 3);
+          f.m.position.set(f.x + Math.sin(t * 6 + f.turn * 9) * 0.05, f.y, dust ? -.9 : 3);
           f.m.rotation.z = f.turn;
-          f.m.scale.setScalar(f.size * smooth(0, 0.2, t));
-          f.m.material.opacity = smooth(1, 0.6, t);
+          f.m.scale.setScalar(f.size * (dust ? .24 + t : smooth(0, 0.2, t)));
+          f.m.material.opacity = dust ? .26 * (1 - t) : smooth(1, 0.6, t);
         }
         return some;
       },
     };
   }
+  const dust = floaters(halo, 12, true);
   const hearts = floaters(drawn(64, 64, (g) => {
     g.fillStyle = '#fff'; g.beginPath(); g.moveTo(32, 57);
     g.bezierCurveTo(-8, 28, 10, 2, 32, 19); g.bezierCurveTo(54, 2, 72, 28, 32, 57); g.fill();
@@ -526,7 +599,7 @@ function start() {
     plantOf.add(new T.Mesh(stemShape(i ? -0.12 : 0.12), leafy));
     for (const s of [1, -1]) {
       const l = at(new T.Mesh(ball, leafy), plantOf, 0.12 * s, 0.26 + 0.1 * s * (i ? 1 : -1), 0);
-      l.scale.set(0.28, 0.09, 0.05); l.rotation.z = 0.5 * s;
+      l.scale.set(0.32, 0.132, 0.086); l.rotation.z = 0.5 * s;
     }
     scene.add(plantOf);
     const bloom = at(new T.Mesh(flat, picture(tex)), scene, 0, 0, 0);
@@ -540,8 +613,7 @@ function start() {
     pop: 0, size: 1,
   }));
 
-  // What was dug out, beside the hole, and the shadow under the rabbit.
-  const mound = at(new T.Mesh(ball, rabbit.wet([0.52, 0.36, 0.26])), scene, -1.3, -0.04, -1.6);
+  // Contact shadow under the rabbit.
   const shadow = at(new T.Mesh(flat, glowOf(0x1d2a14, 0.4)), scene, 0, 0, -1);
 
   // The page of notes, and the three numbered stones at the fork.
@@ -780,8 +852,16 @@ function start() {
     if (stillOnly.matches || (act && name !== 'shake')) return;
     act = name; actT = 0; actTime = time;
   }
-  function wake() {
+  function wake(scrolling = false) {
     awake = performance.now();
+    if (scrolling) {
+      // Scrolling is already moving the body. Do not layer a startle jump
+      // or a seated grooming action over the dive.
+      sleeping = false;
+      act = null;
+      goal = null;
+      return;
+    }
     if (sleeping) { sleeping = false; act = null; begin('shake', 0.8); leap({ high: 0.35, time: 0.4 }); }
   }
   function say(text) {
@@ -991,12 +1071,9 @@ function start() {
     const moving = Math.abs(speed) > 0.02 || Math.abs(want - depth) > 0.002 || leapt.t < 1 || gait.t < 1
       || pet > 0.02 || act || meal || held || now - mouse.at < 900 || carrots.some((c) => c.state === 'fly');
     if (bubble.classList.contains('on') && now > quietAt) bubble.classList.remove('on');
-    if (still) {
-      if (!moving && !dirty) return;
-    } else if (!moving && !flying && !dirty) {
-      idleSkip = !idleSkip;                    // sitting still: half the frames will do
-      if (idleSkip) return;
-    }
+    if (still && !moving && !dirty) return;
+    // Throttle drawing only. Springs, breath and blink timers need every dt.
+    idleSkip = !still && !moving && !flying && !dirty && !idleSkip;
     dirty = false;
     clock += dt;
     const near = (k) => 1 - Math.exp(-dt * k);
@@ -1008,7 +1085,7 @@ function start() {
     pose.up += ((speed < 0 && depth > 0 ? go : 0) - pose.up) * near(9);
     if (still) { pose.dig = pose.down = pose.up = 0; }
     const sit = clamp(1 - pose.dig - pose.down - pose.up, 0, 1);
-    if (Math.abs(speed) > 0.3) wake();
+    if (Math.abs(speed) > 0.3) wake(true);
 
     const d = Math.max(depth, 0);
     const above = clamp(-depth, 0, 1);
@@ -1024,9 +1101,9 @@ function start() {
     const heeds = !still && mouse.on && (!mouse.touch || now - mouse.at < 1600);
     mouse.k += ((heeds ? 1 : 0) - mouse.k) * near(6);
     const treat = held || carrots.find((c) => c.state === 'fly') || null;
-    if (clock > wander.until) wander = { x: Math.random() * 5 - 2.5, y: Math.random() * 1.2 - 0.2, until: clock + 1.5 + Math.random() * 3 };
+    if (!sleeping && clock > wander.until) wander = { x: Math.random() * 5 - 2.5, y: Math.random() * 1.2 - 0.2, until: clock + 1.5 + Math.random() * 3 };
     const rx = rabbit.root.position.x, ry = rabbit.root.position.y;
-    const eye = treat ? { x: treat.x, y: treat.y } : heeds && now - mouse.at < 6000 ? m : { x: rx + wander.x, y: ry + 0.4 * size + wander.y };
+    const eye = treat ? { x: treat.x, y: treat.y } : heeds && !sleeping && now - mouse.at < 6000 ? m : { x: rx + wander.x, y: ry + 0.4 * size + wander.y };
 
     // --- on the grass it hops after the pointer, on its side of the hole ---
     const edgeL = -L.tunnelPx / L.ppu, edgeR = (L.W - L.tunnelPx) / L.ppu;
@@ -1102,18 +1179,18 @@ function start() {
 
     // --- what it does by itself ---
     if (act) { actT += dt / actTime; if (actT >= 1) { act = null; nextAct = clock + 2.5 + Math.random() * 4; } }
-    const calm = sit > 0.95 && !still && !meal && !treat && gait.t >= 1 && leapt.t >= 1 && pet < 0.1;
+    const calm = sit > 0.95 && Math.abs(speed) < .3 && !still && !meal && !treat && gait.t >= 1 && leapt.t >= 1 && pet < 0.1;
     if (calm && dug > 2.5) { dug = 0; begin('shake', 0.8); }         // the dirt out of its fur
     if (act === 'shake' && actT < 0.8 && Math.random() < dt * 50 && depth > 0) {
       toss(x + (Math.random() - 0.5) * size * 0.7, y + 0.3 * size, (Math.random() - 0.5) * 5, 1 + Math.random() * 2, 0.9, soilColour(d), 0.7);
     }
-    if (calm && !act && clock > nextAct && now - mouse.at > 1400) {
+    if (calm && !act && goal === null && now - awake > 8000) sleeping = true;
+    if (calm && !sleeping && !act && clock > nextAct && now - mouse.at > 1400) {
       const what = any(onGrass > 0.98 ? ['groom', 'periscope', 'scratch', 'sniff', 'yawn', 'hop', 'binky'] : ['groom', 'periscope', 'scratch', 'sniff', 'yawn']);
       if (what === 'hop') { goal = from + Math.random() * (to - from); nextAct = clock + 3 + Math.random() * 3; }
       else if (what === 'binky') { leap({ spin: 1, high: 0.7, time: 0.65 }); nextAct = clock + 3 + Math.random() * 4; }
       else begin(what, { groom: 2.8, periscope: 2.8, scratch: 1.7, sniff: 2.2, yawn: 2 }[what]);
     }
-    if (calm && !act && !sleeping && now - awake > 8000) sleeping = true;
     if (sleeping && !calm) sleeping = false;
     s.sleep += ((sleeping ? 1 : 0) - s.sleep) * near(2.4);
     if (sleeping && s.sleep > 0.8 && clock > snoreAt) { snoreAt = clock + 1.3; snores.add(brow.x + 0.1, brow.y + 0.35 * size, 0.24, 0xffffff, 0.22, 0.5, 2.2); }
@@ -1242,13 +1319,21 @@ function start() {
     });
 
     // --- dirt, hearts and sparkles ---
-    if (!still && pose.dig > 0.25) {
-      owed += dt * 75 * pose.dig * clamp(speed / 2, 0.3, 1.6);
-      while (owed >= 1) {
-        owed -= 1;
-        const side = Math.random() * 2 - 1;
-        toss(x + side * 0.5, y - 0.6, side * (0.8 + Math.random() * 1.4) + Math.sin(slope) * 1.5, 2.4 + Math.random() * 3.6,
-          Math.random() < 0.7 ? -1.6 : 1.6, soilColour(d));
+    // Each alternating backstroke releases one fan of grit at the paw.
+    const scoop = Math.floor(clock * 22 / Math.PI);
+    if (!still && pose.dig > .25 && speed > .1 && scoop !== lastScoop) {
+      lastScoop = scoop;
+      const side = scoop % 2 ? -1 : 1;
+      rabbit.paws[scoop % 2](v);
+      const colour = soilColour(d);
+      dust.add(v.x, v.y, .9, 0xcf9e74, side * .55, 1.25, .6);
+      const grains = Math.ceil(5 + 9 * pose.dig * clamp(speed / 3, 0, 1));
+      for (let i = 0; i < grains; i++) {
+        const vx = side * (.7 + Math.random() * 1.95) + Math.sin(slope);
+        const vy = 1.35 + Math.random() * 2.85;
+        const c = toss(v.x + (Math.random() - .5) * .15, v.y, vx, vy,
+          Math.random() < .72 ? -1.6 : 1.6, colour, i < 3 ? 1 : .48, 10.5);
+        c.tunnel = true;
       }
     }
     flying = 0;
@@ -1256,17 +1341,34 @@ function start() {
       const c = clods[i];
       if (c.life <= 0) continue;
       c.life -= dt;
-      c.vy -= c.fall * dt;
+      const damping = Math.exp(-c.drag * dt);
+      c.vx *= damping;
+      c.vy = c.vy * damping - c.fall * dt;
       c.x += c.vx * dt; c.y += c.vy * dt;
+      if (c.tunnel && c.y < 0) {
+        const centre = pathX(-c.y);
+        const wall = RADIUS - c.size;
+        if (Math.abs(c.x - centre) > wall) {
+          const side = Math.sign(c.x - centre);
+          c.x = centre + side * wall;
+          c.vx = -side * Math.abs(c.vx) * .32;
+          c.vy *= .66;
+          c.roll *= -.45;
+          c.life = Math.min(c.life, .32);
+        }
+        if (c.y < -dig - RADIUS + c.size) c.life = 0;
+      }
+      c.spin += dt * c.roll;
       dummy.position.set(c.x, c.y, c.z);
-      dummy.rotation.set(c.spin + clock * 5, c.spin, 0);
-      dummy.scale.setScalar(c.life > 0 ? c.size * Math.min(1, c.life * 4) : 0);
+      dummy.rotation.set(c.spin * .68, c.spin * .37, c.spin);
+      const radius = c.size * smooth(0, .17, c.life);
+      dummy.scale.set(radius, radius * c.aspect, radius * .82);
       dummy.updateMatrix();
       dirt.setMatrixAt(i, dummy.matrix);
       if (c.life > 0) flying++;
     }
     dirt.instanceMatrix.needsUpdate = true;
-    for (const f of [hearts, sparkles, snores]) if (f.move(dt)) flying++;
+    for (const f of [hearts, sparkles, snores, dust]) if (f.move(dt)) flying++;
 
     // --- what has been dug so far ---
     branches.forEach((b, i) => {
@@ -1307,7 +1409,6 @@ function start() {
     note.position.set(nb.bx + 0.05, nb.by - 0.05, -0.5);
     note.scale.setScalar(Math.max(0.001, nk * (L.wide ? 1 : 1.5)));
     note.visible = nk > 0.01;
-    mound.scale.set(1.7, 0.5, 0.9).multiplyScalar(Math.max(0.001, smooth(0, 5, dig)));
     const lifted = air + lift * 0.5;
     shadow.visible = onGrass > 0.6;
     shadow.position.set(x, groundY(x) + 0.01, -1);
@@ -1332,7 +1433,7 @@ function start() {
     camera.top = top; camera.bottom = top - L.H / L.ppu;
     camera.updateProjectionMatrix();
     uniforms.uOrigin.value.set(camera.left, camera.bottom);
-    renderer.render(scene, camera);
+    if (!idleSkip || flying || act) renderer.render(scene, camera);
 
     // The button that lies over the rabbit, and what it says.
     const sp = size * L.ppu, hx = L.tunnelPx + brow.x * L.ppu, hy = L.groundPx - scrollY - brow.y * L.ppu;

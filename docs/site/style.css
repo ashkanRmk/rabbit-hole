@@ -110,7 +110,8 @@ code { font-family: var(--mono); font-size: 0.88em; background: rgb(0 0 0 / 0.32
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; margin-top: 1.5em; }
 .btn {
   display: inline-block;
-  background: var(--umber);
+  background: linear-gradient(#604033, #3c251e);
+  box-shadow: inset 0 2px 3px #ffffff38, 0 4px 0 #301e17, 0 9px 18px #522d202d;
   color: var(--fur);
   font-weight: 800;
   text-decoration: none;
@@ -123,7 +124,7 @@ code { font-family: var(--mono); font-size: 0.88em; background: rgb(0 0 0 / 0.32
 
 .under { position: relative; height: max(19svh, 8.5rem); }
 #ground { position: absolute; left: 0; top: 0; width: 1px; height: 1px; }
-.hint { position: absolute; inset: 42% 0 auto 0; color: var(--fur); font-weight: 600; opacity: 0.85; margin: 0 auto; }
+.hint { position: absolute; inset: max(45%, 5.6rem) 0 auto 0; color: var(--fur); font-weight: 600; opacity: 0.85; margin: 0 auto; }
 
 /* Below ground: a few words at a time, large enough to read while scrolling. */
 section:not(.hero) { padding-block: 20vh; }
@@ -157,16 +158,17 @@ section:not(.hero) .panel > p, #den .panel > p:not(.small, .actions), .steps p {
 }
 .tabs [role="tab"] svg { width: 1.35em; height: 1.35em; }
 .tabs [role="tab"]:hover { background: rgb(245 239 228 / 0.1); }
-.tabs [role="tab"][aria-selected="true"] { background: var(--fur); color: var(--umber); }
+.tabs [role="tab"][aria-selected="true"] { color: var(--umber); }
 
 .code { position: relative; }
 .code[hidden] { display: none; }
 .code pre {
   margin: 0;
   padding: 1rem 1.1rem 2.9rem;
-  background: rgb(0 0 0 / 0.42);
+  background: rgb(26 15 25 / 48%);
+  box-shadow: inset 0 5px 16px #10081240, 0 1px 1px #ffefd926;
   border: 1px solid rgb(245 239 228 / 0.16);
-  border-radius: 0.8rem;
+  border-radius: 1.35rem;
   overflow-x: auto;
   font-size: 0.8em;
   line-height: 1.5;
@@ -190,7 +192,7 @@ section:not(.hero) .panel > p, #den .panel > p:not(.small, .actions), .steps p {
 .small { font-size: 0.88em; opacity: 0.85; }
 
 #den { padding: 26vh 0 34vh; position: relative; }
-#den .btn { background: var(--fur); color: var(--umber); }
+#den .btn { color: var(--umber); }
 #den-mark { position: absolute; left: 0; bottom: 48vh; width: 1px; height: 1px; }
 
 body.carrying, body.carrying * { cursor: grabbing !important; }
@@ -272,3 +274,14 @@ body.carrying, body.carrying * { cursor: grabbing !important; }
   html { scroll-behavior: auto; }
   .btn, #says { transition: none; }
 }
+
+/* Warm reflected light from the meadow and the den. */
+.hero h1, .top .mark {
+  color: #482d24;
+  text-shadow: 0 0.025em #fff5dc, 0 0.065em 0.12em rgb(97 62 32 / 12%);
+}
+#den .btn, .copy, .tabs [role="tab"][aria-selected="true"] {
+  background: linear-gradient(#fff9e8, #f3debf);
+  box-shadow: inset 0 2px 3px #fff9, 0 3px 0 #c7a582, 0 7px 16px #10081245;
+}
+.panel { text-shadow: 0 2px 6px #160d1b55; }

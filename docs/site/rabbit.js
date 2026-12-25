@@ -663,6 +663,7 @@ export function makeRabbit() {
   const point = (parent, x, y, z) => (out) => parent.localToWorld(out.set(x, y, z));
   return {
     root, head, update, comb, light, wet,
+    paws: arms.map((arm) => point(arm, .032, -.268, 0)),
     mouth: point(head, 0.225, -0.105, 0),
     brow: point(head, 0.02, 0, 0),
     rump: point(tilt, -0.33, 0.07, 0),
