@@ -87,6 +87,7 @@ node evals/harness/blind.mjs my-batch <run-folders> --compare rabbit-hole-2fda41
 - Runs are paired by scenario. If a scenario was run several times, the first run of one arm goes with the first of the other, and so on.
 - This judge gets the person, their private facts and their goal. It does not get `good`, `poor` or the expectations, because those are what the authors hoped to see and the question is what served the person.
 - A quote that is not in the transcript word for word is kept and marked in the report.
+- **Saving counts neither for nor against a partner.** The prompt says so only since 2026-12-25, as the rubric does for grades. Every comparison recorded up to then was made without that sentence, and some readings hold the file against Rabbit Hole ([an example](../asking.md#limits)). `prompt_sha256` in each comparison tells the two prompts apart.
 
 ## Without Codex
 
@@ -138,7 +139,7 @@ node evals/harness/gates.mjs evals/runs/g0*
 - `--code-only` calls no judge and writes nothing. It prints every verdict the record alone settles that differs from the stored one.
 - `node evals/harness/judge-check.mjs` plants faults in scripted conversations and has the real judge look for them. Run it after changing a question. It costs about $0.45. A word from the name of a case checks only the cases with that word.
 
-The first results, for the skill as it stood before it had a memory, are in [`../gates.md`](../gates.md). The latest, for the core with research in it, are in [`../research.md`](../research.md).
+The first results, for the skill as it stood before it had a memory, are in [`../gates.md`](../gates.md). The latest are in [`../asking.md`](../asking.md#the-gates).
 
 ## The scores
 

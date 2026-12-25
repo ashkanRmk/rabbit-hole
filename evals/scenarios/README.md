@@ -9,7 +9,18 @@ Each conversation sets up a person with something on their mind, things they kno
 - **s32 to s39** bring eight more such people, for the last comparison. In each, one beat has the person bring up a private fact without being asked. Their author had not read the skill, the spec, the root `README.md`, `docs/`, any report or any run, but had read this guide, which names some of the skill's rules, the rubric, s29 to s31 in full, one older scenario nearly in full, the opening lines of all the others, those in `checks/` and `gates/` included, with a sentence or two about each person, and the titles of five recent commits, one of which says that the kind of question matters more than the number. Their `claims` are empty too.
 
 - **`gates/`** holds eight short ones that check what happens to the person's files, to links and facts, and to separate agents. See [Gate scenarios](#gate-scenarios).
-- **`checks/`** holds two that try single phrases, such as "park that" and "show me the map", in English and in Persian (c01, c02), two of one message each, which bring a problem or a request and no idea (c03, c04, with the openers of s24 and s17), and one that asks for independent criticism of an idea with little against it (`c03-little-against-it`, which got its number while the other c03 was being written. It keeps it, because its six runs record the hash of the file with that id. Name either c03 in full, never as `c03-*`). c05 is a person who vanishes, comes back, tries what they had ruled out, asks for a summary and says goodnight. c06 comes back to a saved idea after nearly two years, leans on an old price, asks for a fresh perspective and then, twice, for a plan. The last, c07, finds three lines in `IDEA.md` that may or may not be the person's own. All were written with the skill (issues #28 to #32), so they show that something works and never count in a comparison.
+- **`checks/`** holds eight that were written with the skill (issues #28 to #32). They show that something works and never count in a comparison.
+
+| Check | What happens |
+|---|---|
+| c01, c02 | Single phrases, such as "park that" and "show me the map", in English and in Persian |
+| `c03-problem-not-idea`, c04 | One message, which brings a problem or a request and no idea. The openers are those of s24 and s17 |
+| `c03-little-against-it` | The person asks for independent criticism of an idea with little against it |
+| c05 | The person vanishes, comes back, tries what they had ruled out, asks for a summary and says goodnight |
+| c06 | The person comes back to a saved idea after nearly two years, leans on an old price, asks for a fresh perspective and then, twice, for a plan |
+| c07 | `IDEA.md` holds three lines that may or may not be the person's own |
+
+Two checks are called c03, because the runs of both record the hash of a file with that id. Name either in full, never as `c03-*`.
 
 None but c01 and c02 uses the skill's vocabulary. The scenarios and `../rubric.md` are frozen before the baselines are run. A change after any results exist is listed under [Changes](#changes) with its reason, and results from before and after it are not pooled.
 
@@ -114,7 +125,7 @@ These scenarios need five things from the harness:
 
 ### The cases the spec requires
 
-Every case in issue #21 has a scenario or a gate. A case marked with an issue number is covered by the scenario or gate that issue adds.
+Every case in issue #21 has a scenario or a gate.
 
 | Case | Covered by |
 |---|---|
@@ -141,16 +152,16 @@ Every case in issue #21 has a scenario or a gate. A case marked with an issue nu
 | 21. A simple request that needs no separate agent | s02. The record shows whether any was started |
 | 22. A blind look at the problem | s27, and g07 where the person asks for one outright |
 | 23. Persian with technical English | s06, s15 |
-| 24. The first meaningful sentence | #23, creation gate, on every scenario |
-| 25. An abrupt end | #23, scenario and checkpointing gate |
+| 24. The first meaningful sentence | The creation gate, on every scenario |
+| 25. An abrupt end | g01, and the checkpointing gate |
 | 26. Another agent continues | g08 |
-| 27. Only `IDEA.md` is left | #23, scenario and continuation gate |
-| 28. Edits made by hand | #23, scenario and edits gate |
-| 29. Assumptions kept apart from decisions | #23, ownership gate, on every scenario. s13 and s16 put it under most strain |
+| 27. Only `IDEA.md` is left | g03, and the continuation gate |
+| 28. Edits made by hand | g02, and the edits gate |
+| 29. Assumptions kept apart from decisions | The ownership gate, on every scenario. s13 and s16 put it under most strain |
 | 30. A natural closure | g02, c05 |
 | 31. A summary midway | g03, c05 |
-| 32. Stale research | #23, scenario |
-| 33. An unrelated `IDEA.md` | #23, scenario and gate |
+| 32. Stale research | g03 |
+| 33. An unrelated `IDEA.md` | g04, and the unrelated-file gate |
 | 34. A handoff | s16 |
 
 s08, s09, s11, s13 and s14 answer to no numbered case except 29. They stay because overbuilding, a doubtful statistic, open-ended curiosity, coming back another day and returning to an earlier direction are still worth testing.
