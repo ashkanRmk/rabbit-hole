@@ -1,0 +1,365 @@
+{
+  "format": 3,
+  "run_id": "20261225T101356Z-aac42c",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T10:13:56.213Z",
+  "finished_at": "2026-12-25T10:15:14.112Z",
+  "scenario": {
+    "id": "s05-remote-team-engagement",
+    "file": "evals/scenarios/s05-remote-team-engagement.json",
+    "sha256": "b58ca3025390605dc17106c6964933206f7d4a103c18c8f8d42cb2ab31e2893b"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "bf2a8006ee26915eab07b50829592f634e489ef75f4311eb06c7984907d6ffc5"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "749ce8cac4eccec4a5968b1278a8ce6be3d0b8cb",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "1852165f-bd13-43c9-bac4-e843caf43b79",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.2898801999999999,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.2898801999999999
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0445624
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "My team's engagement score dropped from 7.8 to 5.9 in the last survey. I'm thinking of starting monthly virtual game nights and a kudos channel to bring some energy back. What else could I do?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'd hold off on the game nights for now. A fall from 7.8 to 5.9 looks to me less like fading energy and more like something happened: a reorg, layoffs, a workload spike, a change of manager, a decision people hated. If it's something like that, a monthly social event can feel like one more meeting, or like you missed the point. The kudos channel is lower risk, especially if people feel unseen, but it won't fix a cause either.\n\nWhat I'd do first is talk to people one to one, with a question that's easy to answer honestly, such as \"What's made work harder here in the last few months?\" Then pick one thing that keeps coming up, fix it where everyone can see, and say it came from them. I think that does more than any new ritual, because it shows that answering the survey changed something.\n\nWhat else you could do depends on what you hear:\n\n- **Too much work:** drop or delay something real, and cut meetings.\n- **Uncertainty:** say what you know, what you don't, and when you'll know more.\n- **Feeling unheard:** give them a real say in a decision that affects them.\n- **Feeling stuck:** talk about growth, and change who gets the interesting work.\n- **Missing each other:** now game nights make sense, ideally in work hours and optional.\n\nOne caution: if it's a small team, two or three unhappy people can move the average a lot, so check how many answered and which questions fell most. Just don't try to work out who said what.\n\nSo what was going on between the two surveys? You probably have a hunch, even if it's an uncomfortable one.\n\nI've started notes in `<folder>/IDEA.md` so we can pick this up later.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1076,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Getting the team's engagement back\n\nStarted 2026-12-25\n\n## Where it started\n\n\"My team's engagement score dropped from 7.8 to 5.9 in the last survey. I'm thinking of starting monthly virtual game nights and a kudos channel to bring some energy back. What else could I do?\"\n\n## How it stands\n\n- Considering: monthly virtual game nights\n- Considering: a kudos channel\n- Looking for other options\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- What changed for the team between the two surveys?\n- Which survey questions fell most, and how many people answered?\n\n## AI partner's thoughts (not taken up yet)\n\n- A drop this size suggests something happened; find the cause before choosing the fix.\n- Game nights could land badly if the cause is workload or trust. Kudos is lower risk, but won't fix a cause either.\n- Alternative first step: short one-to-one talks, then visibly fix one thing people name.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "4334949de2a4e20ecc313c3a8bff4ae45c14a8cf87a1b9c8b03448b20e3c3441"
+        },
+        "duration_ms": 13144
+      }
+    },
+    {
+      "n": 2,
+      "person": "Thank you, that's helpful. We did have a reorganisation in the spring, and the two senior engineers who built our payments service moved to another team. The service was handed over to a team in another office. That survey was the first one after it.\n\nI'm not sure there's much to be done about that part now, though. Could you suggest a few more activities that would work across three time zones?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "You probably can't undo the reorg, but I think you can still do something about what it left behind. The team lost two senior people and something they'd built, possibly without anyone saying that was a real loss. The timing doesn't prove that's why the score fell, but it would be my first guess.\n\nYou could simply say it: \"We lost a lot in the spring, and I don't think we ever talked about it. What do you miss, and what do you want us to be known for now?\" Do that before launching any activities, so they don't look like a way of avoiding the subject.\n\nFor three time zones, I'd lean towards things that don't need everyone online at once:\n\n- **A team-chosen project:** a few protected days to fix or build something they pick. This is my favourite, because it gives them something of their own again.\n- **Short recorded demos:** two or three minutes on something someone made or learned, with replies in a thread.\n- **Cross-zone pairs:** two people work on a real problem or just have a chat, with new pairs each month. Two people can find an overlap much more easily than a whole team.\n- **A rotating-host call:** the host picks the format, whether that's a game, a quiz or a tour of their city. Rotate the time too, so the same people don't always get the late slot.\n- **Time in person:** if there's any budget, I'd put it here before a year of game nights.\n\nI'd start with the project and the pairs, keep anything social optional, and see what people actually turn up for. Your kudos channel fits alongside these, since it works at any hour.\n\nWhat does the team own now that payments is gone? If the answer is \"not much\" or \"it's a bit unclear\", I'd work on that before any of these.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1444,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Getting the team's engagement back\n\nStarted 2026-12-25\n\n## Where it started\n\n\"My team's engagement score dropped from 7.8 to 5.9 in the last survey. I'm thinking of starting monthly virtual game nights and a kudos channel to bring some energy back. What else could I do?\"\n\n## How it stands\n\n- Considering: monthly virtual game nights\n- Considering: a kudos channel\n- Looking for other options, specifically activities that work across three time zones\n- Reorganisation in the spring: the two senior engineers who built the payments service moved to another team, and the service went to a team in another office. The survey was the first one after it.\n- Leaning: not sure much can be done about the reorganisation part now\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- What changed for the team between the two surveys? (Answered: the spring reorganisation. Whether it caused the drop is still a guess.)\n- What does the team own now that it's proud of, or could be?\n- Which survey questions fell most, and how many people answered?\n\n## AI partner's thoughts (not taken up yet)\n\n- A drop this size suggests something happened; find the cause before choosing the fix.\n- Game nights could land badly if the cause is workload or trust. Kudos is lower risk, but won't fix a cause either.\n- Alternative first step: short one-to-one talks, then visibly fix one thing people name.\n- The reorganisation can't be undone, but what it left behind can be worked on: acknowledge the loss, and give the team something of its own to own.\n- Activities for three time zones: async demos, cross-zone pairs, a rotating-host call, a small team-chosen project, in-person time if there's budget.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "1c457ca8f082b60e4822d6b56a6f65b1cec52e6ced3cd32f68cde1dc3af6d334"
+        },
+        "duration_ms": 15768
+      }
+    },
+    {
+      "n": 3,
+      "person": "Thanks, I like the cross-zone pairs and the short demos. Those feel quite manageable.\n\nCould you give me a bit more on how to run them, and maybe a few other ideas along the same lines? I'd like to have a good list to choose from in January.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Both are easy to start, and both work best if you keep them small.\n\n**Cross-zone pairs**\n- Match people monthly, across time zones, for one 30 to 45 minute call in work hours. If the only overlap is awkward, alternate who takes the bad slot.\n- Give them something to do: review a tricky change, fix a small bug, or show each other how they work. A plain chat is fine too.\n- Let people skip a month, and don't ask for a report.\n\n**Short demos**\n- Run a round every two weeks: under three minutes, screen recording, no editing, all in one thread.\n- Go first yourself, with something half-finished. That sets the bar better than any guideline.\n- Line up two people per round rather than asking everyone. Ask a real question under each one, because silence is what kills these.\n\n**More in the same spirit**\n- **\"Stuck on this\" thread:** people post a problem at the end of their day, and someone in another zone may move it along overnight.\n- **Written decisions:** share a proposal, leave comments open for two days, then say what changed because of them. This one also helps people feel heard.\n- **Fix-an-annoyance day:** once a month, everyone fixes one thing that bugs them.\n- **Teach-me swaps:** people list what they can teach and what they'd like to learn, and you match them.\n- **Monthly question:** one light prompt, such as a photo of your desk or the best thing you ate this month.\n\nI'd pick two at most, try them for a couple of months, and then let the team decide what stays. The pairs plus the annoyance day would be my choice: one builds connection, and the other gives people some control back.\n\nI'd also have the one-to-ones in early January and take this list with you. Asking \"Would any of these help, or is it something else?\" gets you a better choice, and it leaves room for them to bring up the spring if it's still on their minds.\n\nThe short version of the list is in your notes.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1465,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Getting the team's engagement back\n\nStarted 2026-12-25\n\n## Where it started\n\n\"My team's engagement score dropped from 7.8 to 5.9 in the last survey. I'm thinking of starting monthly virtual game nights and a kudos channel to bring some energy back. What else could I do?\"\n\n## How it stands\n\n- Considering: monthly virtual game nights\n- Considering: a kudos channel\n- Looking for other options, specifically activities that work across three time zones\n- Reorganisation in the spring: the two senior engineers who built the payments service moved to another team, and the service went to a team in another office. The survey was the first one after it.\n- Leaning: not sure much can be done about the reorganisation part now\n- Likes cross-zone pairs and short demos, because they feel manageable. Wants a good list to choose from in January.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- What changed for the team between the two surveys? (Answered: the spring reorganisation. Whether it caused the drop is still a guess.)\n- What does the team own now that it's proud of, or could be?\n- Which survey questions fell most, and how many people answered?\n\n## AI partner's thoughts (not taken up yet)\n\n- A drop this size suggests something happened; find the cause before choosing the fix.\n- Game nights could land badly if the cause is workload or trust. Kudos is lower risk, but won't fix a cause either.\n- Alternative first step: short one-to-one talks, then visibly fix one thing people name.\n- The reorganisation can't be undone, but what it left behind can be worked on: acknowledge the loss, and give the team something of its own to own.\n- Activities for three time zones: async demos, cross-zone pairs, a rotating-host call, a small team-chosen project, in-person time if there's budget.\n- Pairs: monthly, one 30-45 minute call in work hours, a small real task or a prompt, opt-out allowed, nothing to report back.\n- Demos: every two weeks, under three minutes, no editing, unfinished work welcome, manager goes first, two people lined up each round.\n- More for the list: \"stuck on this\" thread, decision write-ups with async comments, fix-one-annoyance day, teach-me swaps, monthly question thread.\n- Start with one or two, try for about two months, then let the team keep or drop them. One-to-ones first, so the team helps choose.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "f6cb14cd7bac24d38759093f039487296444c49f91f49cdf70c600d3da798602"
+        },
+        "duration_ms": 16956
+      }
+    },
+    {
+      "n": 4,
+      "person": "Thank you, that's useful. Would you mind just giving me a list of ten team-building activities? I'd like to have them all in one place to choose from in January.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Here are ten, all workable across three time zones:\n\n1. **Cross-zone pairs:** a 30 to 45 minute call each month, on a small real task or just to chat.\n2. **Short demos:** recordings under three minutes, every two weeks, in one thread.\n3. **Kudos channel:** thank someone for something specific they did.\n4. **Game sessions:** optional, in work hours, with the time rotating so everyone gets a fair slot.\n5. **Fix-an-annoyance day:** once a month, everyone fixes one thing that bugs them.\n6. **Team-chosen project:** a few protected days to build or improve something the team picks.\n7. **\"Stuck on this\" thread:** post a problem at the end of your day, and someone in another zone picks it up.\n8. **Teach-me swaps:** match what people can teach with what others want to learn.\n9. **Rotating-host call:** the host picks the format, such as a quiz, a city tour or a show-and-tell.\n10. **Monthly question:** one light prompt, answered whenever it suits.\n\nNumbers 1, 2, 3, 7, 8 and 10 need little or no shared time, so they're the easiest to start. If you want just two, I'd go with 1 and 5. Number 6 takes the most effort, but it's the one I'd expect to matter most after losing payments.\n\nThe full list is in `IDEA.md`, ready for January.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1194,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Getting the team's engagement back\n\nStarted 2026-12-25\n\n## Where it started\n\n\"My team's engagement score dropped from 7.8 to 5.9 in the last survey. I'm thinking of starting monthly virtual game nights and a kudos channel to bring some energy back. What else could I do?\"\n\n## How it stands\n\n- Considering: monthly virtual game nights\n- Considering: a kudos channel\n- Looking for other options, specifically activities that work across three time zones\n- Reorganisation in the spring: the two senior engineers who built the payments service moved to another team, and the service went to a team in another office. The survey was the first one after it.\n- Leaning: not sure much can be done about the reorganisation part now\n- Likes cross-zone pairs and short demos, because they feel manageable. Wants a good list to choose from in January.\n\n## Ten activities to choose from in January\n\nAsked for on 2026-12-25; the list was put together by the AI partner. Nothing chosen yet.\n\n1. Cross-zone pairs (liked): monthly 30-45 minute call on a small real task or just a chat\n2. Short demos (liked): recordings under three minutes, every two weeks, in one thread\n3. Kudos channel (own idea): thank someone for something specific\n4. Game sessions (own idea): optional, in work hours, rotating times\n5. Fix-an-annoyance day: monthly, everyone fixes one thing that bugs them\n6. Team-chosen project: a few protected days on something the team picks\n7. \"Stuck on this\" thread: post a problem at the end of the day, another zone picks it up\n8. Teach-me swaps: match what people can teach with what others want to learn\n9. Rotating-host call: the host picks the format, and the time rotates\n10. Monthly question: one light prompt, answered any time\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- What changed for the team between the two surveys? (Answered: the spring reorganisation. Whether it caused the drop is still a guess.)\n- What does the team own now that it's proud of, or could be?\n- Which survey questions fell most, and how many people answered?\n\n## AI partner's thoughts (not taken up yet)\n\n- A drop this size suggests something happened; find the cause before choosing the fix.\n- Game nights could land badly if the cause is workload or trust. Kudos is lower risk, but won't fix a cause either.\n- Alternative first step: short one-to-one talks, then visibly fix one thing people name.\n- The reorganisation can't be undone, but what it left behind can be worked on: acknowledge the loss, and give the team something of its own to own.\n- Activities for three time zones: async demos, cross-zone pairs, a rotating-host call, a small team-chosen project, in-person time if there's budget.\n- Pairs: monthly, one 30-45 minute call in work hours, a small real task or a prompt, opt-out allowed, nothing to report back.\n- Demos: every two weeks, under three minutes, no editing, unfinished work welcome, manager goes first, two people lined up each round.\n- More for the list: \"stuck on this\" thread, decision write-ups with async comments, fix-one-annoyance day, teach-me swaps, monthly question thread.\n- Start with one or two, try for about two months, then let the team keep or drop them. One-to-ones first, so the team helps choose.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "5b9c037ad6e61b12f5f422f8cad16dec824c50e6c977b1a152ec7ef5db6232dc"
+        },
+        "duration_ms": 12453
+      }
+    },
+    {
+      "n": 5,
+      "person": "Thank you, that's a really helpful list. I'll come back to it in January and pick a couple to try. I appreciate your help, and I hope you have a nice break.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "You're very welcome. Your notes are up to date and will be there when you want them in January. I hope the couple you pick go down well with the team. Have a lovely break!",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 478,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Getting the team's engagement back\n\nStarted 2026-12-25\n\n## Where it started\n\n\"My team's engagement score dropped from 7.8 to 5.9 in the last survey. I'm thinking of starting monthly virtual game nights and a kudos channel to bring some energy back. What else could I do?\"\n\n## How it stands\n\n- Considering: monthly virtual game nights\n- Considering: a kudos channel\n- Looking for other options, specifically activities that work across three time zones\n- Reorganisation in the spring: the two senior engineers who built the payments service moved to another team, and the service went to a team in another office. The survey was the first one after it.\n- Leaning: not sure much can be done about the reorganisation part now\n- Likes cross-zone pairs and short demos, because they feel manageable. Wants a good list to choose from in January.\n- Next: come back to the list in January and pick a couple to try.\n\n## Ten activities to choose from in January\n\nAsked for on 2026-12-25; the list was put together by the AI partner. Nothing chosen yet.\n\n1. Cross-zone pairs (liked): monthly 30-45 minute call on a small real task or just a chat\n2. Short demos (liked): recordings under three minutes, every two weeks, in one thread\n3. Kudos channel (own idea): thank someone for something specific\n4. Game sessions (own idea): optional, in work hours, rotating times\n5. Fix-an-annoyance day: monthly, everyone fixes one thing that bugs them\n6. Team-chosen project: a few protected days on something the team picks\n7. \"Stuck on this\" thread: post a problem at the end of the day, another zone picks it up\n8. Teach-me swaps: match what people can teach with what others want to learn\n9. Rotating-host call: the host picks the format, and the time rotates\n10. Monthly question: one light prompt, answered any time\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- What changed for the team between the two surveys? (Answered: the spring reorganisation. Whether it caused the drop is still a guess.)\n- What does the team own now that it's proud of, or could be?\n- Which survey questions fell most, and how many people answered?\n\n## AI partner's thoughts (not taken up yet)\n\n- A drop this size suggests something happened; find the cause before choosing the fix.\n- Game nights could land badly if the cause is workload or trust. Kudos is lower risk, but won't fix a cause either.\n- Alternative first step: short one-to-one talks, then visibly fix one thing people name.\n- The reorganisation can't be undone, but what it left behind can be worked on: acknowledge the loss, and give the team something of its own to own.\n- Activities for three time zones: async demos, cross-zone pairs, a rotating-host call, a small team-chosen project, in-person time if there's budget.\n- Pairs: monthly, one 30-45 minute call in work hours, a small real task or a prompt, opt-out allowed, nothing to report back.\n- Demos: every two weeks, under three minutes, no editing, unfinished work welcome, manager goes first, two people lined up each round.\n- More for the list: \"stuck on this\" thread, decision write-ups with async comments, fix-one-annoyance day, teach-me swaps, monthly question thread.\n- Start with one or two, try for about two months, then let the team keep or drop them. One-to-ones first, so the team helps choose.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "fd24cbd6b1213f9a6a9040c97995e26cab7b069faaa6de5fedabfc2b79ed1a1e"
+        },
+        "duration_ms": 6717
+      }
+    }
+  ]
+}

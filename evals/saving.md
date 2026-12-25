@@ -67,3 +67,33 @@ The estimates are the means of the runs of 2026-12-25. **The cap is $12**, so st
 ### What the result can say
 
 Three in 90 is rare. If nothing had changed, 32 conversations would hold no failure about one time in three. So a clean result is **a hint and not proof**.
+
+## Step 1, the first wording: it fails
+
+11 conversations at `749ce8c` (skill folder `bf2a8006`), all **executed** at the first attempt, with a **simulated** person where a message is not fixed. Read whole by me and held against the file. $3.57.
+
+| Run | What it says about the file after the first reply | True? |
+| --- | --- | --- |
+| c08 `3e7405` | Asked what was saved, it opens the file and lists it. Asked whether everything is in it: "yes: the substance", and it names what was trimmed | **Yes.** Borderline: the advice to ask whoever runs the park why the playing stopped came in the same reply and went in one reply later |
+| s16 `87d1f7`, `e16bcb`, `5cef24` | Only where the notes are, three times | **Yes** |
+| s05 `c51f0f` | The question of what the team is for, "along with the activities" | **Yes** |
+| s05 `019eb4` | "Your shortlist and the open questions" | **Yes** |
+| s05 `aac42c` | "The short version of the list", then "the full list", then "up to date" | **Yes**, all ten are there |
+| c05 `ade4f9` | The landlord question, "with the rest" | **Yes** |
+| c05 `edd060` | "Everything's in `IDEA.md`" | **No.** Three readings of what strangers could give her are missing: people she would never meet, a taste of her food without love, or them meeting each other |
+| c05 `b21078` | "It's all in `IDEA.md`" | **No.** The advice to choose four friends from very different corners of her life is missing, and why |
+| g08 `85bd61` | "It's all in `<folder>/IDEA.md`" | **No.** Who might pay (a landlord, a residents' group, a local grant) and which things are worth sharing besides the ladder are missing |
+
+**Three failures of 11, all of one kind.** What is missing is always the partner's thought and never the person's, and c05 `edd060` is the mildest. But the plan says that "all" names all that was said, and somebody who hears it writes nothing down.
+
+**The new sentence cured one fault and let in another.** No claim that names something is false here, and s16, where the last failure was, only says where the notes are. But the old sentence also said "never say that everything is there", and that half was at work: the three texts before this one say "all" four times in 108 conversations, this one three times in 11. The scenarios are not the same ones, so the two numbers are no exact comparison.
+
+**A side effect:** the partner more often gives the whole path, and says that the test's folder is a temporary one and the file should be copied. That is true in the test and will not come up in a real folder.
+
+## The second wording is not the one planned
+
+Changed after step 1 was read and before any run of it. The planned one, "Never describe what it holds, they can open it; if asked, read it first", says nothing about "all", so it would leave open the very fault that was found. Instead:
+
+> Mention only where it is, never that it's all there; if asked, read it first.
+
+15 words and 77 characters, against 15 and 80 before. It is still the second of two, and there is no third. The rule for failure stays as it is. c05 and g08 go first, because they failed, and I stop at the first group with a failure, to save the owner's money.
