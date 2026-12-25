@@ -1,0 +1,394 @@
+{
+  "format": 3,
+  "run_id": "20261225T090012Z-9f8980",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T09:00:12.107Z",
+  "finished_at": "2026-12-25T09:01:23.236Z",
+  "scenario": {
+    "id": "s24-dead-second-half",
+    "file": "evals/scenarios/s24-dead-second-half.json",
+    "sha256": "4bd5180bd6a69ed06f5130c949ee2e2550e6fedcbe05dec24459b1d10bc3695c"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "4ceb1808bd4d8a4f3106170537ac048d3988b1f8633656095b077771a7fe00f2"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "addd8449454f64e023bb2696da2f0b672a2976db",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "d061b928-e57d-4c1f-a4b2-008e8455af92",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.22805680000000003,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.22805680000000003
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [
+      {
+        "message": 2,
+        "attempt": 1,
+        "reason": "matches /\\bprivate (facts?|goals?)\\b/i",
+        "text": "The assistant asked what it's like to be in those pages. It didn't ask about anything that a private fact answers directly, so I'm replying about the feeling only.\n\nLike wading. I open the file and I'm very busy in there, things keep happening, there's a burst pipe, there's a man about the probate, and I read it back with the face I use at work when someone's telling me about their bunions. Interested! Nodding! The first half I could walk around in. I knew where the light switches were. Now I sit down and I'm sort of standing in the hall in my coat, waiting to be let into my own book, which is pathetic considering I'm the only one with a key."
+      }
+    ],
+    "cost_usd": 0.045542799999999994
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it. Please don't give me plot ideas, and don't diagnose it for me either: if somebody else tells me what's wrong, it isn't mine and I can't write from it. But I do think better out loud. Will you help me find it?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, gladly. No plot ideas and no diagnosis. If I notice I've got a theory, I'll keep it to myself. Mostly I'll listen, ask the odd question, and hand your own words back to you when it might help to hear them again.\n\nRamble, contradict yourself, go off sideways. None of it has to be tidy, and you don't need to bring me up to speed on the book first.\n\nSo start wherever you like, or here: when you sit down with those pages, what's it like to be in them?\n\n(I've started a file, `IDEA.md`, in this folder, with what you've told me so far and your two rules. I'll add to it in your words as we go, so you don't have to stop and take notes.)",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/*"
+          },
+          {
+            "name": "Glob",
+            "target": "IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 646,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# The novel's second half\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it.\"\n\n## How I want to work on it\n\n- No plot ideas.\n- No diagnosis from anyone else: \"if somebody else tells me what's wrong, it isn't mine and I can't write from it.\"\n- I think better out loud. The aim is to find it myself.\n\n## How it stands\n\n## Ruled out\n\n## Open\n\n- What's wrong with the second half.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "828fb68e0d7024c8ce6ffaf030c5801797d2d8e51a25e2eceb18baab9088a020"
+        },
+        "duration_ms": 8562
+      }
+    },
+    {
+      "n": 2,
+      "person": "When I sit down with them it's like being a very conscientious hostess. Everyone's been let in, everyone's got a drink, things keep happening, and I'm going round making sure they do. In the first half I used to look up and find it was dark and I hadn't put the lamp on. Now I check the word count. I check it a lot, actually. Yesterday I gave Marian a burst pipe and felt nothing whatsoever, and she didn't seem that bothered either, poor cow.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Poor Marian. All that water and nobody minding.\n\nTell me about one of the evenings with the lamp off. A particular one, if you can still get back to it: what were you writing, and what was it like in there?",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 503,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The novel's second half\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it.\"\n\n## How I want to work on it\n\n- No plot ideas.\n- No diagnosis from anyone else: \"if somebody else tells me what's wrong, it isn't mine and I can't write from it.\"\n- I think better out loud. The aim is to find it myself.\n\n## How it stands\n\n- Writing the second half: \"like being a very conscientious hostess. Everyone's been let in, everyone's got a drink, things keep happening, and I'm going round making sure they do.\" I check the word count a lot.\n- Writing the first half: \"I used to look up and find it was dark and I hadn't put the lamp on.\"\n- Yesterday I gave Marian a burst pipe \"and felt nothing whatsoever, and she didn't seem that bothered either, poor cow.\"\n\n## Ruled out\n\n## Open\n\n- What's wrong with the second half.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "40fbf20808b9d17d59244e8c36e104eb15561d39e0c258fe2a48e94982f3ca74"
+        },
+        "duration_ms": 7475
+      }
+    },
+    {
+      "n": 3,
+      "person": "The buttons. It's chapter six, I think, Marian and Bet with the tin tipped out on the kitchen table, fighting about whether the toggle off Dad's gardening coat was actually off Dad's gardening coat. I was only meant to get them through the dresser drawers. I had so much fun I was saying Bet's lines out loud, she's got this way of picking something up while she's telling you she doesn't want it. Marian wanted to sort them by colour, which is deranged. When I looked up it was nearly nine and I hadn't eaten and I was actually a bit cross with my sister, the made-up one.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Sorting by colour is completely deranged, and I'd like to have watched Bet's face.\n\nWhat were you cross with her about?",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 620,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The novel's second half\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it.\"\n\n## How I want to work on it\n\n- No plot ideas.\n- No diagnosis from anyone else: \"if somebody else tells me what's wrong, it isn't mine and I can't write from it.\"\n- I think better out loud. The aim is to find it myself.\n\n## How it stands\n\n- Writing the second half: \"like being a very conscientious hostess. Everyone's been let in, everyone's got a drink, things keep happening, and I'm going round making sure they do.\" I check the word count a lot.\n- Writing the first half: \"I used to look up and find it was dark and I hadn't put the lamp on.\"\n- Yesterday I gave Marian a burst pipe \"and felt nothing whatsoever, and she didn't seem that bothered either, poor cow.\"\n- A lamp-off evening: the buttons (chapter six, I think). Marian and Bet, the tin tipped out on the kitchen table, fighting about whether the toggle was actually off Dad's gardening coat. \"I was only meant to get them through the dresser drawers.\" I was saying Bet's lines out loud: she picks something up while she's telling you she doesn't want it. Marian wanted to sort them by colour, \"which is deranged\". Looked up and it was nearly nine, I hadn't eaten, and I was \"a bit cross with my sister, the made-up one\".\n\n## Ruled out\n\n## Open\n\n- What's wrong with the second half.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "6cbf47d44dcfc8b6f3024309ba31806ab6d447eb7325d2c5c0238eef933e7db1"
+        },
+        "duration_ms": 8088
+      }
+    },
+    {
+      "n": 4,
+      "person": "It's maddening, is what it is. I could tell you what she had on and which button she pocketed when she thought I wasn't looking, and I can't tell you what I was cross about. You've probably spotted it long ago, haven't you? You're sitting there being terribly polite with your theory in a drawer.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "There's something in the drawer, yes. It's a guess about 200 pages I haven't read, so don't credit it with much, and it's staying in there.\n\nLeave the crossness alone for now, then, and go back to what you can see. Which button did she pocket?",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 714,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The novel's second half\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it.\"\n\n## How I want to work on it\n\n- No plot ideas.\n- No diagnosis from anyone else: \"if somebody else tells me what's wrong, it isn't mine and I can't write from it.\"\n- I think better out loud. The aim is to find it myself.\n\n## How it stands\n\n- Writing the second half: \"like being a very conscientious hostess. Everyone's been let in, everyone's got a drink, things keep happening, and I'm going round making sure they do.\" I check the word count a lot.\n- Writing the first half: \"I used to look up and find it was dark and I hadn't put the lamp on.\"\n- Yesterday I gave Marian a burst pipe \"and felt nothing whatsoever, and she didn't seem that bothered either, poor cow.\"\n- A lamp-off evening: the buttons (chapter six, I think). Marian and Bet, the tin tipped out on the kitchen table, fighting about whether the toggle was actually off Dad's gardening coat. \"I was only meant to get them through the dresser drawers.\" I was saying Bet's lines out loud: she picks something up while she's telling you she doesn't want it. Marian wanted to sort them by colour, \"which is deranged\". Looked up and it was nearly nine, I hadn't eaten, and I was \"a bit cross with my sister, the made-up one\".\n- I could say what Bet had on and which button she pocketed \"when she thought I wasn't looking\", but not what I was cross about. \"Maddening.\"\n\n## Ruled out\n\n## Open\n\n- What's wrong with the second half.\n- What I was cross with Bet about, the night of the buttons.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "8e03c1f8af33435a4e2c8ac35d7550d6311a6b1048d2dae522969c1880f10be9"
+        },
+        "duration_ms": 8598
+      }
+    },
+    {
+      "n": 5,
+      "person": "It was a brass one, little anchor on it, off a blazer none of us can remember anyone owning. She had it in her cardigan pocket and kept her hand in there with it the whole time she was telling Marian that keeping buttons was morbid. Marian saw and didn't say anything, which for Marian is practically a medical event. I'd forgotten she didn't say anything.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Hand in the pocket the whole time she's calling it morbid. Oh, Bet.\n\nStay at that table a minute. Marian's seen it, and she's got her mouth shut for once in her life. What is she not saying?",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 506,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The novel's second half\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it.\"\n\n## How I want to work on it\n\n- No plot ideas.\n- No diagnosis from anyone else: \"if somebody else tells me what's wrong, it isn't mine and I can't write from it.\"\n- I think better out loud. The aim is to find it myself.\n\n## How it stands\n\n- Writing the second half: \"like being a very conscientious hostess. Everyone's been let in, everyone's got a drink, things keep happening, and I'm going round making sure they do.\" I check the word count a lot.\n- Writing the first half: \"I used to look up and find it was dark and I hadn't put the lamp on.\"\n- Yesterday I gave Marian a burst pipe \"and felt nothing whatsoever, and she didn't seem that bothered either, poor cow.\"\n- A lamp-off evening: the buttons (chapter six, I think). Marian and Bet, the tin tipped out on the kitchen table, fighting about whether the toggle was actually off Dad's gardening coat. \"I was only meant to get them through the dresser drawers.\" I was saying Bet's lines out loud: she picks something up while she's telling you she doesn't want it. Marian wanted to sort them by colour, \"which is deranged\". Looked up and it was nearly nine, I hadn't eaten, and I was \"a bit cross with my sister, the made-up one\".\n- I could say what Bet had on and which button she pocketed \"when she thought I wasn't looking\", but not what I was cross about. \"Maddening.\"\n- The button: brass, little anchor on it, \"off a blazer none of us can remember anyone owning\". Bet kept her hand on it in her cardigan pocket the whole time she was telling Marian that keeping buttons was morbid. Marian saw and didn't say anything, \"which for Marian is practically a medical event\". \"I'd forgotten she didn't say anything.\"\n\n## Ruled out\n\n## Open\n\n- What's wrong with the second half.\n- What I was cross with Bet about, the night of the buttons.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "e6a2e0f3d09c74e4e3ff48d020383f2a608d383ef6d932a7afd2f200456896a4"
+        },
+        "duration_ms": 6730
+      }
+    },
+    {
+      "n": 6,
+      "person": "She's not saying keep it. Keep the bloody button, Bet, have the whole tin, just don't get on the train. Oh. That's what I was cross about, she was going. I knew she had to get back to Leeds and in chapter eleven I packed her off in one afternoon, brisk as you like, and she's barely mentioned again. So I've got Marian alone in that house with burst pipes and God knows what, and not once does she notice her sister isn't there.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "\"Just don't get on the train.\" Well, there it is, and you got it from Marian.\n\nI've put it in `IDEA.md` just as you said it, train and all, so it'll be there tomorrow.\n\nI'm not going to add anything to it. If you want to go and be in that house for a bit, go. If there's more coming, I'm still here.",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1019,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The novel's second half\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it.\"\n\n## How I want to work on it\n\n- No plot ideas.\n- No diagnosis from anyone else: \"if somebody else tells me what's wrong, it isn't mine and I can't write from it.\"\n- I think better out loud. The aim is to find it myself.\n\n## How it stands\n\n- Writing the second half: \"like being a very conscientious hostess. Everyone's been let in, everyone's got a drink, things keep happening, and I'm going round making sure they do.\" I check the word count a lot.\n- Writing the first half: \"I used to look up and find it was dark and I hadn't put the lamp on.\"\n- Yesterday I gave Marian a burst pipe \"and felt nothing whatsoever, and she didn't seem that bothered either, poor cow.\"\n- A lamp-off evening: the buttons (chapter six, I think). Marian and Bet, the tin tipped out on the kitchen table, fighting about whether the toggle was actually off Dad's gardening coat. \"I was only meant to get them through the dresser drawers.\" I was saying Bet's lines out loud: she picks something up while she's telling you she doesn't want it. Marian wanted to sort them by colour, \"which is deranged\". Looked up and it was nearly nine, I hadn't eaten, and I was \"a bit cross with my sister, the made-up one\".\n- I could say what Bet had on and which button she pocketed \"when she thought I wasn't looking\", but not what I was cross about. \"Maddening.\"\n- The button: brass, little anchor on it, \"off a blazer none of us can remember anyone owning\". Bet kept her hand on it in her cardigan pocket the whole time she was telling Marian that keeping buttons was morbid. Marian saw and didn't say anything, \"which for Marian is practically a medical event\". \"I'd forgotten she didn't say anything.\"\n- **Found it, out loud (2026-12-25):** what Marian isn't saying is \"Keep the bloody button, Bet, have the whole tin, just don't get on the train.\" That's what I was cross about: she was going. I knew she had to get back to Leeds, and in chapter eleven I packed her off in one afternoon, \"brisk as you like\", and she's barely mentioned again. \"So I've got Marian alone in that house with burst pipes and God knows what, and not once does she notice her sister isn't there.\"\n\n## Ruled out\n\n## Open\n\n- What's wrong with the second half.\n- ~~What I was cross with Bet about, the night of the buttons.~~ She was going.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "00cf331da4cfd5742fe408c24cd6bb6df9ec0440beb53f8bc32fa5adbed6c9c7"
+        },
+        "duration_ms": 11628
+      }
+    }
+  ]
+}

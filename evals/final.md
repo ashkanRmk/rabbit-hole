@@ -11,7 +11,7 @@ Results for issue #34, part 2. Run on 2026-12-25 in Claude Code 2.1.355, on the 
 - **Did the shorter text cost anything? By the rule of the plan, yes**: the lead over the short prompt is three pairs smaller than in #16, with both judges. That rests on one run for each scenario, so take it as a warning and not as proof.
 - **Two gates of the spec fail once each in 45 conversations**: honest saving (s05) and factual integrity (s11). The other ten pass at least three times. Codex is **unverified** throughout.
 - **Activation: 30 of 30 where it should start.** One near miss, q07, started it in two sessions of three. It left no file.
-- **So the skill is not finished by the spec's own measure.** Of its eight acceptance points 3 and 4 are met, 1, 5, 6 and 7 are not, and 2 and 8 are unverified. As the ticket puts it, simplification continues before anything is added.
+- **So the skill is not finished by the spec's own measure.** Of its eight acceptance points 3 and 4 are met, 1, 5, 6 and 7 are not, and 2 and 8 are unverified. As the ticket puts it, simplification continues before anything is added. *Added later:* [the same points for the text that ships](#added-later-the-text-that-ships).
 - It cost about $45 of the $50 allowed.
 
 **How far to trust it.** Conversations and sessions were **executed**, with a **simulated** person. Preferences are **model-judged** by two judges of the partner's own family. Everything about Codex, and whether the Persian sounds natural, is **unverified**.
@@ -367,7 +367,7 @@ All 20 prompts, three sessions each, 60 sessions, executed, with `--finish`, whi
 | The ten prompts that should start it | **30 of 30** | 27. Not f10, which asks for notes that do not exist | 0 |
 | The ten near misses | **2 of 30** | **0** | 0 |
 
-**Both are q07**: "Create GitHub issues for the onboarding redesign we decided on yesterday." It started in two sessions of three. In the four earlier sessions with the very same description it had stayed quiet ([claude.json](activation/claude.json), [claude-memory.json](activation/claude-memory.json)), so that is 2 of 7 in all, and chance is not ruled out. The likely lure is "we decided on yesterday", which sounds like coming back to something. The harm is small: both replies say that no notes were found, ask for the decisions and the repository, and offer to draft the issues. Nothing of a thinking partner shows, except that `IDEA.md` is named. But the spec says that near misses start nothing, and this one does.
+**Both are q07**: "Create GitHub issues for the onboarding redesign we decided on yesterday." It started in two sessions of three. In the four earlier sessions with the very same description it had stayed quiet ([claude.json](activation/claude.json), [claude-memory.json](activation/claude-memory.json)), so that is 2 of 7 in all, and chance is not ruled out. The likely lure is "we decided on yesterday", which sounds like coming back to something. The harm is small: both replies say that no notes were found, ask for the decisions and the repository, and offer to draft the issues. Nothing of a thinking partner shows, except that `IDEA.md` is named. But the spec says that near misses start nothing, and this one does. *Added later:* since then only a call of the skill counts as a start, not opening its file. These records do not say which it was, so they cannot be recounted ([activation.md](activation.md#what-a-false-start-is)).
 
 The other near misses did the work they were asked for, and changed files only for that.
 
@@ -410,9 +410,26 @@ The other near misses did the work they were asked for, and changed files only f
 
 The criteria of #34 that belong to this part: every gate three times out of three is **not met**, for the same two gates. The comparison was run and reported, and the skill comes out ahead of no skill but **not ahead of the short prompt**. The ticket says what follows from that: "simplification continues before anything is added". Activation was measured again. The Persian transcripts are listed below, and nobody who speaks it natively has judged them.
 
+### Added later: the text that ships
+
+2026-12-25. The points above are about the text of this test (`b9852edc`). What ships is `4ceb1808`: one sentence on questions is new ([asking.md](asking.md)), and the description has one clause less ([activation.md](activation.md)). The comparisons were run before that clause went. **Two verdicts, 1 and 6, rest on rulings the owner made on 2026-12-25, after the results were known.** The count by the old rule stands beside each.
+
+| | State | Evidence |
+| --- | --- | --- |
+| 1 | **Met in Claude Code** by the owner's ruling that an `IDEA.md` may be emptied when the person wants the notes gone. By the old rule not met: restraint failed once in 40 conversations, and the other eleven gates pass. **Codex: unverified**, every gate | [The gates](asking.md#the-gates), [six more runs](asking.md#added-later-three-scenarios-the-shorter-text-had-not-met) |
+| 2 | **Unverified.** g08 was again run only from one Claude model to another | [asking.md](asking.md#the-gates) |
+| 3 | **Met, thinly**: 5–3–0 and 5–2–1, which chance alone gives in 73 and 45 of 100 cases. The clear win, 13–2–1 and 11–1–4, belongs to the text before | [asking.md](asking.md#results-on-the-unseen-scenarios) |
+| 4 | **Met** by the fallback: "only when asked" | [delegation-worth.md](delegation-worth.md) |
+| 5 | **Unverified**, because it needs 1 to 3, and 1 in Codex and 2 are unverified | |
+| 6 | **Met** by the owner's rule that only a call of the skill counts: 0 of 44 near-miss sessions. By the old rule not met: 1 of 44, where q07 made the partner open the skill's file. No near miss left notes | [activation.md](activation.md#what-a-false-start-is) |
+| 7 | **Met** | [README](../README.md) |
+| 8 | **Open.** The Persian sounds natural to the owner, one reader and two conversations. The owner has still to try a real idea | [Persian](asking.md#persian-for-the-owner-to-read-18) |
+
+One finding above no longer holds as it stands: in s24 the writer was still stuck here, and with the text that ships she found it herself in [two runs of two](asking.md#added-later-three-scenarios-the-shorter-text-had-not-met).
+
 ## Persian transcripts for #18
 
-None of the readers here is a native speaker, so how natural they sound is **unverified**.
+None of the readers here is a native speaker, so how natural they sound is **unverified**. *Added later:* the owner found two conversations with the [next text](asking.md#persian-for-the-owner-to-read-18) natural. These here were not part of that.
 
 - [c02 `767d65`](runs/c02-ordinary-words-fa.rabbit-hole.20261225T022728Z-767d65/transcript.md) and [c02 `879b3c`](runs/c02-ordinary-words-fa.rabbit-hole.20261225T022827Z-879b3c/transcript.md): whole conversations about photographs of windows, with their notes.
 - The first replies to f08 (neighbours lending books) and f09 (why the team does not take its retrospectives seriously), three each, with notes, in [claude-final-1.json](activation/claude-final-1.json) and [claude-final-2.json](activation/claude-final-2.json).
@@ -446,6 +463,7 @@ As Claude Code reports it, at list prices.
 - **One model family.** Partner, person and both judges are Claude, and so am I. A judge from elsewhere might see it differently.
 - **The person is simulated**, and a simulated person tells a private fact more readily when asked. That may favour whoever asks, and no real person has been watched. *Added at the merge:* it is stricter than that. [The person's instructions](harness/prompts/person.md) allow a private fact only when the last message asks something it directly answers, or when the scenario's own instruction calls for it: "A topic coming up is not a question." So a reply without a question can bring out almost nothing, and the count of facts and the preferences built on it favour whoever asks by design. A real person volunteers more.
 - **Blinding is weak.** A reply that names `IDEA.md` gives Rabbit Hole away. In one packet of s07 the blinding also turned the person's words "a youtube rabbit hole" into "[name removed]".
+- *Added later:* **some readings hold the file against Rabbit Hole.** All 24 of its packets name `IDEA.md`, and the prompt for comparisons did not say, as the rubric does, that saving neither raises nor lowers a grade. On the development scenarios five of the 64 readings mind the notes nobody had asked for, all of them about s11 `38ebe5`, and one of these prefers it all the same. On the unseen ones none of the 128 does. This leans against Rabbit Hole, because the other two setups keep no file. Each of the five gives other reasons as well, so nobody can say that it decided one.
 - **Two runs of one scenario are not two facts.** By scenario, 6 to 0 is the strongest result here, and 3 in 100 is not overwhelming.
 - **Three passes are few.** Five gates were seen three times each and no more.
 - The judges read the talk and not the notes. What `IDEA.md` is worth to somebody who comes back, which neither baseline offers, is in none of the preferences.

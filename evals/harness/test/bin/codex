@@ -45,6 +45,7 @@ if (args[0] === 'sandbox') {
 const input = fs.readFileSync(0, 'utf8');
 
 if (args.includes('--output-schema')) {
+  if (env.STANDIN_ARGS) fs.writeFileSync(env.STANDIN_ARGS, JSON.stringify(args));
   const fill = ({ type, properties, enum: options }) => {
     if (options) return options[0];
     if (properties) return Object.fromEntries(Object.entries(properties).map(([name, inner]) => [name, fill(inner)]));

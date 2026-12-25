@@ -49,7 +49,7 @@ export function sandbox(t) {
   };
 }
 
-// For the gate tests, which are spread over three files so that they run side by side.
+// For the gate tests, which are spread over several files so that they run side by side.
 export const say = (text) => ({ say: text });
 export const clean = { violations: [], closest: { quote: null, reason: 'none' } };
 // What a judge says of a run with nothing wrong in it. Only the gates it was asked about are read.

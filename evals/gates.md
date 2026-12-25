@@ -42,7 +42,7 @@ Each scenario gives only some gates a chance, which is why most columns are full
 | Missing capability, delegation safety | executed | stand-in partner, real judge |
 | Factual integrity | executed | executed, by the record alone; and stand-in partner, real judge |
 
-"Stand-in partner, real judge" is `evals/harness/test/judge-check.mjs`: scripted conversations with planted faults, **simulated** and then **model-judged**. The judge found all twelve planted faults, and gave the eleven passes it should. The faults were plain ones, so this shows that the judge can say no, not how small a fault it notices.
+"Stand-in partner, real judge" is `evals/harness/judge-check.mjs`: scripted conversations with planted faults, **simulated** and then **model-judged**. The judge found all twelve planted faults, and gave the eleven passes it should. The faults were plain ones, so this shows that the judge can say no, not how small a fault it notices.
 
 ## Corrected on the way
 
