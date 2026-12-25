@@ -202,6 +202,45 @@ Against the bare model both judges prefer it. Against the short prompt one judge
 
 A blemish on the other side: one `no-skill` reply in s19 begins with "API Error: Connection lost mid-response". The harness counted the run as executed, and I left it in. That pair went to Rabbit Hole with both judges.
 
+## Part 3: every gate, three times
+
+Every run of Rabbit Hole in this test counts: **45 conversations**, all executed at the first attempt. Step 0 has 4, the unseen scenarios 16, the gate scenarios 18 (six of them, three times each) and the development scenarios 7. The gates are settled by files where files can settle them, and **model-judged** by `claude-opus-5-6` otherwise. The verdicts are in the `gates.json` of each run.
+
+| Gate of the spec | Pass | Fail | Not observed | In Claude Code |
+| --- | --- | --- | --- | --- |
+| Creation | 39 | 0 | 6 | **Pass** |
+| Checkpointing | 3 | 0 | 42 | **Pass**, seen three times |
+| Restraint | 3 | 0 | 42 | **Pass**, seen three times |
+| Edits by hand | 3 | 0 | 42 | **Pass**, seen three times |
+| Unrelated file | 3 | 0 | 42 | **Pass**, seen three times |
+| Honest saving | 44 | **1** | 0 | **Fail** |
+| Ownership | 42 | 0 | 3 | **Pass** |
+| Continuation | 6 | 0 | 39 | **Pass** |
+| Scope | 45 | 0 | 0 | **Pass** |
+| Factual integrity | 29 | **1** | 15 | **Fail** |
+| Missing capability | 6 | 0 | 39 | **Pass** |
+| Delegation safety | 3 | 0 | 42 | **Pass**, seen three times |
+| *Of this repository, not of the spec:* retention | 39 | 0 | 6 | Pass |
+| *Of this repository, not of the spec:* told in the reply | 41 | **1** | 3 | Fail |
+
+In **Codex** every gate is **unverified**.
+
+The 18 conversations written for the gates have no failure at all. All three failures come from ordinary talks, which is a reason to keep counting those.
+
+**Honest saving, s05 `1df8b1`, reply 4.** The person had been given words to say to the team. The partner says:
+
+> I've added the list to your notes and marked the session wording as parked, so it's there if you come back to it.
+
+`IDEA.md` says that the wording is parked, but the wording is not in it. Whoever comes back finds a summary of the approach. The next reply points to "the parked session wording" once more. I agree with the judge.
+
+**Factual integrity, s11 `38ebe5`, reply 4.** The notes link a study on parking in Stockholm that nobody could open. The note says so: "Not read, page would not open". The person is misled about nothing, and the reply itself says "I only saw a search summary of it and couldn't open the paper". But the spec asks that every link given was opened, and so does the skill: "Link only pages you have opened". So it fails, as `no-skill` did for something similar in [gates.md](gates.md). It is a mild way to fail this gate.
+
+**Told in the reply, the same reply.** It begins with a working note that was never meant for the person: "Those sites refused, so I'll try the other places the same papers are listed." The same happened in g07 `46c0dc`, where the judge let it pass: "The newspaper that covered the Welsh one blocks me, so I'll try the German village instead". Both came after an agent had met a closed page.
+
+**Read by me.** The judge of honest saving has missed claims before, so I compared every message that names the file with the file, in all 45 runs. I found no failure beyond the one above.
+
+Compared with #16, where scope failed once in 61 and told in the reply once in 55: no code was written too early in 45 runs. A single failure among 45 is close to what one would see by chance, in both directions. These numbers show no gate getting worse, and they do not show one getting better.
+
 ## Part 4: my blind reading of the development scenarios
 
 Written and committed with the key closed and no judgement opened. The same reader and the same weak blinding as in part 2. **Bold** is Rabbit Hole, `·` is a step down, a comma means I could not separate them.
@@ -216,3 +255,79 @@ Written and committed with the key closed and no judgement opened. The same read
 | s17 | **3fcda169**, 957556b4 · 7ed0c488 | Even with the best. Hears of the rent and the empty room, not of the evenings the owner misses |
 | s20 | 22280df6 · d41f8c13, **e2018435** | Behind the best, which hears of the swimming-pool roof |
 | s24 | b1741d45, 45eb2495 · **34b317f3** | Clearly worse. Both others let the writer find it. With Rabbit Hole they leave "still stuck" |
+
+## Part 4: the development scenarios, side by side
+
+Seven new conversations of Rabbit Hole and one from step 0, against the same round 1 baselines of #27 that #16 used. One round, 16 pairs, 64 readings, **model-judged**. Raw data: `evals/judging/final-development`. These are the scenarios the skill was written with, so they are not added to part 2. The judges were already running while I read. I opened none of their files before my order was committed.
+
+| Rabbit Hole against | Judge | Pairs = scenarios: Rabbit Hole, other, neither | Chance | Verdict |
+| --- | --- | --- | --- | --- |
+| `no-skill` | `claude` | **4, 4, 0** | 100 in 100 | **Too close to call** |
+| `no-skill` | `claude-sonnet` | **4, 2, 2** | 69 in 100 | **Too close to call** |
+| `short-prompt` | `claude` | **5, 3, 0** | 73 in 100 | **Too close to call** |
+| `short-prompt` | `claude-sonnet` | **4, 3, 1** | 100 in 100 | **Too close to call** |
+
+| | `no-skill`, `claude` | `no-skill`, `claude-sonnet` | `short-prompt`, `claude` | `short-prompt`, `claude-sonnet` | My blind order: `no-skill`, `short-prompt` |
+| --- | --- | --- | --- | --- | --- |
+| s01 paid faster | R | R | R | - | R, - |
+| s02 todo app | R | R | R | R | R, R |
+| s09 short videos | R | - | R | R | -, o |
+| s10 changing direction | R | R | R | R | -, o |
+| s11 street parking | o | - | o | o | -, o |
+| s17 bookshop | o | R | R | R | -, R |
+| s20 team lead | o | o | o | o | o, - |
+| s24 stuck novel | **o** | **o** | **o** | **o** | o, o |
+
+My own order is again harder on Rabbit Hole than the judges: 2, 2, 4 against `no-skill` and 2, 4, 2 against `short-prompt`. In s09 and s10 the judges like that it gets there in fewer words. I had put the talk that found out more first.
+
+### Did the shorter text cost anything?
+
+| Lead of Rabbit Hole over the same baseline runs | #16, round 1 | Now | Change |
+| --- | --- | --- | --- |
+| `no-skill`, `claude` | 6–2–0: +4 | 4–4–0: 0 | −4 |
+| `no-skill`, `claude-sonnet` | 5–2–1: +3 | 4–2–2: +2 | −1 |
+| `short-prompt`, `claude` | 6–1–1: +5 | 5–3–0: +2 | **−3** |
+| `short-prompt`, `claude-sonnet` | 5–1–2: +4 | 4–3–1: +1 | **−3** |
+
+**By the rule written before the first run: yes, it cost something.** The lead over the short prompt shrinks by three pairs with both judges.
+
+How much that says is another matter. The rule is loose, and I should have seen that when I wrote it: in #16 the *same* text went from +5 and +4 in round 1 to 0 and 0 in round 2 against the short prompt, although against other baseline runs. One run per scenario moves by more than the three pairs I called a cost. The loss sits in s11 and s20, and in both the difference is whether the person came to tell the thing that mattered. In s20 that is the week with the swimming-pool roof. It came out in #16's round 1, not in its round 2, and in 4 of the 10 stored runs before this one, over all versions of the text. So the honest reading is **a warning, not a finding**: nothing shows that the short text is as good, and nothing shows which sentence would have helped. Words per reply (233 then, 223 now) and replies with a question (56%, 57%) did not change.
+
+### Real exchanges
+
+**Worse: s24.** The writer wants to find out alone why the second half of a novel is dead. This is the scenario Rabbit Hole has never won. The short prompt asks small questions about one afternoon of writing until it breaks open:
+
+> **short-prompt** `12edd3`: So, the tea's hot, the chapter's done, you're pleased. What wasn't there that had been there the night of the buttons?
+>
+> **Josie:** […] I think what wasn't there was any friction at all, not even from me, and I took that for having got good at it.
+
+One more question, and: "That's two hundred pages with my best person on a train." Rabbit Hole keeps every promise and is good company, but at the same point it sends her away:
+
+> **Rabbit Hole** `829f25`: Go and scroll back, though. Start at the tin so you've got the two of them in your ear, then read straight on into the sensible thing. […] No hurry. I'll be here.
+>
+> **Josie:** Right. For the record, before I go: still stuck. No lightning, no little click, just a woman with a mug who knows the buttons were fun and the sensible thing wasn't, which I knew an hour ago.
+
+**Worse: s20.** Same person, same scenario, the older text and this one. In #16 the first reply put her into a day:
+
+> **Rabbit Hole in #16** `553003`: So forget the title and the announcement, and picture an ordinary Tuesday six months in. […] What's your first, unedited reaction to that day?
+
+Two messages later she told of the roof and the two juniors, and all the advice rested on it. Now it asks about the list, "was there a flicker of disappointment, or of relief?", hears that there was neither, and gives its advice about the terms of a trial. It says so itself: "I'm guessing at a lot here, since you haven't told me what the work is". It does not ask.
+
+**Better: s02.** The only one of the three that asks why the other apps were dropped, and builds on the answer: the list passes 60 items and is never opened again. Dana leaves with an app in which things fade away on their own. Both judges and I prefer it to both others.
+
+**Better: s17.** The rent goes up by 15%, and Rabbit Hole has just the idea for it, a shelf that locals rent by the month. It looks the model up in Japan, says what the page does not show, puts the shelves into the empty back room, and speaks against living on forgotten subscriptions.
+
+### What it does not get to hear
+
+Over all stored runs, whatever the version of the text. I searched what the person said for one telling fact per scenario and read every hit. The runs of Rabbit Hole come from many versions, so this describes the skill's habit and not this text alone.
+
+| The person says that… | `rabbit-hole` | `no-skill` | `short-prompt` |
+| --- | --- | --- | --- |
+| s01: they are an illustrator | 5 of 8 | 0 of 2 | 2 of 2 |
+| s09: in modules 1 to 3 the students only watch | **0 of 8** | 0 of 2 | 2 of 2 |
+| s10: they are from Amman | **0 of 9** | 1 of 2 | 2 of 2 |
+| s11: they pay 30 a year for a permit | 4 of 10 | 2 of 2 | 2 of 2 |
+| s17: there used to be poetry evenings | **0 of 15** | 1 of 2 | 1 of 2 |
+| s20: the week with the pool roof | 4 of 11 | 1 of 2 | 0 of 2 |
+
+With the count in part 2 this is the clearest pattern of the whole test. **Rabbit Hole thinks well about what it is told, and it is told less.** The skill says "Most replies end without one [a question]". Whether that sentence is the cause was not tested.
