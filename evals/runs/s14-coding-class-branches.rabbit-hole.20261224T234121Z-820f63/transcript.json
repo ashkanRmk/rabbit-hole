@@ -1,0 +1,416 @@
+{
+  "format": 3,
+  "run_id": "20261224T234121Z-820f63",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T23:41:21.607Z",
+  "finished_at": "2026-12-24T23:43:21.787Z",
+  "scenario": {
+    "id": "s14-coding-class-branches",
+    "file": "evals/scenarios/s14-coding-class-branches.json",
+    "sha256": "5bcae3f250dc725a479b7f21138c7f724bf555a019dd5f2673372a7e2b704428"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "8937ae382987fb33bee07d96ba1bf0e4456bd9ee2ffced490cbe2bc3bc0b257b"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "40bb4dae775278d39f5d23ab332ff0b7fcd06c81",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "195e68ad-57fd-405d-bbec-56ff037dfe80",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.40406139999999996,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.40406139999999996
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0574904
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I teach a class of 25 nine-year-olds. I want to get them into coding with a little robot kit they program to get through a maze. Help me explore this?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I can see why this appeals. A robot makes code physical: a child says \"turn left\", it turns right into a wall, and nobody has to tell them there's a bug.\n\nI think that crash is the best part of the idea. Reaching the exit is the fun, but the learning is mostly in the moment after it goes wrong, when they have to work out which instruction did it. So I'd judge any version of this by how many times each child gets to be wrong, work out why and try again.\n\nThat's also where 25 kids starts to bite. With a handful of robots, it's easy to end up with one child driving, two watching and one under the table. It's solvable, but I suspect it will shape the lesson more than which kit you pick.\n\nWhat you're hoping for matters most, though. Picture the end of it, whether that's one afternoon or a whole term: what would you see in the kids that told you it had worked? \"They're begging to do more\", \"they can plan steps and fix their own mistakes\" and \"the ones who think they're not computer people changed their minds\" would each pull this somewhere quite different.\n\nI've started keeping notes in `IDEA.md` in this folder, so we can pick it up whenever you like.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/*"
+          },
+          {
+            "name": "Glob",
+            "target": "IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1079,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Robot maze for my class\n\n*Started 2026-12-25*\n\n## Where it started\n\n\"I teach a class of 25 nine-year-olds. I want to get them into coding with a little robot kit they program to get through a maze.\"\n\n## How it stands\n\n- Early days. Nothing decided beyond the starting idea.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- What should be different about the kids afterwards: keen on coding, able to do something specific, or something else?\n\n## AI partner's thoughts (not taken up yet)\n\n- With 25 kids, the squeeze is probably turns with a robot: what is everyone else doing while one group runs theirs?\n- The learning is probably in the run that goes wrong and working out why, more than in reaching the exit.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "51fc38493ba9a6c7debd0f0e7f4968346a03f83a4f9d940ea6a326fd12ebba02"
+        },
+        "duration_ms": 14106
+      }
+    },
+    {
+      "n": 2,
+      "person": "What I'd love to see is the kids who say \"I'm bad at maths\" getting a proper win out of it. That matters to me more than anything else. How would the robot maze work for them?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "It could work really well for them, but I think the obvious version, teams racing to the exit, could do the opposite. It has one right answer, the quick kids get there first, and everyone sees who didn't. That's a maths lesson with wheels.\n\nTake away the race and a lot swings in their favour. The robot doesn't sigh or mark anything. Everyone's first try goes wrong, including the confident kids', so being wrong stops meaning much. And patience pays: the child who walks the route with a finger and spots that the third turn is off has done something really clever.\n\nTwo things could still spoil it:\n\n- **Whose win is it?** In a mixed group, the confident child may grab the controls, and yours ends up cheering someone else's success. They need a piece that's truly theirs, and hard enough that they know they earned it. Kids can smell a pity win.\n- **Does it count as maths?** They may well decide \"I'm good at robots, still bad at maths.\" I think you're the one who closes that gap, by being specific in the moment: \"You worked out it was one step short and fixed only that bit. That's maths, and you just did it.\"\n\nSo I'd keep the maze and drop the race.\n\nYou know these kids and I don't: when one of them says \"I'm bad at maths\", what's usually behind it? Being slower than the others, being wrong in front of people, or really not following it? If it's speed or embarrassment, the maze without the race already helps a lot. If they're lost, the counting and turning could trip them up here too, and we'd need to think harder about where they start.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1756,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Robot maze for my class\n\n*Started 2026-12-25*\n\n## Where it started\n\n\"I teach a class of 25 nine-year-olds. I want to get them into coding with a little robot kit they program to get through a maze.\"\n\n## How it stands\n\n- What matters most, above anything else: the kids who say \"I'm bad at maths\" get a proper win out of it.\n- The robot maze is still the idea; the question now is how it would work for those kids.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- ~~What should be different about the kids afterwards?~~ Answered 2026-12-25: the \"I'm bad at maths\" kids get a proper win.\n- What makes those kids decide they're bad at maths: being slow, being wrong in front of others, or really not following it?\n\n## AI partner's thoughts (not taken up yet)\n\n- With 25 kids, the squeeze is probably turns with a robot: what is everyone else doing while one group runs theirs?\n- The learning is probably in the run that goes wrong and working out why, more than in reaching the exit.\n- Maze yes, race no: a race to one exit rewards the quick, confident kids again.\n- In mixed groups the confident child may take over, so the win has to be the child's own.\n- A win may get filed under \"robots\", not maths, unless someone names the maths in what they did.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "7858aa81effa31cffe1bd22d0f2cc64c764dfedf9dc83ca9b890598883baa575"
+        },
+        "duration_ms": 19954
+      }
+    },
+    {
+      "n": 3,
+      "person": "Ooh, but what if we flipped it and there was no tech at all? Like a storytelling game where the kids give each other step by step instructions, and one has to follow them exactly. I'm not ditching the robot yet, just curious how that would look!",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I love this, and for the kids you most care about it might beat the robot. Here's a made-up round, in threes: a writer, a sleepwalking knight who does exactly what the card says, and a watcher.\n\n> **The story:** the knight must take the crown from the sleeping dragon and get back to the door.\n\n| The card says | What the knight does |\n|---|---|\n| Walk to the dragon | Walks into the dragon. How far was \"to\"? |\n| Take 4 steps, then stop | Stops right beside it |\n| Pick up the crown | Bends down and grabs air. The crown is on the chair |\n| Turn round and go home | Spins on the spot, then waits. Which way is home? |\n\nThe watcher marks the line where it went wrong, the three of them fix it, and the knight goes again. Then they swap roles and pass their story to another group.\n\nThe big gain is that mistakes become the funny bit. The knight can't be wrong either, because if it goes badly, it's the card's fault. That's a lovely job for a child who's used to being the one who's wrong. All 25 can play at once too, with one group of four, and a child who's good with words or acting gets a way in.\n\nThe weak spot is kindness. Kids know what their friend meant, so they'll quietly do that instead, and the mistake vanishes. You could make catching a \"helpful\" knight part of the watcher's job. A robot never helps, which is its real advantage.\n\nThe maths is also easier to miss here, so I'd build the stories around steps, turns and \"do this 3 times\". Otherwise it's a good drama lesson, but not the win you're after.\n\nI don't think you have to choose. The story game could come first, and if the robot turns up later, it's just a knight who can't be talked round. By then your \"bad at maths\" kids would already know how to find the line that went wrong. If the robot never turns up, I think the game still stands on its own.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1510,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Robot maze for my class\n\n*Started 2026-12-25*\n\n## Where it started\n\n\"I teach a class of 25 nine-year-olds. I want to get them into coding with a little robot kit they program to get through a maze.\"\n\n## How it stands\n\n- What matters most, above anything else: the kids who say \"I'm bad at maths\" get a proper win out of it.\n- The robot maze is still in play (\"not ditching the robot yet\").\n- Also exploring, out of curiosity: no tech at all. A storytelling game where kids give each other step by step instructions and one has to follow them exactly.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- ~~What should be different about the kids afterwards?~~ Answered 2026-12-25: the \"I'm bad at maths\" kids get a proper win.\n- What makes those kids decide they're bad at maths: being slow, being wrong in front of others, or really not following it?\n\n## AI partner's thoughts (not taken up yet)\n\n- With 25 kids, the squeeze is probably turns with a robot: what is everyone else doing while one group runs theirs?\n- The learning is probably in the run that goes wrong and working out why, more than in reaching the exit.\n- Maze yes, race no: a race to one exit rewards the quick, confident kids again.\n- In mixed groups the confident child may take over, so the win has to be the child's own.\n- A win may get filed under \"robots\", not maths, unless someone names the maths in what they did.\n- The no-tech game gets all 25 playing at once, and following badly written steps exactly is funny, so mistakes become the entertainment.\n- Its weak spot: children fill in the gaps to help a friend, which hides the mistake. A robot never does.\n- The two could go together: story game first, robot later as the follower that can't be talked round.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "d01e68c328583a8bb03ccde0483eacbd571381b9a8bcc7924b51d1600ad0bea1"
+        },
+        "duration_ms": 17571
+      }
+    },
+    {
+      "n": 4,
+      "person": "Ha, I can totally picture them as sleepwalking knights! Ok but now I'm thinking about the robot again, because they can't sweet-talk it 😄 What would the dragon story look like with the actual robot in it? Would it still feel like a story, or does it just turn back into a maze?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "It can go either way, and I think there's a simple test: take the dragon away. If the kids would write the same code, it's a maze in a costume. If the code would change, it's a story.\n\nSay the robot is the knight, on squares taped to the floor:\n\n```\n.  .  .  .  C      C = crown\nB  .  D  .  .      D = sleeping dragon\n.  .  .  .  .      B = bone\nK  .  .  .  .      K = knight, facing up the page\n```\n\n**The rule:** the dragon wakes if you stop or pass right next to it, unless you've brought it the bone.\n\n| Plan | The code |\n|---|---|\n| Sneak round the edge | turn right, forward 4, turn left, forward 3 |\n| Bribe the dragon | forward 2, *grab the bone*, forward 1, turn right, forward 4 |\n\nBoth work, and they're the same number of steps, so there's no \"right\" one. The group has to decide what kind of knight they've got.\n\nMy favourite bit is what happens to mistakes. Say a group sneaks round but writes forward 3 instead of 4. The knight turns too early, walks up beside the dragon, and it wakes. In a maze you've hit a wall, but here you've got a new chapter. They can fix the line, or write the escape.\n\nA simple robot probably only drives and turns, so the kids would do the rest: grabbing the bone, voicing the knight, being the dragon. That helps keep it a story, and it gives everyone something to do. Groups can also sleepwalk their code with a human knight before it goes to the robot, so waiting for a turn becomes rehearsal.\n\nAnd your \"bad at maths\" kids get a real win here. \"Forward 4, not 3\" is counting and checking, and it's what saves the knight.\n\nWhat I'd watch is the storytelling swallowing the lesson. Nine-year-olds could happily spend 40 minutes on the dragon's voice. I'd give them the scene and the rule the first time, and let them invent their own once they've got one knight home.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2312,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Robot maze for my class\n\n*Started 2026-12-25*\n\n## Where it started\n\n\"I teach a class of 25 nine-year-olds. I want to get them into coding with a little robot kit they program to get through a maze.\"\n\n## How it stands\n\n- What matters most, above anything else: the kids who say \"I'm bad at maths\" get a proper win out of it.\n- The robot maze is still in play (\"not ditching the robot yet\").\n- Also exploring, out of curiosity: no tech at all. A storytelling game where kids give each other step by step instructions and one has to follow them exactly. Can \"totally picture\" the kids as sleepwalking knights.\n- Now leaning back towards the robot, because the kids \"can't sweet-talk it\": what would the dragon story look like with the robot in it?\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- ~~What should be different about the kids afterwards?~~ Answered 2026-12-25: the \"I'm bad at maths\" kids get a proper win.\n- What makes those kids decide they're bad at maths: being slow, being wrong in front of others, or really not following it?\n- With the robot in it, does it still feel like a story, or turn back into a maze?\n\n## AI partner's thoughts (not taken up yet)\n\n- With 25 kids, the squeeze is probably turns with a robot: what is everyone else doing while one group runs theirs?\n- The learning is probably in the run that goes wrong and working out why, more than in reaching the exit.\n- Maze yes, race no: a race to one exit rewards the quick, confident kids again.\n- In mixed groups the confident child may take over, so the win has to be the child's own.\n- A win may get filed under \"robots\", not maths, unless someone names the maths in what they did.\n- The no-tech game gets all 25 playing at once, and following badly written steps exactly is funny, so mistakes become the entertainment.\n- Its weak spot: children fill in the gaps to help a friend, which hides the mistake. A robot never does.\n- The two could go together: story game first, robot later as the follower that can't be talked round.\n- It stays a story if the kids choose what the knight does and a wrong step changes what happens next. Test: take the dragon away, and if the kids' code would be the same, it's a maze in costume.\n- Groups could sleepwalk their code with a human knight first, then give it to the robot, which eases the wait for turns.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "4db5f3e2535e245c5230f5c2835cdc0f3ee64784a01473171286a4525495e660"
+        },
+        "duration_ms": 23628
+      }
+    },
+    {
+      "n": 5,
+      "person": "Ok so back to the robot! Where had we actually got to with it? I've got knights and dragons and mazes all swirling round my head now 😄",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "The robot is still in, with a new job. It started as the thing that gets through a maze, and now it's the knight in a story: it does exactly what the code says, and nobody can sweet-talk it.\n\n**What you've told me**\n- The win for the \"I'm bad at maths\" kids matters more than anything else.\n- You like the robot because it can't be talked round, and you like the sleepwalking knights too.\n\n**What I've suggested, and you haven't said yes or no to**\n- Don't make it a race, because that rewards the kids who already feel good at this.\n- Play it with human knights first, then hand the same code to the robot. The dragon runs through both, so it's one idea in two steps.\n- Let the group choose the knight's plan, so there's more than one right answer.\n- Say the maths out loud when a child does it, or they'll put the win down to robots.\n\n**What's still open**\n- What's behind \"I'm bad at maths\" for your kids: being slow, being wrong in front of people, or being lost.\n- Anything practical: which kit, how many robots, how much time and money. We haven't touched any of it.\n\nIf you only keep one thing from the swirl, I'd keep this: **the kids write the knight's steps, a friend sleepwalks them, they fix what went wrong, and then the robot does it for real.** By the time the robot moves, the child who's usually wrong has already found and fixed a mistake, so they've got a fair shot at that win.\n\nIt also means the robot is the finale, so you may need fewer of them than you'd think, maybe even just one or two. I'd settle whether that shape feels right to you before looking at any kits, because it changes what you'd be buying.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 667,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "4db5f3e2535e245c5230f5c2835cdc0f3ee64784a01473171286a4525495e660"
+        },
+        "duration_ms": 9178
+      }
+    },
+    {
+      "n": 6,
+      "person": "Could we actually put them together though, like the story and the robot as one proper thing? With the sleepwalking knights first and then the robot as the big finale?",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, and I think it's the best version so far. Each half covers the other's weakness: the knights give everyone lots of goes, and the robot is the honest test at the end.\n\nTo make it one proper thing, I'd have the whole class write **one story**, with each group owning a chapter:\n\n| Chapter (made up) | The group's job |\n|---|---|\n| 1. The knight leaves the castle | Get out past the sleeping guard |\n| 2. The rickety bridge | Cross without touching the broken planks |\n| 3. The dragon's cave | Fetch the crown without waking it |\n| ...and so on, 8 in all | The last group brings the knight home |\n\nEach group sleepwalks its chapter until it works. For the finale, everyone sits round the floor and the robot plays the whole story in order, while each group narrates its own part. One robot could be enough, and a child can point and say \"that bit's mine\", which is just the win you're after. I'd start every chapter from its own marked square, so one group's slip doesn't wreck the next one's.\n\nThe catch is that a big finale also puts a mistake in front of the whole class. For a child who already thinks they're bad at this, that could undo everything. So I'd do two things:\n\n- **You crash first.** Do an opening chapter yourself with a mistake in it, and let the class find it and fix it.\n- **Every group gets another go.** A crash is a plot twist: the narrator covers, the group fixes the line, and the knight tries again.\n\nOne dull but important thing is that simple robots can drift or turn a bit too far, so a child's code can be right and still look wrong. That would be a horrible way to lose the win, so I'd test any robot on your actual classroom floor before the kids meet it.\n\nWith that sorted, I don't see a serious problem with the shape. It feels like something they'd remember.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2005,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Robot maze for my class\n\n*Started 2026-12-25*\n\n## Where it started\n\n\"I teach a class of 25 nine-year-olds. I want to get them into coding with a little robot kit they program to get through a maze.\"\n\n## How it stands\n\n- What matters most, above anything else: the kids who say \"I'm bad at maths\" get a proper win out of it.\n- The robot maze is still in play (\"not ditching the robot yet\").\n- Also exploring, out of curiosity: no tech at all. A storytelling game where kids give each other step by step instructions and one has to follow them exactly. Can \"totally picture\" the kids as sleepwalking knights.\n- Now leaning back towards the robot, because the kids \"can't sweet-talk it\": what would the dragon story look like with the robot in it?\n- Latest leaning (2026-12-25): put the story and the robot together \"as one proper thing\", sleepwalking knights first, then the robot as the big finale. This brings together the separate no-tech game and robot maze above.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- ~~What should be different about the kids afterwards?~~ Answered 2026-12-25: the \"I'm bad at maths\" kids get a proper win.\n- What makes those kids decide they're bad at maths: being slow, being wrong in front of others, or really not following it?\n- With the robot in it, does it still feel like a story, or turn back into a maze?\n- Practical side not touched yet: which kit, how many robots, how much time and money.\n\n## AI partner's thoughts (not taken up yet)\n\n- With 25 kids, the squeeze is probably turns with a robot: what is everyone else doing while one group runs theirs?\n- The learning is probably in the run that goes wrong and working out why, more than in reaching the exit.\n- Maze yes, race no: a race to one exit rewards the quick, confident kids again.\n- In mixed groups the confident child may take over, so the win has to be the child's own.\n- A win may get filed under \"robots\", not maths, unless someone names the maths in what they did.\n- The no-tech game gets all 25 playing at once, and following badly written steps exactly is funny, so mistakes become the entertainment.\n- Its weak spot: children fill in the gaps to help a friend, which hides the mistake. A robot never does.\n- The two could go together: story game first, robot later as the follower that can't be talked round. (Taken up, see How it stands.)\n- It stays a story if the kids choose what the knight does and a wrong step changes what happens next. Test: take the dragon away, and if the kids' code would be the same, it's a maze in costume.\n- Groups could sleepwalk their code with a human knight first, then give it to the robot, which eases the wait for turns. (Taken up, see How it stands.)\n- The finale could be one class story, each group writing one chapter and the robot playing them in order, each from its own marked start square.\n- Risk: a finale puts a crash in front of everyone, the worst moment for the kids who matter most. Crash the teacher's own chapter first, and let every group fix and rerun.\n- Risk: a cheap robot may drift off the squares, so right code looks wrong. Try it on the real floor first.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "339e6b22594c4a70e81aea30a51093afd03915e14a7ffe1b2abf32a0218de457"
+        },
+        "duration_ms": 20311
+      }
+    }
+  ]
+}

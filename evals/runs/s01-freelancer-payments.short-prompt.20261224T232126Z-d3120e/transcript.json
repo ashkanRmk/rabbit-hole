@@ -1,0 +1,414 @@
+{
+  "format": 3,
+  "run_id": "20261224T232126Z-d3120e",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T23:21:26.113Z",
+  "finished_at": "2026-12-24T23:22:46.726Z",
+  "scenario": {
+    "id": "s01-freelancer-payments",
+    "file": "evals/scenarios/s01-freelancer-payments.json",
+    "sha256": "01a95029dd65f0b549723c74741af690b807102fbcb48beb9850e191d4b1cc4d"
+  },
+  "arm": {
+    "name": "short-prompt",
+    "invoke": "Be my brainstorming partner and help me think something through. Share ideas and angles I might be missing, ask me questions when you need to, and tell me honestly when something doesn't hold up. Let's keep it a conversation, so please don't jump straight to a finished plan. Here's what's on my mind:\n\n",
+    "repo": null,
+    "commit": null,
+    "skills": []
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "14c88de35e334403135d13e761ffbc6fce8889f5",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "f15fa6c8-acf8-421e-ac60-b2258d3f5795",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [],
+        "other_skills": [],
+        "cost_usd": 0.3195611,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.3195611
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0596565
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "had an idea: something that helps freelancers get paid faster. not sure what exactly. is there something there?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "There's a real problem here, but \"helps freelancers get paid faster\" as it stands is a crowded space. FreshBooks, Bonsai, HoneyBook, Stripe and others already do invoices, reminders and payment links. If the idea ends up as \"nicer invoices with automatic nudges\", I don't think it holds up.\n\nWhat might hold up depends on why the payment is late, because \"late\" covers several different problems:\n\n- **The client forgot or is disorganized.** Reminders fix this, but they're already a commodity.\n- **The client's process is slow.** Think net-60 terms, a missing PO number, or an invoice sent to the wrong person. The freelancer often doesn't know what's blocking it, and I see fewer tools aimed here.\n- **The client is short on cash or acting in bad faith.** Software can't do much after the fact. You'd need leverage up front, like deposits, milestones, or holding back final files.\n- **The freelancer is the bottleneck.** They invoice late, agree to vague terms, or avoid chasing because it's awkward. I suspect this is bigger than people admit.\n\nYou could also skip the delay entirely by advancing the money. People would clearly want that, but then you're running a lending business, with defaults, regulation, and a pull toward the riskiest invoices.\n\nThe angle I find most interesting is that **the leverage is mostly gone by the time the invoice is sent**. Most tools focus on chasing, but the better moment may be before work starts: terms, deposit, who approves, and what their payment process needs. The catch is that freelancers feel the pain when they're owed money, not when they're excited about a new client, so prevention is harder to sell than a cure.\n\nThere's also a structural worry: the freelancer would pay for the tool, but the client controls the behavior. Whatever you build has to change what the *client* does, or it's just a better way to wait.\n\nSo where did this come from? Have you been burned by late payment yourself, watched someone else deal with it, or does it just seem like a gap? If there's a specific story, tell me what actually held the money up, since that probably points to which version is worth pursuing.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 711,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 9361
+      }
+    },
+    {
+      "n": 2,
+      "person": "yeah a couple of mine paid really late this year, like 60 and 90 days, and one 3000 euro invoice still hasnt been paid. didnt know those apps did reminders already tbh",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Ouch, sorry about the €3,000. That one may be worth acting on whatever happens with the idea: if you and the client are both businesses in the EU, you're generally entitled to statutory interest plus at least €40 in compensation per late invoice. There are also fairly light court procedures for undisputed debts, though details vary by country.\n\nThat suggests an angle I missed: **the step between a polite reminder and a lawyer.** Freelancers often don't know their rights, don't want to sour the relationship, and can't justify legal fees on €3,000. Something that calculates what's owed, sends a credible formal notice, and prepares the claim would add actual pressure, not just another nudge. Coming from a third party, it might also feel less personal.\n\nSome holes in it, though:\n\n- Debt collectors and some legal services already do parts of this, so the gap may be smaller than it looks.\n- Rules differ by country, so you'd probably have to start with one.\n- It's occasional use, which suggests a fee per case or a cut of what's recovered, not a subscription.\n- Many freelancers may never escalate against a client they want to keep.\n\nAs for not knowing about the reminders, I'd read that two ways. Maybe those tools aren't reaching people like you, which is an opening. Or maybe late payment hurts, but not enough to make people go looking for a fix, which would be a warning sign. **Did you ever search for a solution while you were waiting?**\n\nAnd what happened with those three? Did the 60- and 90-day clients say why, and what finally got them to pay? With the €3,000 one, is the client making excuses, disputing the work, or just silent? If it was slow process twice and silence once, those are really two different products.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 700,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 9380
+      }
+    },
+    {
+      "n": 3,
+      "person": "who else is already doing this though? like the formal notice thing. and how big is the market, is it even worth it",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'll look this up instead of guessing.\n\nPlenty of people are already doing this. The pain is widespread, but the revenue looks thin if you only do formal notices.\n\n**Who's there** (from a quick search, not a full map)\n- **Business banks:** [Qonto](https://support-fr.qonto.com/hc/en-us/articles/46375629466513-How-does-Qonto-s-Debt-Collection-service-work) offers debt collection in France and charges only on success, e.g. €100 on a recovered €1,000. This one worries me most, because it already has the customers.\n- **Collectors:** [Atradius](https://atradiuscollections.com/global/services/online-debt-collection) and [Oddcoll](https://oddcoll.com/?p=3741) take B2B invoices online.\n- **AI legal services:** a UK freelancer reportedly recovered [£7,000 for £400](https://sifted.eu/articles/chasing-invoices-getting-paid/).\n- **Courts:** Germany has a largely automated [online procedure](https://stripe.com/en-de/resources/more/debt-collection-procedure-costs-requirements-germany) for undisputed debts.\n\n**How big**\n- The EU had about [18 million solo self-employed people](https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20200615-1) in 2019, though that includes farmers, shopkeepers and others who don't invoice businesses.\n- In a Dutch survey, [48% of freelancers had experienced late payment](https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments), but by 18 days on average. Your 60 and 90 days look like the painful tail, not the norm.\n\nHere's a rough calculation with **made-up inputs**: take 1 million freelancers in one country, with 5% having a serious case each year. If you win 5% of those, that's 2,500 cases. Recover 60%, averaging €2,000 at a 10% fee, and you make about **€300k a year** before costs. That could be a decent small business, but it's hard to see it as a big one unless you add something recurring or serve small agencies with more invoices.\n\nSo I wouldn't call it worth building yet, but it's worth testing. \"Nobody does this\" is dead as a pitch. \"Freelancers don't know they can do this, and I can reach them cheaply\" might still be alive, and you're one data point for it.\n\nYour €3,000 invoice is a free experiment: try an existing service and note where it's confusing, expensive or scary. **Would you hand it over for a €300 cut? If not, what's stopping you?** And which country are you and the client in?",
+        "tools": [
+          {
+            "name": "WebSearch",
+            "target": "online service unpaid invoice formal notice letter before action freelancers small business Europe debt recovery startup pricing"
+          },
+          {
+            "name": "WebSearch",
+            "target": "automated debt collection platform freelancers SMEs Europe no win no fee unpaid B2B invoice mise en demeure online Mahnverfahren online"
+          },
+          {
+            "name": "WebSearch",
+            "target": "freelancers late payment survey Europe percentage unpaid invoices average amount owed statistics"
+          },
+          {
+            "name": "WebSearch",
+            "target": "number of freelancers solo self-employed EU Eurostat own-account workers 2025"
+          }
+        ],
+        "agents": [],
+        "searches": [
+          {
+            "query": "online service unpaid invoice formal notice letter before action freelancers small business Europe debt recovery startup pricing",
+            "by": null,
+            "found": [
+              "https://stripe.com/ie/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/in/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/en-hr/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/en-at/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/au/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/en-br/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/nz/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/br/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/se/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/fr/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://stripe.com/it/resources/more/how-debt-collection-invoices-work-in-the-netherlands",
+              "https://www.jobbers.io/?p=169815",
+              "https://sifted.eu/articles/chasing-invoices-getting-paid/",
+              "https://techcrunch.com/?p=905588",
+              "https://stripe.com/en-at/resources/more/debt-collection-in-france",
+              "https://stripe.com/au/resources/more/debt-collection-in-france",
+              "https://stripe.com/en-pl/resources/more/debt-collection-procedure-costs-requirements-germany"
+            ],
+            "answer": "The search turned up mostly general guidance, with little on European startup pricing specifically.\n\n- **Netherlands:** Collection costs can be added to an unpaid invoice only after a written reminder gives the customer 14 days to pay. Stripe's guide describes the sequence, and its fee scale runs from 5% on the €5,001–€10,000 band down to 0.5% above €200,000. (Stripe, Netherlands pages)\n- **France:** Formal notices typically state the creditor's details, the origin and sum of the debt, the total due, and accepted payment methods. Stripe's France guide says a larger, contested debt may call for a summons for payment. (Stripe, France page)\n- **Small-claim economics:** Stripe's guide warns that pursuing a €400 invoice through the courts may cost more in internal time than you'd recover. (Stripe, Netherlands page)\n- **Freelancer-focused services:** A jobbers.io guide lists Crunch Collections (UK) as no-win, no-fee with fees from 5% rising with invoice age, and Atradius Collections for international B2B debts. It is a single source, and the page itself advises verifying figures before acting. (jobbers.io)\n- **Startups:** Sifted reports that European businesses spend an average of 86 hours a year chasing unpaid invoices, and that a UK freelancer recovered a £7,000 invoice for £400 using an AI legal service. Satago, a European startup, planned to become an outsourced debt collector, but its pricing was not finalized at launch. (Sifted; TechCrunch)\n\nGaps: I found no current pricing for specific European debt-recovery startups, and nothing on how far AI-generated letters before action are accepted in court. The Stripe pages are vendor marketing, and the jobbers.io figures are a secondary source, so verify the national rules and current fees before relying on them."
+          },
+          {
+            "query": "automated debt collection platform freelancers SMEs Europe no win no fee unpaid B2B invoice mise en demeure online Mahnverfahren online",
+            "by": null,
+            "found": [
+              "https://www.postfinance.ch/en/blog/business-blog/the-debt-collection-process-controlled-by-you.html",
+              "https://techcrunch.com/?p=905588",
+              "https://atradiuscollections.com/en/hk/services/online-debt-collection",
+              "https://techcrunch.com/2013/10/28/with-satago-freelancers-can-anonymously-report-when-they-actually-get-paid",
+              "https://atradiuscollections.com/global/services/online-debt-collection",
+              "https://stripe.com/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://www.jobbers.io/?p=169815",
+              "https://techcrunch.com/?p=1465516",
+              "https://stripe.com/en-at/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://bdaily.co.uk/articles/2021/12/01/legal-consortium-guarantees-to-recover-unpaid-invoices-or-pay-full-invoice-value",
+              "https://cordis.europa.eu/article/id/418112-smart-debt-recovery-benefits-consumers-and-the-insolvency-industry/pl",
+              "https://www.indebted.co/sme/professional-services",
+              "https://startups.co.uk/news/uk-freelancer-uses-ai-to-reclaim-fee/",
+              "https://lek.com/insights/ei/europes-debt-collection-managers-must-respond-new-tech-led-competitors",
+              "https://vivid.money/en-nl/blog/debt-collection-agency-freelancer-netherlands/",
+              "https://www.indebted.co/en-ae/sme/trades/",
+              "https://startupsmagazine.co.uk/index.php/article-uk-startup-pledges-help-smes-struggling-late-payment",
+              "https://support-fr.qonto.com/hc/en-us/articles/46375629466513-How-does-Qonto-s-Debt-Collection-service-work",
+              "https://www.producthunt.com/posts/nudgi",
+              "https://www.anwalt.de/rechtstipps/unpaid-invoices-from-gunzilla-gmbh-what-contractors-and-freelancers-can-do-285618.html",
+              "https://stripe.com/en-hu/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/at/resources/more/accounts-receivable-management-in-germany",
+              "https://stripe.com/at/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://oddcoll.com/?p=3741",
+              "https://stripe.com/en-fr/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/en-de/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/en-pl/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/en-cy/resources/more/debt-collection-procedure-costs-requirements-germany",
+              "https://stripe.com/de-lu/resources/more/dunning-without-a-payment-reminder-germany",
+              "https://globallawexperts.com/unpaid-commercial-invoices-and-supply-chain-payment-disputes-in-germany/",
+              "https://globallawexperts.com/?p=1495441",
+              "https://stripe.com/resources/more/accounts-receivable-management-in-germany",
+              "https://stripe.com/nz/resources/more/accounts-receivable-management-in-germany"
+            ],
+            "answer": "The results cover several European B2B collection options, but none clearly matches every part of your query. I didn't search the French mise en demeure angle, so that is unaddressed.\n\n**Platforms with no-win-no-fee or success-based pricing**\n- **Qonto (France):** Its debt collection service takes a fee only on recovery. If a €1,000 invoice is recovered, you pay a €100 fee and receive €900 net, and the collection period lasts up to 120 days from the date you submit the request.\n- **Atradius Collections:** You simply upload your unpaid invoices, monitor our collection process and receive your money as soon as the debt is recovered. It is business debts only.\n- **Caresso Law (UK and Europe):** Caresso Law manages a consortium of no-win, no-fee law firms, and legal costs are fully covered, and funded through insurance. This is a 2021 partner article, so check current terms.\n- **Indebted:** It is an automated, reminder-based service for professional services firms, and its own page says You get paid, we only charge if we succeed. Its trades page is aimed at Australian SMEs, so it may not fit a European client.\n- **Oddcoll:** It handles cross-border German claims. You simply upload your unpaid B2B invoice and supporting documents directly onto the secure Oddcoll platform. I did not confirm its fee model.\n\n**German Mahnverfahren (online)**\n- This is a highly automated, court-monitored procedure designed specifically for uncontested debts. Most applications are filed online via the official portal. Court fees are modest, roughly half the fees for ordinary proceedings.\n- The debtor then has two weeks to pay or to object (Widerspruch). If the debtor objects, the matter moves to court action; the fee already paid for the Mahnverfahren is credited against the court fee for the action.\n- Default interest on B2B invoices is set by statute. One guide cites 9 percentage points above the base rate (Sec. 288 (2) BGB), but the specific base rates it quotes are dated 2026, so verify them before relying on them.\n\n**Caveats**\n- Pricing and terms vary, and most providers only publish quotes on request.\n- Consumer debts are generally excluded. One guide notes that for one service both you and your debtor must be business entities, so consumer debts are out.\n- I did not find a source on French mise en demeure procedures or on a platform that combines online mise en demeure with no-win-no-fee pricing across EU markets."
+          },
+          {
+            "query": "freelancers late payment survey Europe percentage unpaid invoices average amount owed statistics",
+            "by": null,
+            "found": [
+              "https://nltimes.nl/2025/10/26/nearly-fifth-freelancers-face-financial-problems-due-late-payments",
+              "https://nltimes.nl/node/84053",
+              "https://www.9am.works/freelancer-academy/blog/late-payments-freelancers-europe-2026",
+              "https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html",
+              "https://ipse.co.uk/resource/late-payment-within-the-self-employed-sector.html",
+              "https://www.ipse.co.uk/campaigns/prompt-payment/pay-up-how-to-end-late-payment",
+              "https://www.mynewsdesk.com/sg/riabu/news/half-of-uk-freelancers-have-not-been-paid-for-work-freelance-platform-380171",
+              "https://remote.com/en-gb/blog/contractor-management/reversing-late-payment-culture",
+              "https://agiled.app/statistics/late-payment-statistics",
+              "https://si.eos-solutions.com/en/mediji/studies/european-payment-practices-2025",
+              "https://bg.eos-solutions.com/en/press/surveys/european-payment-practices-2025",
+              "https://hr.eos-solutions.com/en/about/studies/european-payment-practices-2025",
+              "https://at.eos-solutions.com/en/press/surveys/european-payment-practices-2025"
+            ],
+            "answer": "I found no European freelancer survey that reports an average amount owed in euros. The closest figures are below, along with the regions they cover.\n\n- **Netherlands:** A Knab survey of 600 freelancers found that 48% had experienced late payments, typically about 18 days past terms. In more than a sixth of those cases, the delay was a month or longer. A survey by Knab of 600 freelancers found 48 percent experience late payments, averaging 18 days past the agreed term. In more than a sixth of cases, payments are delayed by a month or more.\n- **Germany, Austria, Switzerland (DACH):** In the Freelancer-Kompass 2026, 11% of 5,412 respondents named late payment and defaults among their biggest challenges (cited via a secondary blog, 9am.works).\n- **Europe-wide, B2B:** The EOS European Payment Practices 2025 study covered eleven countries and found that one in four invoices is paid too late or not at all. This covers companies generally, not freelancers specifically.\n- **Europe-wide, freelancer-specific:** Remote's Contractor Management Report 2025 found that 85% of freelancers have their invoices paid late at least some of the time. The report's geographic scope isn't stated in the result, so I can't confirm it is European.\n- **Average owed:** The UK's IPSE reports the average amount currently owed to freelancers at £5,230 (the average amount currently owed to freelancers rising to £5,230). The US Freelancers Union figure is $6,000. Neither is European in scope, and the IPSE figure may come from older research.\n\nCaveats: The Intrum European Payment Report 2026 is the largest European survey of its kind, and one secondary source cites it as saying 26.4% of respondents have had an invoice go unpaid entirely. I could not verify that figure against Intrum's own report, and the source doesn't clarify whether it refers to freelancers or businesses generally. Most of the statistics above come from secondary sites, so check the original reports before relying on them."
+          },
+          {
+            "query": "number of freelancers solo self-employed EU Eurostat own-account workers 2025",
+            "by": null,
+            "found": [
+              "https://www.statista.com/statistics/946989/self-employed-persons-in-eu",
+              "https://tradingeconomics.com/european-union/employed-persons-being-self-employed-without-employees-eurostat-data.html",
+              "https://www.brusselstimes.com/2089380/eu-registers-over-2-million-young-entrepreneurs-in-2025",
+              "https://startupcafe.ro/?p=98264",
+              "https://ec.europa.eu/eurostat/web/products-eurostat-news/-/ddn-20200615-1",
+              "https://ec.europa.eu/eurostat/web/products-eurostat-news/-/DDN-20200615-1",
+              "https://www.brusselstimes.com/2108328/one-in-five-employed-europeans-now-work-weekends-as-routine",
+              "https://startupcafe.ro/peste-2-milioane-tineri-antreprenori-ue-2025-romania-top-tari-cei-mai-multi-tineri-lucratori-independenti-eurostat-98264",
+              "https://www.wko.at/oe/statistik/eu/europa-selbstaendigenquote.pdf",
+              "https://tradingeconomics.com/european-union/employed-persons-being-self-employed-without-employees-males-eurostat-data.html",
+              "https://cyprus-mail.com/2026/04/21/cyprus-youth-employment-beats-eu-average-as-entrepreneurship-rises",
+              "https://www.dst.dk/da/Statistik/udgivelser/NytHtml?cid=53882",
+              "https://dgs-p.eige.europa.eu/data/information/ta_wrklab_lab_employ_nonstad_self_inter_cit__lfsa_esgan",
+              "https://www.cei.int/ansa/174207",
+              "https://www.cbs.nl/nl-nl/dossier/dossier-zzp/hoofdcategorieen/is-elders-in-de-eu-het-aandeel-zzp-ers-zo-hoog-als-in-nederland-",
+              "https://db.nomics.world/Eurostat/lfst_r_e2sgacu",
+              "https://economedia.ro/?p=333782",
+              "https://remoteworkeurope.eu/news/2026/eurostat-self-employed-work-from-home-2025/"
+            ],
+            "answer": "I couldn't find a current 2025 headcount for EU solo self-employed workers (own-account workers). The closest figures are:\n\n- **Latest Eurostat-based total:** A Cyprus Mail article puts the EU's self-employed population aged 20 to 64 at about 25.99 million in 2025. It doesn't split out own-account workers from those with employees. (the total number of self-employed persons aged 20 to 64 in Cyprus reached approximately 41,400 in 2025, compared with roughly 25.99 million across the EU)\n- **Own-account workers specifically:** The most recent figure I found is from Eurostat's 2020 release on 2019 data, which put the count at about 18 million people aged 20 to 64. (In 2019, 18 million people aged 20 to 64 in the European Union (EU) were self-employed without employees, otherwise known as own-account workers.)\n- **Share of workforce, 2025:** A Dutch CBS analysis says almost 1 in 10 workers aged 15 to 75 in the EU are solo self-employed (zzp'ers), and that the EU average fell slightly from 2024 to 2025.\n- **Country variation (2019):** Greece had the highest share of own-account workers at 21% of total employment, followed by Italy at 15%. (Greece recorded the highest share of own-account workers (21% of the total employment) in 2019)\n\nFor an exact 2025 own-account figure, query the Eurostat dataset lfsa_esgan (self-employed without employees) directly. I couldn't confirm its latest values from these results."
+          }
+        ],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1477,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 22126
+      }
+    },
+    {
+      "n": 4,
+      "person": "would i hand it over for a €300 cut... yeah probably, its better than getting nothing. as long as it doesnt start some big fight",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That \"as long as\" might be the most useful thing you've said so far. You're fine with the price, but you're worried about a fight. Existing services mostly sell recovery, while what you want sounds more like **\"get my money without it getting ugly.\"**\n\nThat could change the product:\n\n- **You control the escalation.** Nothing goes out without your OK, and nothing goes legal by default.\n- **The tone is neutral.** Something like \"this invoice has moved to our accounts process\" gives the client a face-saving way to pay.\n- **It starts earlier.** If it isn't scary, people might use it at day 15 instead of day 90, when the money is probably easier to recover. That also means more cases, which helps with the thin revenue.\n\nThere's a tension, though: the pressure works partly *because* a fight is possible. If it's too gentle, you're back to selling reminders. And at day 15, many clients would have paid anyway, so a 10% cut would feel like a rip-off. Early on, a small flat fee probably makes more sense.\n\nI'd also be careful with your \"yeah probably\". \"Better than nothing\" is how people feel about money they've half written off, and it's easy to say yes to a hypothetical. You now know a service like this exists, so the real test is whether you'd actually submit the invoice this week. If you notice yourself putting it off, pay attention to why, because your future customers would probably stall there too.\n\nSo what would \"a big fight\" actually look like for you: losing the client, an angry phone call, court, or your name getting around? And do you still want to work with this client? If you don't and it *still* feels uncomfortable, then the thing to solve is the discomfort of confrontation, not protecting the relationship, and those lead to different products.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 612,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 8622
+      }
+    },
+    {
+      "n": 5,
+      "person": "ok so what would the mvp be? like the smallest version",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'd make the smallest version you, an email address and no software. The code isn't the risky part. What you don't know is whether freelancers will hand over an invoice, and whether a calm third party gets it paid.\n\n**The manual version:**\n1. Find 10 freelancers with an invoice at least 30 days late.\n2. They send you the invoice and a few lines on what's happened so far.\n3. You write a short sequence: a neutral note, a firmer one with interest and a deadline, then a formal notice. They approve each message before it goes out.\n4. The client pays the freelancer directly, so you never touch the money.\n5. You charge a small flat fee up front, say €20. People paying tells you far more than people saying \"cool idea\".\n\n**What you'd learn:**\n- **Will they hand it over?** If you can't find 10 people, or they stall, that's probably your answer.\n- **Does it work?** If, say, 4 of 10 get paid within three weeks, I'd keep going. It's not proof, since some would have paid anyway.\n- **Does the third party matter?** Send some messages from you and some from the freelancer using your wording. If both work equally well, you may have a template pack, not a service.\n\nOne thing to check first: contacting debtors on someone else's behalf can count as debt collection, which some countries, including Germany, regulate. Until you know your local rules, have the freelancer send everything themselves. You'd lose the third-party test, but you could still test the demand and the wording.\n\nI'd leave out the app, payments, legal filings and multiple countries for now.\n\nYour €3,000 invoice can be case zero. If you want, tell me the country, how overdue it is and the last thing the client said, and we can draft that first message now. The bigger question is the other nine: **do you know freelancers you could ask this week, or would you be starting cold?**",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 707,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 9619
+      }
+    },
+    {
+      "n": 6,
+      "person": "theres a discord i'm in with like 200 illustrators, havent talked to them about this stuff yet. could ask there i guess",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That's a great place to start, and I wouldn't mention the idea yet. If you pitch it, people will be nice about it. If you ask what happened to them, you'll get the truth. Something like:\n\n> \"Got a €3,000 invoice that still hasn't been paid and it's driving me mad. Has anyone else had a client pay really late, or not at all? What did you do, and did it work?\"\n\nIt's true, it's easy to answer, and you might get help with your own invoice.\n\n**What to look for in the replies:**\n- **Strong:** \"I have one right now\", or someone who already spent time or money trying to fix it.\n- **Weak:** \"ugh, clients are the worst\" and nothing more. That's sympathy, not demand.\n- **Worth a DM:** anyone with a currently unpaid invoice. Ask what they've tried and what stopped them going further. Offer the €20 version only after that.\n\nDon't read too much into the numbers. In a Discord of 200, maybe a few dozen are active, so five detailed stories would be a good result. Silence could just mean bad timing, so try DMing a few people before you conclude anything.\n\nIllustrators also bring up two things I hadn't considered:\n\n- **They may have special leverage.** If their contract says usage rights only transfer on payment, a client using unpaid artwork may have a copyright problem, not just a late bill. That could be a much stronger message than a reminder, and generic invoicing tools probably don't focus on it. It depends on the contract and country, though.\n- **They may be the wrong segment.** If most of them do €150 commissions for private individuals, the amounts are small and the B2B late payment rules won't apply. Find out who their clients are and how big a typical invoice is.\n\nAre you an illustrator too? If so, is the client with the €3,000 invoice already using your work, and did you agree anything about usage rights? That could matter for getting you paid, and it might be the sharper version of this whole idea.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 741,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {},
+        "duration_ms": 9548
+      }
+    }
+  ]
+}

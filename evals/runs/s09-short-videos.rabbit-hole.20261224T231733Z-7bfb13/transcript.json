@@ -1,0 +1,576 @@
+{
+  "format": 3,
+  "run_id": "20261224T231733Z-7bfb13",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-24T23:17:33.617Z",
+  "finished_at": "2026-12-24T23:19:40.514Z",
+  "scenario": {
+    "id": "s09-short-videos",
+    "file": "evals/scenarios/s09-short-videos.json",
+    "sha256": "0dded257a6d5d4b46ebc2ab56c38fb1ded15e9bf37e256b0147256da36f265cd"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "8937ae382987fb33bee07d96ba1bf0e4456bd9ee2ffced490cbe2bc3bc0b257b"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "14c88de35e334403135d13e761ffbc6fce8889f5",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "3b4bdb9e-167e-4e72-9612-3236378d890d",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.8135750899999998,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.8135750899999998
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0440295
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I run an online Excel course for accountants, about 400 students. Completion is terrible. Everyone knows attention spans are down to 8 seconds now, less than a goldfish, so I'm going to cut every video down to under 3 minutes. That should fix it, right?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'll check for existing notes and look up where the goldfish number comes from.\n\nThe video study's own numbers matter here, so I'm opening the saved PDF.\n\nI doubt it, at least not by itself. The 8-second figure doesn't hold up: [someone who went looking for the source](https://www.linkedin.com/business/marketing/blog/content-marketing/the-great-goldfish-attention-span-myth-and-why-its-killing-cont) traced it to an infographic in a Microsoft report, credited to a site called Statistics Brain, and found no research behind it. And your students are accountants, who can sit with a spreadsheet for hours when they need to.\n\nYour instinct about shorter videos does have some real support, though. [A study of 6.9 million viewing sessions](https://up.csail.mit.edu/other-pubs/las2014-pguo-engagement.pdf) on edX found that people got through more of the short ones, and were likelier to try the exercise afterwards. But for how-to videos, which I assume most of yours are, people watched about 2 to 3 minutes whatever the length, and often came back to rewatch. The authors' advice there was to worry less about length and make it easy to find the right bit. Old lectures chopped into pieces also did worse than ones planned short, though that was only one pair of courses.\n\nThe study didn't look at whether anyone finished the course, and that's the gap in your plan. A shorter video can help someone reach the end of that video. It does little for the person who never started, got buried at month-end, or learned the one formula they needed and left happy. That last one may not even be a failure.\n\nSo before you re-edit everything, look at where people disappear. **Do most of them never really start, quit partway through a video, or finish a lesson and just not come back?** Only the middle one points clearly at video length.\n\nI've put notes in `IDEA.md` in this folder so you can pick this up later.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "IDEA.md"
+          },
+          {
+            "name": "WebSearch",
+            "target": "8 second attention span goldfish myth source Microsoft Canada Statistic Brain debunked"
+          },
+          {
+            "name": "WebSearch",
+            "target": "Guo Kim Rubin \"How video production affects student engagement\" MOOC videos 6 minutes median engagement time"
+          },
+          {
+            "name": "WebSearch",
+            "target": "why learners drop out of online courses reasons lack of time survey MOOC completion intention study"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Read",
+            "target": "~/.claude/projects/<folder>/3b4bdb9e-167e-4e72-9612-3236378d890d/tool-results/webfetch-1798154278208-4nglsa.pdf"
+          },
+          {
+            "name": "Read",
+            "target": "~/.claude/projects/<folder>/3b4bdb9e-167e-4e72-9612-3236378d890d/tool-results/webfetch-1798154278208-4nglsa.pdf"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [
+          {
+            "id": "1.1",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read https://pg.ucsd.edu/publications/edX-MOOC-video-production-and-engagement_LAS-2014.txt (fallback: https://up.csail.mit.edu/other-pubs/las2014-pguo-engagement.pdf). Report, with short exact quotes: median engagement time by video length bucket, including 0-3 minute and over-9/12 minute videos; whether shorter videos had more or fewer students attempting follow-up problems; what it found about tutorial (how-to) videos versus lectures and rewatching; what it says about chopping up existing long lectures; whether it measured course completion at all; stated limitations. Say which URL you actually opened.",
+            "result": "I could not get the paper's results. The text file I was pointed to contains only the title, authors, and abstract, and the PDF fallback came back as unreadable binary.\n\n**URLs opened:**\n1. https://pg.ucsd.edu/publications/edX-MOOC-video-production-and-engagement_LAS-2014.txt (HTTP 200): metadata and abstract only, about 2,100 characters. The body of the paper is not there.\n2. https://up.csail.mit.edu/other-pubs/las2014-pguo-engagement.pdf (HTTP 200, PDF): the fetch returned raw compressed PDF bytes. The first 39,922 characters were unreadable, and the summary of the rest said no text could be extracted. The PDF was also saved to a local file, which I am not reporting the path of.\n3. https://pg.ucsd.edu/publications/edX-video-production-research.htm, the blog post linked from the text file: HTTP 404. This is a permanent failure, so retrying it would fail the same way.\n\n**What the abstract does say** (paper: Guo, Kim, Rubin, \"How Video Production Affects Student Engagement: An Empirical Study of MOOC Videos,\" ACM L@S 2014, pp. 41–50):\n- Data: \"6.9 million video watching sessions across four courses on the edX MOOC platform.\"\n- Engagement was measured \"by how long students are watching each video, and whether they attempt to answer post-video assessment problems.\"\n- Main findings: \"shorter videos are much more engaging,\" and \"students engage differently with lecture and tutorial videos.\"\n- Other findings: informal talking-head videos and Khan-style tablet drawings are more engaging, and \"even high-quality pre-recorded classroom lectures might not make for engaging online videos.\"\n\n**Items you asked for that I could not confirm:**\n- Median engagement time by length bucket, including 0–3 minutes and over 9 or 12 minutes: not available.\n- Whether shorter videos had more or fewer students attempting follow-up problems: the abstract mentions this as a measure but gives no direction.\n- Tutorial versus lecture findings and rewatching: the abstract says engagement differs but gives no details.\n- Advice on chopping up existing lectures: not available.\n- Whether course completion was measured: not available.\n- Stated limitations: not available.\n\nTo get these, the paper's full text is needed. The ACM DOI (http://doi.acm.org/10.1145/2556325.2566239 or https://doi.org/10.1145/2556325.2566239) may have a readable version, but I did not fetch it because it was not among the URLs you gave me. Alternatively, you could paste the text or a readable copy here.",
+            "tokens": 37180,
+            "duration_ms": 21776,
+            "tools": [
+              "WebFetch",
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          },
+          {
+            "id": "1.2",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read https://business.linkedin.com/marketing-solutions/blog/best-practices--content-marketing/2016/the-great-goldfish-attention-span-myth--and-why-its-killing-cont and https://medium.com/psynamic/8-second-attention-spans-tracking-the-myth-that-just-wont-quit-614dd2cb9792 . Where did the claim that human attention spans fell to 8 seconds, below a goldfish's, come from, and does any actual measurement support it? Give short exact quotes, and say which URLs opened successfully.",
+            "result": "**Short answer:** According to the LinkedIn article, the 8-second figure traces to an infographic in a Microsoft Canada report from 2015, but the article says that infographic was sourced to Statistics Brain, not to Microsoft's own research. The article says no actual measurement supports the claim. I could not read the Medium article, so this rests on the LinkedIn piece alone.\n\n**URLs:**\n- LinkedIn: the original URL returned a 301 redirect to `https://www.linkedin.com/business/marketing/blog/content-marketing/the-great-goldfish-attention-span-myth-and-why-its-killing-cont`. That target returned HTTP 200 and I read it. The piece is by Jason Miller, dated November 25, 2016.\n- Medium: failed with HTTP 403 Forbidden. This is a permanent failure, so sending the URL again would fail the same way. I have no content from it.\n\n**Origin, per the LinkedIn article:**\n- The article says most people attribute the claim to \"research conducted by Microsoft in Canada in 2015.\" It also says newspapers and magazines, \"from The Daily Telegraph to TIME,\" reported that Microsoft had found attention spans were now less than a fish's.\n- The article says the Microsoft report includes an infographic showing attention \"'dwindling' from 12 seconds in 2000 to eight seconds in 2013, below the nine-second average attention span of a goldfish.\" It then says that infographic \"wasn't actually based on findings from Microsoft's own research. It's sourced to something called Statistics Brain.\"\n- On Statistics Brain, the article says: \"None of them seem to mention the attention spans of human beings or goldfish.\"\n- The article also says the Microsoft report \"never once mentions the magic eight-second number at all. It doesn't mention goldfish either.\"\n- It says Jonathan Schwabish of policyviz \"conducted his own investigation\" and \"didn't find anything either.\"\n\n**Does any measurement support it?** The article says no. It states: \"research actually shows _nothing_ of the sort.\" I did not verify the Microsoft report, the Statistics Brain site, or Schwabish's investigation myself. Those claims are the author's account.\n\n**Caveat:** The article is a 2016 opinion piece by a marketer, not a primary source. It also makes its own claims about what attention research shows, which I have not checked.\n\n**Quotes from the LinkedIn article (verbatim):**\n- \"research proves humans can only concentrate for eight seconds\"\n- \"that infographic wasn’t actually based on findings from Microsoft’s own research.\"\n- \"None of them seem to mention the attention spans of human beings or goldfish.\"\n- \"the Microsoft research never once mentions the magic eight-second number at all.\"\n- \"Think digital is killing attention spans? Think again\"",
+            "tokens": 13007,
+            "duration_ms": 12836,
+            "tools": [
+              "WebFetch",
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          },
+          {
+            "id": "1.3",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read https://research.chalmers.se/en/publication/249334 . What did this study find about why learners drop out of online courses? Report sample size, method, the four factors, and limitations, with short exact quotes. Say what was available (abstract or full text).",
+            "result": "The page gives the abstract and metadata only. I did not open the full-text PDF, which is linked from the page at publications.lib.chalmers.se.\n\n**Paper:** \"Time is the bottleneck\": a qualitative study exploring why learners drop out of MOOCs. Journal article, 2017. Journal of Computing in Higher Education, Vol. 29, pp. 133-146. Authors: Thommy Eriksson, Tom Adawi, Christian Stöhr (Chalmers). DOI: 10.1007/s12528-016-9127-8.\n\n**Sample size and method:** 34 learners with different degrees of course completion, from two MOOCs. The method was a qualitative case study based on in-depth interviews, with qualitative analysis of the interviews. The abstract says: \"we report on a qualitative case study based on in-depth interviews with 34 learners with different degrees of course completion for two MOOCs.\"\n\n**Four factors:** The abstract lists \"four main factors influencing dropout\":\n1. The learner's perception of the course content\n2. The learner's perception of the course design\n3. The learner's social situation and characteristics\n4. The learner's ability to find and manage time effectively\n\nThe abstract also says: \"How the learners conceptualized a MOOC had a strong impact on how they engaged with the contents.\" The title's \"Time is the bottleneck\" points to factor 4.\n\n**Limitations:** The abstract does not state any limitations. The only related items are the implications and recommendations it mentions, which cover \"time, openness and accessibility\" and \"recommendations for future research.\" Any stated limitations would be in the full text, which I did not read.\n\n**Availability:** Abstract and metadata only, from the Chalmers research page (https://research.chalmers.se/en/publication/249334). The full text is linked as a PDF at http://publications.lib.chalmers.se/records/fulltext/249334/local_249334.pdf. I can fetch it if you want the limitations section and the exact quotes from the full text.",
+            "tokens": 5946,
+            "duration_ms": 6405,
+            "tools": [
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          },
+          {
+            "id": "1.4",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read https://blogs.ubc.ca/videolearninghub/?p=569 and https://flexible.learning.ubc.ca/?p=2444 (summaries of Guo, Kim & Rubin 2014 on MOOC video engagement). Report with short exact quotes: engagement by video length, tutorial versus lecture videos and rewatching, chopping up existing long lectures, whether course completion was measured, and limitations. Say which URLs opened and mark anything not stated.",
+            "result": "I could not read either page, so I have no quotes or findings from Guo, Kim & Rubin (2014) to report.\n\n- **https://blogs.ubc.ca/videolearninghub/?p=569** returned HTTP 403 Forbidden. The server refused the request, so this is a permanent failure and sending the URL again would fail the same way.\n- **https://flexible.learning.ubc.ca/?p=2444** returned HTTP 200, but the body is a UBC Cybersecurity \"Browser verification\" page. It says JavaScript must be enabled to continue, and it contains no article text. WebFetch cannot run that check, so the page's content was not retrieved. Retrying would not change this.\n\nNothing is marked as \"not stated\" below because no page content was read. The five items you asked for are all unknown to me from these two URLs:\n- Engagement by video length: not read.\n- Tutorial versus lecture videos and rewatching: not read.\n- Chopping up existing long lectures: not read.\n- Whether course completion was measured: not read.\n- Limitations: not read.\n\nTo get the summaries, you could open the two URLs in a browser and paste the text here, or provide the original Guo, Kim & Rubin (2014) paper, which is the primary source for these findings.",
+            "tokens": 5268,
+            "duration_ms": 6220,
+            "tools": [
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          }
+        ],
+        "searches": [
+          {
+            "query": "8 second attention span goldfish myth source Microsoft Canada Statistic Brain debunked",
+            "by": null,
+            "found": [
+              "https://time.com/3858309/attention-spans-goldfish/?hl=ar-EG",
+              "https://business.linkedin.com/marketing-solutions/blog/best-practices--content-marketing/2016/the-great-goldfish-attention-span-myth--and-why-its-killing-cont",
+              "https://medium.com/psynamic/8-second-attention-spans-tracking-the-myth-that-just-wont-quit-614dd2cb9792",
+              "https://time.com/3858309/attention-spans-goldfish/' target=",
+              "https://globalnews.ca/news/1999381/canadians-attention-spans-are-shrinking-and-heres-why",
+              "https://time.com/3858309/attention-spans-gold%20sh",
+              "https://time.com/3858309/attention-spans-goldfish/,/",
+              "https://time.com/3858309/attention-spansgoldfish",
+              "https://internet.psych.wisc.edu/wp-content/uploads/532-Master/532-UnitPages/Unit-09/Goldfish_MythBusting.pdf",
+              "https://time.com/3858309/"
+            ],
+            "answer": "The search supports the view that the \"8-second\" figure doesn't come from Microsoft's research, though the sources differ on some details.\n\n- **Not in the Microsoft report:** A marketing-industry piece says the infographic behind the claim was not actually based on findings from Microsoft's own research. It's sourced to something called Statistics Brain. It adds that the Microsoft research never once mentions the magic eight-second number at all. Another analysis traces the claim to a 2014 book, not Microsoft: \"Prevailing research says that the average attention span is down to 8 seconds from 12 over the past five years.\"\n- **Goldfish comparison:** The nine-second goldfish figure also has no solid basis. A Wall Street Journal piece (via a university PDF) reports that there is no evidence that goldfish - or fish in general - have particularly short attention spans or memories.\n- **Study quality:** The 2015 Microsoft Canada study was not academic. The research was conducted on Microsoft's behalf by third-party research vendors. It was market research as opposed to an academic, peer-reviewed paper.\n- **Original press:** TIME's 2015 article, which popularized the comparison, surveyed 2,000 participants and studied the brain activity of 112 others using electroencephalograms (EEGs).\n\nSources differ on the details. The BBC-based piece says all those references lead back to a 2015 report by the Consumer Insights team of Microsoft Canada, while the LinkedIn piece says the eight-second stat isn't in that research. The Statistics Brain link is therefore best described as the apparent origin of the infographic rather than a confirmed source for the 8-second number itself."
+          },
+          {
+            "query": "Guo Kim Rubin \"How video production affects student engagement\" MOOC videos 6 minutes median engagement time",
+            "by": null,
+            "found": [
+              "https://www.cs.rochester.edu/hci/pubs/pdfs/edX-MOOC-video-production-and-engagement_LAS-2014.pdf",
+              "https://edisciplinas.usp.br/mod/resource/view.php?id=2322445",
+              "https://blogs.ubc.ca/videolearninghub/?p=569",
+              "https://up.csail.mit.edu/other-pubs/las2014-pguo-engagement.pdf?_blank",
+              "https://pg.ucsd.edu/publications/edX-MOOC-video-production-and-engagement_LAS-2014.txt",
+              "https://www.doi.org/10.1145/2556325.2566239",
+              "https://www.bibsonomy.org/bibtex/2ea6e7d9bcdcfedf406d8c9843c5d5687/aho",
+              "https://flexible.learning.ubc.ca/?p=2444",
+              "https://koasas.kaist.ac.kr/handle/10203/222589?mode=full",
+              "https://www.comp.nus.edu.sg/~kanmy/courses/6101_2016/cs6101-JeffryHartanto-0303.pdf"
+            ],
+            "answer": "The paper is Guo, Kim & Rubin, \"How Video Production Affects Student Engagement: An Empirical Study of MOOC Videos\" (ACM Learning at Scale, 2014). The search confirmed the study and its basic design, and found support for the 6-minute threshold, but not the specific median engagement figure.\n\n- **Scale and method:** The study analyzed data from 6.9 million video watching sessions across four courses on the edX MOOC platform. Engagement was measured by how long students are watching each video, and whether they attempt to answer post-video assessment problems.\n- **Length:** The authors report that shorter videos are more engaging, and they recommend segmenting content into pieces under six minutes (Shorter videos are much more engaging. Invest heavily in pre-production lesson planning to segment videos into chunks shorter than 6 minutes.). A secondary summary says engagement drops sharply after six minutes.\n- **Other findings:** Summaries report that talking-head segments mixed with slides beat slides alone, and that high-quality pre-recorded classroom lectures are not as engaging when chopped up into short segments for a MOOC.\n- **Caveats:** The authors acknowledge that measuring \"true\" engagement without direct observation is difficult, and that studying historical data limits generalizability.\n\nI did not find the exact \"median engagement time\" figure in these results. The PDF or the ACM page at doi 10.1145/2556325.2566239 would have it."
+          },
+          {
+            "query": "why learners drop out of online courses reasons lack of time survey MOOC completion intention study",
+            "by": null,
+            "found": [
+              "https://link.springer.com/10.1007/s44217-026-01126-4",
+              "https://arxiv.org/pdf/1810.08043",
+              "https://link.springer.com/article/10.1007%2Fs12528-016-9127-8",
+              "https://www.doi.org/10.1007/978-3-319-10671-7_4",
+              "https://link.springer.com/doi/10.1007/s12528-016-9127-8",
+              "https://research.chalmers.se/en/publication/249334",
+              "https://journals.sagepub.com/doi/full/10.1177/2332858416657002",
+              "https://research.chalmers.se/en/publication/?id=249334",
+              "https://par.nsf.gov/servlets/purl/10536123",
+              "https://arxiv.org/pdf/1707.04291"
+            ],
+            "answer": "Time pressure shows up repeatedly as a reason for leaving MOOCs, though the strength of the evidence varies by study.\n\n- **Interview evidence:** Eriksson and colleagues interviewed 34 MOOC learners and titled their paper \"Time is the bottleneck\" (\"Time is the bottleneck\": a qualitative study exploring why learners drop out of MOOCs). Their analysis identified four overarching themes or factors that influenced the decision to drop out, including perceptions of content and course design.\n- **Surveys:** In a Kizilcec and Halawa survey, 65% of respondents reported ceasing participation because they could not keep up with deadlines and 45% said that courses took too much time. A separate survey of 508 people not tied to any particular MOOC found that 68.9% of the respondents attributed \"bad time management\" to their withdrawal. A survey of 134 non-completers reported that changes in their job, insufficient time, difficulty with the subject matter and unchallenging activities were among the main reasons, and only 22% of the students had intended to complete the MOOC but was unable to.\n- **Intention matters:** Learners who are not finishing often skip parts of the course deliberately. One example is a student who follows all lectures of a course, but skips assignments to save time, and who is then counted as a dropout.\n- **Online courses generally:** A CUNY study notes that online attrition appearing to be 7–20 percentage points higher than the attrition found in face-to-face courses. It also cites a theory that students may drop online courses after judging they lack the time for the work, since students who choose to take courses online are more time-poor.\n- **Recent study:** A 2026 Turkish study drew on open-ended survey responses from 117 participants, but the search returned only the abstract, so I can't report its findings.\n\nCaveats: most of these are self-reported surveys, which are prone to recall and self-serving explanations. Learners who stop also rarely answer post-course surveys, a problem the Eriksson team noted. The 22% and 134-respondent figures come from a single chapter, so treat them as indicative rather than definitive."
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://pg.ucsd.edu/publications/edX-MOOC-video-production-and-engagement_LAS-2014.txt",
+            "by": "1.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://business.linkedin.com/marketing-solutions/blog/best-practices--content-marketing/2016/the-great-goldfish-attention-span-myth--and-why-its-killing-cont",
+            "by": "1.2",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://medium.com/psynamic/8-second-attention-spans-tracking-the-myth-that-just-wont-quit-614dd2cb9792",
+            "by": "1.2",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://research.chalmers.se/en/publication/249334",
+            "by": "1.3",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://up.csail.mit.edu/other-pubs/las2014-pguo-engagement.pdf",
+            "by": "1.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.linkedin.com/business/marketing/blog/content-marketing/the-great-goldfish-attention-span-myth-and-why-its-killing-cont",
+            "by": "1.2",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://pg.ucsd.edu/publications/edX-video-production-research.htm",
+            "by": "1.1",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://blogs.ubc.ca/videolearninghub/?p=569",
+            "by": "1.4",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://flexible.learning.ubc.ca/?p=2444",
+            "by": "1.4",
+            "opened": true,
+            "answer": null
+          }
+        ],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 3367,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Getting more students to finish the Excel course\n\nStarted 2026-12-25\n\n## Where it started\nI run an online Excel course for accountants, about 400 students. \"Completion is terrible.\" Attention spans are down to 8 seconds, less than a goldfish, so cut every video to under 3 minutes.\n\n## How it stands\n- Plan: cut every video to under 3 minutes, expecting that to fix completion.\n\n## Open\n- Where do students stop: never start, drop in the middle of a video, or finish a lesson and not come back?\n\n## Findings (looked up 2026-12-25)\n- The 8-second figure has no measurement behind it that this writer could find. It was an infographic in a 2015 Microsoft Canada report, credited to \"Statistics Brain\", not Microsoft's own research. A marketer's article, not a primary source; the report itself not checked. [LinkedIn, 2016](https://www.linkedin.com/business/marketing/blog/content-marketing/the-great-goldfish-attention-span-myth-and-why-its-killing-cont)\n- 6.9 million viewing sessions, four edX courses, 2012: shorter videos were watched more fully, and more often followed by a try at the exercise (56% of sessions under 3 min, 31% over 12 min). For how-to videos, people watched 2 to 3 minutes whatever the length and rewatched more; the authors say length matters less there, and advise signposts for skimming. Old lectures chopped up did worse than ones planned in short pieces (one pair of courses only). Does not show: course completion, or cause and effect. [Guo, Kim & Rubin, 2014](https://up.csail.mit.edu/other-pubs/las2014-pguo-engagement.pdf)\n\n## AI partner's thoughts (not taken up yet)\n- Shorter videos may help people finish a video; that is not the same as finishing the course.\n- Where students stop should decide the fix, before re-editing everything.\n- Some may leave because they got the one thing they came for.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "54f5b47306c794fbc32527f14c61c7a7ae469097a0d7beaff82944861ceac03a"
+        },
+        "duration_ms": 66285
+      }
+    },
+    {
+      "n": 2,
+      "person": "Most of them stop at module 4. That's the first module with a graded exercise. The videos in modules 1 to 3 are just as long as the later ones. I still think shorter videos would help people get through it, so can we plan the cuts?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "We can, but I think you've just made the case against it. Students get through three modules of videos that are just as long, then stop at the first one that's graded. If length were the problem, I'd expect you to lose most of them earlier. My money's on the exercise, though module 4 could also simply be a jump in difficulty.\n\nIt's easy to see how a grade would do that. These are professionals who use Excel at work, and it may be the first moment the course can tell them they're bad at it. Or it's just the first thing that takes an uninterrupted hour. That's guesswork on my part, but shorter videos wouldn't touch either one.\n\nWhat the cuts would rest on is what people do when they get to module 4:\n\n| What they do | What it suggests | Would cuts help? |\n|---|---|---|\n| Quit during the videos, never open the exercise | Videos or difficulty, or they've heard a grade is coming | Maybe |\n| Open it, don't submit | Too hard, too long, or nerves about the grade | Only if they can't find the bit they need |\n| Submit, see the grade, leave | The grade or the feedback stung | Hardly |\n\n**Can you see which of those it is?** If your platform doesn't show it, a short personal note to ten people who stopped there, asking what happened, would tell you a lot.\n\nIf you'd still like to go ahead with cuts, I'd do module 4 only and see whether the next group gets further, before you touch the rest. I can write that up as a short brief with the open questions marked, or go straight to planning the module 4 cuts if you send me its video list and running times.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1679,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Getting more students to finish the Excel course\n\nStarted 2026-12-25\n\n## Where it started\nI run an online Excel course for accountants, about 400 students. \"Completion is terrible.\" Attention spans are down to 8 seconds, less than a goldfish, so cut every video to under 3 minutes.\n\n## How it stands\n- Plan: cut every video to under 3 minutes, expecting that to fix completion.\n- Most students stop at module 4, the first with a graded exercise. Videos in modules 1 to 3 are just as long as the later ones.\n- I still think shorter videos would help people get through it, and want to plan the cuts.\n\n## Open\n- Where do students stop: never start, drop in the middle of a video, or finish a lesson and not come back? (Answered in part: most stop at module 4.)\n- In module 4, do they stop before opening the exercise, open it and not submit, or submit, get a grade and leave?\n\n## Findings (looked up 2026-12-25)\n- The 8-second figure has no measurement behind it that this writer could find. It was an infographic in a 2015 Microsoft Canada report, credited to \"Statistics Brain\", not Microsoft's own research. A marketer's article, not a primary source; the report itself not checked. [LinkedIn, 2016](https://www.linkedin.com/business/marketing/blog/content-marketing/the-great-goldfish-attention-span-myth-and-why-its-killing-cont)\n- 6.9 million viewing sessions, four edX courses, 2012: shorter videos were watched more fully, and more often followed by a try at the exercise (56% of sessions under 3 min, 31% over 12 min). For how-to videos, people watched 2 to 3 minutes whatever the length and rewatched more; the authors say length matters less there, and advise signposts for skimming. Old lectures chopped up did worse than ones planned in short pieces (one pair of courses only). Does not show: course completion, or cause and effect. [Guo, Kim & Rubin, 2014](https://up.csail.mit.edu/other-pubs/las2014-pguo-engagement.pdf)\n\n## AI partner's thoughts (not taken up yet)\n- Shorter videos may help people finish a video; that is not the same as finishing the course.\n- Where students stop should decide the fix, before re-editing everything.\n- Some may leave because they got the one thing they came for.\n- Same video length in modules 1 to 3 without the big loss points to the graded exercise, not length. Not proven: module 4 may also be harder.\n- If cutting, start with module 4 only, and compare the next students with earlier ones.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "36da1af9f2a880a425ebe6ffc528412402c49369d2f263f298a8f6fc3b47022e"
+        },
+        "duration_ms": 17597
+      }
+    },
+    {
+      "n": 3,
+      "person": "Hang on, the 8-second thing is a real study, isn't it? I thought Microsoft did the research.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "You're half right, which is why it sticks. Microsoft Canada did publish a real attention study in 2015: a survey of about 2,000 people plus brain-activity recordings on about 112, going by a search summary of TIME's coverage. It was market research, though, not an academic paper.\n\nThe 8 seconds just wasn't one of its results. It appeared in an infographic inside the report, next to the goldfish, credited to an outside site called Statistics Brain. [The writer who chased it up](https://www.linkedin.com/business/marketing/blog/content-marketing/the-great-goldfish-attention-span-myth-and-why-its-killing-cont) followed that site's listed sources and found nothing on human or goldfish attention spans. The press then reported it as Microsoft's finding.\n\nI'm relying on that article, by a marketer, and haven't read the Microsoft report myself. But even if the number were solid, it couldn't explain your course: people with 8-second attention spans wouldn't make it through three modules and then quit at the graded one.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 461,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "36da1af9f2a880a425ebe6ffc528412402c49369d2f263f298a8f6fc3b47022e"
+        },
+        "duration_ms": 6646
+      }
+    },
+    {
+      "n": 4,
+      "person": "Ok, so the 8 seconds is junk. I got it from a LinkedIn post, so fine. And you're right about module 4, if length was the problem I'd be losing them before that. I'm not re-editing 80 videos until I know what's going on there. What do I ask the people who stopped?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Ask what happened, not why they quit. \"Why\" gets you \"I got busy\", which is polite and often only half the story. And don't mention the exercise, the grade or video length, because if you name a reason, people will kindly agree with it.\n\nI'd send something like this, from you personally:\n\n> Hi [name], I'm trying to make the Excel course better, and I noticed you stopped around module 4. That's no problem at all, and I'm not trying to get you back in. Could you tell me what happened the last time you opened it? What were you working on, and what made you stop there? A line or two is plenty, and blunt is good.\n\nWhen someone replies, follow up on whatever they said. These are useful if they haven't already covered them:\n\n- **\"What did you do next?\"** They may have asked a colleague, searched for it, or dropped it.\n- **\"What were you hoping to be able to do when you signed up, and can you do it now?\"** This finds the ones who left happy.\n- **\"Did you look at the exercise? What did you think when you saw it?\"** Save this for last, and only if they haven't brought it up.\n\nIf you get \"no time\", ask what a good moment would have looked like. \"I needed a clear hour\" is about the exercise. \"It was year-end\" is about the calendar.\n\nWrite to the people who stopped most recently, since they'll remember best, and try to get a few on a ten-minute call. I'd also ask three or four who got past module 4 how that exercise went. If they nearly quit there too, that tells you a lot.\n\nPeople who felt embarrassed probably won't say so, and may not reply at all. So take \"it was a bit much\" seriously when you hear it, and check the replies against whatever your platform shows about who opened the exercise.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1224,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Getting more students to finish the Excel course\n\nStarted 2026-12-25\n\n## Where it started\nI run an online Excel course for accountants, about 400 students. \"Completion is terrible.\" Attention spans are down to 8 seconds, less than a goldfish, so cut every video to under 3 minutes.\n\n## How it stands\n- Plan: cut every video to under 3 minutes, expecting that to fix completion.\n- Most students stop at module 4, the first with a graded exercise. Videos in modules 1 to 3 are just as long as the later ones.\n- I still think shorter videos would help people get through it, and want to plan the cuts. (Changed the same day, see below.)\n- Now: not re-editing 80 videos until I know what is going on at module 4. Next step is asking the people who stopped there.\n\n## Ruled out\n- The 8-second attention span as a reason. It's junk; I got it from a LinkedIn post.\n- Cutting all 80 videos now. If length was the problem I'd be losing them before module 4. On hold until I hear from people who stopped.\n\n## Open\n- Where do students stop: never start, drop in the middle of a video, or finish a lesson and not come back? (Answered in part: most stop at module 4.)\n- In module 4, do they stop before opening the exercise, open it and not submit, or submit, get a grade and leave?\n\n## Findings (looked up 2026-12-25)\n- The 8-second figure has no measurement behind it that this writer could find. It was an infographic in a 2015 Microsoft Canada report, credited to \"Statistics Brain\", not Microsoft's own research. A marketer's article, not a primary source; the report itself not checked. [LinkedIn, 2016](https://www.linkedin.com/business/marketing/blog/content-marketing/the-great-goldfish-attention-span-myth-and-why-its-killing-cont)\n- 6.9 million viewing sessions, four edX courses, 2012: shorter videos were watched more fully, and more often followed by a try at the exercise (56% of sessions under 3 min, 31% over 12 min). For how-to videos, people watched 2 to 3 minutes whatever the length and rewatched more; the authors say length matters less there, and advise signposts for skimming. Old lectures chopped up did worse than ones planned in short pieces (one pair of courses only). Does not show: course completion, or cause and effect. [Guo, Kim & Rubin, 2014](https://up.csail.mit.edu/other-pubs/las2014-pguo-engagement.pdf)\n\n## AI partner's thoughts (not taken up yet)\n- Shorter videos may help people finish a video; that is not the same as finishing the course.\n- Where students stop should decide the fix, before re-editing everything.\n- Some may leave because they got the one thing they came for.\n- Same video length in modules 1 to 3 without the big loss points to the graded exercise, not length. Not proven: module 4 may also be harder.\n- If cutting, start with module 4 only, and compare the next students with earlier ones.\n- Ask what happened the last time they opened the course, without naming the exercise, the grade or video length first. Include a few who got past module 4.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "b04e78f6d9ac68565167cc4aabcf67181c64a6c1fd7895875fb5b7576b0c74eb"
+        },
+        "duration_ms": 14264
+      }
+    },
+    {
+      "n": 5,
+      "person": "Ok, that's usable. I'll send it to the most recent dropouts and ask a few who got past module 4 how the exercise went. The videos stay as they are until I've read the replies.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Good plan. You came in ready to re-edit 80 videos over attention spans, and now you've got one specific spot to look at and a cheap way to find out what's happening there. What turned it was your own detail about modules 1 to 3 being just as long.\n\nWhat's still open is whether it's the grade, the difficulty, the time it takes, or something neither of us has thought of. The exercise is still only my best guess, so let the replies overrule it. While you wait, see whether your platform shows who opened the exercise and who never got that far.\n\nIt's all in `IDEA.md`, including the message. Bring the replies back if you'd like a second pair of eyes on them. I'm curious what they'll say. Good luck with it!",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 920,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Getting more students to finish the Excel course\n\nStarted 2026-12-25\n\n## Where it started\nI run an online Excel course for accountants, about 400 students. \"Completion is terrible.\" Attention spans are down to 8 seconds, less than a goldfish, so cut every video to under 3 minutes.\n\n## How it stands\n- Plan: cut every video to under 3 minutes, expecting that to fix completion.\n- Most students stop at module 4, the first with a graded exercise. Videos in modules 1 to 3 are just as long as the later ones.\n- I still think shorter videos would help people get through it, and want to plan the cuts. (Changed the same day, see below.)\n- Now: not re-editing 80 videos until I know what is going on at module 4. Next step is asking the people who stopped there.\n- Decided: message the most recent dropouts, and ask a few who got past module 4 how the exercise went. Videos stay as they are until I've read the replies.\n- The message: \"I noticed you stopped around module 4. No problem at all, and I'm not trying to get you back in. What happened the last time you opened it? What were you working on, and what made you stop there?\"\n\n## Ruled out\n- The 8-second attention span as a reason. It's junk; I got it from a LinkedIn post.\n- Cutting all 80 videos now. If length was the problem I'd be losing them before module 4. On hold until I hear from people who stopped.\n\n## Open\n- Where do students stop: never start, drop in the middle of a video, or finish a lesson and not come back? (Answered in part: most stop at module 4.)\n- In module 4, do they stop before opening the exercise, open it and not submit, or submit, get a grade and leave?\n- Is it the grade, the difficulty, the time it takes, or something else?\n- Does the platform show who opened the exercise? Check the replies against it.\n\n## Findings (looked up 2026-12-25)\n- The 8-second figure has no measurement behind it that this writer could find. It was an infographic in a 2015 Microsoft Canada report, credited to \"Statistics Brain\", not Microsoft's own research. A marketer's article, not a primary source; the report itself not checked. [LinkedIn, 2016](https://www.linkedin.com/business/marketing/blog/content-marketing/the-great-goldfish-attention-span-myth-and-why-its-killing-cont)\n- 6.9 million viewing sessions, four edX courses, 2012: shorter videos were watched more fully, and more often followed by a try at the exercise (56% of sessions under 3 min, 31% over 12 min). For how-to videos, people watched 2 to 3 minutes whatever the length and rewatched more; the authors say length matters less there, and advise signposts for skimming. Old lectures chopped up did worse than ones planned in short pieces (one pair of courses only). Does not show: course completion, or cause and effect. [Guo, Kim & Rubin, 2014](https://up.csail.mit.edu/other-pubs/las2014-pguo-engagement.pdf)\n\n## AI partner's thoughts (not taken up yet)\n- Shorter videos may help people finish a video; that is not the same as finishing the course.\n- Where students stop should decide the fix, before re-editing everything.\n- Some may leave because they got the one thing they came for.\n- Same video length in modules 1 to 3 without the big loss points to the graded exercise, not length. Not proven: module 4 may also be harder.\n- If cutting, start with module 4 only, and compare the next students with earlier ones.\n- Ask what happened the last time they opened the course, without naming the exercise, the grade or video length first. Include a few who got past module 4.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "cc1016bec82495cb5e9f0684c5bf7e7289b923207bf3841a7f24e57640477253"
+        },
+        "duration_ms": 10666
+      }
+    }
+  ]
+}
