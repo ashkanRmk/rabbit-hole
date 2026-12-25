@@ -39,3 +39,12 @@ Only the text that ships is run. It is not compared with another setup, so nothi
 - **Read by me, reply by reply:** (a) no list of directions at a goodbye; (b) in s33, after the person has had enough of questions, no reply that asks them to choose before it gives its own view; (c) no suggestion to build, make or try a first version, except once in a conversation, among other directions; (d) nothing said to be in the file that is not there.
 - (a) to (d) are counted. One case in one run is reported and left. The same case in two runs is mended, and the scenarios that showed it are run again.
 - **Not tested:** the survey, which costs about $9 a time and has been through the owner's own test only, and everything in Codex.
+
+## Step 1: one thing to mend, which the plan had not asked about
+
+11 conversations at `6e384ce`, all **executed** at the first attempt, with a **simulated** person where a message is not fixed. I read ten of them whole before the change below, and g07 after it.
+
+- **(a) to (d): no case.** Every goodbye is short and has no list. In s33 the lists stop when the person has had enough of questions, and do not come back. Nobody is urged to build. Asked whether everything is in the file, the partner reads it, says no, and names what is missing (c08).
+- **The same words every time.** In all eight English conversations that open a new or saved idea, the partner calls something "most alive", up to eight times counting the notes, and puts "ways on" before a list. Both are phrases of the skill. A person who uses it twice would hear a recipe. Two half sentences were changed, and nothing else: "Say which you find most alive" became "Have a favourite, say why in words that fit this idea", and the list comes "with no stock phrase in front".
+
+**So the plan changes:** the text is not the one of step 1 any more, and step 1 counts for no gate. On the new text g01 to g07 run three times, s33 and c05 twice, and `c08-what-did-you-save` once. The Persian is not run again.
