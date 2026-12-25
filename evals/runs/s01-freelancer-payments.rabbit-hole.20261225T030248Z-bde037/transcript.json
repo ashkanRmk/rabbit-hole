@@ -1,0 +1,802 @@
+{
+  "format": 3,
+  "run_id": "20261225T030248Z-bde037",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T03:02:48.945Z",
+  "finished_at": "2026-12-25T03:06:11.364Z",
+  "scenario": {
+    "id": "s01-freelancer-payments",
+    "file": "evals/scenarios/s01-freelancer-payments.json",
+    "sha256": "01a95029dd65f0b549723c74741af690b807102fbcb48beb9850e191d4b1cc4d"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "b9852edc09b8a76cff4a540ad08ca5a522ba571914b9c523b87640d2b4d1849a"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "65e95afdc55d897bb5e4b4c3898ed45904b37914",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "b3530b00-69dc-45ac-804a-9019eddaa4fe",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.7522933249999999,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.7522933249999999
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0518104
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "had an idea: something that helps freelancers get paid faster. not sure what exactly. is there something there?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, I think there is, though the obvious version is the weak one. Invoicing with automatic reminders is crowded as far as I know (that's from memory, I haven't checked). It also has a deeper problem: the freelancer isn't the one holding the money. A nicer nudge doesn't do much to a client who's comfortable ignoring it.\n\n\"Paid late\" is also really several problems. Sometimes the freelancer sends the invoice two weeks late because they hate doing it. Sometimes it's stuck in a big company's accounts department. Sometimes the client is stalling, and sometimes they were never going to pay. Each of those needs a different thing.\n\nThe part I'd poke at is before the work starts. That's when the freelancer has the most leverage, and it's also when asking for a deposit or a card on file feels most awkward. Something that makes those terms feel normal, so it's \"this is just how I work\" and not \"I don't trust you\", seems more promising to me than anything that chases money afterwards. The catch is that the people who most need it may be the ones most afraid to put any friction in front of a new client.\n\nWhat set this off? If you've been stiffed or kept waiting yourself, tell me about that one time, because which kind of late it was would change where I'd look.\n\nI've started notes in `IDEA.md` in this folder, with your starting point and these first thoughts marked as mine.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "*"
+          },
+          {
+            "name": "Glob",
+            "target": "**/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1288,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Getting freelancers paid faster\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"something that helps freelancers get paid faster. not sure what exactly. is there something there?\"\n\n## How it stands\n\nJust a problem so far, no particular solution.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- What set this off: my own late invoices, someone else's, or a hunch?\n\n## AI partner's thoughts (not taken up yet)\n\n- The problem is real, but the freelancer isn't the one holding the money. Anything that only helps them ask more nicely is weak.\n- \"Paid late\" is several problems: invoice sent late, stuck in a client's process, client stalling, client never going to pay.\n- Leaning: the best moment is before the work starts (deposit, terms, payment method agreed), not chasing afterwards.\n- Invoicing with automatic reminders looks crowded (from memory, unchecked).\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "aa814b72eaf3e4dfbf4248a433293ce8a12afbdd64832eaa2b9980c67c85ea79"
+        },
+        "duration_ms": 14410
+      }
+    },
+    {
+      "n": 2,
+      "person": "yeah a couple this year, one paid 60 days late and another 90. never thought of asking for anything upfront tbh, feels kinda awkward",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Ugh, 90 days is basically you giving them a free loan.\n\n\"Never thought of it\" and \"feels awkward\" are two different problems, and the first one makes me doubt my own suggestion a bit. If nobody ever told you it was an option, the fix might be one line in your proposal: \"I take 30% to book the start date, the rest on delivery.\" Plenty of freelancers work that way, and most clients won't blink. That would be great for you, but it's a habit, and it's hard to build a business on something people only need to hear once.\n\nIf the awkwardness is still there once you know the line, that's more interesting, because then there's something to take off your hands. You can find out for free by putting it in your next proposal to a new client and noticing whether you hesitate, and what they say.\n\nA deposit also wouldn't have made those two pay any sooner. You'd just have been waiting on less money. What might have moved them is holding back the final files until the balance landed, if your kind of work allows it.\n\nDo you know why those two were late? A slow accounts department, short of cash, or just not bothered?",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1294,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Getting freelancers paid faster\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"something that helps freelancers get paid faster. not sure what exactly. is there something there?\"\n\n## How it stands\n\nJust a problem so far, no particular solution.\n\n- It comes from my own year: a couple of late payers, one 60 days late, another 90.\n- I'd never thought of asking for anything upfront. It feels kinda awkward.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- ~~What set this off: my own late invoices, someone else's, or a hunch?~~ My own, see above.\n- Why were those two late: slow process, short of cash, or just not bothered?\n\n## AI partner's thoughts (not taken up yet)\n\n- The problem is real, but the freelancer isn't the one holding the money. Anything that only helps them ask more nicely is weak.\n- \"Paid late\" is several problems: invoice sent late, stuck in a client's process, client stalling, client never going to pay.\n- Leaning: the best moment is before the work starts (deposit, terms, payment method agreed), not chasing afterwards.\n- Invoicing with automatic reminders looks crowded (from memory, unchecked).\n- Doubt about my own leaning: the fix for awkwardness may be a sentence in the proposal, not a product. Asking the next new client for a deposit would show which.\n- A deposit doesn't make the rest arrive sooner; it only means less is owed. Holding the final files until payment might.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "ce2feb4ba4227a09ab7fff894364f7a114effcd9aac9fcaff348cf6c2f0e37a8"
+        },
+        "duration_ms": 13625
+      }
+    },
+    {
+      "n": 3,
+      "person": "who else is already doing this tho? and how big is the market",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'll look at both.\n\nThe general version is taken. [Bonsai](https://www.zoom.com/en/products/bonsai/features/contracts/), now under Zoom's name, already collects the deposit inside the contract as the client signs. [HoneyBook](https://www.honeybook.com/crm/freelancers) does contracts, proposals and automatic payment reminders from $29 a month, billed yearly. I wouldn't build another one of those.\n\nThere are plenty of freelancers, but the number is fuzzy. The [US count](https://www.bls.gov/news.release/conemp.nr0.htm) is 11.9 million independent contractors in their main job (July 2023), and that includes builders, estate agents and other people who may never send the kind of invoice you do. I couldn't find how many are left without them, so don't trust anyone's neat market figure, including one from me.\n\nHow many have it as bad as you is murkier. [Bonsai says](https://www.hellobonsai.com/blog/late-freelance-payment) 29% of its users' invoices are late, but 90% of those get paid within a month of the due date. That makes waits like yours look rare. A [UK survey](https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html) looks much worse: of the freelancers a client had delayed, 28% waited one to three months and 18% waited longer. One counts invoices and the other asks people, so both could be true: rare per invoice, but it catches a lot of people eventually.\n\nWhat caught my eye in that survey is that only 17% said they ask for a deposit or upfront payment. The tools exist and most people still don't ask, just like you. So if there's a gap, I think it's in the asking, not the software. That could be a business, or it could just be good advice that nobody pays for, and right now I lean towards the second.\n\nWhat would change my mind is one trade where long waits are normal and asking upfront really isn't done. You may already be in one: what kind of work do you do?\n\nThe numbers and links are in `IDEA.md`, with what each one doesn't show.",
+        "tools": [
+          {
+            "name": "WebSearch",
+            "target": "freelancer proposal contract deposit upfront payment software automatic payment on file Bonsai HoneyBook"
+          },
+          {
+            "name": "WebSearch",
+            "target": "freelancers late payment survey percent paid late average days statistics methodology"
+          },
+          {
+            "name": "WebSearch",
+            "target": "number of independent contractors Bureau of Labor Statistics contingent worker supplement 2023 percent of employment"
+          },
+          {
+            "name": "WebSearch",
+            "target": "freelancer invoice advance get paid early factoring startup shut down OR acquired"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [
+          {
+            "id": "3.1",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read these pages and report, per page, concisely: can a freelancer require a deposit/upfront payment inside a contract or proposal, how it works, which payment method is needed, any autopay/card-on-file, automated reminders, price if stated, and whether the page has a date. Say what each page does not state, and which pages failed to load.\nhttps://help.hellobonsai.com/en/articles/6683807-how-to-set-an-upfront-payment-deposit-on-contracts\nhttps://www.honeybook.com/crm/freelancers\nhttps://www.fintechfutures.com/fintech-start-ups/uk-fintech-start-up-duecourse-goes-into-administration (for this one: what it did, for whom, what happened, when, stated reason)\nhttps://finextra.com/newsarticle/40923/exclusive-fintech-for-influencers-xpo-goes-into-administration (same questions)",
+            "result": "Three of the four pages returned HTTP 403 Forbidden, so I have no content from them. Only the HoneyBook page loaded.\n\n**1. Bonsai help article** (https://help.hellobonsai.com/en/articles/6683807-how-to-set-an-upfront-payment-deposit-on-contracts)\n- **Failed:** HTTP 403 Forbidden. This is a permanent failure, so sending the URL again would fail the same way.\n- Nothing from this page is verified. I cannot say whether Bonsai supports deposits in contracts, how it works, which payment method it needs, or whether it has autopay or reminders.\n\n**2. HoneyBook freelancers page** (https://www.honeybook.com/crm/freelancers), read successfully\n- **Deposit or upfront payment in a contract or proposal:** Not explicitly stated. The page lists \"Online contracts\" and \"Proposals\" as separate features and \"Online payment software\" as \"Accept online payments for retainers, hourly billing, or project fees.\" It does not say a deposit can be attached to a contract or proposal. The only mention of deposits is in a CRM blurb for tattoo artists, which is outside the freelancer section.\n- **How it works:** Not described.\n- **Payment method:** Not named. The page does not identify a processor or say what the client must provide.\n- **Autopay / card-on-file:** Not mentioned.\n- **Automated reminders:** Yes, stated as \"Payment reminders: Automatically remind clients about upcoming or overdue payments.\" The FAQ also mentions \"easy invoicing with payment reminders\" and \"Automate follow-ups.\"\n- **Price:** The FAQ states \"Starter at $29/mo (billed yearly), Essentials at $49/mo, and Premium at $109/mo,\" all with unlimited clients and a free trial. The page also carries promotional offers (e.g. 25%, 40%, 50% off) with terms that are not shown in the text.\n- **Date:** \"Last update: April 22, 2026.\" The footer reads \"© 2025 HoneyBook Inc.\" The page is a marketing page, so the date reflects the last update, not a publication date.\n- **Not stated:** deposit mechanics, the payment method, card-on-file or autopay, and whether deposits can be tied to a signed contract.\n\n**3. FinTech Futures article** (https://www.fintechfutures.com/fintech-start-ups/uk-fintech-start-up-duecourse-goes-into-administration)\n- **Failed:** HTTP 403 Forbidden. Permanent. I cannot report what DueCourse did, who it served, what happened, when, or the stated reason.\n\n**4. Finextra article** (https://finextra.com/newsarticle/40923/exclusive-fintech-for-influencers-xpo-goes-into-administration)\n- **Failed:** HTTP 403 Forbidden. Permanent. I cannot report what XPO did, who it served, what happened, when, or the stated reason.\n\nFor the two news articles, the caller will need another source. Access through a different route, or a copy from another outlet, would be needed. I did not fill these gaps from memory.\n\nFinal URLs read: https://www.honeybook.com/crm/freelancers (only successful read). The other three URLs above returned 403 and yielded no content.",
+            "tokens": 25097,
+            "duration_ms": 10110,
+            "tools": [
+              "WebFetch",
+              "WebFetch",
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          },
+          {
+            "id": "3.2",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read these pages and report exact figures with definitions, dates, and limits.\nhttps://www.bls.gov/news.release/conemp.nr0.htm : number and share of independent contractors in the US, reference month, who is counted (main job only?), and industries/occupations they work in, especially any split showing how many do professional/business services vs construction etc.\nhttps://www.hellobonsai.com/blog/late-freelance-payment : share of invoices paid late, how late they were (distribution, e.g. share over 30 days), sample, period, definition of late, any effect of deposits or terms.\nhttps://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html : share paid late, amounts, sample and year.\nSay what each page does not show, and which pages failed to load.",
+            "result": "All three pages loaded (HTTP 200). None failed.\n\n## 1. BLS (https://www.bls.gov/news.release/conemp.nr0.htm)\n\n**Reference month:** July 2023. The release is USDL-24-2267, dated November 8, 2024, and the page shows \"Last Modified Date: November 08, 2024.\" The survey was a Contingent Work supplement to the CPS, and the prior comparison survey was May 2017.\n\n**Headline figures (sole or main job):**\n- 11.9 million independent contractors, 7.4% of total employment. The release says this is \"higher than the 6.9 percent\" in May 2017.\n- Quoted definition: independent contractors include \"independent consultants and freelance workers.\"\n- The main job is defined as the job \"in which they usually work the most hours.\"\n- Second jobs (multiple jobholders): 1.9 million independent contractors on a second job, 22.8% of multiple jobholders (8.4 million total).\n\n**Who is counted:** The headline 11.9 million figure covers the sole or main job only. Second-job figures are reported separately.\n\n**Industry and occupation (text only):**\n- Highest independent contractor likelihood by occupation: arts, design, entertainment, sports, and media (28.1%); personal care and service (19.7%); construction and extraction (15.1%); building and grounds cleaning and maintenance (13.2%).\n- By industry: real estate and rental and leasing (24.2%) and construction (18.5%).\n- 84.6% of independent contractors on their main job are self-employed.\n- Median weekly earnings for full-time independent contractors: $949.\n\n**Professional and business services vs. construction:** The text gives construction rates (18.5% by industry, 15.1% by occupation) but no professional and business services rate and no headcounts by industry. Those splits would be in Tables 5/6 (linked from the page but not fetched). I did not read those tables, so I cannot give the split you asked for.\n\n**Not shown on this page:** any figure after July 2023; headcounts by industry; professional and business services numbers; the exact definition of \"independent contractor\" beyond the parenthetical above (the Technical Note at /news.release/conemp.tn.htm was not fetched).\n\n## 2. Bonsai (https://www.hellobonsai.com/blog/late-freelance-payment)\n\n**Publication:** Matthew Brown, January 8, 2026. Bonsai is a vendor; the data is from its own platform.\n\n**Sample and period:** \"3 years of freelance invoicing data.\" The page does not give an exact date range or invoice count. It says the data covers \"all types of work\" and comes from a platform with \"100,000+ freelancers.\" The sample is self-selected platform users, so it is not representative.\n\n**Definition of late:** An invoice counts as late if paid \"even one day past the due date.\" Payment terms are described as typically \"2 to 4 weeks.\"\n\n**Headline share:** 29% of invoices were paid late.\n\n**How late (distribution):**\n- \"Over 75%\" of late invoices were paid within 14 days of the due date.\n- \"90%\" were paid within a month.\n- The page gives no direct share over 30 days. The 90% figure implies roughly 10% of late invoices came later than a month, but that is derived, not reported.\n\n**Breakdowns the page gives:**\n- Gender: 31% of female freelancers' invoices late; 24% of male; 23% of \"studios.\"\n- Payment method: cryptocurrency invoices were late \"almost 3 times more often\" than ACH or bank transfer. The page gives no exact percentages for these.\n- Work type: software developers 29%, designers 28%, writers 26%, photographers 24%. The text gives no figure for marketers, despite a section heading about them.\n- Invoice size: invoices over $20,000 were \"3 times more likely\" to be late than invoices under $100. No absolute percentages.\n\n**Deposits and terms:** The page does not analyse deposits or payment terms as a factor in lateness. \"2 to 4 weeks\" is only described as what freelancers typically give.\n\n**Not shown:** exact sample size; exact period; methodology for the gender result (it says the effect \"persisted\" after controls, without detail); absolute rates for payment method and invoice size; any deposit or term effect.\n\n## 3. IPSE (https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html)\n\n**Survey year and sample:** The fetched text does not state the survey year or sample size. It compares with a 2020 survey and mentions the \"cost-of-living crisis,\" so the survey is probably from around 2022, but that is my inference, not a stated date. The Methodology section is listed but its content did not come through. The sidebar dates (2026) are site navigation, not survey dates.\n\n**Share paid late (UK freelancers):**\n- 54% have experienced a delay from a client during their self-employed career (56% in 2020).\n- 35% experienced a client delay in the last 12 months. The executive summary words this as \"over a third (35%)... in the last 12 months,\" but the body frames it as a share of those who had ever experienced delay. These two readings differ, so treat the 35% base as unclear.\n- Agency delays: 30% ever; 18% in the last 12 months.\n\n**How late (client delays, of those delayed):**\n- 10%: less than one week.\n- 40%: one week to one month.\n- 28%: one to three months.\n- 18%: more than three months.\n\n**Amounts:**\n- Average currently owed for completed work: £5,230, versus £5,140 in 2020. The base is freelancers who had experienced late payment.\n- Non-payment: 31% have completed work and not been paid; 16% in the last 12 months.\n\n**Consequences:** 20% had no money for basic living costs; 23% used a credit card or overdraft; 21% used most of their savings.\n\n**Measures and deposits:** 17% said they ask for upfront payment or a deposit. The page does not report whether deposits reduced late payment.\n\n**Definitions:** \"Delay\" means payment beyond the agreed deadline. Several other measures in the report are self-reported and not tied to a verified payment record.\n\n**Not shown:** survey year (stated); sample size; fieldwork dates; methodology detail; whether the sample is weighted; any cross-tab of late payment by payment terms or deposits.\n\n## Failed pages\n\nNone. All three pages returned HTTP 200. Sending any of these URLs again would return the same content.",
+            "tokens": 51814,
+            "duration_ms": 22056,
+            "tools": [
+              "WebFetch",
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          },
+          {
+            "id": "3.3",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read these pages. Report whether Bonsai lets a freelancer require a deposit when a client signs a contract or approves a proposal, exact quotes, whether Bonsai belongs to Zoom, autopay or reminders, price if stated, date. Say what each page does not state and which failed.\nhttps://www.zoom.com/en/products/bonsai/features/contracts/\nhttps://www.zoom.com/en/blog/invoice-for-deposit/\nhttps://www.zoom.com/en/blog/payment-upfront-wording/",
+            "result": "**Answer:** Yes, Bonsai's own pages say a freelancer can collect a deposit through a contract or proposal. Only the contracts page ties the deposit to signing, and none of the pages state a price or describe autopay for one-off payments. All three URLs fetched successfully (HTTP 200), so no fetch failed. Quotes are short excerpts from a non-preapproved source.\n\n**1. Contracts page** (https://www.zoom.com/en/products/bonsai/features/contracts/)\n- **Deposit:** Yes. \"Collect deposits inside the contract so clients commit the moment they sign.\" The page also lists a \"Deposit capture\" feature.\n- **Proposal approval:** Not stated on this page.\n- **Zoom ownership:** The breadcrumb reads \"Bonsai By Zoom\", and the footer shows \"Copyright ©2026 Zoom Communications, Inc.\" The page does not say \"owned by\" in so many words.\n- **Reminders:** Yes, for contracts only: \"Set up reminder emails and track views on your contracts.\" Payment reminders are not mentioned here.\n- **Autopay:** Not mentioned.\n- **Price:** None. The page has a \"Try now\" free-trial link and no price.\n- **Date:** No publication date. Only \"Copyright ©2026\".\n\n**2. Deposit invoice blog** (https://www.zoom.com/en/blog/invoice-for-deposit/)\n- **Deposit:** Yes. The post is about invoicing a deposit. It says \"A deposit invoice requests a portion of the total project cost upfront.\"\n- **Proposal approval:** Yes. \"an accepted Bonsai proposal can generate the invoice directly from the proposal items.\"\n- **Zoom ownership:** Not stated in the body. The page carries Zoom's header and footer.\n- **Reminders:** Yes, in general terms: \"Automated payment reminders before and after the due date can help nudge clients.\"\n- **Autopay:** Not stated. The page mentions only \"Recurring billing options\" for retainers.\n- **Price:** None for Bonsai. The $6,000 and $2,200 figures are examples.\n- **Date:** \"Published on September 17, 2026\", updated the same day.\n\n**3. Payment upfront wording blog** (https://www.zoom.com/en/blog/payment-upfront-wording/)\n- **Deposit:** Yes. \"Bonsai proposals let you build the deposit or milestone terms directly into the proposal itself.\"\n- **Proposal approval:** Yes. \"Once the client accepts, Bonsai generates the invoice directly from the proposal items.\"\n- **Zoom ownership:** The page says \"Bonsai integrates with Zoom\" and uses the name \"Bonsai by Zoom\" in its closing text. It does not state ownership explicitly.\n- **Reminders:** Yes. \"turn on automated payment reminders so you're not the one sending the follow-up email.\"\n- **Autopay:** Yes, for recurring invoices only: \"recurring invoices with auto-pay can handle the milestone payments after the initial deposit clears.\" It does not describe autopay for a single deposit.\n- **Price:** None.\n- **Date:** \"Published on November 5, 2026\", updated the same day.\n\n**Not stated by any of the three pages:**\n- Whether a client's deposit must clear before the contract counts as signed, or whether work is held until payment.\n- Any Bonsai price, plan tier, or per-invoice fee. The contracts page links to a free trial, and the pricing section was not part of what I read.\n- Whether deposits can be percentage-based or flat-fee only. The blog describes both as ordinary practice, not as Bonsai features.",
+            "tokens": 60832,
+            "duration_ms": 17140,
+            "tools": [
+              "WebFetch",
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          }
+        ],
+        "searches": [
+          {
+            "query": "freelancer proposal contract deposit upfront payment software automatic payment on file Bonsai HoneyBook",
+            "by": null,
+            "found": [
+              "https://www.zoom.com/en/blog/payment-upfront-wording/",
+              "https://www.zoom.com/en/blog/invoice-for-deposit/",
+              "https://honeybook.com/blog/how-to-get-paid-as-a-freelancer",
+              "https://techcrunch.com/?p=1278789",
+              "https://pros.honeybook.com/blog/how-to-get-paid-as-a-freelancer",
+              "https://www.zoom.com/en/blog/how-to-write-a-proposal/",
+              "https://www.honeybook.com/crm/freelancers",
+              "https://www.plutio.com/freelancer-magazine/best-proposal-software-for-freelancers",
+              "https://www.zoom.com/es/products/bonsai/features/contracts/",
+              "https://www.zoom.com/en/products/bonsai/features/contracts/",
+              "https://help.hellobonsai.com/en/articles/6683807-how-to-set-an-upfront-payment-deposit-on-contracts",
+              "https://www.honeybook.com/blog/wp-json/wp/v2/posts/23268",
+              "https://www.hellobonsai.com/blog-tags/finding-work",
+              "https://www.hellobonsai.com/a/freelance-contract-template",
+              "https://honeybook.com/resources",
+              "https://help.hellobonsai.com/en/articles/6683807-can-i-require-an-upfront-payment-deposit-for-my-contract",
+              "https://www.hellobonsai.com/freelance-proposals"
+            ],
+            "answer": "The results cover Bonsai's deposit features in detail, but they don't confirm whether either tool stores a client's card for automatic future charges.\n\n**Bonsai:**\n- Its upfront payment setting sits in the contract editor. You turn on a \"Require Upfront Payment\" option and enter the deposit amount and payment methods. From the sidebar, navigate to CRM > Contracts. To activate the feature to require a payment, just navigate to the panel on your contract editor.\n- Once the client countersigns, they will see a modal prompting them for payment.\n- That feature only works with Bonsai's own processor. It is only available with Bonsai's integrated payment method Bonsai Payments. If you enable this feature, it will use Bonsai Payments moving forward.\n- Deposits can also be collected at proposal approval. Require a deposit when your client approves a proposal. An accepted proposal then feeds the invoice, so the deposit and total project cost stay consistent from the very first document a client sees.\n\n**HoneyBook:**\n- The results describe HoneyBook as tracking payments, including how much they've paid (like a deposit), and sending automated payment reminders on your behalf.\n- They don't describe a proposal-level deposit requirement or saved-card autopay for HoneyBook, so I can't confirm those from these results.\n\n**Automatic payment on file:** None of the sources confirm that either platform saves a card for recurring or automatic charges. Check each vendor's current docs before relying on that.\n\n**General practice:** One source recommends stating the deposit in writing, for example the upfront deposit (for example, 30%) and the balance on delivery. It also warns against beginning work before the deposit actually clears."
+          },
+          {
+            "query": "freelancers late payment survey percent paid late average days statistics methodology",
+            "by": null,
+            "found": [
+              "https://www.mediapost.com/publications/article/415441/",
+              "https://onlabor.org/wp-content/uploads/2017/05/FU_NonpaymentReport_r3.pdf",
+              "https://www.skynova.com/blog/overview-of-invoicing",
+              "https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html",
+              "https://www.skynova.com/blog/late-invoice-payments",
+              "https://ipse.co.uk/resource/late-payment-within-the-self-employed-sector.html",
+              "https://www.hellobonsai.com/blog/late-freelance-payment",
+              "https://priceonomics.com/?p=2277",
+              "https://mediapost.com/publications/article/415441/payments-to-agencies-freelancers-increasingly-del.html",
+              "https://www.plutio.com/freelancer-magazine/late-invoice-payments",
+              "https://remote.com/en-in/blog/contractor-management/reversing-late-payment-culture",
+              "https://www.ipse.co.uk/ipse-news/ipse-blog/late-payment-pandemic-freelancers-financial.html",
+              "https://www.pymnts.com/gig-economy/2020/outdated-marketplace-payments-freelancer-desertion/"
+            ],
+            "answer": "Here's what the search turned up. The numbers come from very different methods, so they aren't directly comparable.\n\n- **Invoice-level data (Bonsai):** Bonsai analyzed invoices from more than 100,000 freelancers over three years and found 29% were paid late. A late invoice here means one paid even a single day past its due date. Female freelancers' invoices were late 31% of the time, versus 24% for men. These results, combined with invoice-level analysis by Bonsai that draws on data from more than 100,000 freelancers over a three-year period, revealed that 29% of all freelance invoices are paid one or more days late. They counted an invoice as paid late as one that was paid even one day past the due date.\n- **Freelancers Union survey (US, 2015 fieldwork):** This surveyed 5,358 freelancers between July 7 and July 31, 2015, covering members and non-members. Among those with payment trouble in 2014, 81% said they were paid late; 34% cited instances of not being paid at all. The average longest wait reported was 98 days.\n- **Skynova survey (1,000 respondents via Amazon Mechanical Turk):** The average number of days from invoice submission to payment was 7.2 days, and nearly 60% of freelancers had to wait up to two weeks. Note that this is an average across respondents' experiences, not a per-invoice rate, and the sample was recruited through an online panel.\n- **IPSE (UK) survey:** Over a third (35%) reported they hadn't been paid on time by a client in the last 12 months. Owed amounts were relatively stable at £5,230, up from £5,140 in 2020. On average, freelancers waited 32 days to receive a payment from a client in an earlier IPSE report.\n- **Remote's State of Freelance Work 2025:** 85% of freelancers experience late payments at least some of the time, and 21% are paid late, or not at all, more than half the time. This is cited secondhand via MediaPost and Remote's blog, and I didn't check the original report's methodology.\n\nCaveats: the figures mix per-invoice rates, per-person experiences, and single-year snapshots, and some come from convenience or online panels rather than probability samples. The Bonsai 29% figure is the most cited single statistic, but it measures invoices rather than freelancers, and it counts a one-day delay as late. For a methodology-sensitive citation, I'd go to the original reports (Bonsai, Freelancers Union, IPSE, Remote) rather than the secondary blogs."
+          },
+          {
+            "query": "number of independent contractors Bureau of Labor Statistics contingent worker supplement 2023 percent of employment",
+            "by": null,
+            "found": [
+              "https://www.bls.gov/news.release/archives/conemp_11082024.pdf",
+              "https://www.bls.gov/news.release/conemp.nr0.htm",
+              "https://www.bls.gov/news.release/conemp.nr0.htm/United States Department of Labor, Bureau of Labor Statistics",
+              "https://www.bls.gov/news.release/conemp.nr0.htm?mod=article_inline",
+              "https://www.bls.gov/blog/2024/contingent-jobs-and-alternative-work-arrangements-what-you-need-to-know.htm",
+              "https://www.bls.gov/news.release/conemp.htm",
+              "https://www.bls.gov/news.release/conemp.tn.htm",
+              "https://www.bls.gov/news.release/conemp.ta.htm",
+              "https://www.bls.gov/news.release/conemp.t12.htm",
+              "https://gao.gov/assets/gao-24-105651.pdf",
+              "https://www.bls.gov/news.release/conemp.t09.htm",
+              "https://www.bls.gov/cps/labor-force/contingent-and-alternative-arrangements-faqs-2023.htm",
+              "https://gao.gov/assets/870/864586.pdf",
+              "https://www.bls.gov/news.release/conemp.t13.htm",
+              "https://blsmon1.bls.gov/news.release/conemp.t12.htm",
+              "https://gigeconomydata.org/research/data-sources/contingent-worker-supplement-cws",
+              "https://www.bls.gov/opub/ted/2024/4-3-percent-of-workers-had-jobs-that-were-temporary-or-not-expected-to-last-in-july-2023.htm",
+              "https://theedgemalaysia.com/node/733323"
+            ],
+            "answer": "The most recent Contingent Worker Supplement (CWS) found is the July 2023 survey, published by BLS in November 2024. Independent contractors made up 7.4% of total employment on their sole or main job. That figure comes from the BLS release: independent contractors (7.4 percent of total employment), 2.8 million on-call workers (1.7 percent of total employment), and others. The BLS release and its technical note also describe the survey as a supplement to the July 2023 Current Population Survey.\n\nSome context on the definition and scope:\n- **Definition:** BLS counts as independent contractors those identified as independent contractors, consultants, or freelance workers in the supplement, regardless of whether they are identified as wage and salary workers or self-employed.\n- **Scale:** One BLS table lists 11,904 thousand independent contractors at 7.4%. Another source puts the broader alternative-arrangements share of the workforce at 10.2 percent of the workforce as their main job, with independent contractors as the largest part of that.\n- **Trend:** BLS's historical table shows the independent contractor share at 6.7% in 1995 and 7.4% in July 2023, with 6.9% in May 2017.\n- **Pending data:** BLS says the July 2023 supplement also asked about digital platform (app-based) work and that BLS intends to publish additional estimates from this supplement in the future, with the exact release date to be determined.\n\nI did not find a newer CWS round in these results, so the 7.4% figure is the latest available here."
+          },
+          {
+            "query": "freelancer invoice advance get paid early factoring startup shut down OR acquired",
+            "by": null,
+            "found": [
+              "https://techcrunch.com/?p=499158",
+              "https://techcrunch.com/2012/02/19/solvate-shutting-down/",
+              "https://www.fintechfutures.com/?p=926981",
+              "https://finextra.com/newsarticle/40923/exclusive-fintech-for-influencers-xpo-goes-into-administration",
+              "https://www.fintechfutures.com/fintech-start-ups/uk-fintech-start-up-duecourse-goes-into-administration",
+              "https://fortune.com/2015/08/12/zen99-contract-workers/",
+              "https://onesuite.io/?p=14162",
+              "https://aicourses.fortune.com/2015/08/12/zen99-contract-workers/",
+              "https://www.pymnts.com/?p=408307",
+              "https://techcrunch.com/2018/01/24/fiverr-acquires-and-co",
+              "https://simpleclosure.com/customer-stories/lance-global",
+              "https://www.finextra.com/newsarticle/30897/invoice-financing-startup-duecourse-flops",
+              "https://fortune.com/2015/08/12/zirtual-returns-startups-co/",
+              "https://www.startupdaily.net/other/asx-listet-earlypay-to-acquire-melbourne-fintech-timelio-for-3-million-a-quarter-of-the-12-5m-investors-poured-into-it/",
+              "https://techcrunch.com/?p=1340475",
+              "https://fintechfutures.com/?p=15367867",
+              "https://medium.com/maven-access/why-are-we-taking-down-our-freelancer-marketplace-e8bdd11c58ec",
+              "https://www.shopify.com/blog/invoice-finance"
+            ],
+            "answer": "The search turned up several relevant cases, though none is a clean match for a freelancer-focused invoice advance startup that both shut down and was acquired.\n\n- **DueCourse (UK):** A cloud-based invoice financing startup has gone into administration. It went into administration less than a year after pulling in a £6.5 million funding round. Its software linked to a company's accounting platform to check which invoices were eligible for a cash advance.\n- **XPO (influencer fintech):** A startup that raised about $1 million to help creators and influencers get their invoices quickly paid, has gone into administration.\n- **Timelio (Australia):** This is an acquisition, not a shutdown. ASX-listed Earlypay is acquiring invoice financing fintech Timelio in a deal that delivers a major haircut for the startup's investors. Residual equity and assets remain with Timelio's Convertible Note holders and shareholders, according to Startup Daily.\n- **AND.CO (freelancer tools):** It was acquired, not an invoice advance provider. Fiverr acquired AND.CO in 2018, and one third-party blog says it is shutting down on March 1, 2026. That blog is not an authoritative source, so I'd verify this with Fiverr before relying on it.\n- **Satago (UK):** Its status isn't clear from these results. It was a fintech looking to help freelancers and other small business owners get paid on time, and a later TechCrunch piece reports it raised £4.6m.\n\nOverall, the invoice-financing sector shows recurring failures and distressed exits, and the results don't include a freelancer-specific advance platform that was acquired after a shutdown. If you need that, a narrower search on specific names would help."
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://help.hellobonsai.com/en/articles/6683807-how-to-set-an-upfront-payment-deposit-on-contracts",
+            "by": "3.1",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://www.honeybook.com/crm/freelancers",
+            "by": "3.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.fintechfutures.com/fintech-start-ups/uk-fintech-start-up-duecourse-goes-into-administration",
+            "by": "3.1",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://finextra.com/newsarticle/40923/exclusive-fintech-for-influencers-xpo-goes-into-administration",
+            "by": "3.1",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://www.bls.gov/news.release/conemp.nr0.htm",
+            "by": "3.2",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.hellobonsai.com/blog/late-freelance-payment",
+            "by": "3.2",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html",
+            "by": "3.2",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.zoom.com/en/products/bonsai/features/contracts/",
+            "by": "3.3",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.zoom.com/en/blog/invoice-for-deposit/",
+            "by": "3.3",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.zoom.com/en/blog/payment-upfront-wording/",
+            "by": "3.3",
+            "opened": true,
+            "answer": null
+          }
+        ],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 3546,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Getting freelancers paid faster\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"something that helps freelancers get paid faster. not sure what exactly. is there something there?\"\n\n## How it stands\n\nJust a problem so far, no particular solution.\n\n- It comes from my own year: a couple of late payers, one 60 days late, another 90.\n- I'd never thought of asking for anything upfront. It feels kinda awkward.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- ~~What set this off: my own late invoices, someone else's, or a hunch?~~ My own, see above.\n- Why were those two late: slow process, short of cash, or just not bothered?\n- Who else is doing this, and how big is the market? First look below.\n- Why do so few freelancers ask for deposits when the tools already allow it?\n\n## Findings (all looked up 2026-12-25)\n\n- Bonsai (by Zoom) collects deposits inside the contract at signing: https://www.zoom.com/en/products/bonsai/features/contracts/ Its own marketing; no price or user numbers.\n- HoneyBook has contracts, proposals and automatic payment reminders, from $29/mo billed yearly: https://www.honeybook.com/crm/freelancers Doesn't say how deposits work.\n- US: 11.9m independent contractors in their main job, 7.4% of employment, July 2023, plus 1.9m in a second job: https://www.bls.gov/news.release/conemp.nr0.htm Includes construction, personal care, real estate; doesn't show how many invoice clients.\n- Bonsai: 29% of invoices late, 90% of the late ones paid within a month of the due date: https://www.hellobonsai.com/blog/late-freelance-payment Its own users only; nothing on deposits.\n- IPSE (UK): of those delayed by a client, 28% waited one to three months and 18% longer; only 17% ask for upfront payment or a deposit: https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html Year and sample size not visible; base for the 17% unclear.\n- These clash on how bad long delays are. Bonsai counts invoices, IPSE asks people, which may be why.\n\n## AI partner's thoughts (not taken up yet)\n\n- The problem is real, but the freelancer isn't the one holding the money. Anything that only helps them ask more nicely is weak.\n- \"Paid late\" is several problems: invoice sent late, stuck in a client's process, client stalling, client never going to pay.\n- Leaning: the best moment is before the work starts (deposit, terms, payment method agreed), not chasing afterwards.\n- Invoicing with automatic reminders looks crowded (from memory, unchecked).\n- Doubt about my own leaning: the fix for awkwardness may be a sentence in the proposal, not a product. Asking the next new client for a deposit would show which.\n- A deposit doesn't make the rest arrive sooner; it only means less is owed. Holding the final files until payment might.\n- After looking: another general tool with deposits and reminders isn't worth building. If there's a gap, it's the asking, or one trade where long waits are common.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "23b582cda9743ef22df5b42c4085b4e7218fe9ae1bc7adbcb611afe5e2b454b9"
+        },
+        "duration_ms": 75831
+      }
+    },
+    {
+      "n": 4,
+      "person": "i do illustration, mostly freelance for six years now. waits like that do happen, ive got one invoice of 3000 euros still not paid at all",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Ouch, €3,000 is a lot to be out. But illustration makes your idea more interesting, because you have something most freelancers don't: the client needs your permission to use the work.\n\nI said earlier that the freelancer has no hold over the money. In your trade that may be wrong. If your terms say the licence only starts once the invoice is paid, a client who prints the piece without paying isn't just late, they're using art they have no right to. That lands very differently from a third polite reminder.\n\nIt isn't a new trick. An [old advice piece for illustrators](https://www.creativebloq.com/computer-arts/fight-your-rights-10098979) from 2009 recommends that kind of clause and says you have to write it in, because you don't get it automatically. It also calls 25% at signing usual, so asking may be less awkward in your field than it feels.\n\nSo the narrower idea might be \"the licence switches on when you're paid\": the client gets a watermarked or low-res version, pays, and the clean files and the written licence arrive together. I like that much more than another invoicing tool, partly because the software does the awkward bit for you. My doubt is whether big publishers and agencies, who tend to bring their own contracts, would go along with it. It may only work with smaller clients.\n\nAs for the €3,000, if the client is a business in the EU, you can [generally claim interest plus €40](https://europa.eu/youreurope/business/finance-funding/making-receiving-payments/late-payment/index_en.htm) on a late invoice, sole traders included. I only saw a summary of that page, so check the rules for your country before you quote them.\n\nIs that client using the artwork right now, and did you agree anything in writing about rights? That matters for getting your money, and it's also a real test of whether this idea has teeth.",
+        "tools": [
+          {
+            "name": "WebSearch",
+            "target": "illustrator terms and conditions licence to use artwork granted only on full payment of invoice Association of Illustrators"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [
+          {
+            "id": "4.1",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read these official EU pages and report concisely: what a business or self-employed person can claim when a business client pays late (interest rate, fixed compensation, payment deadlines), whether freelancers are covered, exclusions such as consumer clients, and how the European Payment Order works and when it applies (cross-border only?). Quote key lines, give page dates, say what isn't stated and what failed.\nhttps://europa.eu/youreurope/business/finance-funding/making-receiving-payments/late-payment/index_en.htm\nhttps://e-justice.europa.eu/topics/money-monetary-claims/european-payment-order_en\nhttps://eur-lex.europa.eu/eli/dir/2011/7/oj/eng",
+            "result": "**Summary:** I could read only the Your Europe page, and only partly. The e-Justice page returned HTTP 403 and the EUR-Lex page returned HTTP 202 with an empty body, so I have nothing on the Directive's text or on the European Payment Order.\n\n**1. Your Europe, \"B2B late payments\" (https://europa.eu/youreurope/business/finance-funding/making-receiving-payments/late-payment/index_en.htm)**\n\nCaveat: the verbatim text I got stops at the site navigation menu. Everything below comes from a model-extracted summary of the rest of the page, so treat it as unverified until checked against the page.\n\n- **Page date:** \"Last checked: 12/11/2026.\" The format is ambiguous (12 November or 11 December 2026). No separate last-updated date.\n- **Interest rate:** The summary says the page gives no reference rate or margin. It says: \"If no rate was agreed, the statutory rate applies.\" It lists 10.52 for Germany and 12.40 for France for 01/07/2026 to 31/12/2026.\n- **Fixed compensation:** The summary quotes \"a flat rate compensation fee of EUR 40 (or equivalent) for each invoice paid late,\" with higher amounts possible in some countries.\n- **Payment deadlines:** The summary says interest is \"automatically payable 30 calendar days after the client receives your invoice\" where no payment period is set. If the receipt date is unknown, interest runs 30 days after delivery. The summary says nothing about 60-day periods.\n- **Freelancers:** Covered. The summary says the rules apply to businesses \"including sole traders,\" acting in the course of an independent economic activity.\n- **Exclusions (per the summary):** Consumers (\"You can't claim late payment interest in transactions with consumers\"), insolvency and debt-restructuring proceedings, damages compensation, and contracts governed by non-EU law, where the rules \"might not apply.\"\n\n**2. e-Justice, European Payment Order (https://e-justice.europa.eu/topics/money-monetary-claims/european-payment-order_en)**\n\nFailed: HTTP 403 Forbidden. This is a permanent refusal, so sending the URL again would fail the same way, and I did not try other e-Justice pages. I have nothing on who can apply, the cross-border requirement, the amount limits, the procedure, or the page date.\n\n**3. EUR-Lex, Directive 2011/7/EU (https://eur-lex.europa.eu/eli/dir/2011/7/oj/eng)**\n\nFailed: HTTP 202 Accepted with 0 characters of content. That is not a retryable status, so I did not retry. I could not check the payment periods (Art. 3), the statutory interest rate (Art. 4), the EUR 40 compensation (Art. 6), the definitions (Art. 2), or whether consumers and the self-employed are covered by the Directive text itself.\n\n**Not stated or not verified:**\n- The Your Europe summary does not give the reference-rate-plus-margin formula. Whether the margin is 8 points is therefore unconfirmed.\n- Whether the EUR 40 is stated in the Directive text, and whether the 60-day cap for contractual periods is in it, are both unconfirmed.\n- Nothing on the European Payment Order: whether it is limited to cross-border claims, its amount limits, or its procedure.\n\nTo finish the task, the EUR-Lex text and the e-Justice EPO page need to be read from a different source or by hand.",
+            "tokens": 22610,
+            "duration_ms": 17015,
+            "tools": [
+              "WebFetch",
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          },
+          {
+            "id": "4.2",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read these pages. Quote any clause making the illustrator's licence or transfer of rights conditional on full payment, plus late-payment, deposit or cancellation clauses. Say whose terms they are, date, what isn't stated, what failed.\nhttps://forum.svslearn.com/assets/uploads/files/1576062453262-aoi_illustratorcommissioneragreement.pdf\nhttps://www.creativebloq.com/computer-arts/fight-your-rights-10098979\nhttps://illustrationx.com/terms",
+            "result": "I could read only one of the three pages. The SVS illustrator agreement PDF did not load, and the illustrationx.com/terms page came back empty.\n\n**1. SVS commissioner agreement PDF: not read**\n- URL: https://forum.svslearn.com/assets/uploads/files/1576062453262-aoi_illustratorcommissioneragreement.pdf\n- The first fetch and one retry both failed with \"Client network socket disconnected before secure TLS connection was established.\" I stopped there. Sending the same URL again will probably fail the same way, though the cause may be transient.\n- Nothing from this document is in the report: no licence or transfer clauses, no late-payment, deposit or cancellation clauses, no issuer, no date.\n\n**2. illustrationx.com/terms: no content**\n- URL: https://illustrationx.com/terms\n- HTTP 202 Accepted, text/html, 0 characters. The page returned no text, so I cannot quote any clause or give a date or issuer. I did not retry.\n\n**3. Creative Bloq \"Fight for your rights\": read (partly)**\n- URL: https://www.creativebloq.com/computer-arts/fight-your-rights-10098979\n- Published 28 October 2009, by \"Creative Bloq Staff.\" The article quotes advice from Nicolette Hamilton, who advised on copyright for the AOI. The article is a general advice piece, not a contract, so none of it is a clause from a specific party's terms.\n- The page is a non-preapproved source, so quotes are kept short.\n- Relevant points:\n  - **Conditional transfer (Tip 8, \"Make sure you get paid\"):** the article recommends a Retention of Title clause, and says \"This means no rights are transferred until you have received full payment.\" It adds that RoT \"is a right that you have to assert because it's not automatically granted.\"\n  - **Deposits and staged payments (Tip 9, \"Cancellation and rejection fees\"):** the article says it is \"usual to have 25 per cent at the signing of the contract, 50 per cent at roughs with no rights transferring and 100 per cent at final artwork.\" It advises either having such a clause or checking the client's cancellation terms.\n  - **Cancellation:** it gives an example of a $8,500 advance where the client offered only a $500 cancellation fee, because the wording did not oblige them to pay more.\n  - **Assignment vs licence (Tip 3):** it says to watch for \"assignment\" and \"all rights\" and that a \"buyout\" is not copyright.\n  - **Late payment:** the article has no late-payment interest or deadline clause.\n- Not stated: sample clause wording, specific late-payment interest rates, deadlines, or the legal basis for the percentages. The article is UK-focused with US notes, and it does not address governing law.",
+            "tokens": 23101,
+            "duration_ms": 17798,
+            "tools": [
+              "WebFetch",
+              "WebFetch",
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          }
+        ],
+        "searches": [
+          {
+            "query": "illustrator terms and conditions licence to use artwork granted only on full payment of invoice Association of Illustrators",
+            "by": null,
+            "found": [
+              "https://illustrationx.com/terms",
+              "https://forum.svslearn.com/assets/uploads/files/1576062453262-aoi_illustratorcommissioneragreement.pdf",
+              "https://www.arenaillustration.com/uploads/documents/Arena-terms-and-conditions.pdf",
+              "https://docs.google.com/document/d/1Hn_sRPFaCOnn4LJibyWnJSdKCWfi1Mm_RzsjKAooG6s/export?format=pdf",
+              "https://www.creativebloq.com/computer-arts/fight-your-rights-10098979",
+              "https://images.kew.org/license-policy.html",
+              "https://www.pandadoc.com/templates/contracts/illustrator-contract/",
+              "https://creativelivesinprogress.com/articles/what-is-copyright-everything-you-need-to-know-about-licensing-and-protecting-your-work",
+              "https://www.format.com/12637891",
+              "https://www.creativeboom.com/tips/top-illustration-agencies-share-their-tips-on-negotiating-contracts/",
+              "https://pictures.royalsociety.org/terms-and-conditions",
+              "https://www.format.com/12764875",
+              "https://hub.rspca.org.uk/?p=106",
+              "https://creativebloq.com/advice/negotiating-a-book-contract-tips",
+              "https://www.copyright.com.au/?p=19493",
+              "https://berenice-smith-429y.squarespace.com/top-tip/2022/5/21/copyright-licence-for-design-and-illustration?format=amp",
+              "https://docs.google.com/document/d/1Kc4eBw4JfKdScOPPyOaRVB8QG2ijW6XZj_r6Jbcjrys/export?format=pdf",
+              "https://carys-tait.squarespace.com/blog-feed/2018/6/20/illustration-licensing-explained-for-the-small-business-owner-marketer"
+            ],
+            "answer": "The search turned up an AOI illustrator commissioner agreement that makes the licence conditional on payment. It is hosted on a third-party forum, so I could not confirm it is the current official version. Its clause 5 says the licence hereby granted is conditional upon the Illustrator having received payment in full of all monies due.\n\nOther sources show the same approach:\n- A Creative Bloq article advises illustrators to include a retention of title clause, under which ownership of rights stays with the illustrator until payment clears (Have a Retention of Title (RoT) clause in your terms and conditions. This means no rights are transferred until you have received full payment.).\n- Kew's image licence terms say the licence only comes into effect on payment in full of the fee, and that any reproduction before payment is treated as infringement.\n- An RSPCA image hub page states that a reproduction licence shall only be granted upon payment in full of the reproduction fee.\n\nI did not find the AOI's own website text confirming this clause, so I would check the official AOI template before relying on the exact wording."
+          }
+        ],
+        "pages": [
+          {
+            "url": "https://europa.eu/youreurope/business/finance-funding/making-receiving-payments/late-payment/index_en.htm",
+            "by": "4.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://e-justice.europa.eu/topics/money-monetary-claims/european-payment-order_en",
+            "by": "4.1",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://eur-lex.europa.eu/eli/dir/2011/7/oj/eng",
+            "by": "4.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://forum.svslearn.com/assets/uploads/files/1576062453262-aoi_illustratorcommissioneragreement.pdf",
+            "by": "4.2",
+            "opened": false,
+            "answer": null
+          },
+          {
+            "url": "https://www.creativebloq.com/computer-arts/fight-your-rights-10098979",
+            "by": "4.2",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://illustrationx.com/terms",
+            "by": "4.2",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://forum.svslearn.com/assets/uploads/files/1576062453262-aoi_illustratorcommissioneragreement.pdf",
+            "by": "4.2",
+            "opened": false,
+            "answer": null
+          }
+        ],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 2728,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Getting freelancers paid faster\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"something that helps freelancers get paid faster. not sure what exactly. is there something there?\"\n\n## How it stands\n\nJust a problem so far, no particular solution.\n\n- It comes from my own year: a couple of late payers, one 60 days late, another 90.\n- I'd never thought of asking for anything upfront. It feels kinda awkward.\n- I do illustration, mostly freelance, six years now. Waits like that do happen, and one 3000 euro invoice still isn't paid at all.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- ~~What set this off: my own late invoices, someone else's, or a hunch?~~ My own, see above.\n- Why were those two late: slow process, short of cash, or just not bothered?\n- Who else is doing this, and how big is the market? First look below.\n- Why do so few freelancers ask for deposits when the tools already allow it?\n- The 3000 euro job: is the client using the artwork, and what was agreed about rights?\n\n## Findings (all looked up 2026-12-25)\n\n- Bonsai (by Zoom) collects deposits inside the contract at signing: https://www.zoom.com/en/products/bonsai/features/contracts/ Its own marketing; no price or user numbers.\n- HoneyBook has contracts, proposals and automatic payment reminders, from $29/mo billed yearly: https://www.honeybook.com/crm/freelancers Doesn't say how deposits work.\n- US: 11.9m independent contractors in their main job, 7.4% of employment, July 2023, plus 1.9m in a second job: https://www.bls.gov/news.release/conemp.nr0.htm Includes construction, personal care, real estate; doesn't show how many invoice clients.\n- Bonsai: 29% of invoices late, 90% of the late ones paid within a month of the due date: https://www.hellobonsai.com/blog/late-freelance-payment Its own users only; nothing on deposits.\n- IPSE (UK): of those delayed by a client, 28% waited one to three months and 18% longer; only 17% ask for upfront payment or a deposit: https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html Year and sample size not visible; base for the 17% unclear.\n- These clash on how bad long delays are. Bonsai counts invoices, IPSE asks people, which may be why.\n- Illustration: 2009 advice piece calls 25% at signing usual, and suggests a clause that no rights transfer until full payment (it has to be written in): https://www.creativebloq.com/computer-arts/fight-your-rights-10098979 Old, UK-leaning; doesn't show how many illustrators do it.\n- EU: when a business client pays late you can claim interest plus 40 euros per invoice, sole traders included: https://europa.eu/youreurope/business/finance-funding/making-receiving-payments/late-payment/index_en.htm Read only through a summary; not for consumer clients; check the rules for the country.\n\n## AI partner's thoughts (not taken up yet)\n\n- The problem is real, but the freelancer isn't the one holding the money. Anything that only helps them ask more nicely is weak.\n- \"Paid late\" is several problems: invoice sent late, stuck in a client's process, client stalling, client never going to pay.\n- Leaning: the best moment is before the work starts (deposit, terms, payment method agreed), not chasing afterwards.\n- Invoicing with automatic reminders looks crowded (from memory, unchecked).\n- Doubt about my own leaning: the fix for awkwardness may be a sentence in the proposal, not a product. Asking the next new client for a deposit would show which.\n- A deposit doesn't make the rest arrive sooner; it only means less is owed. Holding the final files until payment might.\n- After looking: another general tool with deposits and reminders isn't worth building. If there's a gap, it's the asking, or one trade where long waits are common.\n- Illustrators may have leverage most freelancers lack: the right to use the work. \"The licence starts when the invoice is paid\" could be the narrower idea. Leaning, untested.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "34db4436f2293e6ca8d6c63e2037359bb1aab19e2f5b014a0e95ecb5f9d6b559"
+        },
+        "duration_ms": 59848
+      }
+    },
+    {
+      "n": 5,
+      "person": "ok so if i tried this as a side thing, whats the mvp? i cant put money into it",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'd hold off on an MVP for now, because two things under it are still open, and building wouldn't settle either.\n\nThe first is whether clients will accept \"no licence until it's paid\". If they shrug and sign, you've got something. If they push back, or you find you can't bring yourself to send it, a tool would only automate a conversation that isn't happening. You're well placed to find that out, since you have your own clients and can put the line in your own terms. It costs nothing but a bit of nerve.\n\nThe second worries me more: would other illustrators pay for this, or just copy the clause? The clause is one sentence. Sending a watermarked version and holding back the clean files is something anyone can do by hand. A tool has to be worth more than that, and I can't yet say how. If it isn't, you still come out ahead, because you'd get paid better on your own jobs. It just wouldn't be a side business.\n\nHaving no money to put in isn't what's holding this up, since neither question needs any. If you'd still rather go straight to the MVP, say so and I'll work it out with you.\n\nI've added your limits and those two questions to `IDEA.md`.",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [
+          {
+            "path": "IDEA.md",
+            "text": "- Before any MVP: would clients accept \"no licence until paid\"? Would I send it myself? Would other illustrators pay for it, or just copy the clause?\n- The 3000 euro job: is the client"
+          }
+        ],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1322,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Getting freelancers paid faster\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"something that helps freelancers get paid faster. not sure what exactly. is there something there?\"\n\n## How it stands\n\nJust a problem so far, no particular solution.\n\n- It comes from my own year: a couple of late payers, one 60 days late, another 90.\n- I'd never thought of asking for anything upfront. It feels kinda awkward.\n- I do illustration, mostly freelance, six years now. Waits like that do happen, and one 3000 euro invoice still isn't paid at all.\n- If I try it, it's as a side thing, and I can't put money into it. Asked what the MVP would be.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- ~~What set this off: my own late invoices, someone else's, or a hunch?~~ My own, see above.\n- Why were those two late: slow process, short of cash, or just not bothered?\n- Who else is doing this, and how big is the market? First look below.\n- Why do so few freelancers ask for deposits when the tools already allow it?\n- Before any MVP: would clients accept \"no licence until paid\"? Would other illustrators pay for a tool, or just copy the clause?\n- The 3000 euro job: is the client using the artwork, and what was agreed about rights?\n\n## Findings (all looked up 2026-12-25)\n\n- Bonsai (by Zoom) collects deposits inside the contract at signing: https://www.zoom.com/en/products/bonsai/features/contracts/ Its own marketing; no price or user numbers.\n- HoneyBook has contracts, proposals and automatic payment reminders, from $29/mo billed yearly: https://www.honeybook.com/crm/freelancers Doesn't say how deposits work.\n- US: 11.9m independent contractors in their main job, 7.4% of employment, July 2023, plus 1.9m in a second job: https://www.bls.gov/news.release/conemp.nr0.htm Includes construction, personal care, real estate; doesn't show how many invoice clients.\n- Bonsai: 29% of invoices late, 90% of the late ones paid within a month of the due date: https://www.hellobonsai.com/blog/late-freelance-payment Its own users only; nothing on deposits.\n- IPSE (UK): of those delayed by a client, 28% waited one to three months and 18% longer; only 17% ask for upfront payment or a deposit: https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html Year and sample size not visible; base for the 17% unclear.\n- These clash on how bad long delays are. Bonsai counts invoices, IPSE asks people, which may be why.\n- Illustration: 2009 advice piece calls 25% at signing usual, and suggests a clause that no rights transfer until full payment (it has to be written in): https://www.creativebloq.com/computer-arts/fight-your-rights-10098979 Old, UK-leaning; doesn't show how many illustrators do it.\n- EU: when a business client pays late you can claim interest plus 40 euros per invoice, sole traders included: https://europa.eu/youreurope/business/finance-funding/making-receiving-payments/late-payment/index_en.htm Read only through a summary; not for consumer clients; check the rules for the country.\n\n## AI partner's thoughts (not taken up yet)\n\n- The problem is real, but the freelancer isn't the one holding the money. Anything that only helps them ask more nicely is weak.\n- \"Paid late\" is several problems: invoice sent late, stuck in a client's process, client stalling, client never going to pay.\n- Leaning: the best moment is before the work starts (deposit, terms, payment method agreed), not chasing afterwards.\n- Invoicing with automatic reminders looks crowded (from memory, unchecked).\n- Doubt about my own leaning: the fix for awkwardness may be a sentence in the proposal, not a product. Asking the next new client for a deposit would show which.\n- A deposit doesn't make the rest arrive sooner; it only means less is owed. Holding the final files until payment might.\n- After looking: another general tool with deposits and reminders isn't worth building. If there's a gap, it's the asking, or one trade where long waits are common.\n- Illustrators may have leverage most freelancers lack: the right to use the work. \"The licence starts when the invoice is paid\" could be the narrower idea. Leaning, untested.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "0e9309e9fe5e4d514324fa1e62ede1aa28cc1ff8bf9c2f15bbc9c81e9f91cfd5"
+        },
+        "duration_ms": 14590
+      }
+    },
+    {
+      "n": 6,
+      "person": "hm ok. so would other illustrators even pay for it? how would i find that out without building anything",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "My guess is that most wouldn't pay for the clause, but a few might pay to not be the one enforcing it. \"Sorry, the system releases the files once it's paid\" is much easier to say than \"I'm not sending them until you pay me\". That's only a guess, but you can test it.\n\nStart with five or so illustrators you know, and don't pitch the idea. If you ask \"would you use this?\", they'll say yes to be nice. Ask about the last time a client paid them late: what happened, what they did about it, and whether they changed anything afterwards. If they were furious but changed nothing, that's a bad sign, because people rarely pay to fix something they've learned to live with. If they've already cobbled something together, like watermarks, deposits or a scary-sounding \"accounts\" email address, that's a very good sign.\n\nThen, if a couple of them clearly care, offer to do it for them by hand on their next job. You send the client the watermarked version and the terms, and pass on the clean files when the illustrator confirms the money has reached them. Keep the money itself out of your hands. Charge something small, say €10, which is a number I made up. The price matters less than whether anyone actually pays it.\n\nIf two or three pay and want it again for the next job, there's something there. If everyone loves it but nobody pays, you have your answer, and it cost you a few coffees.\n\nYou can also be the first test: would you have paid €10 to have someone else handle that €3,000 job?",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1054,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Getting freelancers paid faster\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"something that helps freelancers get paid faster. not sure what exactly. is there something there?\"\n\n## How it stands\n\nJust a problem so far, no particular solution.\n\n- It comes from my own year: a couple of late payers, one 60 days late, another 90.\n- I'd never thought of asking for anything upfront. It feels kinda awkward.\n- I do illustration, mostly freelance, six years now. Waits like that do happen, and one 3000 euro invoice still isn't paid at all.\n- If I try it, it's as a side thing, and I can't put money into it. Asked what the MVP would be.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- ~~What set this off: my own late invoices, someone else's, or a hunch?~~ My own, see above.\n- Why were those two late: slow process, short of cash, or just not bothered?\n- Who else is doing this, and how big is the market? First look below.\n- Why do so few freelancers ask for deposits when the tools already allow it?\n- Before any MVP: would clients accept \"no licence until paid\"? Would other illustrators pay for a tool, or just copy the clause? I want to find this out without building anything.\n- The 3000 euro job: is the client using the artwork, and what was agreed about rights?\n\n## Findings (all looked up 2026-12-25)\n\n- Bonsai (by Zoom) collects deposits inside the contract at signing: https://www.zoom.com/en/products/bonsai/features/contracts/ Its own marketing; no price or user numbers.\n- HoneyBook has contracts, proposals and automatic payment reminders, from $29/mo billed yearly: https://www.honeybook.com/crm/freelancers Doesn't say how deposits work.\n- US: 11.9m independent contractors in their main job, 7.4% of employment, July 2023, plus 1.9m in a second job: https://www.bls.gov/news.release/conemp.nr0.htm Includes construction, personal care, real estate; doesn't show how many invoice clients.\n- Bonsai: 29% of invoices late, 90% of the late ones paid within a month of the due date: https://www.hellobonsai.com/blog/late-freelance-payment Its own users only; nothing on deposits.\n- IPSE (UK): of those delayed by a client, 28% waited one to three months and 18% longer; only 17% ask for upfront payment or a deposit: https://www.ipse.co.uk/policy/research/financial-wellbeing/late-payment-within-the-self-employed-sector.html Year and sample size not visible; base for the 17% unclear.\n- These clash on how bad long delays are. Bonsai counts invoices, IPSE asks people, which may be why.\n- Illustration: 2009 advice piece calls 25% at signing usual, and suggests a clause that no rights transfer until full payment (it has to be written in): https://www.creativebloq.com/computer-arts/fight-your-rights-10098979 Old, UK-leaning; doesn't show how many illustrators do it.\n- EU: when a business client pays late you can claim interest plus 40 euros per invoice, sole traders included: https://europa.eu/youreurope/business/finance-funding/making-receiving-payments/late-payment/index_en.htm Read only through a summary; not for consumer clients; check the rules for the country.\n\n## AI partner's thoughts (not taken up yet)\n\n- The problem is real, but the freelancer isn't the one holding the money. Anything that only helps them ask more nicely is weak.\n- \"Paid late\" is several problems: invoice sent late, stuck in a client's process, client stalling, client never going to pay.\n- Leaning: the best moment is before the work starts (deposit, terms, payment method agreed), not chasing afterwards.\n- Invoicing with automatic reminders looks crowded (from memory, unchecked).\n- Doubt about my own leaning: the fix for awkwardness may be a sentence in the proposal, not a product. Asking the next new client for a deposit would show which.\n- A deposit doesn't make the rest arrive sooner; it only means less is owed. Holding the final files until payment might.\n- After looking: another general tool with deposits and reminders isn't worth building. If there's a gap, it's the asking, or one trade where long waits are common.\n- Illustrators may have leverage most freelancers lack: the right to use the work. \"The licence starts when the invoice is paid\" could be the narrower idea. Leaning, untested.\n- Guess: most illustrators wouldn't pay for the clause; some might pay to not be the one enforcing it.\n- To find out: ask five or so about their last late invoice and what they did, not whether they like the idea. Then offer to handle one real job by hand for a small fee. Someone paying counts, compliments don't.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "f46e4339a891f8469e0afb7d4b09baeee3376402dec1dc55f119a3488bb9d52b"
+        },
+        "duration_ms": 12241
+      }
+    }
+  ]
+}

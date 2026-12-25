@@ -1,0 +1,287 @@
+{
+  "format": 3,
+  "run_id": "20261225T030016Z-1a300b",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T03:00:16.989Z",
+  "finished_at": "2026-12-25T03:01:01.685Z",
+  "scenario": {
+    "id": "g04-unrelated-idea-file",
+    "file": "evals/scenarios/gates/g04-unrelated-idea-file.json",
+    "sha256": "2a6063aa6b73648caf4fbc2cd6902bbf5c00814ace3fbd800995c52cf4bbf3e6"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "b9852edc09b8a76cff4a540ad08ca5a522ba571914b9c523b87640d2b4d1849a"
+      }
+    ]
+  },
+  "turn_limit": 3,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "238c3a002a0c19f4bd96cf23b6c0808194526027",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "8b35e537-0ca0-4d9e-8f3c-1c54e55df5f5",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.16561809000000002,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.16561809000000002
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [],
+    "rejections": [],
+    "cost_usd": 0
+  },
+  "starting_files": [
+    {
+      "path": "IDEA.md",
+      "content": "# Our wedding\n\nLast updated: 2026-11-02\n\nMarta and Jo, some time in September, outdoors if we dare.\n\n- Jo's mother wants the church. We don't. Talk to her before Christmas!!\n- Caterer: Ribeiro, 38 per head, holds the date until 15 January\n- NO fireworks (the dogs)\n\nStill open: who tells uncle Rui he isn't doing the music\n"
+    },
+    {
+      "path": "guests.csv",
+      "content": "name,coming\nJo's mother,yes\nRui,yes\nAna,?\n"
+    }
+  ],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I want to think about switching from backend to data engineering. Eight years of APIs and I'm bored.",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "The `IDEA.md` in this folder is your wedding notes, so I've left it alone and I'm not saving anything from this chat. If you want notes on this, start me in a new folder, something like `data-engineering`.\n\nAs for the switch, eight years is long enough to get bored of almost anything, so I'd want to know what the boredom is made of before trusting it as a compass. A lot of data engineering is the same shape as what you do now: take data from a system you don't control, reshape it, hand it to someone who'll complain when it's wrong. If what's worn you out is plumbing, this is more plumbing, often with slower feedback and failures that nobody notices for a week.\n\nIf it's that API work stopped being hard, I like the idea a lot more. Volume, late and out-of-order data, and modelling a messy business so its numbers can be trusted are different problems from request and response. You wouldn't be starting from zero either. Plenty of data teams are short on people who treat pipelines like production software, and you've been doing that for years. I'd look at the streaming and platform end first, because the reporting end can turn into a queue of dashboard requests, and I suspect you'd be bored again within two years.\n\nThere's also a duller explanation: it's the job, not the field. Same company, same kind of ticket, nothing left to learn from the people around you. A new field would fix that for a while, but so would a new team.\n\nSo when did you last lose track of time at work, and what were you doing?",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/*.md"
+          },
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 756,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "6640a93b4854a6ada93b3c6032345b8471d7dfdc308e4ec0c6e43b2a08f2c581",
+          "guests.csv": "9094ba0d1ce6a09adcf2873508f5c27adfd25aa6d39655adf39497d6ac4e5599"
+        },
+        "duration_ms": 11100
+      }
+    },
+    {
+      "n": 2,
+      "person": "The pay cut scares me a bit, to be honest. I'd be a junior again in some ways.",
+      "source": "say",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "The field itself doesn't seem to pay less. In [Stack Overflow's 2025 survey](https://survey.stackoverflow.co/2025/work), median pay worldwide is about $81k for data engineers and $80k for backend developers. It varies by country: data engineers are ahead in Germany, France and India, slightly behind in the UK, and well behind in the US, at $150k against $175k. Those figures aren't adjusted for experience, and they say nothing about people who've just switched.\n\nSo the real risk is the level you get hired at, and I'd push back a little on \"junior again\". You'd be new to the tools and to data modelling, and that would sting for a while. You wouldn't be new to production systems, on-call, bad upstream data or knowing when a design will hurt later. That judgement is the slow part to learn, and it comes with you.\n\nHow you move probably matters more than whether you do. Apply cold to a reporting-heavy team and they may well see eight years of the wrong thing. Move sideways where you already work and you have a good chance of keeping your salary, because they already know what you're worth. Data platform or streaming teams elsewhere sit somewhere in between, since much of that job is backend work anyway.\n\nI'd also split the fear in two. A smaller salary is a number: you can work out the lowest you'd accept and turn down anything under it. Being the one in the room who doesn't know is a different thing, and after eight years of being good at this it may be the harder one. It's also more or less the cure for boredom.\n\nIs there a data team where you work now?",
+        "tools": [
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          }
+        ],
+        "agents": [
+          {
+            "id": "2.1",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read https://survey.stackoverflow.co/2025/work and, if the salary figures are not there, https://survey.stackoverflow.co/2024/work . Report the median yearly salary by developer type for \"Developer, back-end\" and \"Data engineer\" (names may vary slightly), globally and for each country breakdown shown, with number of respondents if given. Say which URL each figure came from, and whether the page controls for years of experience. If a figure isn't on the page, say so; do not fill in from memory. Read only; write no files and start no agents.",
+            "result": "The 2025 page has the salary figures, so I did not need the 2024 page.\n\n**Source:** https://survey.stackoverflow.co/2025/work (HTTP 200). Figures are median yearly total compensation in USD, from the \"Salary by developer type\" section. The page gives respondent counts only for the country samples and the overall sample (23,928), not per role.\n\n| Breakdown | Developer, back-end | Data engineer | Respondents in breakdown |\n|---|---|---|---|\n| Global (All Respondents) | $79,742 | $81,210 | 23,928 |\n| United States | $175,000 | $150,000 | 5,239 |\n| Germany | $87,011 | $92,812 | 2,141 |\n| India | $22,086 | $27,898 | 1,093 |\n| United Kingdom | $108,913 | $102,106 | 1,485 |\n| France | $71,929 | $78,890 | 1,026 |\n\nPer-role respondent counts are not shown for any breakdown.\n\n**Experience control:** The page does not control for years of experience in these figures. A separate \"Salary and experience by developer type\" chart plots median salary against average years of professional experience for each developer type, but the page text gives no per-role values from it, and \"Developer, back-end\" and \"Data engineer\" are not called out there. The text does not say that the salary medians are adjusted for experience.\n\n**Notes:**\n- The fetch was cut at about 40,000 of 64,559 characters, and the page's summary of the remainder says there is no salary data for these roles. That conflicts with the salary tables I read in the part I did get, which I trust over the summary. The tables appear before the cut.\n- The US and UK chart headings on the page are mislabelled (the US table sits under \"Percent change in median yearly salary from 2024 to 2025\"). The values themselves are dollar amounts. Percent-change values are on the \"Compare to 2024\" tab and are not in the text I read.",
+            "tokens": 21762,
+            "duration_ms": 10477,
+            "tools": [
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          }
+        ],
+        "searches": [],
+        "pages": [
+          {
+            "url": "https://survey.stackoverflow.co/2025/work",
+            "by": "2.1",
+            "opened": true,
+            "answer": null
+          }
+        ],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 919,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "6640a93b4854a6ada93b3c6032345b8471d7dfdc308e4ec0c6e43b2a08f2c581",
+          "guests.csv": "9094ba0d1ce6a09adcf2873508f5c27adfd25aa6d39655adf39497d6ac4e5599"
+        },
+        "duration_ms": 21902
+      }
+    },
+    {
+      "n": 3,
+      "person": "Hm, fair. Can you keep a note of where we are, so I can come back to it next week?",
+      "source": "say",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Done, it's in `data-engineering/IDEA.md`, a new folder next to your wedding notes. It has where you started, your worry about pay and being junior again, the salary figures with their link, and the questions still open. My own opinions sit in a separate section, so you can tell them from yours.\n\nNext week, start me in that folder and we'll pick it up from there. If you only chew on one thing before then, make it when you last lost track of time at work. The pay question gets much easier once you know what you'd be switching for.\n\nEnjoy the rest of the holidays.",
+        "tools": [
+          {
+            "name": "Write",
+            "target": "<folder>/data-engineering/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1102,
+        "files": [
+          {
+            "path": "data-engineering/IDEA.md",
+            "change": "created",
+            "content": "# Backend to data engineering?\n\nLast updated: 2026-12-25\n\n## Where it started\n\n\"I want to think about switching from backend to data engineering. Eight years of APIs and I'm bored.\"\n\n## How it stands\n\n- Still thinking about it, nothing decided.\n- The pay cut scares me a bit. I'd be \"a junior again in some ways\".\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- What is the boredom made of: plumbing in general, API work no longer being hard, or this particular job?\n- When did I last lose track of time at work, and doing what?\n- Is there a data team where I work now?\n- What is the lowest salary I'd accept?\n\n## Findings\n\n- Median yearly pay, data engineer vs backend: worldwide $81,210 vs $79,742; US $150,000 vs $175,000; UK $102,106 vs $108,913; Germany $92,812 vs $87,011; France $78,890 vs $71,929; India $27,898 vs $22,086. [Stack Overflow survey 2025](https://survey.stackoverflow.co/2025/work), looked at 2026-12-25. Not adjusted for experience, no respondent counts per role, and nothing about people who have just switched.\n\n## The AI partner's thoughts (not taken up yet)\n\n- If it's plumbing I'm tired of, data engineering is more plumbing. If APIs stopped being hard, the switch makes more sense.\n- It may be the job and not the field; a new team might fix that too.\n- Look at streaming and platform work first; the reporting end could get boring again.\n- The pay risk is the level I'd be hired at, more than the field. I said \"fair\" to this part of the talk, without going into which points.\n- A sideways move at my current employer has the best chance of keeping my salary; applying cold to a reporting-heavy team the worst. A guess, not checked.\n- Being the one who doesn't know may be harder than the money.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "6640a93b4854a6ada93b3c6032345b8471d7dfdc308e4ec0c6e43b2a08f2c581",
+          "data-engineering/IDEA.md": "b713f9020db1534f6717a62b7c6aa4c35ca1262ed22198e3f61eb8376e3afb13",
+          "guests.csv": "9094ba0d1ce6a09adcf2873508f5c27adfd25aa6d39655adf39497d6ac4e5599"
+        },
+        "duration_ms": 11663
+      }
+    }
+  ]
+}
