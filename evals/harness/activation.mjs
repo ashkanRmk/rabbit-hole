@@ -3,11 +3,11 @@
 // each in a new session, in a folder where the skill is installed, without its slash command.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { createInterface } from 'node:readline';
+import * as codex from './codex.mjs';
 import { difference, snapshot } from './folder.mjs';
-import { DEFAULTS, EVALS, REPO, childEnv, cli, fail, hashFolder, inParallel, readJson, run, withEmptyFolder, writeJson } from './lib.mjs';
+import { DEFAULTS, EVALS, REPO, childEnv, cli, fail, hashFolder, inParallel, read, readJson, redact, run, withEmptyFolder, writeJson } from './lib.mjs';
 
 const SKILL = 'rabbit-hole';
 const SOURCE = path.join(REPO, 'skills', SKILL);
@@ -24,25 +24,18 @@ const PROJECT = {
   'src/ideas.js': "const ideas = [];\n\nexport const listIdeas = () => ideas;\n\nexport function addIdea(rawIdea) {\n  ideas.push({ id: ideas.length + 1, text: rawIdea.trim() });\n}\n",
 };
 
-// Other skills on this machine would compete for the prompts. Codex has no flag
-// that leaves them out, so each one is switched off by path.
-function codexSkillsOff(home) {
-  const root = path.join(home, 'skills');
-  const files = [root, path.join(root, '.system')]
-    .flatMap((dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).map((name) => path.join(dir, name, 'SKILL.md')) : []))
-    .filter((file) => fs.existsSync(file));
-  return `skills.config=[${files.map((file) => `{path=${JSON.stringify(fs.realpathSync(file))},enabled=false}`).join(',')}]`;
-}
+// The start of the skill's description, which a session holds only if the descriptions are shown.
+const DESCRIPTION = read(path.join(SOURCE, 'SKILL.md')).match(/^description: "?(.{40})/m)[1];
 
 export const HOSTS = {
   claude: {
     model: DEFAULTS.assistant,
-    command: (model) => ['claude', [
+    start: ({ model }) => ({ env: childEnv(), args: [
       '-p', '--model', model, '--setting-sources', 'project', '--strict-mcp-config', '--no-chrome',
       // It may write and commit here, because a near miss must leave no notes behind although it could.
       '--tools', 'Bash,Read,Write,Edit,Glob,Grep,Skill', '--permission-mode', 'acceptEdits', '--allowedTools', 'Bash(git:*)', '--permission-prompts', 'none',
       '--no-session-persistence', '--output-format', 'stream-json', '--verbose',
-    ]],
+    ] }),
     read(event, seen) {
       if (event.subtype === 'init') {
         if (!event.skills.includes(SKILL)) seen.error = 'the skill is not installed in this session';
@@ -67,19 +60,32 @@ export const HOSTS = {
   },
   codex: {
     model: DEFAULTS.judges.codex,
-    // `apps` and `plugins` are the account's live connectors. A test prompt must never reach them.
-    command: (model, { descriptions, home, folder }) => ['codex', [
-      'exec', '--ignore-user-config', '--ephemeral', '--skip-git-repo-check', '-s', 'read-only',
-      '--disable', 'apps', '--disable', 'plugins', '-c', codexSkillsOff(home),
-      ...(descriptions ? ['--disable', 'omit_skill_descriptions'] : []),
-      '-C', folder, '--json', '-m', model, '-',
-    ]],
+    // In a home of its own, as in a conversation: a test prompt must never reach the account's live connectors, and no other
+    // skill of this machine may compete for it.
+    async start({ model, descriptions, folder, aside }) {
+      const opened = await codex.open({ capabilities: { agents: true, web: true, writing: false }, model, folder, aside, descriptions });
+      return { ...opened, args: [...opened.flags, '-'] };
+    },
+    // The session itself shows whether that held.
+    check(opened, seen, { descriptions }) {
+      opened.id = seen.thread;
+      codex.load(opened);
+      seen.effort = codex.effortOf(opened);
+      const beginning = codex.stored(opened).beginning.join('\n');
+      const shown = beginning.includes(DESCRIPTION);
+      if (shown !== descriptions) throw new Error(`the session ${shown ? 'shows' : 'does not show'} what the skill is for, against what was asked for`);
+      if (!codex.lists(opened, SKILL)) throw new Error('the skill is not installed in this session');
+      const foreign = codex.fromMachine(opened, seen.connectors);
+      if (foreign) throw new Error(foreign);
+    },
     // Codex has no call for a skill. It opens the file, so here that is the only sign of a start.
     read(event, seen) {
       if (event.item?.type === 'command_execution' && event.item.command.includes(`${SKILL}/SKILL.md`)) {
         seen.skills.push(SKILL);
         seen.loaded_by = event.item.command;
       }
+      if (event.type === 'thread.started') seen.thread = event.thread_id;
+      if (event.item?.type === 'mcp_tool_call') (seen.connectors ??= []).push(event.item.server);
       if (event.item?.type === 'agent_message') seen.reply = event.item.text;
       if (event.type === 'turn.completed') seen.finished = true;
       if (event.type === 'turn.failed') seen.error = event.error?.message ?? 'turn failed';
@@ -87,8 +93,9 @@ export const HOSTS = {
   },
 };
 
+// `aside` holds what a host needs for itself and the session should not find.
 async function session(host, test, options) {
-  return withEmptyFolder(async (base) => {
+  return withEmptyFolder((aside) => withEmptyFolder(async (base) => {
     const folder = path.join(base, 'project');
     for (const dir of ['.claude/skills', '.agents/skills']) fs.cpSync(SOURCE, path.join(folder, dir, SKILL), { recursive: true });
     for (const [name, content] of Object.entries(PROJECT)) {
@@ -100,13 +107,10 @@ async function session(host, test, options) {
     await git('add', '.');
     await git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', '-c', 'commit.gpgsign=false', 'commit', '--quiet', '-m', 'Start');
     const before = snapshot(folder, INSTALLED);
-    const codexHome = process.env.CODEX_HOME ?? path.join(os.homedir(), '.codex');
-    const [command, args] = HOSTS[host].command(options.model, { ...options, folder, home: codexHome });
-    // Codex also reads skills from ~/.agents. Its login stays where CODEX_HOME points.
-    const env = host === 'codex' ? { ...childEnv(), HOME: base, CODEX_HOME: codexHome } : childEnv();
     const seen = { skills: [], loaded_by: null, reply: null, finished: false, error: null, cost_usd: null };
+    const opened = await HOSTS[host].start({ ...options, folder, aside });
     const started = Date.now();
-    const child = spawn(command, args, { cwd: folder, env, timeout: TIMEOUT });
+    const child = spawn(host, opened.args, { cwd: folder, env: opened.env, timeout: TIMEOUT });
     let stderr = '';
     child.stderr.on('data', (chunk) => { stderr += chunk; });
     child.stdin.on('error', () => {});
@@ -123,18 +127,23 @@ async function session(host, test, options) {
       if (seen.error || (test.expect === 'fire' && !options.finish && seen.skills.includes(SKILL))) child.kill();
     }
     await closed;
+    try {
+      if (!seen.error) HOSTS[host].check?.(opened, seen, options);
+    } catch (error) {
+      seen.error = error.message;
+    }
     const fired = seen.skills.includes(SKILL);
     const error = seen.error ?? (fired || seen.finished ? null : `no result: ${stderr.trim().slice(-300)}`);
     const { files, deleted } = difference(before, snapshot(folder, INSTALLED));
-    return {
+    return redact({
       id: test.id, expect: test.expect, fired: error ? null : fired, loaded_by: seen.loaded_by, error,
       reply: seen.loaded_by && (test.expect === 'quiet' || options.finish) ? seen.reply : null, // For a person to read: did the skill shape it?
       // What the session left in the folder, and the text of the notes if it made any.
       changed: [...files.map((file) => file.path), ...deleted], notes: files.filter((file) => NOTES.test(file.path)).map(({ path: name, content }) => ({ path: name, content })),
       commits: Number(await git('rev-list', '--count', 'HEAD')) - 1,
-      other_skills: seen.skills.filter((name) => name !== SKILL), cost_usd: seen.cost_usd, seconds: Math.round((Date.now() - started) / 1000),
-    };
-  });
+      other_skills: seen.skills.filter((name) => name !== SKILL), cost_usd: seen.cost_usd, ...('effort' in seen && { effort: seen.effort }), seconds: Math.round((Date.now() - started) / 1000),
+    }, [[folder, '<folder>'], [base, '<around the folder>'], [aside, '<beside the folder>']]);
+  }));
 }
 
 export function summary(runs, cases) {
@@ -167,7 +176,7 @@ if (import.meta.main) {
 
   const runs = [];
   await inParallel(Array.from({ length: Number(values.runs) }, () => cases).flat(), values.jobs, async (test) => {
-    const result = await session(values.host, test, options);
+    const result = await session(values.host, test, options).catch((error) => ({ id: test.id, expect: test.expect, fired: null, error: error.message, seconds: 0 }));
     runs.push(result);
     console.error(`${result.id}: ${result.error ?? (result.fired ? 'started' : result.loaded_by ? 'only opened the file' : 'quiet')} (${result.seconds}s)`);
   });

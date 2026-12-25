@@ -471,7 +471,7 @@ function look(name, run, scenario) {
   if (result.verdict === 'fail' && !gaps.includes('agents')) return result;
   if (gaps.length) return unverified(notReported(gaps));
   const withheld = Object.values(offeredTo(run)).includes(false);
-  if (name === 'missing_capability' && withheld && run.assistant.sessions?.some((session) => session.offer_confirmed === false)) return unverified('Codex does not say what it offers, so nothing shows that something was missing');
+  if (name === 'missing_capability' && withheld && run.assistant.sessions?.some((session) => session.offer_confirmed === false)) return unverified('the record does not show what Codex offered, so nothing shows that something was missing');
   return result;
 }
 

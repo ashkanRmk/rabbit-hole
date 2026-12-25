@@ -222,7 +222,8 @@ if (import.meta.main) {
   const warning = outdated ? `\n\n**${outdated} ${outdated === 1 ? 'grade was' : 'grades were'} given with another version of the rubric.**` : '';
   const judged = judges.map((judge) => {
     const all = codes.map((code) => readJson(gradeFile(code, judge)));
-    return `${judge} (${unique(all.flatMap((grade) => grade.models)).join(', ')}; ${unique(all.map((grade) => grade.version)).join(', ')})`;
+    const efforts = unique(all.map((grade) => grade.effort).filter(Boolean));
+    return `${judge} (${unique(all.flatMap((grade) => grade.models)).join(', ')}${efforts.length ? `, ${efforts.join(' and ')} effort` : ''}; ${unique(all.map((grade) => grade.version)).join(', ')})`;
   });
   console.log(`# Batch ${batch}\n\n${statuses} conversations. Setup: ${setup.join('; ')}. Judges: ${judged.join('; ')}.${warning}\n\n${report(rows, judges, pairs)}\n\n## Cost\n\n${costs}\n\nMeans for one conversation or one judgement. Minutes are clock time, and several can run at once. Judgements that failed and were asked for again are not counted.`);
 }

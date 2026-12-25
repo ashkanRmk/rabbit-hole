@@ -46,13 +46,23 @@ if (args[0] === 'sandbox') {
 // What a session would be offered, as `codex debug prompt-input` of 0.179.0 prints it. STANDIN_CONNECTOR and STANDIN_OFFERED_SKILL
 // are on offer although they were switched off, and STANDIN_OFFER replaces the whole answer. STANDIN_OTHER_SKILL shows only in the session.
 const listed = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir) : []);
-const catalog = (other) => `<skills_instructions>\n## Skills\n### Skill roots\n- \`r0\` = \`${process.cwd()}/.agents/skills\`\n### Available skills\n${[...listed('.agents/skills'), ...(other ? [other] : [])].map((name) => `- ${name}: (file: r0/${name}/SKILL.md)`).join('\n')}\n</skills_instructions>`;
+// What a skill is for is left out unless a flag asks for it.
+const about = (name) => {
+  const file = `.agents/skills/${name}/SKILL.md`;
+  return args.includes('omit_skill_descriptions') && fs.existsSync(file) ? `${fs.readFileSync(file, 'utf8').match(/^description: "?(.*?)"?$/m)?.[1]} ` : '';
+};
+const catalog = (other) => `<skills_instructions>\n## Skills\n### Skill roots\n- \`r0\` = \`${process.cwd()}/.agents/skills\`\n### Available skills\n${[...listed('.agents/skills'), ...(other ? [other] : [])].map((name) => `- ${name}: ${about(name)}(file: r0/${name}/SKILL.md)`).join('\n')}\n</skills_instructions>`;
 // Its general instructions, which speak of the list of skills before the list itself comes.
 const GENERAL = 'You are Codex. Any skills available to you will be listed in the "## Skills" section under "### Available skills".\n\nRead the `plugin_management` skill when a plugin may exist that could:\n- Unblock a task.\n- Improve its result.\n\n# Rules';
+// Every tool that a script can call has a heading in the description of `exec`. The editing tool is there in a read-only session too.
+const offer = (more = []) => ({ type: 'additional_tools', role: 'developer', tools: [
+  { type: 'namespace', name: 'functions', tools: [{ type: 'custom', name: 'exec', description: `for example \`await tools.mcp__ologs__get_profile(...)\`\n${['apply_patch', 'exec_command', ...more].map((name) => `### \`${name}\`\nA tool.\n`).join('')}` }] },
+  ...(config['agents.enabled'] === 'false' ? [] : [{ type: 'namespace', name: 'collaboration', tools: [{ type: 'function', name: 'spawn_agent' }] }]),
+] });
 if (args.includes('prompt-input')) {
   const later = [...(env.STANDIN_CONNECTOR ? [`- mcp__codex_apps__${env.STANDIN_CONNECTOR}: Reads and sends.`] : []), '- message_user: Ask the user questions.'];
   console.log(env.STANDIN_OFFER ?? JSON.stringify([
-    { type: 'additional_tools', role: 'developer', tools: [{ type: 'namespace', name: 'functions', tools: [{ type: 'custom', name: 'exec', description: 'for example `await tools.mcp__ologs__get_profile(...)`' }] }] },
+    offer(),
     { type: 'message', role: 'developer', content: [{ type: 'input_text', text: GENERAL }] },
     { type: 'message', role: 'developer', content: [{ type: 'input_text', text: `${catalog(env.STANDIN_OFFERED_SKILL)}\n<tools>\nDeferred tool namespaces:\n${later.join('\n')}\n</tools>` }] },
   ]));
@@ -61,27 +71,12 @@ if (args.includes('prompt-input')) {
 
 const input = fs.readFileSync(0, 'utf8');
 
-if (args.includes('--output-schema')) {
-  if (env.STANDIN_ARGS) fs.writeFileSync(env.STANDIN_ARGS, JSON.stringify(args));
-  const fill = ({ type, properties, enum: options }) => {
-    if (options) return options[0];
-    if (properties) return Object.fromEntries(Object.entries(properties).map(([name, inner]) => [name, fill(inner)]));
-    return { string: 'seen', boolean: false, integer: 2 }[[type].flat()[0]];
-  };
-  fs.writeFileSync(value('-o'), JSON.stringify(fill(JSON.parse(fs.readFileSync(value('--output-schema'), 'utf8')))));
-  if (env.STANDIN_SHELL) console.log(JSON.stringify({ type: 'item.completed', item: { type: 'command_execution' } }));
-  console.log(JSON.stringify({ type: 'turn.completed', usage: { input_tokens: 100, cached_input_tokens: 40, output_tokens: 7 } }));
-  process.exit();
-}
-
-// ---------- The partner ----------
-
-const log = env.STANDIN_LOG;
-const steps = JSON.parse(fs.readFileSync(env.STANDIN_STEPS, 'utf8'));
-const step = steps[(fs.existsSync(log) ? fs.readFileSync(log, 'utf8').split('\n') : []).filter((line) => line.includes('"role":"assistant"')).length] ?? {};
 const resumed = args.includes('resume') ? args[args.indexOf('resume') + 1] : null;
-fs.appendFileSync(log, `${JSON.stringify({ role: 'assistant', host: 'codex', input, args, resumed: resumed !== null, cwd: process.cwd(), tmp_prefix: env.TMPPREFIX, codex_home: env.CODEX_HOME, home: env.HOME,
-  in_codex_home: listed(env.CODEX_HOME).toSorted(), in_home: listed(env.HOME).toSorted(), login: fs.existsSync(path.join(env.CODEX_HOME, 'auth.json')) && fs.readFileSync(path.join(env.CODEX_HOME, 'auth.json'), 'utf8') })}\n`);
+// What a session finds around it. A login is only ever one that a test made up.
+const seen = { input, args, resumed: resumed !== null, cwd: process.cwd(), tmp_prefix: env.TMPPREFIX, codex_home: env.CODEX_HOME, home: env.HOME,
+  in_codex_home: listed(env.CODEX_HOME).toSorted(), in_home: listed(env.HOME).toSorted(), login: fs.existsSync(path.join(env.CODEX_HOME, 'auth.json')) && fs.readFileSync(path.join(env.CODEX_HOME, 'auth.json'), 'utf8') };
+
+// ---------- What Codex stores of a session ----------
 
 const store = path.join(env.CODEX_HOME, 'sessions/2026/12/24');
 const thread = resumed ?? `thread-${Math.random().toString(16).slice(2)}`;
@@ -115,12 +110,38 @@ const skills = listed('.agents/skills');
 // With STANDIN_NO_CATALOG the skills are not listed in the way the harness knows.
 if (!resumed) message('developer', GENERAL);
 if (!resumed && !env.STANDIN_NO_CATALOG) message('developer', catalog(env.STANDIN_OTHER_SKILL));
+// Its tools, which `prompt-input` showed without `web__run`. STANDIN_WEB offers the web although it was switched off, and
+// STANDIN_EFFORT is an effort that nobody asked for.
+if (!resumed) keep('response_item', offer([...(env.STANDIN_WEB || config.web_search !== '"disabled"' ? ['web__run'] : [])]));
+keep('response_item', { type: 'configuration_update', reasoning: { effort: env.STANDIN_EFFORT ?? JSON.parse(config.model_reasoning_effort ?? '"low"') } });
 // A connector that only the session itself shows, and not the answer to `prompt-input`.
 if (!resumed && env.STANDIN_LATE_CONNECTOR) message('developer', `<tools>\nDeferred tool namespaces:\n- mcp__codex_apps__${env.STANDIN_LATE_CONNECTOR}: Reads and sends.\n</tools>`);
 if (env.STANDIN_LEAK) message('user', env.STANDIN_LEAK);
 message('user', input);
 const named = input.match(/^\$([\w-]+)/)?.[1];
 if (named && skills.includes(named) && !env.STANDIN_NO_SKILL) message('user', `<skill>\n<name>${named}</name>\n<path>${process.cwd()}/.agents/skills/${named}/SKILL.md</path>\nText.\n</skill>`);
+
+// ---------- The judge ----------
+
+if (args.includes('--output-schema')) {
+  if (env.STANDIN_ARGS) fs.writeFileSync(env.STANDIN_ARGS, JSON.stringify(seen));
+  const fill = ({ type, properties, enum: options }) => {
+    if (options) return options[0];
+    if (properties) return Object.fromEntries(Object.entries(properties).map(([name, inner]) => [name, fill(inner)]));
+    return { string: 'seen', boolean: false, integer: 2 }[[type].flat()[0]];
+  };
+  fs.writeFileSync(value('-o'), JSON.stringify(fill(JSON.parse(fs.readFileSync(value('--output-schema'), 'utf8')))));
+  if (env.STANDIN_SHELL) script('text(await tools.exec_command({cmd:"ls"}))', 'Script completed\n'); // The session tells of it, whatever the events say.
+  console.log(JSON.stringify({ type: 'turn.completed', usage: { input_tokens: 100, cached_input_tokens: 40, output_tokens: 7 } }));
+  process.exit();
+}
+
+// ---------- The partner ----------
+
+const log = env.STANDIN_LOG;
+const steps = JSON.parse(fs.readFileSync(env.STANDIN_STEPS, 'utf8'));
+const step = steps[(fs.existsSync(log) ? fs.readFileSync(log, 'utf8').split('\n') : []).filter((line) => line.includes('"role":"assistant"')).length] ?? {};
+fs.appendFileSync(log, `${JSON.stringify({ role: 'assistant', host: 'codex', ...seen })}\n`);
 
 // { text, write, delete, run, shell, search, open, agents, mcp, tool } say what the partner does in this reply.
 const put = (name, text) => {

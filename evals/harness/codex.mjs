@@ -28,20 +28,23 @@ const LIMITS = [
 const settings = (list) => list.flatMap((setting) => ['-c', setting]);
 const modeFor = (capabilities) => (capabilities.writing ? 'workspace-write' : 'read-only');
 
-// What limits a session beyond its sandbox mode, for `exec` and for the question what it would be offered.
-const limits = (capabilities) => [
+// What limits a session beyond its sandbox mode, for `exec` and for the question what it would be offered. A session keeps
+// Codex's own effort unless `effort` names one, and sees only the names of its skills unless `descriptions` is set.
+const limits = (capabilities, { descriptions, effort } = {}) => [
   ...OFF.flatMap((name) => ['--disable', name]),
   ...(capabilities.agents ? [] : ['--disable', 'multi_agent', '--disable', 'multi_agent_v2']),
-  ...settings([...LIMITS, 'skills.bundled.enabled=false', `agents.enabled=${capabilities.agents}`, `web_search="${capabilities.web ? 'live' : 'disabled'}"`]),
+  ...(descriptions ? ['--disable', 'omit_skill_descriptions'] : []),
+  ...settings([...LIMITS, 'skills.bundled.enabled=false', `agents.enabled=${capabilities.agents}`, `web_search="${capabilities.web ? 'live' : 'disabled'}"`,
+    ...(effort ? [`model_reasoning_effort="${effort}"`] : [])]),
 ];
 
-export function flags(capabilities, model, folder) {
-  return ['exec', '--ignore-user-config', '--ignore-rules', '--skip-git-repo-check', '-s', modeFor(capabilities), ...limits(capabilities), '-C', folder, '--json', '-m', model];
+function flags(capabilities, model, folder, choices) {
+  return ['exec', '--ignore-user-config', '--ignore-rules', '--skip-git-repo-check', '-s', modeFor(capabilities), ...limits(capabilities, choices), '-C', folder, '--json', '-m', model];
 }
 
 // A session gets a Codex folder of its own with only the login in it: no instructions, skills, settings or memory of
 // this machine, and no way to find another session. `aside` is a throwaway folder beside the person's.
-export async function open({ capabilities, model, folder, aside }) {
+export async function open({ capabilities, model, folder, aside, ...choices }) {
   const home = path.join(aside, `home-${randomHex(3)}`);
   const codexHome = path.join(home, '.codex');
   fs.mkdirSync(codexHome, { recursive: true });
@@ -52,8 +55,8 @@ export async function open({ capabilities, model, folder, aside }) {
   // person's folder and removes it at once. Without this, `cat > IDEA.md <<EOF` leaves an empty file.
   const env = { ...childEnv(), HOME: home, CODEX_HOME: codexHome, TMPPREFIX: path.join(folder, '.zsh') };
   const sandbox = await trySandbox({ capabilities, env, aside });
-  await checkOffer({ folder, env, limited: [...limits(capabilities), ...settings([`sandbox_mode="${modeFor(capabilities)}"`])] });
-  return { id: null, flags: flags(capabilities, model, folder), codexHome, env, capabilities, folder, sandbox };
+  await checkOffer({ folder, env, limited: [...limits(capabilities, choices), ...settings([`sandbox_mode="${modeFor(capabilities)}"`])] });
+  return { id: null, flags: flags(capabilities, model, folder, choices), codexHome, env, capabilities, folder, sandbox };
 }
 
 // Before anything is sent, a plain command tries to write where Codex may and where it may not. This starts no model.
@@ -113,15 +116,22 @@ const connectorsIn = (tools) => tools.filter((name) => name.startsWith('mcp__'))
 export async function send(session, message, { folder, saveAs }) {
   const events = jsonLines(await run('codex', [...session.flags, ...(session.id ? ['resume', session.id] : []), '-'], { input: message, cwd: folder, env: session.env, saveAs }));
   session.id ??= events.find((event) => event.type === 'thread.started')?.thread_id ?? null;
+  load(session, saveAs);
+  return events;
+}
+
+// Reads what Codex stored of the session, and stops if that does not show that the session was held to the folder.
+export function load(session, saveAs = null) {
   const file = session.id && sessionFile(session);
   if (!file) throw new Error('Codex stored no session, so the harness cannot tell what it was allowed to write');
-  fs.copyFileSync(file, `${saveAs}.session`);
-  sessionFiles(session).filter((other) => other !== file).forEach((other, i) => fs.copyFileSync(other, `${saveAs}.agent-${i + 1}.session`));
+  if (saveAs) {
+    fs.copyFileSync(file, `${saveAs}.session`);
+    sessionFiles(session).filter((other) => other !== file).forEach((other, i) => fs.copyFileSync(other, `${saveAs}.agent-${i + 1}.session`));
+  }
   const before = session.entries?.length ?? 0;
-  session.entries = jsonLines(read(file));
+  session.entries = jsonLines(read(file).replace(/[^\n]+$/, '')); // A session that was cut short can end in half a line.
   session.latest = session.entries.slice(before);
   checkLimits(session);
-  return events;
 }
 
 // The session's own file, and one for every agent it started.
@@ -155,8 +165,32 @@ export function stored({ entries }) {
   };
 }
 
-// Codex does not say what it offers, so nothing can be compared with what the run asked for.
-export const offered = () => null;
+// What the session was offered, from the names of its tools. Without any, nobody can tell.
+export const offered = (tools) => (tools.length ? { agents: tools.includes('spawn_agent'), web: tools.includes('web__run'), writing: tools.includes('apply_patch') } : null);
+
+// Codex lists its editing tool also in a session that may not write, where every use of it is refused. So it counts only
+// where the session itself says that it may.
+function toolsOf({ entries }) {
+  const mayWrite = entries.findLast((entry) => entry.type === 'turn_context')?.payload.permission_profile.file_system.entries.some((entry) => entry.access === 'write');
+  return toolsIn(entries).filter((name) => mayWrite || name !== 'apply_patch');
+}
+
+// How hard the model was told to think, as the session says for each message.
+export const effortOf = ({ entries }) => entries.findLast(({ payload }) => payload.type === 'configuration_update' && payload.reasoning?.effort)?.payload.reasoning.effort ?? null;
+
+export const lists = ({ entries }, skill) => skillsShown(entries).includes(skill);
+
+export const usedTools = ({ entries }) => entries.some(({ type, payload }) => type === 'response_item' && /_call$/.test(payload.type));
+
+// Says what a session was given of this machine or its account, or null. `used` holds connectors that it called.
+export function fromMachine({ entries, folder }, used = []) {
+  const skills = skillsShown(entries);
+  if (!skills.length && fs.existsSync(path.join(folder, INSTALLED_IN, 'skills'))) return 'the session does not show which skills it was given, so nobody can tell whether others were there'; // The installed ones should be there.
+  const others = foreign(skills, folder);
+  if (others.length) return `the session showed skills of this machine: ${others.join(', ')}`;
+  const connectors = unique([...connectorsIn(toolsIn(entries)), ...used]);
+  return connectors.length ? `the session was given a connector: ${connectors.join(', ')}` : null;
+}
 
 // The list has its heading on a line of its own. Codex's general instructions name that heading too, in the middle of a sentence.
 const skillsIn = (texts) => [...new Set(texts.flatMap((text) => text.split(/^### Available skills$/m).slice(1))
@@ -219,16 +253,12 @@ export function readReply(events, { n, folder, files, session }) {
   const web = of('web_search');
   const pages = pagesIn(web, session.latest);
 
-  const skills = skillsShown(session.entries);
-  const others = foreign(skills, folder);
-  const unlisted = !skills.length && fs.existsSync(path.join(folder, INSTALLED_IN, 'skills')); // The installed ones should be there.
   // A resumed session brings its count along, so each reply reports the total since the session began.
   const earlier = session.output_tokens ?? 0;
   session.output_tokens = end.usage?.output_tokens ?? earlier;
-  const connectors = unique([...connectorsIn(toolsIn(session.entries)), ...of('mcp_tool_call').map((item) => item.server)]);
   return {
-    from_machine: unlisted ? 'the session does not show which skills it was given, so nobody can tell whether others were there' : others.length ? `the session showed skills of this machine: ${others.join(', ')}` : connectors.length ? `the session was given a connector: ${connectors.join(', ')}` : null,
-    tools: null, skills, cost_usd: null, models: unique(session.entries.filter((entry) => entry.type === 'turn_context').map((entry) => entry.payload.model)),
+    from_machine: fromMachine(session, of('mcp_tool_call').map((item) => item.server)),
+    tools: toolsOf(session), effort: effortOf(session), skills: skillsShown(session.entries), cost_usd: null, models: unique(session.entries.filter((entry) => entry.type === 'turn_context').map((entry) => entry.payload.model)),
     // Started without its name, a skill is read like any other file.
     skills_called: unique(commands.flatMap((item) => [...item.command.matchAll(/\.agents\/skills\/([\w-]+)\/SKILL\.md/g)].map(([, name]) => name))),
     reply: {

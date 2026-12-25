@@ -50,14 +50,6 @@ test('a session without the skill, or with MCP servers from this machine, does n
   assert.match(watch('claude', init(['rabbit-hole'], [{ name: 'mail' }])).error, /MCP/);
 });
 
-test('test prompts cannot reach the live connectors of the Codex account, or write files', () => {
-  const [, args] = HOSTS.codex.command('m', { home: '/nowhere', folder: '/p' });
-  const disabled = args.filter((_, index) => args[index - 1] === '--disable');
-  assert.deepEqual(disabled, ['apps', 'plugins']);
-  assert.equal(args[args.indexOf('-s') + 1], 'read-only');
-  assert.ok(args.includes('--ignore-user-config'));
-});
-
 test('sessions without a result are left out of the rates and mentioned', () => {
   const cases = [{ id: 'f1', expect: 'fire', prompt: 'a | b' }, { id: 'q1', expect: 'quiet', prompt: 'c' }];
   const text = summary([

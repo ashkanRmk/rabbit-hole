@@ -16,6 +16,7 @@ export const DEFAULTS = {
   assistant: 'claude-opus-5-6',
   person: 'claude-sonnet-5-6',
   judges: { claude: 'claude-opus-5-6', 'claude-sonnet': 'claude-sonnet-5-6', codex: 'gpt-6.3-astra' },
+  codexJudgeEffort: 'medium', // As the partner, Codex keeps its own default, which is what a person without settings gets.
 };
 
 // What a setup is offered beyond reading files, and what can be withheld.
@@ -135,6 +136,23 @@ export async function withEmptyFolder(callback) {
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+}
+
+// What is kept in the repository must not carry this machine's paths or the account's e-mail address, which Claude Code shows
+// to every session. It also names folders after paths, with hyphens for slashes. `places` are folders and their new names.
+export function redact(value, places) {
+  const hyphens = (name) => name.replace(/[^a-zA-Z0-9]/g, '-');
+  const both = (text, dir, name) => text.replaceAll(dir, name).replaceAll(dir.replace(/^\/private(?=\/)/, ''), name).replaceAll(hyphens(dir), name);
+  let text = JSON.stringify(value);
+  for (const [dir, name] of places) text = both(text, dir, name);
+  text = text.replace(/(?:\/private)?\/tmp\/claude-[^\s"'`)\\]*/g, '<temporary file>');
+  // macOS gives every account temporary folders of its own, side by side in one whose name says which account it is. The
+  // shared /tmp says nothing about anybody, and replacing it would change what somebody wrote about it.
+  const temporary = fs.realpathSync(os.tmpdir());
+  for (const dir of [temporary, ...(temporary.includes('/var/folders/') ? [path.dirname(temporary)] : [])]) if (!/^(?:\/private)?\/tmp$/.test(dir)) text = both(text, dir, '<temporary folder>');
+  return JSON.parse(text.replaceAll(os.homedir(), '~').replaceAll(hyphens(os.homedir()), '~')
+    // An escape such as \n is stepped over whole. Its letter would otherwise pass for the start of an address, as in "\n@app.post".
+    .replace(/\\(?:u[\da-f]{4}|.)|[\w.+-]+(?:@|%40)[\w-]+(?:\.[\w-]+)+/g, (match) => (match.startsWith('\\') ? match : '[e-mail removed]')));
 }
 
 // ---------- Scenarios ----------
