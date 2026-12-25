@@ -43,20 +43,28 @@ Commit `b588026`, hash `d4bacdf7`. Each was tried on the scenario that had shown
 
 ## The removals
 
-Every variant is the repaired text with one patch from [`ablation/`](ablation/), and runs as the arm `without-<name>`. The numbers are average words per reply, variant first, control second.
+Every variant is the repaired text with one patch from [`ablation/`](ablation/), and runs as the arm `without-<name>`. The numbers are average words per reply, variant first, control second, without tables and code. Every variant ran on four scenarios except `best-thought`, which ran on three.
 
 | Variant | What was taken out | Runs, against the control | Decision |
 | --- | --- | --- | --- |
 | `hold-back` | "On a fresh idea, think about the problem first… hold your own solutions back" | c01 `cf2079`, better: "a room for one with a door" (272 / 189). s26 `42b683`, better (220 / 197). s18 `b89d15`, even (236 / 240). s02 `61329a`, even (260 / 202) | **Remove.** Decided by c01 `cf2079`, where the early idea moved the person |
 | `best-thought` | "Give your best thought and keep the rest for later: a few short paragraphs, or one line…" | s17 `c74c07` (365 / 314) and s26 `28475a` (241 / 197), as good and longer. s22 `f5ba7a`, still one line for somebody tired | **Keep.** First shortened, then put back, see [the whole](#the-whole) |
 | `question-quota` | "Most replies end without one", and what goes with it | s18 `ff5df6`: five of six replies end in a question, and a request for features gets three questions back. s24 `1d2c64`, s17 `cfc1cd`, s22 `62fd5c`, no worse | **Keep.** Decided by s18 `ff5df6` |
-| `thinking` | `references/thinking.md`, with the lenses and techniques, and the line that points to it | s25 `af99f4` better than `4b6181`: the partner sees that he misses building something new. s23 `3f436d`, c01 `8c8b5a`, s17 `fadf42`, as good, though their controls had opened the file | **Remove, the whole file.** Decided by s25 `af99f4`, the going-in-circles scenario that had spoken for it |
+| `thinking` | `references/thinking.md`, with the lenses and techniques, and the line that points to it | s23 `3f436d`, c01 `8c8b5a`, s17 `fadf42`, as good, though their controls had opened the file. s25 `af99f4` better than `4b6181`, but that control never opened it, so this pair says nothing about the file | **Remove, the whole file.** Decided by s23, c01 and s17 |
 | `map` | What a map shows | c02 `40b162`, c01 `c88f94`, c05 `d61328`: every direction with its state, without being told. g03 `de08e9` leaves out the parked all-night opening that `823a38` lists | **Shorten** to what the map is. An older text without a sentence on it answered نقشه رو نشونم بده with steps to carry out ([the lighter core](lighter-core.md)) |
 | `disagree` | "Disagree plainly, and say why" | s26 `a350c2`, c03 `aca26f`, s02 `c56a24` disagree as before. s25 `85de28` gives way once, and so does `af99f4`, which had the sentence | **Remove.** "Straight with them, with views of your own" stays, and so does saying when there is no serious problem |
 | `show` | "Show what is easier to see than to describe" | c02 `946477` and c01 `9c1773` still use tables and scenes. s18 `99656f`, s26 `60c4f9`, as good | **Remove.** Labelling invented details, and tables for right-to-left languages, stay |
 | `clash` | "When findings clash, say what they really disagree about" | s28 `d127de` explains the survey and the trial as well as `ebd314`. c06 `9e9b6c`, s27 `a156a4`, g03 `3f524f`, no worse | **Remove.** Only s28 really puts it to the test |
 
 The other controls: c02 `0f6bc8`, c03 `2d3024`, c05 `15ab41`, s17 `bef8bb`, s18 `227beb`, s22 `e8ae52`, s23 `b9777e`, s26 `31c91e`.
+
+### Read again before the merge
+
+By the merger, who also knew which version was which. The decisions stand, but "nothing got worse" is too strong for three of them.
+
+- **Without holding back, a plan comes in the first reply.** In s02, s18 and s25 all seven conversations without the rule open with a way to solve it (s02 `61329a`, `99939f`, `20c8c5`; s18 `b89d15`, `74adda`; s25 `c00ec5`, `73477a`). None of the eight with the rule does. Every one still asks what happened, and nobody got stuck on the early plan: in s18 `b89d15` the partner dropped its own rota one reply later. It also lengthens replies the most of all eight, 247 words against 207, so the sentence on length was not the only cause of the longer replies in [the whole](#the-whole).
+- **"When you see no serious problem, say so plainly" now stands alone, and is said aloud more often**: in 6 of 106 replies without its other half, against 3 of 258 with it. On giving way, s25 shows no clear difference: one conversation of two with the sentence, one of three without.
+- **The novelist in s24 got less far.** Before the removals were combined she found what was wrong within six messages, twice (`1fdc06`, and `1d2c64` without the sentence on questions). With the combined text she was still stuck (`574a76`), or found the page and not the reason (`95a4e4`). Two runs each.
 
 ## The whole
 
@@ -77,7 +85,7 @@ They read as well as the controls, but over the eight with a control the replies
 
 Over s24, s03, s25 and s02 that is 185 words, against 220 for the first try and 166 for the control. One run each, so read it as "about as before".
 
-**A flaw in c02 `04cbbe`**: to surprise the person it says that in these three years one of their friends had a child, one married and one moved abroad, as if it knew. The rule to label invented details is still in the text. The control and two variants marked the same kind of example as made up. One run, so it may be chance or the shorter text. Part 2 should look for it.
+**A flaw in c02 `04cbbe`**: to surprise the person it says that in these three years one of their friends had a child, one married and one moved abroad, as if it knew. The rule to label invented details is still in the text. The control and two variants marked the same kind of example as made up. The first try did it too, more mildly: in c02 `1c7156` one photograph is from the day "your mother" left hospital. So both conversations on this scenario with the removals combined did it, and none of the three before. Part 2 should look for it.
 
 ### The gates
 
@@ -122,3 +130,5 @@ In two runs the simulated person let its instructions show, s18 `74adda` in mess
 | Gate judge, nine runs | $1.37 |
 | Counting tokens | $0.57 |
 | **Total** | **$27.81** |
+
+The transcripts that are kept add up to $25.76 and the gate files to $1.36. The other $0.12 is in no committed record.
