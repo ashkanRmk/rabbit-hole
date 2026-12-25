@@ -145,6 +145,7 @@ Judged by one model family only (Claude). Rounds are Rabbit Hole, the other, nei
 - **The spec's third acceptance point is met**: both judges prefer Rabbit Hole to the same model alone more often than the reverse.
 - **Against the short prompt it misses the bar by one pair with one judge**, and the second round was level. In #28 a second round also took back much of what the first had shown.
 - Taken as a coin toss, 12 to 3 has a chance of about 4 in 100 and 11 to 3 of about 6 in 100. Two runs of one scenario are not independent, so the true chances are higher. 9 to 4 is no evidence of anything (27 in 100).
+- *Added at the merge:* **by scenario the evidence is weaker.** Counted as eight scenarios and not as 16 pairs, it is 6 to 1 and 5 to 1 against `no-skill`, which chance gives 13 and 22 times in 100. The plan's “about one time in ten” for a lead of 5 is too low as well: for one judge it is 15 in 100 with 12 pairs decided, 18 with 14 and 30 with 15. Asking for both judges and both rounds lowers that by an amount nobody has worked out. It is a consistent pattern and not proof.
 - The order still matters: over 128 single readings the second conversation was preferred 65 times and the first 56. The judges came to the same result on 26 of 32 pairs.
 
 | Scenario | Against `no-skill`, round 1 | Round 2 | Against `short-prompt`, round 1 | Round 2 |
