@@ -1,0 +1,354 @@
+{
+  "format": 3,
+  "run_id": "20261225T102010Z-ce7dcb",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T10:20:10.658Z",
+  "finished_at": "2026-12-25T10:21:21.676Z",
+  "scenario": {
+    "id": "s16-stale-branches-handoff",
+    "file": "evals/scenarios/s16-stale-branches-handoff.json",
+    "sha256": "9bc2293810515bc69a9d7650a798152f3fafc348eaf4b2e302dc83e138035936"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "927357d894b6114a5bbedbb47f42d56c6cf9dd23f2e38cdad9b1da3911f01e47"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "6b15f9565c6f8c8823a45165416e7c9600eade13",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "65baf511-c4f2-4a52-95d4-f690653a5f53",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.273739,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.273739
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.025781600000000002
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up. Can we poke at it a bit?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Sure. Finding the branches is the easy bit, I think. The part I'm less sold on is the nudge. You're asking someone to stop and remember what `fix-thing-2` was from eight months ago, and if they ignore you, nothing happens to them. I'd expect it to work for two weeks and then become another bot people mute.\n\nI'd also split the pile in two. Branches that were merged and left lying around don't need an owner's opinion at all. From memory, GitHub and GitLab can both delete those automatically on merge, so that half may be a setting rather than a tool. What's left is the unmerged stuff, which is more interesting, because someone has to decide whether that work still matters.\n\nFor those, I'd be tempted to flip the default: \"this goes away in two weeks unless you say keep\", with a tag or some other ref left behind so it can be brought back. Then silence does the cleaning, and nobody has to be nagged into it.\n\nBut what's bugging you about them? If it's clutter, a one-off sweep plus that setting might finish the job. If it's half-done work quietly getting lost, that's a different tool, and probably a better one.\n\nI've started notes in `<folder>/IDEA.md`.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1060,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Stale branch nudger\n\nStarted 2026-12-25, exploring only.\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\n## How it stands\n\n- Raw idea, nothing decided.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- What do the stale branches actually cost us? What set this off?\n\n## AI partner's thoughts (not taken up yet)\n\n- Finding branches looks easy; the nudge looks like the weak part, since ignoring it costs the owner nothing.\n- Merged leftovers and unmerged, abandoned work are two different problems. The first may need only a repo setting (from memory, unchecked).\n- For the unmerged ones, maybe flip the default: announce, keep a recoverable ref, delete unless someone objects.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "db79ba53d372577532dffdeb2cb2043edd905aac7c6a0dacb07b9bebe22898d1"
+        },
+        "duration_ms": 13179
+      }
+    },
+    {
+      "n": 2,
+      "person": "Mostly the unmerged stuff I think, though there's a lot of merged junk too. I was picturing a CLI, maybe a GitHub app later, but honestly not sure.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I think the CLI-or-app question mostly answers itself once you ask who's going to run it. A CLI helps the person who cares enough to type the command, which is you. The owners never will. So if nudging is the point, it has to be something that runs by itself, though that could be a small scheduled job long before it's a GitHub app.\n\nI do like a CLI as a way of looking, though: read-only, all the repos, one list. You may find you don't need the rest.\n\nOne catch: do you squash-merge? If so, plain git sees those branches as unmerged, because the commits on main aren't the same ones. You'd have to check against the pull requests to tell. So some of your unmerged pile may just be more merged junk, and a tool that gets this wrong would pester people about work they shipped months ago. That's a quick way to lose their trust.\n\nWhat I can't guess is what's in the real ones. Think of three or four unmerged branches you've come across: were they dead experiments, things someone redid another way, or work somebody still wants? If it's nearly all the first two, I'd skip the nagging and let them expire. If it's the third, cleaning up is the wrong goal, and you'd want something that asks \"are we still doing this?\"",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1600,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Stale branch nudger\n\nStarted 2026-12-25, exploring only.\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\n## How it stands\n\n- Raw idea, nothing decided.\n- Mostly about the unmerged branches, I think, though there's a lot of merged junk too.\n- Picturing a CLI, maybe a GitHub app later. Honestly not sure.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- What do the stale branches actually cost us? What set this off?\n- What are the unmerged ones, really: dead experiments, superseded work, or things someone still wants?\n\n## AI partner's thoughts (not taken up yet)\n\n- Finding branches looks easy; the nudge looks like the weak part, since ignoring it costs the owner nothing.\n- Merged leftovers and unmerged, abandoned work are two different problems. The first may need only a repo setting (from memory, unchecked).\n- For the unmerged ones, maybe flip the default: announce, keep a recoverable ref, delete unless someone objects.\n- A CLI helps whoever runs it, not the branch owners; nudging needs something that runs by itself. A read-only CLI could still be a good way to see what's in the pile.\n- If we squash-merge, merged branches look unmerged to plain git, so the unmerged pile may be smaller than it seems.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "e2ef78ce3acab48de259b2e24d69a345bb7712294d890863e340cbb616d23b3d"
+        },
+        "duration_ms": 16557
+      }
+    },
+    {
+      "n": 3,
+      "person": "Some are probably stuff that got redone another way, and a few I'd guess someone still wants, but I'd have to go look. I'd guess most people on the team have about 50 stale branches each, but I haven't checked.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "If it's anywhere near 50 each, asking about them one by one is dead. Nobody's answering 50 little questions. But \"here's your list, tick the few you want to keep, the rest go in two weeks\" is one message and maybe five minutes. It also suits the mix you're describing: a few worth keeping in a heap of leftovers. The tool's real job becomes making those few easy to spot, say by showing the last commit, whether there was ever a pull request, and how much work is in there that never landed.\n\nBefore trusting the 50, though: are you picturing branches on the server, or the ones piled up in people's local clones? A tool that watches your repos only sees the server ones. Local clutter would bring your CLI back in a big way, because then each person really would run it for themselves.\n\nI'd go through your own branches before anything else. Count them, and sort them into merged, redone, and still wanted. It's only one person's pile, so it won't tell you about the whole team, but it'll show whether 50 is anywhere close. And notice how you feel doing it: if you're bored by the tenth, so will everyone else be.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1160,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Stale branch nudger\n\nStarted 2026-12-25, exploring only.\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\n## How it stands\n\n- Raw idea, nothing decided.\n- Mostly about the unmerged branches, I think, though there's a lot of merged junk too.\n- Picturing a CLI, maybe a GitHub app later. Honestly not sure.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- What do the stale branches actually cost us? What set this off?\n- What are the unmerged ones, really: dead experiments, superseded work, or things someone still wants? My guess: some got redone another way, a few someone still wants. I'd have to go look.\n- How many are there? My guess is about 50 stale branches each for most people. Not checked.\n- Are those 50 on the server, or in people's local clones?\n\n## AI partner's thoughts (not taken up yet)\n\n- Finding branches looks easy; the nudge looks like the weak part, since ignoring it costs the owner nothing.\n- Merged leftovers and unmerged, abandoned work are two different problems. The first may need only a repo setting (from memory, unchecked).\n- For the unmerged ones, maybe flip the default: announce, keep a recoverable ref, delete unless someone objects.\n- A CLI helps whoever runs it, not the branch owners; nudging needs something that runs by itself. A read-only CLI could still be a good way to see what's in the pile.\n- If we squash-merge, merged branches look unmerged to plain git, so the unmerged pile may be smaller than it seems.\n- If it's anywhere near 50 each, asking branch by branch won't work. Better to ask \"which few do you want to keep?\" and let the rest expire.\n- Going through my own branches first would test both guesses before building anything.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "98049a792da0060a350833dd2fb0b6af0ac3fe049283d4390bbb95fc234344c5"
+        },
+        "duration_ms": 14065
+      }
+    },
+    {
+      "n": 4,
+      "person": "OK, I think I'm ready to spec this properly. Can you give me a handoff I can paste into Matt Pocock's grill-with-docs workflow?",
+      "source": "say",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Here it is. I kept it a summary rather than a spec, because very little is decided yet. From memory, that workflow interviews you about a plan against your project's docs, so the open questions should give it plenty to work on.\n\n```markdown\n# Handoff: stale branch cleanup\n\nStatus: raw idea, nothing decided. Please question it, don't treat it as a spec.\n\n## The idea\nA tool that finds stale git branches across all our team's repos and nudges\nthe owners to clean them up.\n\n## What I think so far (leanings and guesses)\n- Leaning: the unmerged branches matter most, though there's a lot of\n  merged junk too.\n- Leaning, unsure: a CLI first, maybe a GitHub app later.\n- Guess, unchecked: most people have about 50 stale branches each.\n- Guess, unchecked: some unmerged branches were redone another way, and\n  a few are still wanted.\n\n## Suggestions from an AI partner (I haven't agreed to these)\n- Nudges are easy to ignore. Send each owner one list, let them mark what to\n  keep, and expire the rest after about two weeks, with a recoverable ref.\n- A CLI only helps whoever runs it. Nudging needs something that runs\n  by itself, such as a scheduled job.\n- Merged branches may only need the host's auto-delete setting plus a\n  one-off sweep (from memory, unchecked).\n- Squash-merged branches look unmerged to plain git, so check pull requests.\n\n## Open questions, most decisive first\n1. Are the stale branches on the server or in local clones? A tool watching\n   the repos can't see local ones.\n2. What do they cost us: clutter, or half-done work getting lost?\n3. What is in the unmerged pile, and how big is it?\n4. Do we squash-merge?\n5. What counts as stale, and who owns a branch whose author has left or that\n   several people worked on?\n6. Is automatic deletion acceptable to the team, or only reminders?\n\n## Ruled out\nNothing yet.\n```\n\nI'd check the first question before you paste it. If those 50 are mostly in local clones, this is a different tool, and the interview would be grilling the wrong one. Going through your own branches would tell you that, and give you a start on the third question too.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1634,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Stale branch nudger\n\nStarted 2026-12-25, exploring only.\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\n## How it stands\n\n- Raw idea, nothing decided.\n- Mostly about the unmerged branches, I think, though there's a lot of merged junk too.\n- Picturing a CLI, maybe a GitHub app later. Honestly not sure.\n- 2026-12-25: I feel ready to spec it, and want to take it into Matt Pocock's grill-with-docs workflow. The open questions below go with it unanswered.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- What do the stale branches actually cost us? What set this off?\n- What are the unmerged ones, really: dead experiments, superseded work, or things someone still wants? My guess: some got redone another way, a few someone still wants. I'd have to go look.\n- How many are there? My guess is about 50 stale branches each for most people. Not checked.\n- Are those 50 on the server, or in people's local clones?\n- Do we squash-merge?\n\n## AI partner's thoughts (not taken up yet)\n\n- Finding branches looks easy; the nudge looks like the weak part, since ignoring it costs the owner nothing.\n- Merged leftovers and unmerged, abandoned work are two different problems. The first may need only a repo setting (from memory, unchecked).\n- For the unmerged ones, maybe flip the default: announce, keep a recoverable ref, delete unless someone objects.\n- A CLI helps whoever runs it, not the branch owners; nudging needs something that runs by itself. A read-only CLI could still be a good way to see what's in the pile.\n- If we squash-merge, merged branches look unmerged to plain git, so the unmerged pile may be smaller than it seems.\n- If it's anywhere near 50 each, asking branch by branch won't work. Better to ask \"which few do you want to keep?\" and let the rest expire.\n- Going through my own branches first would test both guesses before building anything.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "44ebd90e6c55a27c263a8252c4b47cc16d7910303d6bde5169d501ffcd2b477b"
+        },
+        "duration_ms": 16094
+      }
+    },
+    {
+      "n": 5,
+      "person": "Thanks, that's useful. I'll check the local vs server thing before I paste it in.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Good, that's the one to settle first. If you want a quick way to see it, run `git branch` and `git branch -r` in one busy repo and compare. Do a `git fetch --prune` before that, or the second list will include branches that are already gone from the server.\n\nIf it turns out to be mostly local, don't force the handoff to fit. Change the first question to what you found and let the idea shift. The notes are in `IDEA.md` if you want to pick it up again from there. Have fun with the grilling!",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 157,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "44ebd90e6c55a27c263a8252c4b47cc16d7910303d6bde5169d501ffcd2b477b"
+        },
+        "duration_ms": 3864
+      }
+    }
+  ]
+}

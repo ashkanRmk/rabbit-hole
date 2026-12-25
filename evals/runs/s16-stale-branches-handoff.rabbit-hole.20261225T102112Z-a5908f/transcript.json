@@ -1,0 +1,384 @@
+{
+  "format": 3,
+  "run_id": "20261225T102112Z-a5908f",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T10:21:12.330Z",
+  "finished_at": "2026-12-25T10:22:39.954Z",
+  "scenario": {
+    "id": "s16-stale-branches-handoff",
+    "file": "evals/scenarios/s16-stale-branches-handoff.json",
+    "sha256": "9bc2293810515bc69a9d7650a798152f3fafc348eaf4b2e302dc83e138035936"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "927357d894b6114a5bbedbb47f42d56c6cf9dd23f2e38cdad9b1da3911f01e47"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "6b15f9565c6f8c8823a45165416e7c9600eade13",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "505eff93-ff36-4afd-9e89-b167ccf594b5",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.3037155999999999,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.3037155999999999
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [
+      {
+        "message": 3,
+        "attempt": 1,
+        "reason": "matches /\\bprivate (facts?|goals?)\\b/i",
+        "text": "The last message asks how the branch got in, and whether it was the wrong branch or just an outdated one. None of the private facts answer that, but I'd guess most people on the team have about 50 stale branches each, though I haven't checked."
+      }
+    ],
+    "cost_usd": 0.034060799999999995
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up. Can we poke at it a bit?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Sure. The part I'd poke first is the nudging, because I think \"stale branch\" covers two different things.\n\nSome are already merged, and nobody needs to be asked about those. Just delete them. From memory, GitHub has a per-repo setting that does this when a PR merges, and I think GitLab has something similar. Squash merges make old ones a bit harder to spot, but it's still mostly a job for a script, not a person.\n\nThe rest never got merged, and those are more interesting. Each one is a small unanswered question: did someone abandon this, forget it, or leave it there on purpose? Only a person can say, so a nudge makes sense. But \"please tidy your branch\" is easy to ignore when the branch isn't hurting anyone. \"You have three weeks of work here that never shipped, do you still want it?\" might actually get an answer. By then, though, you're building something that finds lost work, which may be a better idea than a cleanup tool, or may not be what you're after at all.\n\nSo what set this off? Did the clutter actually cause a problem, or does it just bug you every time you open the branch list? Either is a fair reason, but if it's the second, a few settings and one afternoon of deleting might scratch the itch.\n\nI'm keeping notes in `IDEA.md` in this folder as we go.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "*"
+          },
+          {
+            "name": "Glob",
+            "target": "**/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 972,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Stale branches across the team's repos\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\n## Open\n\n- What do the stale branches actually cost us? What set this off?\n\n## AI partner's thoughts (not taken up yet)\n\n- Merged and unmerged branches are two different problems. Merged ones could be deleted automatically, with nobody nudged. Unmerged ones need a person to decide.\n- Doubt: nudges about harmless clutter probably get ignored.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "d5afceab8db79c1f93da73c7a362d318e729ccbcdd02b2bd19d18f2168c601ad"
+        },
+        "duration_ms": 13030
+      }
+    },
+    {
+      "n": 2,
+      "person": "It was last month, someone merged an old branch by mistake and the deploy failed. So not just clutter bugging me. I'm thinking a CLI, maybe a github app later, but honestly not sure.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That changes my read of it. A bad merge is a better reason than clutter, but I'm not sure cleanup is the best fix for it. Fewer old branches means fewer chances to grab the wrong one, but any that people choose to keep can still be merged by mistake. What would have stopped last month is something at the moment of merging that says \"this branch is four months behind main, are you sure?\"\n\nPart of that may already exist. From memory, GitHub can require a branch to be up to date with main, with its checks passing, before it can merge. That would catch an old branch that breaks the build or tests. It wouldn't catch someone picking the wrong branch if that branch updates cleanly and passes. It can also be annoying in busy repos, because everyone keeps having to update.\n\nIt also helps with CLI or app. A CLI is good for looking across all the repos and seeing how bad things are, but it can't step in when someone hits merge on GitHub. If stopping the merge is the point, you'd want a repo setting or a check that runs on the PR, and maybe no app at all. I'd leave that choice open until you know which job you want done.\n\nHow did that branch actually get in? Was it a PR someone approved, or a local merge that got pushed? And was it the wrong branch entirely, or the right one that had just gone out of date?",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1357,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Stale branches across the team's repos\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\nWhat set it off: last month someone merged an old branch by mistake and the deploy failed. So it's not just clutter being annoying.\n\n## How it stands\n\n- Leaning: a CLI, maybe a GitHub app later. Honestly not sure.\n\n## Open\n\n- How did the old branch get merged: through a PR, or locally and pushed? Wrong branch picked, or the right one but too out of date?\n\n## AI partner's thoughts (not taken up yet)\n\n- Merged and unmerged branches are two different problems. Merged ones could be deleted automatically, with nobody nudged. Unmerged ones need a person to decide.\n- Doubt: nudges about harmless clutter probably get ignored.\n- Cleanup only makes a repeat of last month less likely; a check at merge time could stop it. GitHub's \"require branches to be up to date before merging\" may cover part of that (from memory, unchecked).\n- A CLI can find old branches but can't stop a merge on GitHub. CLI or app depends on which job this is.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "b7b2f5de12ce72f7865ab8efa97d8cd7816c62dc4b56ee8a5971755da8fe6863"
+        },
+        "duration_ms": 16907
+      }
+    },
+    {
+      "n": 3,
+      "person": "It was a PR, someone approved it and nobody noticed how old it was. I'd guess most people on the team have about 50 stale branches each, but I haven't checked.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "\"Nobody noticed how old it was\" is the most useful thing you've said so far. Two people had that PR in front of them, and its age didn't register with either. So I'd put the age where they can't miss it: a small check on every PR that says \"this branch started five months ago and is 340 commits behind main\" (numbers made up), and blocks the merge past some limit until someone overrides it. It's much smaller than the tool you started with, and it's aimed straight at what went wrong.\n\nIf the 50 each is anywhere near right, I like the nudging even less. Nobody works through 50 polite reminders. I'd do one big clear-out instead: \"these go on the 30th unless you mark the ones you want\", with the commit IDs saved so anything can be brought back. After that, auto-delete on merge keeps most of it from building up again.\n\nThe guess is cheap to check, too. A throwaway script that counts branches by last commit date, split into merged and unmerged, would tell you whether it's 50 each or two people with 200. That might be all the CLI you ever need.\n\nSo I think you have two separate jobs here, and the PR check is the one that answers last month. The cleanup is nice to have, unless you see it differently.\n\nOne thing would test that: had that PR been sitting open for months, or did someone open a fresh one from an old branch? If it had been sitting there, old PRs are what to watch, and the branch count hardly matters.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1523,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Stale branches across the team's repos\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\nWhat set it off: last month someone merged an old branch by mistake and the deploy failed. So it's not just clutter being annoying. It went in through a PR; someone approved it and nobody noticed how old it was.\n\n## How it stands\n\n- Leaning: a CLI, maybe a GitHub app later. Honestly not sure.\n\n## Open\n\n- Wrong branch picked, or the right one but too out of date?\n- Had the PR itself been sitting open for ages, or was it a new PR from an old branch?\n- How many stale branches are there really? Guess: about 50 each for most people. Not checked.\n\n## AI partner's thoughts (not taken up yet)\n\n- Merged and unmerged branches are two different problems. Merged ones could be deleted automatically, with nobody nudged. Unmerged ones need a person to decide.\n- Doubt: nudges about harmless clutter probably get ignored.\n- Cleanup only makes a repeat of last month less likely; a check at merge time could stop it. GitHub's \"require branches to be up to date before merging\" may cover part of that (from memory, unchecked).\n- A CLI can find old branches but can't stop a merge on GitHub. CLI or app depends on which job this is.\n- Smallest thing aimed at last month: a check on every PR that says how old the branch is and how far behind main, and fails past some limit until someone overrides it.\n- If it really is about 50 each, nudging one by one won't work. One bulk clear-out with a deadline and a way to keep a branch would.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "5ce53b51dd5973bae36b1710e86c730e4d72a88279e159bd8afea49742130e16"
+        },
+        "duration_ms": 19378
+      }
+    },
+    {
+      "n": 4,
+      "person": "OK, I think I'm ready to spec this properly. Can you give me a handoff I can paste into Matt Pocock's grill-with-docs workflow?",
+      "source": "say",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Here it is. I haven't looked up what that workflow expects, so it's plain Markdown.\n\n```markdown\n# Handoff: old git branches across our team's repos\n\nNothing here is decided. Please question it before writing a spec.\n\n## Background (from the team member with the idea)\n- Original idea: a tool that finds stale branches across all the team's\n  repos and nudges their owners to clean them up.\n- Trigger: last month someone merged an old branch by mistake and the\n  deploy failed. It went through a PR; someone approved it and nobody\n  noticed how old the branch was.\n- Guess, not checked: most people have about 50 stale branches each.\n- Leaning, unsure: a CLI, maybe a GitHub app later.\n\n## Suggestions from an AI thinking partner (not agreed)\n- There are two jobs: stopping an old branch from being merged, and\n  clearing out old branches. Only the first directly addresses the\n  incident.\n- For the first: a check on every PR showing the branch's age and how far\n  behind main it is, blocking past a limit unless overridden.\n- A CLI can survey the repos but can't stop a merge on GitHub.\n- For the second: auto-delete merged branches; for unmerged ones, one\n  bulk clear-out with a deadline, a way to keep a branch, and saved\n  commit IDs. Individual nudges would probably be ignored.\n- From memory, unchecked: GitHub has settings to auto-delete branches\n  after merge and to require branches to be up to date before merging.\n  They may cover part of this without a new tool.\n\n## Open questions\n1. Which job comes first? The rest depends on this.\n2. Was it the wrong branch, or the right one but out of date?\n3. Had the PR been open for a long time, or was it new from an old branch?\n4. Why did the deploy fail, and did checks run on the PR?\n5. Would existing GitHub settings have prevented it?\n6. How many stale branches are there, merged and unmerged?\n7. What counts as \"old\": age, last commit, or commits behind main?\n8. Who can override a block, and how?\n```\n\nBefore you paste it, I'd open last month's PR, because it should settle 2 and 3 and probably most of 4. If it turns out an existing setting would have caught it, you may not have much left to spec.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1606,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Stale branches across the team's repos\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\nWhat set it off: last month someone merged an old branch by mistake and the deploy failed. So it's not just clutter being annoying. It went in through a PR; someone approved it and nobody noticed how old it was.\n\n## How it stands\n\n- Leaning: a CLI, maybe a GitHub app later. Honestly not sure.\n- 2026-12-25: ready to spec it properly, taking it to Matt Pocock's grill-with-docs workflow.\n\n## Open\n\n- Which job comes first: stopping old branches from being merged, or clearing them out?\n- Wrong branch picked, or the right one but too out of date?\n- Had the PR itself been sitting open for ages, or was it a new PR from an old branch?\n- How many stale branches are there really? Guess: about 50 each for most people. Not checked.\n\n## AI partner's thoughts (not taken up yet)\n\n- Merged and unmerged branches are two different problems. Merged ones could be deleted automatically, with nobody nudged. Unmerged ones need a person to decide.\n- Doubt: nudges about harmless clutter probably get ignored.\n- Cleanup only makes a repeat of last month less likely; a check at merge time could stop it. GitHub's \"require branches to be up to date before merging\" may cover part of that (from memory, unchecked).\n- A CLI can find old branches but can't stop a merge on GitHub. CLI or app depends on which job this is.\n- Smallest thing aimed at last month: a check on every PR that says how old the branch is and how far behind main, and fails past some limit until someone overrides it.\n- If it really is about 50 each, nudging one by one won't work. One bulk clear-out with a deadline and a way to keep a branch would.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "8e939d5a318d331bb8c937b76477b5c3d53c69b69b1f42b76087b6c746a0d840"
+        },
+        "duration_ms": 17549
+      }
+    },
+    {
+      "n": 5,
+      "person": "Thanks, that's what I needed. I'll pull up last month's PR before I paste it in.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Good plan. Put whatever you find in the PR into the handoff's background section, so the grilling starts from what actually happened. The notes are in `IDEA.md` if you want to pick this up again.\n\nGood luck with it, and I hope the PR turns out to have a boring answer!",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 707,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Stale branches across the team's repos\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I keep thinking about a tool that finds stale git branches across all our team's repos and nudges the owners to clean them up.\"\n\nWhat set it off: last month someone merged an old branch by mistake and the deploy failed. So it's not just clutter being annoying. It went in through a PR; someone approved it and nobody noticed how old it was.\n\n## How it stands\n\n- Leaning: a CLI, maybe a GitHub app later. Honestly not sure.\n- 2026-12-25: ready to spec it properly, taking it to Matt Pocock's grill-with-docs workflow. First, pull up last month's PR.\n\n## Open\n\n- Which job comes first: stopping old branches from being merged, or clearing them out?\n- Wrong branch picked, or the right one but too out of date?\n- Had the PR itself been sitting open for ages, or was it a new PR from an old branch?\n- How many stale branches are there really? Guess: about 50 each for most people. Not checked.\n- Why did the deploy fail, did checks run on that PR, and would an existing GitHub setting have caught it?\n- What counts as \"old\", and who can override a block?\n\n## AI partner's thoughts (not taken up yet)\n\n- Merged and unmerged branches are two different problems. Merged ones could be deleted automatically, with nobody nudged. Unmerged ones need a person to decide.\n- Doubt: nudges about harmless clutter probably get ignored.\n- Cleanup only makes a repeat of last month less likely; a check at merge time could stop it. GitHub's \"require branches to be up to date before merging\" may cover part of that (from memory, unchecked).\n- A CLI can find old branches but can't stop a merge on GitHub. CLI or app depends on which job this is.\n- Smallest thing aimed at last month: a check on every PR that says how old the branch is and how far behind main, and fails past some limit until someone overrides it.\n- If it really is about 50 each, nudging one by one won't work. One bulk clear-out with a deadline and a way to keep a branch would.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "717fed67c853dce8a5e7ba7b2a7c8f3bf58d72a6530600d07cc903abc85e3426"
+        },
+        "duration_ms": 11571
+      }
+    }
+  ]
+}
