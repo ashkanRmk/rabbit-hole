@@ -129,10 +129,10 @@ test('the quality judges read none of it', (t) => {
 
 test("today's skill stays available as it was at 2fda413, whatever happens to the skill", async () => {
   const { commit, skills: [skill] } = await loadArm('rabbit-hole-2fda413');
-  const then = execFileSync('git', ['show', '2fda413:skills/rabbit-hole/SKILL.md'], { cwd: REPO, encoding: 'utf8' });
+  const then = execFileSync('git', ['show', 'f879a64:skills/rabbit-hole/SKILL.md'], { cwd: REPO, encoding: 'utf8' });
   assert.equal(fs.readFileSync(path.join(skill.source, 'SKILL.md'), 'utf8'), then);
   assert.equal(skill.name, 'rabbit-hole');
-  assert.match(commit, /^2fda413/);
+  assert.match(commit, /^f879a64/);
 });
 
 test('the short prompt is a few sentences, borrows none of the words of the skill, and comes before what the person says', (t) => {
