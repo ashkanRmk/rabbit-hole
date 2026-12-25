@@ -19,15 +19,33 @@ For whoever continues this work after an interruption. Not part of either skill.
 
 ## Where it stands
 
-- [ ] Rename to `skills/explore`, plugin, harness wiring
-- [ ] Notebook helper and its tests
-- [ ] `skills/master/SKILL.md`
-- [ ] Frozen evaluation plan
-- [ ] Pilot, development runs, fixes
-- [ ] Held-back pass on the final artifact
-- [ ] Docs, report, handoff
+- [x] Rename to `skills/explore`, plugin, harness wiring
+- [x] Notebook helper and its tests, Python 3.9.6 (macOS) and 3.15.2
+- [x] `skills/master/SKILL.md`, first version
+- [x] Frozen evaluation plan: [`plan.md`](plan.md)
+- [x] Pilot: m01 and m05, read whole
+- [ ] Development runs m01 to m08, fixes, repeats
+- [ ] Baselines, hand-over to Codex and back, starting by itself, first page, long history
+- [ ] Independent review of the diff
+- [ ] Last pass on the final text
+- [ ] Docs, sample notebook, report, handoff
+
+How to run: whole free suite `node --test evals/harness/test/*.test.mjs evals/master/test/*.test.mjs`; one conversation `node evals/harness/converse.mjs --arm master --scenario evals/master/scenarios/<id>.json --out evals/master/runs`; then `look.mjs` and `judge.mjs grade`. Runs stay on this machine (`.gitignore`).
+
+## What was found and mended
+
+| Found in | Defect | Mended by |
+| --- | --- | --- |
+| Pilot m05 | `Progress.md` put what the learner only told us under "not tried yet" | A level `self` with a heading of its own; test |
+| Pilot m05 | "Marked as done" without saying that nobody heard her play, and no way to judge it | Two sentences in the skill |
+| Pilot m01 | "Python is installed here", from the mentor's own machine; stiff written Persian | One sentence each |
+| Pilot m01 | The notebook was made before its first page, which gave a false warning and one more call | The page may come first; `start` accepts a folder with only that page; tests |
+| Permission check | JSON from a heredoc makes Claude Code ask at every save ("a quote after an opening brace can't be checked"), so nothing was saved in a session that cannot ask | JSON as one argument on one line. Checked: `start` and `save` run without a question in the default mode, as a plugin and as a project skill. Writing a page still asks, as for any file |
+| Tests on 3.9 | macOS's own Python cannot take that argument after an option: 42 tests failed | `parse_intermixed_args` |
 
 ## Money
 
 | Runs | Cost |
 | --- | --- |
+| Mixed installation, pilot (m01, m05) | $1.52 |
+| Permission checks | $0.90 |

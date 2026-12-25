@@ -7,9 +7,11 @@ Read this when you need something the skill does not say. `NB` is the command gi
 | | |
 | --- | --- |
 | `NB open [--in FOLDER]` | Where things stand. Several notebooks: it lists them, and you name one with `--in` |
-| `NB start [--in FOLDER] < json` | A new notebook, in the folder if it is empty, otherwise in a new folder inside it. The answer says where |
-| `NB save --rev N [--in FOLDER] < json` | Adds one step |
+| `NB start [--in FOLDER] 'JSON'` | A new notebook, in the folder if nothing but the page of its first task is there, otherwise in a new folder inside it. The answer says where |
+| `NB save --rev N [--in FOLDER] 'JSON'` | Adds one step |
 | `NB skill NAME [--in FOLDER]` | Everything known about one skill, with the ids of the evidence |
+
+The JSON may also come on standard input, for a shell that breaks the quotes. Claude Code then asks the learner for permission each time.
 
 ## Fields, all optional but `title` at the start
 
@@ -29,7 +31,7 @@ Read this when you need something the skill does not say. `NB` is the command gi
 
 `help` written in `now` is what this task has already had: keep adding to it, so that the next mentor does not begin again. Put into `private` what the next mentor must know and the learner should not read yet, such as where the error is.
 
-`Review.md` shows `ask` with its date, so write it so that it can be answered without you, and without giving the answer away. Later evidence decides again: one failure takes a skill down until it is shown anew.
+`Review.md` shows `ask` with its date, so write it so that it can be answered without you, and without giving the answer away. Later evidence decides again: one failure takes a skill down until it is shown anew. What was only `self` gets no date of its own: set `due` if it is worth coming back to.
 
 ## When the answer is not `"saved": true`
 
@@ -37,7 +39,7 @@ Read this when you need something the skill does not say. `NB` is the command gi
 - **"NOT saved"**: tell them once, plainly. Name the last step that was saved. Offer goal, open task, help given and what they can do as a short Markdown text to keep.
 - **`pages_not_updated`**: the progress is safe. The pages follow at the next `open`.
 - **`problems`**: a damaged line or a newer version. Nothing was deleted. Say what is missing and ask about it if it matters; never repair the log by guessing.
-- **`fix`**: a link that leads nowhere or a page without a way home. Mend it in the pages, or save the new path if something was renamed.
+- **`fix`**: a page that is not there yet, a link that leads nowhere, or a page without a way home. Mend it in the pages, or save the new path if something was renamed. `open` puts a new page on `Overview.md`.
 - **`learner_edits_moved_below_in`**: they wrote in a part that is made anew each time. Their lines now stand below it. Work them in or leave them.
 - **`changed_since_last_save`**: they, or a mentor who was cut off, changed these files. Read those that matter now. An answer they worked out on their own is `self` until you have seen how they do it.
 

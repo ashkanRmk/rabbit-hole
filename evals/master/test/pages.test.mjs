@@ -129,7 +129,7 @@ test('a renamed note is found again in the list, and its old name is reported an
   const b = filled(t);
   fs.renameSync(b.file('Notes/حلقه‌ها (for) #1.md'), b.file('Notes/loops.md'));
   const { out } = b.open();
-  assert.match(out.fix[0], /Was it renamed/);
+  assert.match(out.fix[0], /if it was renamed/);
   reach(b);
   assert.match(b.read('Overview.md'), /\(Notes\/loops\.md\)/);
   assert.equal(b.save(2, { skills: { loops: { note: 'Notes/loops.md' } } }).out.fix, undefined);

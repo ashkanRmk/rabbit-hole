@@ -2,11 +2,11 @@
 """Keeps a learning notebook. Python 3.8 or later, nothing to install.
 
   notebook.py open  [--in FOLDER]                 where things stand; finds the notebook in or below the folder
-  notebook.py start [--in FOLDER] < data.json     a new notebook, in FOLDER if it is empty, else in a new folder inside it
-  notebook.py save  --rev N [--in FOLDER] < data.json
+  notebook.py start [--in FOLDER] DATA            a new notebook, in FOLDER if nothing else is there, else in a new folder inside it
+  notebook.py save  --rev N [--in FOLDER] DATA
   notebook.py skill NAME [--in FOLDER]            everything known about one skill
 
-The fields of data.json are in ../references/notebook.md. Every answer is JSON.
+DATA is JSON, as one argument or on standard input. Its fields are in ../references/notebook.md. Every answer is JSON.
 
 .master/events.jsonl is the only record of progress. Lines are added to it and never changed.
 .master/state.json and the marked parts of Overview.md, Review.md and Progress.md are made from it, and can be made again.
@@ -29,6 +29,7 @@ DAYS = [1, 3, 7, 16, 35, 80]  # From one review to the next. Rough steps, not a 
 TRIED = {"repeated", "helped", "alone", "later", "elsewhere"}
 ALONE = {"alone", "later", "elsewhere"}
 KINDS = TRIED | {"seen", "self"}
+OURS = {"Notes", "Practice", "Projects", "Roadmap.md", "Resources.md", "Journal.md"}
 LONGEST = 600  # Of one text, so that what a fresh session reads stays small.
 SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:sk|ghp|gho|xox[bap])[-_][\w-]{16,}|\bAKIA[0-9A-Z]{16}\b")
 MARKED = re.compile(r"<!-- mentor:([0-9a-f]{8}) -->\n(.*?)\n?<!-- /mentor -->", re.S)
@@ -42,7 +43,7 @@ LABELS = {
         "resources": "Good sources", "journal": "Journal", "mistakes": "Mistakes worth remembering", "first": "first one: {}", "updated": "Last updated {}. This part is kept up to date for you; the rest of the page is yours.",
         "home": "Back to the start page", "try": "Try each one before you open the note. Looking first feels like knowing, and isn't. Start at the top and stop when you've had enough.",
         "from": "from {}", "check": "check with", "solid": "You can do these on your own, also later or somewhere new", "alone": "You've done these on your own once", "helped": "You can do these with some help",
-        "repeated": "You've done these right after seeing them", "seen": "You've seen these, not tried them yet", "shaky": "These need another look", "believed": "You thought", "really": "It is", "again": "came back", "all": "All notes",
+        "repeated": "You've done these right after seeing them", "seen": "You've seen these, not tried them yet", "self": "You said you can do these; not checked yet", "shaky": "These need another look", "believed": "You thought", "really": "It is", "again": "came back", "all": "All notes",
         "yours": "You wrote this in the part above, so it was moved here and not lost",
     },
     "fa": {
@@ -52,7 +53,7 @@ LABELS = {
         "resources": "منبع‌های خوب", "journal": "دفترچه‌ی خاطرات یادگیری", "mistakes": "اشتباه‌هایی که خوبه یادت بمونه", "first": "اولیش: {}", "updated": "آخرین به‌روزرسانی: {}. این قسمت خودش تازه می‌شه؛ بقیه‌ی صفحه مال خودته.",
         "home": "برگشت به صفحه‌ی اول", "try": "هر کدوم رو اول خودت امتحان کن، بعد یادداشتش رو باز کن. از بالا شروع کن و هر جا خسته شدی بس کن.",
         "from": "از {}", "check": "جوابت رو با این بسنج:", "solid": "این‌ها رو خودت بلدی، بعد از چند روز یا یه جای تازه هم", "alone": "این‌ها رو یه بار تنهایی انجام دادی", "helped": "این‌ها رو با کمی کمک انجام می‌دی",
-        "repeated": "این‌ها رو همون موقع که دیدی انجام دادی", "seen": "این‌ها رو دیدی، ولی هنوز امتحان نکردی", "shaky": "این‌ها یه نگاه دیگه لازم دارن", "believed": "فکر می‌کردی", "really": "درستش اینه", "again": "دوباره پیش اومد", "all": "همه‌ی یادداشت‌ها",
+        "repeated": "این‌ها رو همون موقع که دیدی انجام دادی", "seen": "این‌ها رو دیدی، ولی هنوز امتحان نکردی", "self": "این‌ها رو خودت گفتی بلدی؛ هنوز بررسی نشده", "shaky": "این‌ها یه نگاه دیگه لازم دارن", "believed": "فکر می‌کردی", "really": "درستش اینه", "again": "دوباره پیش اومد", "all": "همه‌ی یادداشت‌ها",
         "yours": "این رو توی قسمت بالا نوشته بودی؛ اومد اینجا که گم نشه",
     },
 }
@@ -209,7 +210,7 @@ def level(skill):
     counted = [e for e in skill["evidence"] if not e.get("retracted")]
     tried = [e for e in counted if e["kind"] in TRIED]
     if not tried:
-        return "seen" if counted else "unknown"
+        return "self" if any(e["kind"] == "self" for e in counted) else "seen" if counted else "unknown"
     if not tried[-1]["ok"]:
         return "shaky"
     since = tried[max([i for i, e in enumerate(tried) if not e["ok"]], default=-1) + 1:]
@@ -418,7 +419,7 @@ class Notebook:
             lines = [f"- **{t('from', date)}:** {skill['ask'] or skill['title']}" + (f" ({t('check')} {self.link(skill['note'])})" if skill["note"] and (self.root / skill["note"]).exists() else "") for date, skill, _ in reviews]
             pages["Review.md"] = (t("review"), "\n\n".join([back, t("try"), "\n".join(lines)]))
         progress = [back]
-        for name in ("solid", "alone", "helped", "repeated", "shaky", "seen"):
+        for name in ("solid", "alone", "helped", "repeated", "shaky", "self", "seen"):
             of = [skill for skill in s["skills"].values() if skill["evidence"] and level(skill) == name]
             if of:
                 last = lambda skill: [e for e in skill["evidence"] if not e.get("retracted")][-1]
@@ -454,7 +455,7 @@ class Notebook:
         """Links that lead nowhere, and pages without a way home."""
         found = []
         wanted = [(self.state["now"] or {}).get("link")] + [skill["note"] for skill in self.state["skills"].values()]
-        found += [f"{name} is on record and not in the folder. Was it renamed? Then save its new path" for name in dict.fromkeys(wanted) if name and not (self.root / name).exists()]
+        found += [f"{name} is on record and not in the folder. Write it, or save its new path if it was renamed" for name in dict.fromkeys(wanted) if name and not (self.root / name).exists()]
         for path in self.markdown():
             name = path.relative_to(self.root).as_posix()
             text = re.sub(r"^(```|~~~).*?^\1|`[^`\n]*`", "", path.read_text("utf-8", "replace"), flags=re.S | re.M)
@@ -580,7 +581,9 @@ def start(folder, data):
     need(isinstance(data, dict) and data.get("title"), "a new notebook needs a 'title' in the learner's language")
     need(not is_notebook(folder), "there is a notebook here already. Run `open`")
     folder.mkdir(parents=True, exist_ok=True)
-    if any(not item.name.startswith(".") for item in folder.iterdir()):
+    others = {item.name for item in folder.iterdir() if not item.name.startswith(".")}
+    link = (data.get("now") or {}).get("link")
+    if others and not (others <= OURS and link and (folder / link).exists()):  # The first page may be here already.
         base = re.sub(r"[^\w]+", "-", data["title"]).strip("-")[:40].rstrip("-") or "learning"
         need(not is_notebook(folder / base), f"there is a notebook called {base} here already. Run `open --in`, or choose another title")
         folder = next(place for place in (folder / (base + (f"-{n}" if n > 1 else "")) for n in range(1, 1000)) if not place.exists())
@@ -595,16 +598,16 @@ def start(folder, data):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=["open", "start", "save", "skill"])
-    parser.add_argument("name", nargs="?")
+    parser.add_argument("what", nargs="?", metavar="DATA or NAME")
     parser.add_argument("--in", dest="folder", default=".")
     parser.add_argument("--rev", type=int)
-    args = parser.parse_args(argv)
+    args = parser.parse_intermixed_args(argv)  # Older versions stumble over DATA after an option.
     folder = pathlib.Path(args.folder).expanduser().resolve()
     sys.stdout.reconfigure(encoding="utf-8")
     try:
         if args.command in ("start", "save"):
             try:
-                data = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+                data = json.loads(args.what or sys.stdin.buffer.read().decode("utf-8"))
             except ValueError as error:
                 raise Refused(f"what came in is not JSON: {error}")
             data = tidy(data)
@@ -614,7 +617,7 @@ def main(argv=None):
             need(args.rev is not None, "save needs --rev, the number that `open` or the last save gave")
             result = only(folder).save(data, args.rev)
         elif args.command == "skill":
-            result = only(folder).about(args.name)
+            result = only(folder).about(args.what)
         else:
             found = find(folder)
             result = Notebook(found[0]).open() if len(found) == 1 else {"notebooks": [

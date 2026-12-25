@@ -72,13 +72,15 @@ test('the reference names every field the helper takes', () => {
   for (const field of fields) assert.ok(read(SKILLS, 'master/references/notebook.md').includes(`\`${field}\``), field);
 });
 
-test('the examples in the skill work as they stand', (t) => {
+test('the examples in the skill work as they stand, in a shell, on one line each', (t) => {
   const { dir, read: page } = box(t);
-  const examples = [...read(SKILLS, 'master/SKILL.md').matchAll(/^NB (.*?) <<'END'\n([\s\S]*?)\nEND$/gm)];
+  // On more lines, or on standard input, Claude Code asks for permission at every save.
+  const examples = [...read(SKILLS, 'master/SKILL.md').matchAll(/^NB (start|save --rev 3) (.*)$/gm)];
   assert.equal(examples.length, 2);
   examples.forEach(([, args, data], i) => {
-    const { stdout } = spawnSync(PYTHON, [path.join(SKILLS, 'master/scripts/notebook.py'), ...args.replace('--rev 3', `--rev ${i}`).split(' ')], { cwd: dir, input: data, encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+    const { stdout } = spawnSync('sh', ['-c', `"$0" "$1" ${args.replace('--rev 3', `--rev ${i}`)} ${data.replace('Print your', 'Print it\\u0027s your')}`, PYTHON, path.join(SKILLS, 'master/scripts/notebook.py')], { cwd: dir, encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
     assert.equal(JSON.parse(stdout).saved, true, stdout);
+    if (i === 0) assert.match(page('Overview.md'), /it's your/);
   });
   assert.match(page('Progress.md'), /You added up five numbers/);
 });

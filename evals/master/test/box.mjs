@@ -18,7 +18,7 @@ export function at(dir) {
   const file = (name) => path.join(dir, name);
   const env = ({ now = '2026-12-26T20:00:00+03:30', fail = '' }) => ({ ...process.env, DRIVE_NOW: now, DRIVE_FAIL: fail, PYTHONDONTWRITEBYTECODE: '1' });
   const read = ({ status, stdout, stderr }) => ({ status, stderr, out: stdout.trim() ? JSON.parse(stdout) : null });
-  const run = (args, data, when = {}) => read(spawnSync(PYTHON, [DRIVE, ...args], { cwd: dir, encoding: 'utf8', input: data === undefined ? '' : JSON.stringify(data), env: env(when) }));
+  const run = (args, data, when = {}) => read(spawnSync(PYTHON, [DRIVE, ...args, ...(data === undefined ? [] : [JSON.stringify(data)])], { cwd: dir, encoding: 'utf8', input: '', env: env(when) }));
   return {
     dir,
     file,

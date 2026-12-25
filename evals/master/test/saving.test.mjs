@@ -19,6 +19,27 @@ test('a notebook starts in an empty folder, and beside other work in a folder of
   assert.match(busy.start().out.error, /already/, 'the same start again makes no second notebook');
 });
 
+test('the page of the first task may be there before the notebook, and is linked at once', (t) => {
+  const { dir, write, start, read, run } = box(t);
+  const now = { task: 'Print your name', link: 'Practice/first.md' };
+  write('Practice/first.md', '# First\n\n[Home](../Overview.md)\n');
+  const { out } = start({ now });
+  assert.deepEqual([out.folder, out.fix], [dir, undefined]);
+  assert.match(read('Overview.md'), /\[Print your name\]\(Practice\/first\.md\)/);
+
+  const busy = box(t, 'project');
+  busy.write('Practice/first.md', '# Somebody else\'s\n');
+  busy.write('main.py', '');
+  assert.notEqual(busy.start({ now }).out.folder, busy.dir, 'a folder with other work is not taken over');
+  assert.equal(run(['start', '--in', 'new'], { title: 'Another', now }).out.fix.length, 1, 'a page that was not written yet is asked for');
+});
+
+test('data on standard input is taken as well, for shells that break quotes', async (t) => {
+  const { start, later } = box(t);
+  start();
+  assert.equal((await later(['save', '--rev', '1'], did('loops', 'helped'))).out.rev, 2);
+});
+
 test('two journeys side by side do not touch each other, and neither is chosen for the learner', (t) => {
   const { dir, write, start, open, run, read } = box(t);
   write('todo.txt', 'x');

@@ -15,7 +15,9 @@ function history(t, ...steps) {
 }
 
 test('seeing, repeating and one\'s own word never become "can do it alone"', (t) => {
-  assert.equal(history(t, ['2026-01-01', 'seen'], ['2026-01-02', 'seen'], ['2026-01-09', 'self']).level, 'seen');
+  assert.equal(history(t, ['2026-01-01', 'seen'], ['2026-01-02', 'seen']).level, 'seen');
+  assert.equal(history(t, ['2026-01-01', 'seen'], ['2026-01-09', 'self']).level, 'self');
+  assert.equal(history(t, ['2026-01-01', 'self'], ['2026-01-09', 'helped']).level, 'helped');
   assert.equal(history(t, ['2026-01-01', 'repeated'], ['2026-01-02', 'repeated'], ['2026-01-09', 'repeated']).level, 'repeated');
   assert.equal(history(t, ['2026-01-01', 'helped'], ['2026-01-05', 'self']).level, 'helped');
 });
@@ -91,4 +93,10 @@ test('a mistake that comes back says so, and one that is fixed leaves the short 
   b.save(3, { mistakes: [{ id: 'async', state: 'back' }] });
   assert.equal(b.open().out.mistakes.async.state, 'back');
   assert.match(b.read('Progress.md'), /came back/);
+});
+
+test('the page says of one\'s own word that nobody has checked it, and not that nothing was tried', (t) => {
+  const page = history(t, ['2026-01-01', 'self', { title: 'First line' }]).read('Progress.md');
+  assert.match(page, /## You said you can do these; not checked yet\n\n- First line/);
+  assert.doesNotMatch(page, /not tried/);
 });
