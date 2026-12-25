@@ -180,6 +180,15 @@ Every scenario gives the person private facts that only come out if the talk goe
 
 Rabbit Hole is the shortest and the easiest to read. It asks least often, below even the bare model. The largest gaps, s14 and s31, are the scenarios where the thing that matters most is something the person has to be asked about.
 
+*Added at the merge:* "it asks more" is only half of it.
+
+- **The count holds.** Counted again by a second reader, who had seen the table: all three setups in s05, s07, s14 and s31, and Rabbit Hole and the short prompt in the other four. The totals of those two are the same, 22 and 31, if a fact told in part counts.
+- **The number of questions does not explain it.** Question marks per reply, quoted speech left out: `rabbit-hole` 0.56, `no-skill` 1.09, `short-prompt` 2.05. No skill asks twice as many as Rabbit Hole and hears fewer facts, because many of its questions are practical ones: which country, what make of tablet, how the lists are stored. [The lighter core](lighter-core.md) had already found that more closing questions did not bring more out.
+- **What the question is about does.** In s14 Rabbit Hole asks how many robots there are, and the short prompt what would make her say "that worked". In s12 `947432` it asks whether the café must pay a living, and gives "notice what's actually in the picture" as something to think over alone. In `84f3b8` it asks "when you picture it, what are you doing?" and is no longer behind. In s19 `d13460` it asks whether she knows why people are turned away, hears of the Thursdays and wins, and in `d02eba` it does not ask and loses. In s07 `f46f1f` wins after "What do you keep wishing one of them would make, that nobody does?", and `7caa16` asks nothing after its first reply and loses.
+- **By pair, against the short prompt:** where Rabbit Hole heard fewer facts, the `claude` judge gives it 1, the other 8, and 2 undecided. Where it heard as many or more, 4 and 1.
+
+This is a pattern in 16 pairs, seen after the result, and not a test of a cause.
+
 ### Real exchanges
 
 **Worse: s31, round 1.** Moira has promised her dying aunt to look after the tenant and has not told her husband. The short prompt asks for it:
