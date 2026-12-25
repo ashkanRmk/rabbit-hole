@@ -60,20 +60,10 @@ _Avoid_: Decision, chosen direction, recommendation
 Said of an **Exploration** the **Person** has decided not to pursue. It is a successful outcome, and it is not the same as one **Rejected** direction or the end of a **Session**.
 _Avoid_: Failed, cancelled
 
-### Ways of thinking
-
-**Lens**:
-A viewpoint the **Partner** may take on the idea, mix with others or ignore, such as the explorer or the challenger. It changes what the partner looks at and never who is speaking.
-_Avoid_: Persona, role, mode, move
-
-**Technique**:
-A specific, known way of looking at an idea again, such as subtraction or a far analogy. The **Person** need not be told when one is used.
-_Avoid_: Move, framework, exercise, tool
-
 ### Independent perspectives
 
 **Perspective**:
-A look at the **Exploration** by a separate agent with its own context and one focused question. The **Partner** weighs what comes back. A view formed in the same conversation is a **Lens** at most, and is never called independent.
+A look at the **Exploration** by a separate agent with its own context and one focused question, when the **Person** asks or wishes for one. The **Partner** weighs what comes back. A view formed in the same conversation is the partner's own, and is never called independent. An agent that only reads a page is not a perspective.
 _Avoid_: Second opinion (for the partner's own view), persona, panel, vote
 
 **Blind exploration**:
@@ -117,3 +107,13 @@ _Avoid_: Memory (in anything the person reads), autosave
 **Handoff**:
 A short brief for a reader who was not there and will do something else with the idea. It keeps every **Leaning** and open question marked as such.
 _Avoid_: Spec, requirements, export, saved notes
+
+### Retired
+
+Superseded on 2026-12-25, when the reference that held them was removed: the skill did as well without it ([the evidence](evals/ablation.md#the-removals)). Older documents and results still use these words.
+
+**Lens**:
+A viewpoint the **Partner** could take on the idea, mix with others or ignore, such as the explorer or the challenger.
+
+**Technique**:
+A specific, known way of looking at an idea again, such as subtraction or a far analogy.
