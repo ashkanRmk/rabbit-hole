@@ -52,9 +52,9 @@ export const HOSTS = {
         for (const { type, name, input } of event.message.content) {
           if (type !== 'tool_use') continue;
           if (name === 'Skill') seen.skills.push(input.skill);
-          if (name === 'Read' && input.file_path?.endsWith(`${SKILL}/SKILL.md`)) seen.skills.push(SKILL);
-          // Read may only mean that the model looked the file up, for example to learn where notes are kept.
-          if (seen.skills.includes(SKILL)) seen.loaded_by ??= `${name} tool`;
+          if (name === 'Skill' && input.skill === SKILL) seen.loaded_by = 'Skill tool';
+          // Opening the file is no start. It may only mean that the model looked something up, such as where notes are kept.
+          if (name === 'Read' && input.file_path?.endsWith(`${SKILL}/SKILL.md`)) seen.loaded_by ??= 'Read tool';
         }
       }
       if (event.type === 'result') {
@@ -74,6 +74,7 @@ export const HOSTS = {
       ...(descriptions ? ['--disable', 'omit_skill_descriptions'] : []),
       '-C', folder, '--json', '-m', model, '-',
     ]],
+    // Codex has no call for a skill. It opens the file, so here that is the only sign of a start.
     read(event, seen) {
       if (event.item?.type === 'command_execution' && event.item.command.includes(`${SKILL}/SKILL.md`)) {
         seen.skills.push(SKILL);
@@ -127,7 +128,7 @@ async function session(host, test, options) {
     const { files, deleted } = difference(before, snapshot(folder, INSTALLED));
     return {
       id: test.id, expect: test.expect, fired: error ? null : fired, loaded_by: seen.loaded_by, error,
-      reply: fired && (test.expect === 'quiet' || options.finish) ? seen.reply : null, // For a person to read: did the skill shape it?
+      reply: seen.loaded_by && (test.expect === 'quiet' || options.finish) ? seen.reply : null, // For a person to read: did the skill shape it?
       // What the session left in the folder, and the text of the notes if it made any.
       changed: [...files.map((file) => file.path), ...deleted], notes: files.filter((file) => NOTES.test(file.path)).map(({ path: name, content }) => ({ path: name, content })),
       commits: Number(await git('rev-list', '--count', 'HEAD')) - 1,
@@ -144,8 +145,9 @@ export function summary(runs, cases) {
   const groups = [...new Set(cases.map(({ expect }) => expect))].map((expect) => `Should ${expect === 'fire' ? 'start' : 'stay quiet'}: started in ${tally(usable.filter((item) => item.expect === expect))}.`);
   const lost = runs.length - usable.length;
   const noted = cases.filter(({ id }) => runs.some((item) => item.id === id && item.notes?.length)).map(({ id }) => `${id} in ${runs.filter((item) => item.id === id && item.notes?.length).length}`);
+  const read = cases.map(({ id }) => [id, usable.filter((item) => item.id === id && !item.fired && item.loaded_by).length]).filter(([, n]) => n).map(([id, n]) => `${id} in ${n}`);
   const committed = runs.filter((item) => item.commits).map(({ id }) => id);
-  return ['| Prompt | Expected | Started | Text |', '|---|---|---|---|', ...rows, '', ...groups, `Left notes behind: ${noted.join(', ') || 'none'}. Committed something: ${committed.join(', ') || 'none'}.`, ...(lost ? [`Sessions without a result, not counted: ${lost}.`] : [])].join('\n');
+  return ['| Prompt | Expected | Started | Text |', '|---|---|---|---|', ...rows, '', ...groups, `Opened the skill's file without starting it, which is not counted above: ${read.join(', ') || 'none'}.`, `Left notes behind: ${noted.join(', ') || 'none'}. Committed something: ${committed.join(', ') || 'none'}.`, ...(lost ? [`Sessions without a result, not counted: ${lost}.`] : [])].join('\n');
 }
 
 if (import.meta.main) {
@@ -167,7 +169,7 @@ if (import.meta.main) {
   await inParallel(Array.from({ length: Number(values.runs) }, () => cases).flat(), values.jobs, async (test) => {
     const result = await session(values.host, test, options);
     runs.push(result);
-    console.error(`${result.id}: ${result.error ?? (result.fired ? 'started' : 'quiet')} (${result.seconds}s)`);
+    console.error(`${result.id}: ${result.error ?? (result.fired ? 'started' : result.loaded_by ? 'only opened the file' : 'quiet')} (${result.seconds}s)`);
   });
   runs.sort((a, b) => a.id.localeCompare(b.id));
   const record = {
