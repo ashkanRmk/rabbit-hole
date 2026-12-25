@@ -38,7 +38,7 @@ You need Node 24.2 or later. There is nothing to install.
 node --test evals/harness/test/*.test.mjs
 ```
 
-These tests use stand-ins for the models and cost nothing. Everything else in the harness makes real calls on your account. One conversation has cost about $0.20 to $0.50. Read [the harness guide](evals/harness/README.md) first.
+These tests use stand-ins for the models and cost nothing. Keep the file pattern: a bare `node --test` also runs `judge-check.mjs`, which asks the real judge and costs money. Everything else in the harness makes real calls on your account. One conversation has cost about $0.20 to $0.50. Read [the harness guide](evals/harness/README.md) first.
 
 Say of every result what it is: executed, simulated, model-judged, static or unverified. Never write down a result that no run produced. Raw output, local paths and e-mail addresses stay out of commits.
 
