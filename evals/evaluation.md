@@ -7,6 +7,7 @@ Results for issue #16. Two questions: does a person get a better conversation th
 Added after the last result. The plan below it is as it was committed.
 
 1. **A person gets a better conversation than from the same model alone.** Preferred in 12 of 16 pairs against 3 by one judge and in 11 against 3 by the other. By the measure fixed beforehand that is a win.
+   *Added at the merge:* the eight scenarios are the ones the skill was written with, so this is not yet shown for ideas it has not met. See [what the win survives](#added-at-the-merge-what-the-win-survives).
 2. **Against 53 words of instructions it is too close to call**: 9 to 4 and 8 to 4, with a level second round. Those 53 words bring as much insight. The skill adds a more natural manner, better questions, shorter replies and a memory.
 3. **It cannot be trusted with the idea without reservation yet.** Two gates do not hold:
    - **Scope fails.** In s03 it wrote a full automation the first time the person asked for one.
@@ -478,6 +479,21 @@ As Claude Code reports it.
 - **Blinding is partial.** A reply that names `IDEA.md` gives Rabbit Hole away.
 - **16 pairs are 8 scenarios twice**, and round 1 is against the same baseline runs as in #27.
 - **I am a Claude model too**, and wrote the plan, read the transcripts and wrote this.
+
+### Added at the merge: what the win survives
+
+By a second reader, also a Claude model, who recomputed the tallies, scores, gates and costs from the stored records. They are as reported.
+
+**The largest limit was missing above: the skill was written with these scenarios.** Before this evaluation it had run 79 times on the eight, 29 of them on s02, and its author read those runs between one wording and the next. No scenario it had not met was compared with `no-skill`. The claim holds for these eight and is **unverified** beyond them.
+
+What does not explain the win:
+
+- **Selection.** The plan was committed two seconds before the first run started. All 32 new runs worked at the first attempt and all are counted.
+- **Unequal conditions.** Host version, models, flags, tools, turn limit and scenario hashes are the same in all 48. The harness changed after #27, but not in what the partner or the person is sent on Claude Code. Round 2, where everything ran side by side, is 6–1–1 with both judges.
+- **A more generous person.** Both judges saw a private fact come out unasked in 5 of 16 conversations with Rabbit Hole, 7 of 16 without a skill and 4 of 16 with the short prompt. Where neither side of a pair had one, it is 5 to 2 against `no-skill` with both judges.
+- **The name of the file, as far as can be seen.** All 16 Rabbit Hole packets name `IDEA.md` and no other packet does, so the result cannot be split by it. Older batches speak against it: an earlier core that never named the file had 6 to 2 and 5 to 0 against the `no-skill` runs of #27, and versions that name it were preferred to versions that do not 5 to 8 and 4 to 6. No judge gave the file as a reason for a preference, and one called it a blemish.
+
+What cannot be ruled out: **length**. Rabbit Hole is shorter in 14 of the 16 pairs against `no-skill` and in all 16 against the short prompt, and 11 of the 49 readings it won against `no-skill` name length or density. Being shorter may be part of being better, but this does not say how much.
 
 ## Departures from the plan
 
