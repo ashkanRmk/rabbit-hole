@@ -1,0 +1,114 @@
+# Rabbit Hole
+
+Rabbit Hole is a skill for Claude Code: a text of instructions that the agent reads when it is needed. You bring an idea, a hunch or a frustration that is not ready to be built, and the agent thinks it through with you. It has views of its own, says when it disagrees, and leaves the decisions to you.
+
+**It writes a file.** Your idea is kept in `IDEA.md`, in the folder you are working in, so that you can carry on another day. It appears without asking you first, also when the skill starts by itself inside a code repository. It is not added to `.gitignore`.
+
+**For the conversation alone you may not need it.** In our tests it was no better than this prompt:
+
+> Be my brainstorming partner and help me think something through. Share ideas and angles I might be missing, ask me questions when you need to, and tell me honestly when something doesn't hold up. Let's keep it a conversation, so please don't jump straight to a finished plan. Here's what's on my mind:
+
+The prompt keeps no notes. Our tests compared only the conversations, so whether Rabbit Hole's notes are worth an install is for you to judge.
+
+## Install
+
+For Claude Code, in all your projects (for a single one, copy to its own `.claude/skills/`):
+
+```bash
+git clone https://github.com/ashkanRmk/rabbit-hole.git
+mkdir -p ~/.claude/skills
+cp -R rabbit-hole/skills/rabbit-hole ~/.claude/skills/
+```
+
+We tested the last two lines with a local copy. The first works only once this repository is public.
+
+- **To update**, run `git pull` in the clone and copy the folder again.
+- **To remove it**, delete the `rabbit-hole` folder you copied there.
+
+## Use
+
+- **Start:** type `/rabbit-hole` and what is on your mind. It can also start by itself, for example at "help me think this through".
+- **Continue:** start it again in the same folder. Give each idea a folder of its own.
+- **Stop:** say so, and it adds what the notes still miss. If you just close the window, only the last additions can be lost, because it saves as you talk.
+- **Move on:** ask for a summary to take elsewhere. Asked for code or a plan, it first says what is still open. Ask again and you get it.
+
+Ask for an outside view, and it puts one question to a separate agent: a second AI session that has not followed your talk. It is told to do that only when asked, because [our test](evals/delegation-worth.md) could not show that it helps.
+
+To start it only by name, add this entry to `~/.claude/settings.json`. If you already have that file, merge the entry in and keep the rest:
+
+```json
+{ "skillOverrides": { "rabbit-hole": "user-invocable-only" } }
+```
+
+## What it writes, and where
+
+- **`IDEA.md`**, in the working folder: where the idea started, in your words, how it stands, what was ruled out and why, and what is open. The partner's own thoughts stand apart from yours. [An example](docs/examples.md#the-notes).
+- **`.rabbit-hole/`**, beside it, only if long findings need a place.
+
+It is told to write nothing else, to commit nothing, to keep your edits, and to leave an `IDEA.md` about something else alone. If it cannot save, it should say so.
+
+**If you want no notes**, say so in the talk. In the one test where somebody did, it emptied the file and saved nothing more. No setting turns the notes off for good, so say it each time. To delete them yourself:
+
+```bash
+rm IDEA.md
+rm -r .rabbit-hole   # if there is one
+```
+
+**What leaves your machine.** Your words and the notes go to the model behind Claude Code, as always. It may also search the web. It is told to give neither a search nor a separate agent anything that points to you, and to keep passwords out of the notes. The skill has no scripts or tracking of its own. Remember the notes before you run `git add .` or share the folder.
+
+## A conversation
+
+Philip has found out that his wife is planning a surprise party. He cannot stand them, and hid in the garage for part of his 40th. Now he thinks of having his daughter Jess get this one called off quietly.
+
+> **Rabbit Hole:** I wouldn't do that one. It puts Jess in a rotten spot […] What is it about telling her that you're most dreading: her being hurt about the 40th, or something else?
+>
+> **Philip:** Partly the 40th. It's more that she was out of work from the fall, and it's only these last few weeks I've heard her singing in the house again […]
+>
+> **Rabbit Hole:** Ah. So it isn't the garage again, and I was too quick to say so. You're looking after the singing.
+>
+> That changes my answer. I wouldn't try to call it off any more, by any route. I'd still tell her, but so she can go on planning it with you in on it.
+
+The same model without the skill also spoke against using Jess. It never heard of the singing, and ended here:
+
+> **No skill:** Then that's what to tell her, nearly word for word: "I don't fancy being stood in the middle of a room." […] I'd ask for a different shape before asking for it to be cancelled.
+
+Philip is simulated, and `[…]` marks a cut. In full: [with the skill](evals/runs/s38-the-surprise.rabbit-hole.20261225T080217Z-95abc4/transcript.md), [without](evals/runs/s38-the-surprise.no-skill.20261225T080346Z-2e5b14/transcript.md). This is the clearest of seven pairs, not a typical one. [How it was chosen, and one where the plain model did better](docs/examples.md).
+
+## Does it help?
+
+Two Claude models read pairs of conversations and judged which one served the person better. The figures are pairs won, lost and undecided, for each judge. The ideas were new to the skill.
+
+| | Against the same model without a skill | Against the prompt above |
+| --- | --- | --- |
+| [First test](evals/final.md) | 13–2–1 and 11–1–4: ahead | 5–9–2 and 4–8–4: slightly behind, too close to call |
+| [Second test](evals/asking.md), other people, one sentence of the skill changed | 5–3–0 and 5–2–1: too close to call | 7–4–5 and 4–3–9: too close to call |
+
+So it was clearly ahead of the bare model once, and no better than the prompt. No real person took part: partner, people and judges are all Claude. The simulated people tell most when asked, which favours the prompt, as it asks most.
+
+## Known limits
+
+The model mostly follows its instructions, but nothing enforces them.
+
+- **It can start when you did not mean it.** "Create GitHub issues for the onboarding redesign we decided on yesterday" started it in 6 of 12 sessions, without leaving a file.
+- **If you are stuck and want to find the answer yourself**, it is pleasant company and little help. In the test written for that, the bare model and the prompt [both did better](evals/final.md#part-4-the-development-scenarios-side-by-side).
+- **It can say that it saved something it did not.** Found once in 45 conversations and not in the 34 after them, though nothing was mended. Look at the file when it matters.
+- **It once linked a page it could not open**, against its own rule, and said so.
+- **Notes can hold a thought it never told you**, as in 2 of the last 34 conversations.
+- **Saving takes time.** With an earlier wording the median reply took [about 13 seconds, against 7 without notes](evals/continuation.md#what-it-costs).
+- **It cannot promise** that a save is complete when a reply is cut off, or that two sessions in one folder will not overwrite each other.
+
+## Where it works
+
+**Tested in Claude Code** 2.1.355 on macOS: installing from a local copy, starting by name or [by itself](evals/final.md#part-5-activation), talking, saving and coming back. A new session on another Claude model, given only the folder, also carried on.
+
+**Codex:** no conversation with the present skill, and no move between Codex and Claude Code, has been tested. By its [documentation](https://developers.openai.com/codex/skills) the folder goes to `~/.agents/skills/`. Start it with `$rabbit-hole`, because by default Codex shows the model only the names of skills. An earlier version of this skill, in Codex 0.179.0, started by itself in [20 of 30 requests](evals/activation/codex.json) that should start it. It was also opened in 8 of 30 that it should have left alone.
+
+**Not tested:** installing from GitHub, desktop apps, editor extensions, other agents, Linux, Windows, languages other than English and Persian, and whether the Persian sounds natural.
+
+## More
+
+[Philosophy](docs/philosophy.md) · [Examples](docs/examples.md) · [Contributing](CONTRIBUTING.md) · [Research and design decisions](docs/research.md)
+
+Rabbit Hole learned from the skills of Matt Pocock, Addy Osmani, Lauren Tan (pstack), Garry Tan (gstack), BMad Code (BMAD-METHOD) and Jesse Vincent (superpowers). [Acknowledgements](docs/acknowledgements.md).
+
+[MIT licence](LICENSE), © 2026 Ashkan Rahmani.
