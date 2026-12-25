@@ -87,6 +87,14 @@ Over s24, s03, s25 and s02 that is 185 words, against 220 for the first try and 
 
 **A flaw in c02 `04cbbe`**: to surprise the person it says that in these three years one of their friends had a child, one married and one moved abroad, as if it knew. The rule to label invented details is still in the text. The control and two variants marked the same kind of example as made up. The first try did it too, more mildly: in c02 `1c7156` one photograph is from the day "your mother" left hospital. So both conversations on this scenario with the removals combined did it, and none of the three before. Part 2 should look for it.
 
+**After the review of this part, three sentences changed again**, untested when this was written. Two removals had left half a rule behind:
+
+- "When you see no serious problem, say so plainly" got its other half back: "Say plainly when you disagree, and just as plainly when you see no serious problem."
+- "In a right-to-left language use a table or a list" read like an order to use one. It now only says where a drawing would go.
+- The rule on invented details moved to the part on honesty and says what went wrong in c02: "If you make a detail up, say so, above all when it is about them."
+
+The final test runs on that text. "What ships" above means the text before this change.
+
 ### The gates
 
 The six runs of the text that ships, and three of the first try (c05, c06, s06).
