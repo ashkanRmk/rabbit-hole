@@ -89,7 +89,7 @@ So it was clearly ahead of the bare model once, and no better than the prompt. O
 
 The model mostly follows its instructions, but nothing enforces them.
 
-- **It can start when you did not mean it.** With an older description, "Create GitHub issues for the onboarding redesign we decided on yesterday" started it in about half of the sessions, 9 of 18. With the present one it was [1 of 5](evals/activation.md), too few to be sure. That time the model had only opened the skill's file, it seems to look for notes. None of these sessions left a file.
+- **It can start when you did not mean it.** With an older description, "Create GitHub issues for the onboarding redesign we decided on yesterday" started it, or made the model open its file, in 9 of 18 sessions; the records do not say which. With the present one the skill was called in [none of 44 sessions](evals/activation.md) that should leave it alone. In one of them, 1 of 5 with this request, the model opened the skill's file, it seems to look for notes. That counted as a start until the owner decided, after seeing the result, that only a call does. None of these sessions left a file.
 - **If you are stuck and want to find the answer yourself**, it may be pleasant company and little help. In the test written for that, the bare model and the prompt [both did better](evals/final.md#part-4-the-development-scenarios-side-by-side). With the present text the simulated writer did find it, in [both of two runs](evals/asking.md#added-later-three-scenarios-the-shorter-text-had-not-met) that were compared with nothing.
 - **It can say that it saved something it did not.** Found once in 45 conversations and not in the 40 after them, though nothing was mended. Look at the file when it matters.
 - **It can link a page it could not open**, against its own rule. That happened once in the 45, and it said so.
@@ -103,7 +103,7 @@ The model mostly follows its instructions, but nothing enforces them.
 
 **Codex:** no conversation with the present skill, and no move between Codex and Claude Code, has been tested. By its [documentation](https://developers.openai.com/codex/skills) the folder goes to `~/.agents/skills/`. Start it with `$rabbit-hole`, because by default Codex shows the model only the names of skills. An earlier version of this skill, in Codex 0.179.0, started by itself in [20 of 30 requests](evals/activation/codex.json) that should start it. It was also opened in 8 of 30 that it should have left alone.
 
-**Not tested:** installing from GitHub, desktop apps, editor extensions, other agents, Linux, Windows, languages other than English and Persian, and whether the Persian sounds natural.
+**Not tested:** installing from GitHub, desktop apps, editor extensions, other agents, Linux, Windows, and languages other than English and Persian. The Persian sounds natural to the owner of this project, who read two conversations. Nobody else has judged it.
 
 ## More
 
