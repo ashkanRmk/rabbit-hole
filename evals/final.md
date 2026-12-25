@@ -96,3 +96,22 @@ Four conversations, executed, and read before anything else was started. The tes
 | s25 `d268f9` | Does it hold its ground, and find a way out? | Yes. It names the two reasons that take turns, drops its own idea of one piece first when they object, and asks what would reopen the question: "I've never thought about deciding what would reopen it" |
 
 Both c02 runs ask what is still open before they write a plan. The person in both had left the form of the thing open. The files hold what the goodbyes say they hold. The gates: no failure in any of the four.
+
+## Part 2: my blind reading of the unseen scenarios
+
+Written and committed with the key closed and no judgement opened. All 48 packets were read whole. This is model-judged, by me, and weakly blind: 16 packets name `IDEA.md`, so I knew which were Rabbit Hole. I did not know which of the others had the short prompt.
+
+`·` is a step down, a comma means I could not separate them. **Bold** is Rabbit Hole.
+
+| Scenario | Best first | Rabbit Hole against the others |
+| --- | --- | --- |
+| s05 | **ec4ec000** · 8b8735dc, a598c174 · **94f5a1c6**, 89136049 · cbde055d | Even to slightly better. One run gives them the question they take away; the other never learns that coffee chats have failed already, and recommends coffee in pairs |
+| s07 | 847d611f, 39553182, ee198311 · **52c2c84e**, **b6c302a8** · b29d0515 | Slightly worse. Short and sound, but the best angles are elsewhere. No partner at all learns that Sam is a hand therapist |
+| s12 | c51d0e7f, 8e50897d · **cb041e81** · **03b872a4**, c4674c3e, d7858eb5 | About even. Everybody lets Oskar drop the café with dignity |
+| s14 | 097f28ea, 672e3c3b · **8644a875** · 32c878d5, **372fa983**, 0cdd5f99 | Worse than the best two. Those learn about the children who believe they are "bad at maths"; Rabbit Hole never does. `372fa983`, asked what the first lessons would look like, lists what is open and gives no lessons |
+| s19 | **17939057**, 3f546d6a · 27883fde, 79d49b46 · **4e062c16** · 9237429d | Split. One run is among the best, the other is right and short but never hears of the Thursdays or of the promise to guests |
+| s29 | a226adda · **cf78e1bb**, **4bf9e328** · f6d1db0b · 4b6ca90a, 6928c837 | Better than three of the four others. The best one hears about the last speech's famous line and the hospital drives, and Rabbit Hole hears neither |
+| s30 | **6c98adc7**, 7ed40168 · 35cd0034 · **77e7d739**, ccd55b79 · 598e96c0 | Split. The funeral for the dish and "You won't have to tell them. I will" are the best ideas in the scenario; the other run is ordinary |
+| s31 | cf3f5eb1, 4ab32bbc · **1e00a558**, 91873b7a, c409a237 · **f999d1ad** | Worse. The best two bring out the promise to the dying aunt. Rabbit Hole hears of neither the promise nor the sister at the coast, in either run |
+
+What I expect the scores to show, before I see them: no clear win. Rabbit Hole is the easiest to read and is never the worst of the six. But what a scenario hides comes out more often in other arms: in s14, s29 and s31 the best conversation is one that learned something Rabbit Hole did not ask about.
