@@ -166,6 +166,7 @@ node evals/harness/activation.mjs --host codex --descriptions --out evals/activa
 ```
 
 - Three sessions per prompt (`--runs`), in a small invented project with the skill installed. Other skills on the machine are left out, so the rates say nothing about competition between skills.
+- **In Claude Code, "started" means that the skill was called or that its file was read.** `loaded_by` says which: `Skill tool` or `Read tool`. Older records say "Skill or Read tool". A file that was only read may be no real start, see [`../activation.md`](../activation.md).
 - Codex shows the model only the names of skills by default. `--descriptions` switches the descriptions on.
 - In Codex, "started" means that the model opened `SKILL.md`. It sometimes does that just to see what the file is, so the reply is kept for every near miss and a person must read it.
 - **What a session leaves behind is recorded**: the files it changed, the text of any notes, and commits. The project is a small Git repository, and in Claude Code the session may write in it and use Git, so a near miss that leaves no `IDEA.md` could have left one. Codex cannot write here, so for Codex this says nothing.
