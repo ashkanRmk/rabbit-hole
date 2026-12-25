@@ -9,7 +9,7 @@ The skill is [`skills/rabbit-hole/SKILL.md`](skills/rabbit-hole/SKILL.md), and t
 | [`GLOSSARY.md`](GLOSSARY.md) | The words used here. *Person* and *partner*, for example, have a fixed meaning |
 | [`evals/harness/`](evals/harness/README.md) | How conversations are run, blinded, judged and checked |
 | [`evals/scenarios/`](evals/scenarios/README.md) | The simulated people and their ideas |
-| [`evals/final.md`](evals/final.md), [`evals/asking.md`](evals/asking.md), [`evals/activation.md`](evals/activation.md) | The latest results |
+| [`evals/final.md`](evals/final.md), [`evals/asking.md`](evals/asking.md), [`evals/activation.md`](evals/activation.md), [`evals/saving.md`](evals/saving.md) | The latest results |
 
 ## What helps most
 

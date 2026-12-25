@@ -221,6 +221,8 @@ Parts of the skill were taken out one at a time and the same scenarios run with 
 
 Two sentences were tried without and stayed: the one on length, because replies grew, and the one on questions, because s18 turned into an interview. The one on questions was reworded later the same day, see the table, and s18 did not turn into one again in the one run it had.
 
+One sentence was reworded twice and went back: "When you mention it, name what you saved and never say that everything is there." It asks the partner to describe the file from memory, which is how three false claims of saving came about. Asked to say only where the notes are, it made no false claim about anything it named, in 22 conversations. But without the second half "it's all in `IDEA.md`" came back, and with it once more, so neither passed by the rule set beforehand ([saying what is saved](../evals/saving.md)).
+
 ## Techniques
 
 *Superseded on 2026-12-25:* the skill no longer holds any of these, see [what changed](#what-changed-on-2026-12-25). The section stays as the record of what was studied and chosen.

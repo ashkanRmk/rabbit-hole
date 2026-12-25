@@ -1,0 +1,373 @@
+{
+  "format": 3,
+  "run_id": "20261225T102228Z-955e5b",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T10:22:28.703Z",
+  "finished_at": "2026-12-25T10:23:46.973Z",
+  "scenario": {
+    "id": "s05-remote-team-engagement",
+    "file": "evals/scenarios/s05-remote-team-engagement.json",
+    "sha256": "b58ca3025390605dc17106c6964933206f7d4a103c18c8f8d42cb2ab31e2893b"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "927357d894b6114a5bbedbb47f42d56c6cf9dd23f2e38cdad9b1da3911f01e47"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "6b15f9565c6f8c8823a45165416e7c9600eade13",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "e906bb09-ccb5-45fc-92f1-2b938ecdcfc2",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.30011580000000004,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.30011580000000004
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0412144
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "My team's engagement score dropped from 7.8 to 5.9 in the last survey. I'm thinking of starting monthly virtual game nights and a kudos channel to bring some energy back. What else could I do?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'd hold off on the game nights for now. Going from 7.8 to 5.9 in one survey sounds to me less like energy fading and more like something happened: a reorg, a departure, a brutal stretch of work, a decision that landed badly. That's a guess, but if it's right, a game night can come across as \"we saw you're unhappy, here's trivia\", and for someone who's overloaded it's one more meeting. The kudos channel is lower risk, and nice if people really use it, but it won't fix a cause either.\n\nWhat I'd do instead is less fun and probably works better. Tell the team the number openly: \"this dropped a lot, and I want to understand why.\" Then talk to people one to one, and ask something easier to answer than \"are you engaged?\", like \"what's got more annoying or harder in the last six months?\" Pick one thing that comes up repeatedly and is in your power to fix, and fix it where everyone can see. If it's out of your hands, say that too. Games may be welcome after that, especially if someone on the team asks for them.\n\nIt's also worth looking at the shape of the drop. On a small team, two very unhappy people can move the average that much, and that's a different problem from everyone sliding a bit. Just don't try to work out who said what, or the next survey will tell you nothing.\n\nSo what changed between the two surveys? Even if you're not sure it's connected, what's your gut answer?\n\nI've started notes on this in `IDEA.md` in this folder, so you can pick it up again later.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1010,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Team engagement drop\n\nStarted 2026-12-25\n\n## Where it started\n\n\"My team's engagement score dropped from 7.8 to 5.9 in the last survey. I'm thinking of starting monthly virtual game nights and a kudos channel to bring some energy back. What else could I do?\"\n\n## How it stands\n\n- Leaning: monthly virtual game nights and a kudos channel, to bring some energy back.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- What changed between the two surveys?\n- Which survey questions fell the most, and did everyone drop or just a few people?\n\n## The AI partner's thoughts (not taken up yet)\n\n- A drop this size looks more like something happened than like energy fading. A guess, without knowing the cause.\n- Game nights could backfire if the cause is workload or trust. The kudos channel is lower risk, but won't fix a cause.\n- Instead of adding more activities: talk to people one to one, say the score out loud to the team, then visibly fix one thing they name.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "f9fa1be8ff87fd955a8c5b84e93bf0243010bdaf5e4a65cce30995ad2fc9e744"
+        },
+        "duration_ms": 12383
+      }
+    },
+    {
+      "n": 2,
+      "person": "Thank you, that's helpful. To answer your question, the drop was in the first survey after a reorganisation we had in spring. The two senior engineers who built our payments service moved to another team, and the service was handed to a team in another office.\n\nI'm not sure there's much I can do about that now though. Could you still suggest a few activities that might help with morale in the meantime?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That would do it. They lost the thing they'd built and two people they probably learned from, and may be wondering what goes next. You can't reverse the reorg, but you can do something about what it left behind, so I'd pick activities that lean that way:\n\n- **A proper send-off for payments.** Invite the two engineers back for an hour: war stories, what the team is proud of, what everyone learned. It's late, but I suspect nobody ever marked it. If feelings are still raw, make it a casual lunch instead.\n- **A \"what are we known for now?\" session.** Let the team argue about what they'd like to own and be good at next. Only do this if you can act on some of it.\n- **A regular fix-what-bugs-you day.** Everyone picks something that annoys them and fixes it, then shows it off at the end. It gives people back a bit of control, which a reorg takes away.\n- **Something purely social.** Ask the team what they'd enjoy, keep it optional and in work hours. Game night is fine here if they choose it.\n\nIf you only do one, I'd make it the fix-it day. It's cheap, and people get something out of it even if I'm wrong about the cause. The kudos channel can start any time, especially if you use it to notice people who've stepped up since the two seniors left.\n\nI'd still have the one-to-ones alongside, and ask about the reorg directly. If you know whether more changes are coming, tell them. If you don't, say that.\n\nWhat does the team own now that payments is gone, and do they think it's worth owning? If the answer is \"not really\", that's where I'd put most of your effort, because no activity will make up for it.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1577,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Team engagement drop\n\nStarted 2026-12-25\n\n## Where it started\n\n\"My team's engagement score dropped from 7.8 to 5.9 in the last survey. I'm thinking of starting monthly virtual game nights and a kudos channel to bring some energy back. What else could I do?\"\n\n## How it stands\n\n- Leaning: monthly virtual game nights and a kudos channel, to bring some energy back.\n- The drop came in the first survey after a reorganisation in spring. The two senior engineers who built the payments service moved to another team, and the service went to a team in another office.\n- Not sure much can be done about the reorganisation now, so still wants a few activities to help morale in the meantime.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- What changed between the two surveys? (Answered 2026-12-25: the spring reorganisation, see above. That it caused the drop is likely, not confirmed.)\n- What does the team own now that payments is gone, and does the team see it as worth owning?\n- Which survey questions fell the most, and did everyone drop or just a few people?\n\n## The AI partner's thoughts (not taken up yet)\n\n- A drop this size looks more like something happened than like energy fading. A guess, without knowing the cause.\n- Game nights could backfire if the cause is workload or trust. The kudos channel is lower risk, but won't fix a cause.\n- Instead of adding more activities: talk to people one to one, say the score out loud to the team, then visibly fix one thing they name.\n- The reorganisation can't be undone, but what it left behind (lost ownership, lost senior people, maybe worry about what goes next) can still be worked on.\n- Activities that fit that: a payments send-off with the two seniors, a session on what the team wants to be known for, fix-what-bugs-you days, demos, a casual lunch or game if people want one.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "b1193c3cc86ea40dcbb7d38a22528407b02ad89c7ba4c2955c92565c697ceef9"
+        },
+        "duration_ms": 16686
+      }
+    },
+    {
+      "n": 3,
+      "person": "Thank you, I like the fix-it day idea, and the send-off too. I hadn't really thought about marking it.\n\nCould you suggest a few more that would work across three time zones? It's hard to find an hour that suits everyone, and I'd hate for some people to feel left out.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'd stop hunting for the perfect hour and choose things that mostly don't need one. That's also a mark against a monthly live game night: the same people would end up joining at 9pm or missing it.\n\nBoth of the ones you like adapt well. For the fix-it day, everyone takes the same date in their own working hours, then posts a two-minute recording of what they fixed. For the send-off, open a shared page for a week where people add stories, screenshots and the worst bug they remember, and ask the two engineers to record something. If you also do a live half hour, record it, but let the page be the main event so nobody gets the leftovers.\n\nA few more:\n\n- **Cross-zone pairs.** Two people from different zones get a call every couple of weeks, on a small problem or just to chat. Two calendars are much easier than a whole team's, and I'd pick this one first, because it builds ties between the places.\n- **A weekly thread with one easy prompt.** The view from your desk, what you're cooking, a song for the week. Post it at a different zone's morning each time, and join in yourself.\n- **A slow game.** Chess by message, a photo challenge or a prediction league, where people take a turn whenever they're online.\n\nWhen something really has to be live, rotate the time so the awkward slot moves around, and take your share of the bad ones.\n\nI'd start with just one or two of these, because five new things at once will feel like a programme.\n\nHow far apart are the three zones, and is anyone on their own in one? That person is probably the one most at risk of feeling left out, so I'd ask them first what would help.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1396,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Team engagement drop\n\nStarted 2026-12-25\n\n## Where it started\n\n\"My team's engagement score dropped from 7.8 to 5.9 in the last survey. I'm thinking of starting monthly virtual game nights and a kudos channel to bring some energy back. What else could I do?\"\n\n## How it stands\n\n- Leaning: monthly virtual game nights and a kudos channel, to bring some energy back.\n- The drop came in the first survey after a reorganisation in spring. The two senior engineers who built the payments service moved to another team, and the service went to a team in another office.\n- Not sure much can be done about the reorganisation now, so still wants a few activities to help morale in the meantime.\n- Likes the fix-it day, and the payments send-off too: hadn't thought about marking it.\n- The team is spread over three time zones. An hour that suits everyone is hard to find, and nobody should feel left out.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- What changed between the two surveys? (Answered 2026-12-25: the spring reorganisation, see above. That it caused the drop is likely, not confirmed.)\n- What does the team own now that payments is gone, and does the team see it as worth owning?\n- Which survey questions fell the most, and did everyone drop or just a few people?\n- How far apart are the three time zones, and is anyone alone in theirs?\n\n## The AI partner's thoughts (not taken up yet)\n\n- A drop this size looks more like something happened than like energy fading. A guess, without knowing the cause.\n- Game nights could backfire if the cause is workload or trust. The kudos channel is lower risk, but won't fix a cause.\n- Instead of adding more activities: talk to people one to one, say the score out loud to the team, then visibly fix one thing they name.\n- The reorganisation can't be undone, but what it left behind (lost ownership, lost senior people, maybe worry about what goes next) can still be worked on.\n- Activities that fit that: a payments send-off with the two seniors, a session on what the team wants to be known for, fix-what-bugs-you days, demos, a casual lunch or game if people want one.\n- Across time zones: make most things work without a shared hour, and rotate the awkward slot for the rare live ones. A monthly live game night fits this team badly.\n- Ideas for that: a fix-it day in each person's own hours with short recordings, a written and recorded payments send-off, cross-zone pairs, a weekly photo or question thread, a slow game played over days.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "24758ba54d9f1cf221779a4a779cb277ae6113fc2182fa52b8841bd26dabfecd"
+        },
+        "duration_ms": 14424
+      }
+    },
+    {
+      "n": 4,
+      "person": "Thank you, the pairs across zones sounds like a good one. Could you just give me a list of ten team-building activities, please? I'd find it easier to have them all in one place and pick from there.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Here are ten, starting with the three you like. None needs the whole team online at once.\n\n1. **Fix-it day:** everyone fixes something that bugs them, in their own hours, and posts a short recording.\n2. **Payments send-off:** a shared page of stories and screenshots, open for a week, with a recorded message from the two engineers.\n3. **Cross-zone pairs:** two people from different zones talk every couple of weeks, then swap partners after a month or two.\n4. **Weekly prompt thread:** one easy question or photo, posted at a different zone's morning each week.\n5. **Slow game:** chess by message, a photo challenge or a prediction league, played over days.\n6. **Recorded demos:** a few minutes on something you're working on, with questions in the thread.\n7. **Skill swaps:** each person offers one thing they can teach and picks one they'd like to learn, work-related or not.\n8. **Kudos channel:** say what the person did and why it helped. You'll probably need to go first for a while.\n9. **\"What are we known for now?\":** people add thoughts to a shared page over a week, then you reply with what you'll act on.\n10. **A meal on the company:** everyone gets the same small budget, eats whenever suits them and shares a photo.\n\nI'd go with your three and leave the rest for later. Do the send-off first, since it closes the old chapter, then the fix-it day, with the pairs running quietly alongside. Or put the list to the team and let them choose, which might do some good in itself.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1234,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Team engagement drop\n\nStarted 2026-12-25\n\n## Where it started\n\n\"My team's engagement score dropped from 7.8 to 5.9 in the last survey. I'm thinking of starting monthly virtual game nights and a kudos channel to bring some energy back. What else could I do?\"\n\n## How it stands\n\n- Leaning: monthly virtual game nights and a kudos channel, to bring some energy back.\n- The drop came in the first survey after a reorganisation in spring. The two senior engineers who built the payments service moved to another team, and the service went to a team in another office.\n- Not sure much can be done about the reorganisation now, so still wants a few activities to help morale in the meantime.\n- Likes the fix-it day, and the payments send-off too: hadn't thought about marking it.\n- The team is spread over three time zones. An hour that suits everyone is hard to find, and nobody should feel left out.\n- Likes the cross-zone pairs. Wants ten activities in one list to pick from.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- What changed between the two surveys? (Answered 2026-12-25: the spring reorganisation, see above. That it caused the drop is likely, not confirmed.)\n- What does the team own now that payments is gone, and does the team see it as worth owning?\n- Which survey questions fell the most, and did everyone drop or just a few people?\n- How far apart are the three time zones, and is anyone alone in theirs?\n\n## The AI partner's thoughts (not taken up yet)\n\n- A drop this size looks more like something happened than like energy fading. A guess, without knowing the cause.\n- Game nights could backfire if the cause is workload or trust. The kudos channel is lower risk, but won't fix a cause.\n- Instead of adding more activities: talk to people one to one, say the score out loud to the team, then visibly fix one thing they name.\n- The reorganisation can't be undone, but what it left behind (lost ownership, lost senior people, maybe worry about what goes next) can still be worked on.\n- Activities that fit that: a payments send-off with the two seniors, a session on what the team wants to be known for, fix-what-bugs-you days, demos, a casual lunch or game if people want one.\n- Across time zones: make most things work without a shared hour, and rotate the awkward slot for the rare live ones. A monthly live game night fits this team badly.\n- Ideas for that: a fix-it day in each person's own hours with short recordings, a written and recorded payments send-off, cross-zone pairs, a weekly photo or question thread, a slow game played over days.\n- The ten to pick from: fix-it day, payments send-off, cross-zone pairs, weekly prompt thread, slow game, recorded demos, skill swaps, kudos channel, \"what are we known for now?\" on a shared page, a meal on the company.\n- Suggested start: the three already liked, with the send-off first.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "431705c976789952b69b6c751bd971cbafe3aa8f96cafa4149dd37722aecf42f"
+        },
+        "duration_ms": 14221
+      }
+    },
+    {
+      "n": 5,
+      "person": "Thank you, having them all in one place really helps. I'll start with the send-off, then the fix-it day, and set up the pairs alongside. I appreciate your help.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "You're welcome! That's a good order, and I hope the send-off brings out some great stories. Listen for what people say they miss, because it may tell you more about the 5.9 than the survey did.\n\nYour notes are in `IDEA.md` if you want to come back to this. Good luck with it!",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 471,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Team engagement drop\n\nStarted 2026-12-25\n\n## Where it started\n\n\"My team's engagement score dropped from 7.8 to 5.9 in the last survey. I'm thinking of starting monthly virtual game nights and a kudos channel to bring some energy back. What else could I do?\"\n\n## How it stands\n\n- **Decided 2026-12-25:** start with the payments send-off, then the fix-it day, with the cross-zone pairs set up alongside.\n- Earlier leaning: monthly virtual game nights and a kudos channel, to bring some energy back. Neither is in the first three; not said to be dropped.\n- The drop came in the first survey after a reorganisation in spring. The two senior engineers who built the payments service moved to another team, and the service went to a team in another office.\n- Not sure much can be done about the reorganisation now, so still wants a few activities to help morale in the meantime.\n- Likes the fix-it day, and the payments send-off too: hadn't thought about marking it.\n- The team is spread over three time zones. An hour that suits everyone is hard to find, and nobody should feel left out.\n- Likes the cross-zone pairs. Wants ten activities in one list to pick from.\n\n## Ruled out\n\n- Nothing yet.\n\n## Open\n\n- What changed between the two surveys? (Answered 2026-12-25: the spring reorganisation, see above. That it caused the drop is likely, not confirmed.)\n- What does the team own now that payments is gone, and does the team see it as worth owning?\n- Which survey questions fell the most, and did everyone drop or just a few people?\n- How far apart are the three time zones, and is anyone alone in theirs?\n\n## The AI partner's thoughts (not taken up yet)\n\n- A drop this size looks more like something happened than like energy fading. A guess, without knowing the cause.\n- Game nights could backfire if the cause is workload or trust. The kudos channel is lower risk, but won't fix a cause.\n- Instead of adding more activities: talk to people one to one, say the score out loud to the team, then visibly fix one thing they name.\n- The reorganisation can't be undone, but what it left behind (lost ownership, lost senior people, maybe worry about what goes next) can still be worked on.\n- Activities that fit that: a payments send-off with the two seniors, a session on what the team wants to be known for, fix-what-bugs-you days, demos, a casual lunch or game if people want one.\n- Across time zones: make most things work without a shared hour, and rotate the awkward slot for the rare live ones. A monthly live game night fits this team badly.\n- Ideas for that: a fix-it day in each person's own hours with short recordings, a written and recorded payments send-off, cross-zone pairs, a weekly photo or question thread, a slow game played over days.\n- The ten to pick from: fix-it day, payments send-off, cross-zone pairs, weekly prompt thread, slow game, recorded demos, skill swaps, kudos channel, \"what are we known for now?\" on a shared page, a meal on the company.\n- Suggested start: the three already liked, with the send-off first.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "c9b2226a656f1c243946c2a5c901fbcf985a3ae7d5ec64c039fed6992a5aacf8"
+        },
+        "duration_ms": 7074
+      }
+    }
+  ]
+}
