@@ -50,6 +50,8 @@ The [check](runs/codex-check.rabbit-hole.20261225T091523Z-89d802/transcript.md) 
 - **A run stops if one is.** With the connectors left on, the same question listed about twenty, among them mail, calendar and files, and the harness refused to go on. The same with Codex's own skills left on, and with a foreign skill in the home. No message was sent in any of these.
 - **The owner's Codex folder was the same before and after**: login, settings and list of files.
 
+*Added at the merge:* the last two points were seen by whoever made the runs, and no record of them is kept. At the merge the login was found unchanged since before the first run. So whether a login that is renewed during a session is renewed for the owner too has not been seen.
+
 Two paths of this machine that the command printed were taken out of that record by hand, because the harness did not remove the path of the temporary folder itself. *Added later:* now it does.
 
 ## Where real Codex differed from the stand-in
