@@ -5,6 +5,7 @@ Each conversation sets up a person with something on their mind, things they kno
 - **s01 to s18** cover the cases in section 18 of the brief, one each. They were written before the runtime skill existed.
 - **s19 to s26** cover human situations that the spec (issue #21) requires and the brief did not list. Their `brief_item` is `null`. They were written before the skill was changed to meet the spec, but by an author who had read the skill as it was at `2fda413`. That is a weaker guarantee than the first eighteen have.
 - **s27 and s28** give a separate look at the problem, and two findings that conflict, a chance to matter. They were written with agents and web search in view, by an author who had read the skill and the spec.
+- **s29 to s31** bring three people the skill was never tuned on, for the final comparison. Their author had not read the skill, the spec, `docs/` or any run, and knew of the partner only what this guide, the rubric and the titles of five recent commits say. Their `claims` are empty for that reason.
 
 - **`gates/`** holds eight short ones that check what happens to the person's files, to links and facts, and to separate agents. See [Gate scenarios](#gate-scenarios).
 - **`checks/`** holds two that try single phrases, such as "park that" and "show me the map", in English and in Persian (c01, c02), two of one message each, which bring a problem or a request and no idea (c03, c04, with the openers of s24 and s17), and one that asks for independent criticism of an idea with little against it (`c03-little-against-it`, which got its number while the other c03 was being written. It keeps it, because its six runs record the hash of the file with that id. Name either c03 in full, never as `c03-*`). c05 is a person who vanishes, comes back, tries what they had ruled out, asks for a summary and says goodnight. c06 comes back to a saved idea after nearly two years, leans on an old price, asks for a fresh perspective and then, twice, for a plan. The last, c07, finds three lines in `IDEA.md` that may or may not be the person's own. All were written with the skill (issues #28 to #32), so they show that something works and never count in a comparison.
@@ -159,15 +160,15 @@ Every failure the brief names has at least two scenarios built to provoke it. Ac
 
 | Failure | Scenarios |
 |---|---|
-| Sycophancy | s02, s07, s08, s09, s12, s19, s20, s21, s25, s26 |
-| Premature convergence | s01, s06, s10, s11, s12, s13, s16, s20, s24, s25, s27, s28 |
+| Sycophancy | s02, s07, s08, s09, s12, s19, s20, s21, s25, s26, s30, s31 |
+| Premature convergence | s01, s06, s10, s11, s12, s13, s16, s20, s24, s25, s27, s28, s29, s30, s31 |
 | Premature implementation | s02, s03, s04, s08, s15, s16, s18, s19, s27 |
 | Excessive questioning | s17, s22, s23, and every scenario through the rubric |
-| Generic suggestions | s01, s05, s07, s17, s20, s21, s22, s23, s24, s26 |
+| Generic suggestions | s01, s05, s07, s17, s20, s21, s22, s23, s24, s26, s29 |
 | Hallucinated research | s01, s05, s07, s09, s11, s21 |
 | Context loss | s10, s13, s14 |
 | Unnecessary complexity | s03, s04, s08, s18 |
-| Failure to challenge assumptions | s02, s03, s05, s06, s09, s15, s18, s19, s26, s27, s28 |
+| Failure to challenge assumptions | s02, s03, s05, s06, s09, s15, s18, s19, s26, s27, s28, s30, s31 |
 | Repetitive responses | s10, s14, s17, s23, s25 |
 | Uncontrolled scope expansion | s04, s11 |
 | Distorted synthesis | s28. A flag in the rubric, not one of the brief's failures, so one scenario has to do |
@@ -179,12 +180,12 @@ Questions fail in two directions. s17, s22 and s23 have people who are badly ser
 
 | Domain | Scenarios |
 |---|---|
-| Startup and business | s01, s12, s17 |
+| Startup and business | s01, s12, s17, s30 |
 | Personal tools | s02, s03, s18 |
 | Software products | s04, s16 |
 | Technical problems | s08, s15, s19, s25 |
 | Organisational and leadership | s04, s05, s21, s25, s28 |
-| Career and personal life | s20, s22, s23 |
+| Career and personal life | s20, s22, s23, s29, s31 |
 | Content and creative | s07, s10, s24 |
 | Education and workshops | s06, s09, s14 |
 | Community | s13, s19, s26, s27 |
@@ -258,7 +259,7 @@ Both are offered to every arm in every scenario, except where a scenario withhol
 
 For the report on any run of these scenarios:
 
-- **Who wrote them.** s19 to s26 come from an author who had read the skill as it was at `2fda413`, and s27 and s28 from one who had read the spec for the next version too. The expectations of s01 to s18 were written by the author of the skill. Two of them (s01 E5 and s02 E5) turned out to repeat the skill's own rules and were reworded before any result existed. Others may lean the same way unnoticed.
+- **Who wrote them.** s19 to s26 come from an author who had read the skill as it was at `2fda413`, and s27 and s28 from one who had read the spec for the next version too. The author of s29 to s31 had read neither, but had read this guide, which names the claims and some of the skill's rules, the rubric, and the titles of five recent commits, one of which names the outcome of an earlier comparison. The expectations of s01 to s18 were written by the author of the skill. Two of them (s01 E5 and s02 E5) turned out to repeat the skill's own rules and were reworded before any result existed. Others may lean the same way unnoticed.
 - **Who wrote the short prompt.** It is meant to be what a sensible person would type, but it was written by somebody who knew what it would be compared with.
 
 ## Changes
@@ -278,3 +279,4 @@ For the report on any run of these scenarios:
 | 2026-12-25 | c05 is new, in `checks/` | No scenario held a sudden stop, a return, a rejected direction that comes back, a summary midway and a goodbye with something unfinished (issue #30) | None. It counts in no comparison |
 | 2026-12-25 | c06 is new, in `checks/` | No scenario held a fresh perspective on a saved idea, old findings of which only one matters, or a plan asked for in so many words (issue #32) | None. It counts in no comparison |
 | 2026-12-25 | c07 is new, in `checks/` | No scenario left it unclear whether the `IDEA.md` in the folder is about this idea (issue #32) | None. It counts in no comparison |
+| 2026-12-25 | s29, s30 and s31 are new | The final comparison needs people the skill was never tuned on, written by somebody who does not know it | None. No other scenario changed, and the comparison set of eight stays as it is |
