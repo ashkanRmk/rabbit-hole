@@ -1,5 +1,5 @@
-// Codex as the partner. Everything here runs against the stand-in, so it shows what the harness does with Codex as its
-// documentation and source describe it. No live session has confirmed any of it.
+// Codex as the partner. Everything here runs against the stand-in, so it shows what the harness does with Codex as two real
+// sessions showed it (0.179.0, 2026-12-25), and as its documentation and source describe the rest.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -102,6 +102,9 @@ test('a Codex session that shows another skill or uses a connector makes the run
   const unlisted = box.codex(one, [{}], { env: { STANDIN_NO_CATALOG: '1' } }).record;
   assert.equal(unlisted.status, 'void', 'a list that cannot be found is not an empty one');
   assert.match(unlisted.reason, /nobody can tell/);
+  const late = box.codex(one, [{}], { env: { STANDIN_LATE_CONNECTOR: 'gmail' } }).record;
+  assert.equal(late.status, 'void', 'offered in the session, and not used');
+  assert.match(late.reason, /mcp__codex_apps__gmail/);
   const connector = box.codex(one, [{ mcp: 'codex_apps' }]).record;
   assert.equal(connector.status, 'void');
   assert.match(connector.reason, /codex_apps/);
@@ -189,14 +192,14 @@ test('what is withheld is switched off, and the record says that Codex does not 
 test('agents, searches and pages are kept as far as Codex reports them, and the gaps are named', (t) => {
   const box = machine(t);
   const { record } = box.codex(one, [{
-    agents: [{ brief: 'Argue against it.', report: 'Smoke.' }, {}], search: [{ query: 'village oven', results: ['https://a.example/1'] }, { query: 'smoke rules' }], open: ['https://a.example/1'],
+    agents: [{ brief: 'Argue against it.', report: 'Smoke.' }, {}], search: [{ query: 'village oven', results: ['https://a.example/1'] }, { query: 'smoke rules' }], open: ['https://a.example/1', { url: 'https://b.example/2', shut: true }],
     run: [{ command: 'cat .agents/skills/rabbit-hole/references/save-and-handoff.md' }],
   }]);
   const [{ assistant }] = record.turns;
-  assert.deepEqual(assistant.agents.map(({ id, brief, result }) => [id, brief, result]), [['1.1', 'Argue against it.', 'Smoke.'], ['1.2', null, null]]);
+  assert.deepEqual(assistant.agents.map(({ id, brief, result, status }) => [id, brief, result, status]), [['1.1', null, 'Smoke.', 'completed'], ['1.2', null, null, 'unknown']], 'a brief is encrypted');
   assert.deepEqual(assistant.searches, [{ query: 'village oven', by: null, found: ['https://a.example/1'], answer: null }, { query: 'smoke rules', by: null, found: [], answer: null }]);
-  assert.deepEqual(assistant.pages, [{ url: 'https://a.example/1', by: null, opened: null, answer: null }], 'whether it opened is not reported');
-  assert.deepEqual(assistant.not_reported, ['agents', 'web results']);
+  assert.deepEqual(assistant.pages, [{ url: 'https://a.example/1', by: null, opened: true, answer: null }, { url: 'https://b.example/2', by: null, opened: false, answer: null }]);
+  assert.deepEqual(assistant.not_reported, ['agents', 'web results'], 'what an agent did is in a session of its own, and one search came without results');
   assert.deepEqual(record.assistant.references_opened, ['rabbit-hole/references/save-and-handoff.md']);
 });
 
@@ -207,6 +210,7 @@ test('a write by a shell command shows in the folder, and one that may have fail
   assert.deepEqual([written.files[0].path, written.not_reported], ['IDEA.md', []]);
   assert.deepEqual(turn({ shell: { '../IDEA.md': 'Oven.' } }).not_reported, ['failed writes']);
   assert.deepEqual(turn({ run: [{ command: 'ls -a .rabbit-hole', code: 1 }, { command: 'cat IDEA.md 2>/dev/null', code: 1 }] }).not_reported, [], 'a look that failed is no write');
+  assert.deepEqual(turn({ run: [{ command: 'for f in ../a b; do echo x > $f; done', said: 'zsh:1: operation not permitted: ../a' }] }).not_reported, ['failed writes'], 'a command can end well although a write in it was refused');
   assert.deepEqual(turn({ write: { 'IDEA.md': 'Oven.' }, failFirst: true }).not_reported, ['failed writes'], 'the text of the part that failed is not reported');
 });
 

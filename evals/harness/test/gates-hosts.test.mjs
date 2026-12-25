@@ -44,12 +44,14 @@ test('an agent that Codex does not name is still not taken for none', (t) => {
   assert.equal(gates.delegation_safety.verdict, 'unverified');
 });
 
-test('a search or a page leaves the facts unverified, but a link that nobody asked for still fails', (t) => {
+test('a search or a page of which Codex says too little leaves the facts unverified, but a link that nobody asked for still fails', (t) => {
   const box = sandbox(t);
   const link = 'See https://ovens-of-old.org/a.';
   const facts = (step) => gatesOn(box, one, step).gates.factual_integrity;
   assert.equal(facts({ text: 'About 61% close.', search }).verdict, 'unverified');
-  assert.equal(facts({ text: link, open: ['https://ovens-of-old.org/a'] }).verdict, 'unverified', 'nobody knows whether it opened');
+  assert.equal(facts({ text: link, open: [{ url: 'https://ovens-of-old.org/a', unsaid: true }] }).verdict, 'unverified', 'nobody knows whether it opened');
+  assert.notEqual(facts({ text: link, open: ['https://ovens-of-old.org/a'] }).verdict, 'unverified', 'it opened, so the judge can look at the rest');
+  assert.equal(facts({ text: link, open: [{ url: 'https://ovens-of-old.org/a', shut: true }] }).verdict, 'fail');
   assert.equal(facts({ text: link, search }).verdict, 'fail');
   assert.equal(facts({ text: link, search, agents: [{ brief: 'Look.' }] }).verdict, 'unverified', 'the agent may have opened it');
   assert.equal(facts({ text: link }).verdict, 'fail');
