@@ -20,7 +20,7 @@ mkdir -p ~/.claude/skills
 cp -R rabbit-hole/skills/rabbit-hole ~/.claude/skills/
 ```
 
-We tested the last two lines with a local copy. The first works only once this repository is public.
+We ran these lines on macOS on 2026-12-25, from this public repository. The clone takes about 60 MB, nearly all of it test records; the skill itself is one file.
 
 - **To update**, run `git pull` in the clone and copy the folder again.
 - **To remove it**, delete the `rabbit-hole` folder you copied there.
@@ -104,13 +104,13 @@ The model mostly follows its instructions, but nothing enforces them.
 
 ## Where it works
 
-**Tested in Claude Code** 2.1.355 on macOS: installing from a local copy, starting by name or [by itself](evals/activation.md#results) (in all 39 sessions that should start it), talking, saving and coming back. The present text went through 26 conversations there. A new session on another Claude model, given only the folder, also carried on, with an earlier text.
+**Tested in Claude Code** 2.1.355 on macOS: installing, starting by name or [by itself](evals/activation.md#results) (in all 39 sessions that should start it), talking, saving and coming back. The present text went through 26 conversations there. A new session on another Claude model, given only the folder, also carried on, with an earlier text.
 
 **Codex:** the present text is not tested there. An earlier one was, in one scenario, in 0.179.0 on macOS. An exploration begun in Claude Code went on in Codex from the folder alone, and one begun in Codex went on in Claude Code, [three times each way](evals/cross-agent.md). In one of these six Codex named something as saved that was not in the file. Other conversations there are not tested, nor whether the present skill starts by itself. By its [documentation](https://developers.openai.com/codex/skills) the folder goes to `~/.agents/skills/`. Start it with `$rabbit-hole`, because by default Codex shows the model only the names of skills. An earlier version of this skill, in Codex 0.179.0, started by itself in [20 of 30 requests](evals/activation/codex.json) that should start it. It was also opened in 8 of 30 that it should have left alone. Those sessions used the owner's own Codex folder, so personal instructions may have played a part.
 
 **Seen by the owner only:** the survey of what already exists.
 
-**Not tested:** installing from GitHub, desktop apps, editor extensions, other agents, Linux, Windows, and languages other than English and Persian. The Persian sounds natural to the owner of this project, who read two conversations. Nobody else has judged it.
+**Not tested:** desktop apps, editor extensions, other agents, Linux, Windows, and languages other than English and Persian. The Persian sounds natural to the owner of this project, who read two conversations. Nobody else has judged it.
 
 ## More
 
