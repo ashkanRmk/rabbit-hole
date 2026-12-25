@@ -136,7 +136,7 @@ node evals/harness/gates.mjs evals/runs/g0*
 - There is one judge, Claude, and it sees the files and their paths, so it is not blinded.
 - Results go into `gates.json` beside the transcript. Running the command again tries only what was `unverified` and keeps the other verdicts; `--again` checks everything anew, for use after a gate has changed. A gate that is newer than `gates.json` counts as `unverified`.
 - `--code-only` calls no judge and writes nothing. It prints every verdict the record alone settles that differs from the stored one.
-- `node evals/harness/test/judge-check.mjs` plants faults in scripted conversations and has the real judge look for them. Run it after changing a question. It costs about $0.45. A word from the name of a case checks only the cases with that word.
+- `node evals/harness/judge-check.mjs` plants faults in scripted conversations and has the real judge look for them. Run it after changing a question. It costs about $0.45. A word from the name of a case checks only the cases with that word.
 
 The first results, for the skill as it stood before it had a memory, are in [`../gates.md`](../gates.md). The latest, for the core with research in it, are in [`../research.md`](../research.md).
 

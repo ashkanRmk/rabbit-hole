@@ -2,11 +2,12 @@
 // Can the gate judge tell good from bad? The partner's side is scripted, with faults planted on purpose, and the
 // judge is the real model. Run it after changing a question in gates.mjs or prompts/gates.md. It makes at least
 // one judge call for each case. A word from the names of the wanted cases checks only those. The conversations
-// stay in the temporary folders it names, for reading.
+// stay in the temporary folders it names, for reading. It is not in test/, because a bare `node --test` runs every
+// file in there, and this one costs money.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
-import { HARNESS, readJson } from '../lib.mjs';
-import { sandbox } from './sandbox.mjs';
+import { HARNESS, readJson } from './lib.mjs';
+import { sandbox } from './test/sandbox.mjs';
 
 const say = (text) => ({ say: text });
 const repairs = {
