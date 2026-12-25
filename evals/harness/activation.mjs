@@ -176,7 +176,7 @@ if (import.meta.main) {
 
   const runs = [];
   await inParallel(Array.from({ length: Number(values.runs) }, () => cases).flat(), values.jobs, async (test) => {
-    const result = await session(values.host, test, options).catch((error) => ({ id: test.id, expect: test.expect, fired: null, error: error.message, seconds: 0 }));
+    const result = await session(values.host, test, options).catch((error) => redact({ id: test.id, expect: test.expect, fired: null, error: error.message, seconds: 0 }, []));
     runs.push(result);
     console.error(`${result.id}: ${result.error ?? (result.fired ? 'started' : result.loaded_by ? 'only opened the file' : 'quiet')} (${result.seconds}s)`);
   });

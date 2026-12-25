@@ -78,6 +78,8 @@ test('an activation record names no folder of this machine', (t) => {
   const { box, start } = activation(t);
   const run = start('q01', { ...opens, text: `Look in ${box.dir}/x.` });
   assert.match(run.reply, /^Look in <temporary folder>\//);
+  // A session that never started is recorded with what Codex said, and that can hold anything.
+  assert.match(start('q01', {}, [], { STANDIN_OFFER: 'me@example.org' }).error, /cannot tell what Codex would be offered.*"\[e-mail removed\]/);
 });
 
 test('a judge has a home of its own and a stated effort, and a grade counts only when its session shows both', (t) => {
