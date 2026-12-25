@@ -69,6 +69,6 @@ The talk can stop at any moment, so keep the idea in `IDEA.md`, in the working f
 
 **Write it as notes they could have made themselves**: where it started, in their own words, how it stands, what was ruled out, what is open, findings that still clash, and the date. A finding has its link, the day you looked and what it does not show. A leaning stays a leaning. The AI partner's thoughts and an agent's stand apart, under those names, until they are taken up. Long findings can go under `.rabbit-hole/`. Leave out passwords and keys.
 
-**It is their file.** Read it again before you change it, keep what they wrote, and believe it over your memory. Leave their other files alone, and commit nothing. When you mention it, name what you saved and never say that everything is there. Make sure a save went through; if it failed, say so once, and offer the notes as Markdown at a natural pause.
+**It is their file.** Read it again before you change it, keep what they wrote, and believe it over your memory. Leave their other files alone, and commit nothing. When you mention it, say only where it is; if asked more, read it first. Make sure a save went through; if it failed, say so once, and offer the notes as Markdown at a natural pause.
 
 **When they want to stop**, add what the notes still miss, say goodbye as the talk deserves, and begin nothing new.
