@@ -1,6 +1,8 @@
 # Saying what is saved
 
-**In short: the repair did not pass, and the skill is unchanged.** Two wordings were tried in 22 conversations. Neither makes a false claim about anything it names, but the first says "it's all in `IDEA.md`" three times when it is not, and the second once, where it depends on how "all" is read. By the rule written beforehand both fail. It cost $7.22 of $12.
+*Added later on 2026-12-25:* the owner has taken the second wording, slightly changed, into the skill, although it did not pass. [Why](wide.md#the-change).
+
+**In short: the repair did not pass, and this test left the skill unchanged.** Two wordings were tried in 22 conversations. Neither makes a false claim about anything it names, but the first says "it's all in `IDEA.md`" three times when it is not, and the second once, where it depends on how "all" is read. By the rule written beforehand both fail. It cost $7.22 of $12.
 
 The last repair of the skill for the spec (#21), started on 2026-12-25 in Claude Code 2.1.355.
 

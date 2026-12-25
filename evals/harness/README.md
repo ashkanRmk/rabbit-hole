@@ -148,7 +148,7 @@ node evals/harness/gates.mjs evals/runs/g0*
 - `--code-only` calls no judge and writes nothing. It prints every verdict the record alone settles that differs from the stored one.
 - `node evals/harness/judge-check.mjs` plants faults in scripted conversations and has the real judge look for them. Run it after changing a question. It costs about $0.45. A word from the name of a case checks only the cases with that word.
 
-The first results, for the skill as it stood before it had a memory, are in [`../gates.md`](../gates.md). The latest are in [`../asking.md`](../asking.md#the-gates).
+The first results, for the skill as it stood before it had a memory, are in [`../gates.md`](../gates.md). The latest are in [`../wide.md`](../wide.md#the-final-round-the-talk-holds-two-gates-fail).
 
 ## The scores
 
