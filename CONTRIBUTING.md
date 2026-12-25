@@ -45,7 +45,7 @@ Say of every result what it is: executed, simulated, model-judged, static or unv
 
 ## The website
 
-[ashkanrmk.github.io/rabbit-hole](https://ashkanrmk.github.io/rabbit-hole/) is `docs/index.html` with the files in `docs/site/`. GitHub Pages serves the `docs` folder of `main` as it is, so there is nothing to build. To see a change, run `python3 -m http.server` in `docs` and open the address it prints.
+[skills.rahmani.dev](https://skills.rahmani.dev/) is `docs/index.html` with the files in `docs/site/`. GitHub Pages serves the `docs` folder of `main` as it is, so there is nothing to build. `docs/CNAME` holds the address; keep it. To see a change, run `python3 -m http.server` in `docs` and open the address it prints.
 
 - What the page says about the skill must agree with the README and with [`docs/evidence.md`](docs/evidence.md).
 - `site/vendor/three.min.js` is [three.js](https://threejs.org) 0.188.0, cut down to the parts named in `site/vendor/entry.js`. To make it again: `npm install three@0.188.0`, then `npx esbuild entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=three.min.js`.

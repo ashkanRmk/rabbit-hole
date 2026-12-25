@@ -2,7 +2,7 @@
 
 **A thinking partner for ideas that aren't ready to be built.**
 
-[![A white rabbit digging a hole, seen from the side](docs/site/hero.png)](https://ashkanrmk.github.io/rabbit-hole/)
+[![A white rabbit digging a hole, seen from the side](docs/site/hero.png)](https://skills.rahmani.dev/)
 
 Ask a coding agent about a half-formed idea and you get a plan. Rabbit Hole is a skill, one file of instructions, that makes the agent think the idea through with you first.
 
@@ -11,7 +11,7 @@ Ask a coding agent about a half-formed idea and you get a plan. Rabbit Hole is a
 - **It leaves you directions to pick from** and does not push you to build. The decisions stay yours.
 - **It keeps notes** in `IDEA.md`, so you can stop at any moment and carry on another day.
 
-**[Follow the rabbit on the website](https://ashkanrmk.github.io/rabbit-hole/)**, or read [the skill itself](skills/rabbit-hole/SKILL.md).
+**[Follow the rabbit on the website](https://skills.rahmani.dev/)**, or read [the skill itself](skills/rabbit-hole/SKILL.md).
 
 ## Install
 
