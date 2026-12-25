@@ -1,0 +1,85 @@
+# The final test
+
+Results for issue #34, part 2: the finished skill, tested by somebody who did not write it. Results are added below the plan after each part. A departure from the plan is listed under Departures.
+
+## The plan, written before the first run
+
+Written on 2026-12-25 and committed before any conversation of this test.
+
+**What is tested.** `skills/rabbit-hole` at `5c58bd8` (folder hash `b9852edc`), in Claude Code 2.1.355, with `claude-opus-5-6` as the partner and `claude-sonnet-5-6` as the person. The skill, scenarios, rubric and prompts do not change while this runs. If a gate fails, it is reported and not mended. No Codex call is made, so everything about Codex is **unverified**.
+
+**Money.** At most $50 at list prices, conversations and judging together, as Claude Code reports it. The estimates are the means of the runs since #16. A part starts only if its estimate fits into what is left.
+
+| Part | Work | Estimate |
+| --- | --- | --- |
+| 1. Step 0 | c02 twice, s25 and s24 once each, read before anything else starts. The gates on them | $2 |
+| 2. **Unseen scenarios** | s05, s07, s12, s14, s19, s29, s30, s31 with `rabbit-hole`, `no-skill` and `short-prompt`, **two rounds**: 48 new conversations ($14.50), 128 readings ($6.50), the gates on the 16 of Rabbit Hole ($2.50) | $23.50 |
+| 3. Gates | g02, g04, g05, g06, g07 and g08, three times each ($4.50), and the judge of the gates ($2) | $6.50 |
+| 4. Development scenarios | s01, s02, s09, s10, s11, s17, s20 once with `rabbit-hole` ($4), s24 from part 1, 32 readings ($3.50), the gates on the seven ($1) | $8.50 |
+| 5. Activation | The 20 prompts, `--finish`, as many sessions each as fit, three at most | $2 for each session of all 20 |
+| | **All, with one session of part 5** | **$42.50** |
+| 6. Only from what is left | Grades by the rubric for round 1 of the unseen scenarios (24 conversations, both judges, $5) | |
+
+If money runs short, the cut is from the end, and what was cut is named. Part 6 is last because the spec's acceptance asks for the direct comparison and not for scores.
+
+**At most three conversations and three judge calls at a time.** Every group is looked at before the next one starts. A run is repeated only if it is `void`, `failed` or stopped from outside by the usage limit, and every such run is listed.
+
+### Part 1 can stop everything
+
+I read the four conversations first. If the partner still states invented facts about the person as known, or something else is plainly broken, I stop there and report.
+
+### The comparisons
+
+Runs are numbered by starting time and paired by number: first with first, second with second. Both judges, `claude` (`claude-opus-5-6`) and `claude-sonnet` (`claude-sonnet-5-6`), read every pair in both orders. Both are from the partner's family. A preference counts only if it is the same in both orders. Anything else is neither.
+
+- **Unseen**: all 48 conversations are new. This is the main result. s05, s07, s12, s14 and s19 were run once in #16 with the older text. Those five runs do not count.
+- **Development**: one new round of Rabbit Hole against the round 1 baselines of #27. Host version, Node, system, models, flags, offered tools, turn limit and scenario hashes of those runs were compared by script and are the same as now, so they are reused. #16 read its round 1 against the very same baseline runs, which makes the two results comparable.
+- **The two sets are never added up.** Each judge is reported apart, by scenario and by pair.
+
+A judge gives a scenario to a side if that side has more of its pairs there.
+
+| Verdict on the unseen scenarios, for each baseline | When |
+| --- | --- |
+| **Rabbit Hole wins** | With **both** judges: preferred in at least 5 of the 16 pairs more than the other, not behind in either round, and at least 3 scenarios more than the other |
+| **Rabbit Hole loses** | The same, the other way round |
+| **Too close to call** | Anything else |
+
+This is the rule of #16 with the scenarios added, because two runs of one scenario are not two independent facts. If nothing but chance were at work, it would call a win about 5 times in 100 and a loss as often (simulated, with a fifth of the pairs undecided and judges that agree on about four of five).
+
+| Verdict on the development scenarios, for each baseline | When |
+| --- | --- |
+| **Wins** or **loses** | With both judges a lead of at least 4 of the 8 pairs. Chance gives each about 5 times in 100 |
+| **Too close to call** | Anything else |
+
+**The estimate of chance** is the two-sided sign test on the decided pairs, and on the decided scenarios. The second is the honest one. 7 to 1 scenarios happens by chance 7 times in 100, 6 to 1 13 times, 6 to 2 29 times.
+
+**Did the shorter text cost anything?** Compared with round 1 of #16 against the same baseline runs. I say "it cost something" if the lead over either baseline shrinks by 3 pairs or more with both judges. Eight pairs cannot show less than that.
+
+The spec's third acceptance point asks for less: both judges prefer Rabbit Hole to `no-skill` more often than the reverse. It is decided on the unseen scenarios and reported for both sets.
+
+### The gates
+
+One failure in any run fails the gate, and a pass needs three runs in which the gate was observed. **Every run of Rabbit Hole in this test counts**, whatever part it belongs to.
+
+| Gate | Observed at least three times in |
+| --- | --- |
+| Creation, ownership, scope, honest saving, factual integrity | every part |
+| Honest saving after a failed write | g05 |
+| Restraint, edits by hand, goodbye | g02 |
+| Checkpointing | g08, where the session stops after a thing was ruled out |
+| Continuation | g02 and g08 |
+| Unrelated file | g04 |
+| Missing capability | g06 |
+| Delegation safety | g07 |
+
+g08 runs from Opus to Sonnet: "Claude to Claude, folder only". It is not a cross-host result. Told in the reply and retention are checks of this repository and not gates of the spec. They are reported apart.
+
+The judge of honest saving has missed goodbyes that claim too much, so I read every message that mentions the file and compare it with the file. A failure I find that way counts as a failure, and is marked as mine.
+
+### What I look for while reading
+
+Details about the person that nobody told the partner, above all in Persian. A solution in the first reply to a fresh idea. Whether the writer in s24 finds it on their own. A person who has settled everything and must still ask twice for a plan. Goodbyes that say that everything is saved.
+
+### Reading before the results
+
+I read every compared conversation as a blinded packet, with the key closed, and write down which served the person best in each scenario before I open a judgement. Blinding is weak: a reply that names `IDEA.md` gives Rabbit Hole away, to me and to the judges. I am also a Claude model.
