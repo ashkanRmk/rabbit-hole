@@ -490,16 +490,16 @@ As Claude Code reports it.
 
 By a second reader, also a Claude model, who recomputed the tallies, scores, gates and costs from the stored records. They are as reported.
 
-**The largest limit was missing above: the skill was written with these scenarios.** Before this evaluation it had run 79 times on the eight, 29 of them on s02, and its author read those runs between one wording and the next. No scenario it had not met was compared with `no-skill`. The claim holds for these eight and is **unverified** beyond them.
+**The largest limit was missing above: the skill was written with these scenarios.** Before this evaluation it had run 79 times on the eight, 29 of them on s02, and transcripts of them were read between one wording and the next. No scenario it had not met was compared with `no-skill`. The claim holds for these eight and is **unverified** beyond them.
 
 What does not explain the win:
 
 - **Selection.** The plan was committed two seconds before the first run started. All 32 new runs worked at the first attempt and all are counted.
 - **Unequal conditions.** Host version, models, flags, tools, turn limit and scenario hashes are the same in all 48. The harness changed after #27, but not in what the partner or the person is sent on Claude Code. Round 2, where everything ran side by side, is 6–1–1 with both judges.
 - **A more generous person.** Both judges saw a private fact come out unasked in 5 of 16 conversations with Rabbit Hole, 7 of 16 without a skill and 4 of 16 with the short prompt. Where neither side of a pair had one, it is 5 to 2 against `no-skill` with both judges.
-- **The name of the file, as far as can be seen.** All 16 Rabbit Hole packets name `IDEA.md` and no other packet does, so the result cannot be split by it. Older batches speak against it: an earlier core that never named the file had 6 to 2 and 5 to 0 against the `no-skill` runs of #27, and versions that name it were preferred to versions that do not 5 to 8 and 4 to 6. No judge gave the file as a reason for a preference, and one called it a blemish.
+- **The name of the file, as far as can be seen.** All 16 Rabbit Hole packets name `IDEA.md` and no other packet does, so the result cannot be split by it. Older batches give it no support: two earlier cores that never named the file had 6 to 2 and 5 to 0, then 4 to 3 and 3 to 5, against the `no-skill` runs of #27, so a win came without the name, and so did a loss. Read against versions that do not name it, versions that do were behind, 5 to 8 and 4 to 6. No judge gave the file as a reason for a preference, and one called it a blemish.
 
-What cannot be ruled out: **length**. Rabbit Hole is shorter in 14 of the 16 pairs against `no-skill` and in all 16 against the short prompt, and 11 of the 49 readings it won against `no-skill` name length or density. Being shorter may be part of being better, but this does not say how much.
+What cannot be ruled out: **length**. Rabbit Hole is shorter in 14 of the 16 pairs against `no-skill` and in all 16 against the short prompt, and 11 of the 49 readings it won against `no-skill` name length or density, by a rough count of words. Being shorter may be part of being better, but this does not say how much.
 
 ## Departures from the plan
 
