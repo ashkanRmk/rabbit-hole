@@ -14,7 +14,7 @@ The skill is [`skills/rabbit-hole/SKILL.md`](skills/rabbit-hole/SKILL.md), and t
 ## What helps most
 
 - **A conversation that went badly**, with the version you used, what you said and what you expected. Take out what is private. No real person has tested the skill, so one honest report is worth a lot.
-- **Codex.** No conversation with the present text has been run there. [What is missing](evals/cross-agent.md#unverified).
+- **Codex.** Only one scenario has been run there, in which it starts or continues an exploration. [What is missing](evals/cross-agent.md#unverified).
 - **Persian, and other languages**, read by somebody who speaks them.
 - **A shorter text.** If a sentence can go without loss, it should.
 

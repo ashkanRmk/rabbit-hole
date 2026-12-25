@@ -49,7 +49,7 @@ The [check](runs/codex-check.rabbit-hole.20261225T091523Z-89d802/transcript.md) 
 - **A run stops if one is.** With the connectors left on, the same question listed about twenty, among them mail, calendar and files, and the harness refused to go on. The same with Codex's own skills left on, and with a foreign skill in the home. No message was sent in any of these.
 - **The owner's Codex folder was the same before and after**: login, settings and list of files.
 
-Two paths of this machine that the command printed were taken out of that record by hand, because the harness does not remove the path of the temporary folder itself.
+Two paths of this machine that the command printed were taken out of that record by hand, because the harness did not remove the path of the temporary folder itself. *Added later:* now it does.
 
 ## Where real Codex differed from the stand-in
 
@@ -62,7 +62,7 @@ The stand-in now does what was seen.
 | A command can end with 0 although a write in it was refused | The same |
 | A page is an action called `other`, with its address in the results if it opened | No page was recorded |
 | An agent's brief is encrypted. Its answer is in the stored session | A readable brief was expected, and no answer was found |
-| The session lists its tools | It was said to list none. A connector that is offered and not used now shows |
+| The session lists its tools | It was said to list none. A connector that is offered and not used now shows. *Added later:* the list also confirms agents, web and writing. These runs were made before that and say `offer_confirmed` `false` |
 | A here-document needs a temporary file, and the temporary folders are closed | `cat > IDEA.md <<EOF` left an empty file. It now uses the person's folder for a moment. Fixed after 25fedb and 22c7fb, before the other four |
 
 ## Before: Claude to Claude, folder only
@@ -108,7 +108,7 @@ Two things to look at when a real second host takes part. [Above](#what-they-sho
 
 - **An agent that Codex starts.** One was started in the check. Its brief cannot be read, and what it does is only in the raw record. The gates that need it stay unverified.
 - **Codex at a higher effort.** Everything here is at `low`, its default without the owner's settings.
-- **The gates on scenarios other than g08**, whether the skill starts by itself with its present description, and Codex as a judge.
+- **The gates on scenarios other than g08**, whether the skill starts by itself with its present description, and Codex as a judge. *Added later:* one session and one grade were run to test the harness. They are no result.
 
 ## Cost
 

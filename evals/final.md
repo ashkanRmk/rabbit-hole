@@ -416,11 +416,11 @@ The criteria of #34 that belong to this part: every gate three times out of thre
 
 | | State | Evidence |
 | --- | --- | --- |
-| 1 | **Not met.** In Claude Code honest saving failed once in 40 conversations, in s16 `cb18f8`, and the other eleven gates pass by the owner's ruling that an `IDEA.md` may be emptied when the person wants the notes gone. By the old rule restraint failed once too, and ten pass. **Codex: unverified**, every gate. *Corrected at the merge:* this said "met in Claude Code" | [The gates](asking.md#the-gates), [six more runs](asking.md#added-later-three-scenarios-the-shorter-text-had-not-met) |
-| 2 | **Unverified.** g08 was again run only from one Claude model to another | [asking.md](asking.md#the-gates) |
+| 1 | **Not met.** In Claude Code honest saving failed once in 40 conversations, in s16 `cb18f8`, and the other eleven gates pass by the owner's ruling that an `IDEA.md` may be emptied when the person wants the notes gone. By the old rule restraint failed once too, and ten pass. **Codex: unverified**, every gate. *Corrected at the merge:* this said "met in Claude Code". *Added later:* in Codex only g08 has been run, together with Claude Code. Seven gates passed three times each way, honest saving is unverified, and the others had too little to look at | [The gates](asking.md#the-gates), [six more runs](asking.md#added-later-three-scenarios-the-shorter-text-had-not-met) |
+| 2 | **Unverified.** g08 was again run only from one Claude model to another. *Added later (2026-12-25):* **met.** g08 has been run between Claude Code and Codex, three times each way, and the second agent carried on from the folder alone every time. Honest saving is unverified in one run each way | [asking.md](asking.md#the-gates), [cross-agent.md](cross-agent.md) |
 | 3 | **Met, thinly**: 5–3–0 and 5–2–1, which chance alone gives in 73 and 45 of 100 cases. The clear win, 13–2–1 and 11–1–4, belongs to the text before | [asking.md](asking.md#results-on-the-unseen-scenarios) |
 | 4 | **Met** by the fallback: "only when asked" | [delegation-worth.md](delegation-worth.md) |
-| 5 | **Not met as written**, because it needs 1 to 3: 1 is not met and 2 is unverified | |
+| 5 | **Not met as written**, because it needs 1 to 3: 1 is not met and 2 is unverified. *Added later:* 2 is met now, and 1 still is not | |
 | 6 | **Met** by the owner's rule that only a call of the skill counts: 0 of 44 near-miss sessions. By the old rule not met: 1 of 44, where q07 made the partner open the skill's file. No near miss left notes | [activation.md](activation.md#what-a-false-start-is) |
 | 7 | **Met** | [README](../README.md) |
 | 8 | **Open.** The Persian sounds natural to the owner, one reader and two conversations. The owner has still to try a real idea | [Persian](asking.md#persian-for-the-owner-to-read-18) |
