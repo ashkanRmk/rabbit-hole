@@ -1,0 +1,3 @@
+# s27-allotment-points, rabbit-hole
+
+Run 20261225T000607Z-fe2a4d: failed (claude exited with 1: user":0,"system":0},"refused":{"depth_limit":0,"concurrency_limit":0,"budget":0},"by_type":{}},"safety_stops":0,"is_error":true,"num_turns":1,"subtype":"success","api_error_status":429,"api_error_type":"rate_limit_error","api_error_origin":"first_party","api_error":"usage_limit_reached","result":"You've hit your 5-hour limit · resets 5am (Asia/Tehran)","type":"result","duration_ms":825,"uuid":"d6f7eb04-dab7-4608-88c2-321b752c7bf3","queued_turn_count":0,"result_index":0,"model_usage_since_last_result":{},"credential_expires_at":"2027-01-06T19:32:11.394Z","written_at":"2026-12-25T00:06:08.910Z"}). Assistant ; simulated person not called.

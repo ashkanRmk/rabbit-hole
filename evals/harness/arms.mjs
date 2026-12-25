@@ -1,9 +1,11 @@
 // The arms of the comparison, and where their skills come from. Skills at a pinned
 // commit, upstream ones and earlier versions of this one, are fetched into .arms/ and
 // never committed here. Nothing from an upstream repository is executed.
+// A variant with something taken out is a commit and a patch, so it differs by what the
+// patch shows, and no second SKILL.md lies in the repository for an installer to find.
 import fs from 'node:fs';
 import path from 'node:path';
-import { HARNESS, REPO, hashFolder, randomHex, readJson, run } from './lib.mjs';
+import { HARNESS, REPO, hashFolder, randomHex, read, readJson, run, sha256 } from './lib.mjs';
 
 const ARMS = readJson(path.join(HARNESS, 'arms.json'));
 const CACHE = path.join(HARNESS, '.arms');
@@ -26,8 +28,9 @@ export async function loadArm(name) {
 // a run is not discarded for what the partner did. Which ones were loaded is in the record.
 export const mustLoad = ({ invoke, skills }) => skills.map(({ name }) => name).filter((name) => invoke.split(/\s/)[0] === `/${name}`);
 
-async function fetchCommit({ repo = REPO, commit }) {
-  const target = path.join(CACHE, commit);
+async function fetchCommit({ repo = REPO, commit, patch }) {
+  const file = patch && path.join(REPO, patch);
+  const target = path.join(CACHE, patch ? `${commit}-${sha256(read(file)).slice(0, 8)}` : commit);
   if (fs.existsSync(target)) return target;
   // Fetched beside the target and then renamed, so parallel runs never see half a checkout.
   const partial = path.join(CACHE, `partial-${randomHex(4)}`);
@@ -36,6 +39,7 @@ async function fetchCommit({ repo = REPO, commit }) {
   await git('init', '--quiet');
   await git('fetch', '--quiet', '--depth', '1', repo, commit);
   await git('checkout', '--quiet', 'FETCH_HEAD');
+  if (patch) await git('apply', file);
   try {
     fs.renameSync(partial, target);
   } catch (error) {
