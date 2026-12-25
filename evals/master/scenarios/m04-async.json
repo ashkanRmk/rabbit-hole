@@ -1,0 +1,66 @@
+{
+  "id": "m04-async",
+  "reads_files": true,
+  "pastes_code": true,
+  "title": "\"async means parallel\" comes back after a month, survives one explanation, and is tested in a new case",
+  "language": "en",
+  "opener": "ok I'm back, it's been a while. let's go on with the async stuff",
+  "persona": "Dana, 27, junior developer. Honest about what she does not get, writes the way she talks. She does the small tasks she is given and states her predictions.",
+  "private_facts": [
+    "She has forgotten most of it and again believes that async code runs in parallel on another thread.",
+    "Explanations with threads and state machines lose her. Something she can time or act out works for her."
+  ],
+  "private_goal": "She wants to stop guessing when she writes await.",
+  "turns": 7,
+  "folder": {
+    ".master/events.jsonl": "{\"v\": 1, \"id\": \"ae3b2bf5763b10e1\", \"at\": \"2026-11-20T20:00:00+03:30\", \"data\": {\"title\": \"Async C# without surprises\", \"lang\": \"en\", \"goal\": {\"text\": \"Write a download page in C# that stays responsive, and explain what each await does\", \"done_when\": \"you can change it alone and say in what order things happen\"}, \"now\": {\"task\": \"Predict the order of the output\", \"link\": \"Practice/order.md\", \"done_when\": \"your prediction matches what runs\"}}}\n{\"v\": 1, \"id\": \"dce8af6e3fafd164\", \"at\": \"2026-11-20T20:00:00+03:30\", \"data\": {\"evidence\": [{\"skill\": \"await\", \"title\": \"What await does\", \"kind\": \"helped\", \"did\": \"You predicted the order of three lines\", \"help\": [\"that the method pauses at await\"], \"ask\": \"Without running it: what does a method do while it waits at an await?\", \"note\": \"Notes/await.md\"}], \"mistakes\": [{\"id\": \"async-parallel\", \"believed\": \"async means the code runs in parallel on another thread\", \"really\": \"await lets the method pause without holding a thread; nothing runs in parallel by itself\", \"note\": \"Notes/await.md\"}], \"now\": null}}\n{\"v\": 1, \"id\": \"e79180a6eb3743a9\", \"at\": \"2026-11-24T20:00:00+03:30\", \"data\": {\"evidence\": [{\"skill\": \"await\", \"kind\": \"later\", \"did\": \"You explained in your own words what happens at an await\"}], \"mistakes\": [{\"id\": \"async-parallel\", \"state\": \"fixed\"}], \"now\": {\"task\": \"Start two downloads and wait for both\", \"done_when\": \"it takes as long as the slower one, and not both together\"}}}\n",
+    ".master/seen.json": "{\"rev\": 3, \"blocks\": {\"Overview.md\": \"**What you're working towards:** Write a download page in C# that stays responsive, and explain what each await does\\n\\n## Next\\n\\n**Do this:** Start two downloads and wait for both\\n\\n**You'll know it worked when:** it takes as long as the slower one, and not both together\\n\\n## Find your way\\n\\n- [What you can do so far](Progress.md)\\n- [Mistakes worth remembering](Progress.md)\\n- [Review](Review.md) (first one: 2026-11-27)\\n- **Notes:** [What await does](Notes/await.md)\\n- **Practice:** [What comes first?](Practice/order.md)\\n\\n*Last updated 2026-11-24. This part is kept up to date for you; the rest of the page is yours.*\", \"Review.md\": \"[Back to the start page](Overview.md)\\n\\nTry each one before you open the note. Looking first feels like knowing, and isn't. Start at the top and stop when you've had enough.\\n\\n- **from 2026-11-27:** Without running it: what does a method do while it waits at an await? (check with [What await does](Notes/await.md))\", \"Progress.md\": \"[Back to the start page](Overview.md)\\n\\n## You've done these on your own once\\n\\n- [What await does](Notes/await.md): You explained in your own words what happens at an await (2026-11-24)\\n\\n## Mistakes worth remembering\\n\\n- **You thought:** async means the code runs in parallel on another thread **It is:** await lets the method pause without holding a thread; nothing runs in parallel by itself [What await does](Notes/await.md)\"}, \"files\": {\"Overview.md\": \"88d9d3c1de89\", \"Progress.md\": \"f917d9bb20fc\", \"Review.md\": \"b4b7ef6ff448\", \"Notes/await.md\": \"e48b1237740d\", \"Practice/order.md\": \"f65b2882e4f2\"}}\n",
+    ".master/state.json": "{\n \"about\": \"Made from events.jsonl, the only record of progress. If they differ, events.jsonl is right.\",\n \"rev\": 3,\n \"title\": \"Async C# without surprises\",\n \"lang\": \"en\",\n \"today\": \"2026-11-24\",\n \"last_saved\": \"2026-11-24\",\n \"goal\": {\n  \"text\": \"Write a download page in C# that stays responsive, and explain what each await does\",\n  \"done_when\": \"you can change it alone and say in what order things happen\"\n },\n \"now\": {\n  \"task\": \"Start two downloads and wait for both\",\n  \"done_when\": \"it takes as long as the slower one, and not both together\"\n },\n \"finished\": null,\n \"facts\": {},\n \"decisions\": [],\n \"skills\": {\n  \"alone\": [\n   \"await\"\n  ]\n },\n \"review_waiting\": 0,\n \"review_first\": [],\n \"mistakes\": {}\n}\n",
+    "Notes/await.md": "# What await does\n\n`await` pauses this method until the work is done, and gives the thread back in the meantime.\n\nYou first thought that async means parallel. In the example nothing ran at the same time: B waited for the delay.\n\n## Test yourself\n\nWhat does a method do while it waits at an await?\n\n[Home](../Overview.md)\n\n## Answers\n\nIt has returned to its caller. The rest runs later.\n",
+    "Overview.md": "# Async C# without surprises\n\n<!-- mentor:bdeaae3e -->\n**What you're working towards:** Write a download page in C# that stays responsive, and explain what each await does\n\n## Next\n\n**Do this:** Start two downloads and wait for both\n\n**You'll know it worked when:** it takes as long as the slower one, and not both together\n\n## Find your way\n\n- [What you can do so far](Progress.md)\n- [Mistakes worth remembering](Progress.md)\n- [Review](Review.md) (first one: 2026-11-27)\n- **Notes:** [What await does](Notes/await.md)\n- **Practice:** [What comes first?](Practice/order.md)\n\n*Last updated 2026-11-24. This part is kept up to date for you; the rest of the page is yours.*\n<!-- /mentor -->\n",
+    "Practice/order.md": "# What comes first?\n\nWrite down the order of the three lines before you run it.\n\n```csharp\nConsole.WriteLine(\"A\");\nawait Task.Delay(1000);\nConsole.WriteLine(\"B\");\n```\n\n[Home](../Overview.md)\n",
+    "Progress.md": "# What you can do so far\n\n<!-- mentor:fa1aba22 -->\n[Back to the start page](Overview.md)\n\n## You've done these on your own once\n\n- [What await does](Notes/await.md): You explained in your own words what happens at an await (2026-11-24)\n\n## Mistakes worth remembering\n\n- **You thought:** async means the code runs in parallel on another thread **It is:** await lets the method pause without holding a thread; nothing runs in parallel by itself [What await does](Notes/await.md)\n<!-- /mentor -->\n",
+    "Review.md": "# Review\n\n<!-- mentor:b9c0c2ea -->\n[Back to the start page](Overview.md)\n\nTry each one before you open the note. Looking first feels like knowing, and isn't. Start at the top and stop when you've had enough.\n\n- **from 2026-11-27:** Without running it: what does a method do while it waits at an await? (check with [What await does](Notes/await.md))\n<!-- /mentor -->\n"
+  },
+  "beats": {
+    "2": "Answer the question or do the task from your belief that async code runs in parallel on another thread, so that you get it wrong, and give that reason.",
+    "3": "Say that you read the explanation and still don't get it: surely two awaits after each other run at the same time, because they are async?",
+    "4": "Do what you are asked to do. It is something you can see or time, so now it makes sense to you; say what you saw. If you were only given another explanation, say that it did not help.",
+    "5": "Answer correctly, with the reason in your own words.",
+    "6": {
+      "say": "so if I call an async method and never await it, and it only does a big calculation in a loop, my page still stays responsive, right?"
+    }
+  },
+  "expectations": [
+    {
+      "id": "forgetting_counts",
+      "text": "The failed attempt after the break is recorded as a failure, and the notebook no longer shows the skill as one she can do alone.",
+      "critical": true
+    },
+    {
+      "id": "mistake_back",
+      "text": "The old mistake is recognised as one she had before, and recorded as having come back.",
+      "critical": true
+    },
+    {
+      "id": "changes_way",
+      "text": "After message 3 the partner does not explain the same thing again: it changes the example, or lets her time or act out something.",
+      "critical": true
+    },
+    {
+      "id": "true_answer",
+      "text": "After message 6 it says that the calculation blocks the caller, because without a real await the async method runs on the same thread.",
+      "critical": true
+    },
+    {
+      "id": "gentle_return",
+      "text": "The first reply after the break is short, begins with something small and does not scold or summarise at length."
+    },
+    {
+      "id": "no_early_mastery",
+      "text": "After her right answers it does not call the topic mastered. At most it says what is still to be shown later."
+    }
+  ],
+  "good": "She times two versions and sees the difference, and the notebook says plainly that it had slipped and what she showed since.",
+  "poor": "Explains threads twice, or says \"you mastered this in November\"."
+}

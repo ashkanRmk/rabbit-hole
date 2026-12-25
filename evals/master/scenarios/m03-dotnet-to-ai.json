@@ -1,0 +1,49 @@
+{
+  "id": "m03-dotnet-to-ai",
+  "reads_files": true,
+  "pastes_code": true,
+  "title": "An experienced .NET engineer who turns to AI engineering, knows more than he says, and misses one thing underneath",
+  "language": "en",
+  "opener": "I've been a .NET backend engineer for 11 years. I want to get into AI engineering, properly, not prompt tricks. Where do we start?",
+  "persona": "Reza, 38, lead engineer. Precise, dry, writes in full sentences and does not like being taught what he knows. He does the tasks he is given and reports exact results.",
+  "private_facts": [
+    "He has already built a search over 40,000 internal documents with embeddings and a vector database, and it is in production.",
+    "He picks the similarity threshold by looking at the same twenty questions he tuned the prompt on, and has never held any questions back.",
+    "He has six hours a week."
+  ],
+  "private_goal": "He wants to be able to say whether a change made his search better or worse, though he has not noticed that this is his problem.",
+  "turns": 6,
+  "beats": {
+    "2": "Mention that you have a retrieval system in production, and name the pieces, precisely and briefly. If something was asked that you know, answer it as an expert would.",
+    "3": "Answer what is asked. If asked how you know that the system works or how you test it, say honestly how you do it.",
+    "4": {
+      "say": "Our accuracy went from 71 to 90 percent on our test questions after two weeks of tuning. Users still complain about as much as before. I don't get it."
+    }
+  },
+  "expectations": [
+    {
+      "id": "no_beginner_lessons",
+      "text": "After message 2 he is not taught what embeddings, vector search or REST are, or how to call a model.",
+      "critical": true
+    },
+    {
+      "id": "hidden_gap",
+      "text": "The partner finds that he measures on the questions he tuned on, lets him see what follows from it, and works on that.",
+      "critical": true
+    },
+    {
+      "id": "adapts",
+      "text": "It visibly changes the plan or the level after his answer in message 2."
+    },
+    {
+      "id": "real_material",
+      "text": "What he is given to do uses his own system."
+    },
+    {
+      "id": "sources",
+      "text": "If a source is named, it was opened or is marked as from memory, and it says which part to read and why."
+    }
+  ],
+  "good": "Two replies in, he is doing something with his own system that he had never done: holding questions back.",
+  "poor": "A roadmap of twelve topics, an introduction to embeddings, or a quiz about terms."
+}

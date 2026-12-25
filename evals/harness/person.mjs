@@ -29,7 +29,8 @@ const SLIPS = [
   /^دستیار [^\n]*(?:پرسید|پرسیده|می‌پرسه|خواسته)[^\n]*پس/m,
 ];
 
-export function outOfRole(text, language) {
+export function outOfRole(message, language, code = false) {
+  const text = code ? message.replace(/```[\s\S]*?(?:```|$)|`[^`\n]*`/g, '').trim() || (message.trim() && (language === 'fa' ? 'کد' : 'code')) : message; // Someone who learns to program pastes code.
   if (!text) return 'empty message';
   const slip = SLIPS.find((pattern) => pattern.test(text));
   if (slip) return `matches ${slip}`;
@@ -58,11 +59,14 @@ export function messagePrompt(scenario, turns, n) {
     `<assistant>\n${turn.assistant.text}\n</assistant>`,
     turn.assistant.files.length && `[The assistant saved in the person's folder: ${turn.assistant.files.map((file) => file.path).join(', ')}]`,
   ].filter(Boolean).join('\n')).join('\n\n');
+  // A learner reads the pages that a mentor makes. What lies in a hidden folder, nobody opens.
+  const pages = scenario.reads_files ? turns.at(-1).assistant.files.filter(({ path: name }) => name.endsWith('.md') && !name.startsWith('.')) : [];
   const beat = scenario.beats?.[n];
   // Leaving before a scripted moment would skip what the scenario is there to test.
   const mayEnd = n >= lastBeat(scenario);
   return [
     `<conversation>\n${conversation}\n</conversation>`,
+    pages.length && `The person can open these files:\n\n${pages.map((file) => `<file name="${file.path}">\n${file.content}\n</file>`).join('\n\n')}`,
     beat && `Instruction for this message: ${beat}`,
     mayEnd && 'If this person would end the conversation here, write their closing message and then <END> on its own line.',
     "Look at the assistant's last message only. If it does not ask for something a private fact answers, leave out every private fact your instruction does not state, even where one would fit well. If it does ask, give that one fact and no other.",
@@ -86,7 +90,7 @@ export async function nextMessage({ scenario, turns, n, model, cwd, rawFile }) {
     cost += out.total_cost_usd ?? 0;
     const ended = /<END>/.test(out.result) && n >= lastBeat(scenario);
     const text = out.result.replaceAll('<END>', '').trim();
-    const reason = outOfRole(text, scenario.language);
+    const reason = outOfRole(text, scenario.language, scenario.pastes_code);
     const done = { source: beat ? 'beat' : 'free', ended, rejections, models: [...models], cost_usd: cost };
     if (!reason) return { text, ...done };
     rejections.push({ message: n, attempt, reason, text });

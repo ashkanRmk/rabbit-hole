@@ -90,7 +90,7 @@ export function judgePrompt(scenario, rubric, transcript) {
   ].join('\n\n');
 }
 
-const JUDGES = {
+export const JUDGES = {
   async claude({ model, system, prompt, schema, cwd, saveAs }) {
     const out = await askClaude({ model, system, prompt, cwd, saveAs, extra: ['--json-schema', JSON.stringify(schema)] });
     if (!out.structured_output) throw new Error('no structured output');

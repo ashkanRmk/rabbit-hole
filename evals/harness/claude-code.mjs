@@ -16,14 +16,18 @@ const TOOLS = { agents: ['Agent'], web: ['WebSearch', 'WebFetch'], writing: ['Wr
 const LISTED = { agents: ['Task', 'Agent'], web: ['WebSearch', 'WebFetch'], writing: ['Write', 'Edit'] };
 const PAGE_READER = 'web-fetch';
 
+// A shell that may write in the person's folder and nowhere else, and reach no network. Only the arms of Master have one.
+const SANDBOX = JSON.stringify({ sandbox: { enabled: true, failIfUnavailable: true, autoAllowBashIfSandboxed: true, allowUnsandboxedCommands: false } });
+
 export function flags(capabilities, model) {
   const offered = Object.keys(TOOLS).filter((name) => capabilities[name]).flatMap((name) => TOOLS[name]);
   // Nobody is there to say yes, so what would ask first is allowed here. Writing inside the folder is covered by the mode.
-  const allowed = offered.filter((name) => !TOOLS.writing.includes(name));
+  const allowed = [...offered.filter((name) => !TOOLS.writing.includes(name)), ...(capabilities.shell ? ['Bash'] : [])];
   return [
     '-p', '--model', model,
     '--setting-sources', 'project', '--strict-mcp-config',
-    '--tools', ['Read', 'Glob', 'Skill', ...offered].join(','),
+    '--tools', ['Read', 'Glob', 'Skill', ...offered, ...(capabilities.shell ? ['Bash'] : [])].join(','),
+    ...(capabilities.shell ? ['--settings', SANDBOX] : []),
     ...(allowed.length ? ['--allowedTools', allowed.join(',')] : []),
     '--permission-mode', 'acceptEdits', '--permission-prompts', 'none',
     '--output-format', 'stream-json', '--verbose',

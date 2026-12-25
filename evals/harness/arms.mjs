@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { HARNESS, REPO, hashFolder, randomHex, read, readJson, run, sha256 } from './lib.mjs';
 
-const ARMS = readJson(path.join(HARNESS, 'arms.json'));
+// The arms of Master are its own, so that those of Explore stay as they were run.
+const ARMS = { ...readJson(path.join(HARNESS, 'arms.json')), ...readJson(path.join(REPO, 'evals/master/arms.json')) };
 const CACHE = path.join(HARNESS, '.arms');
 
 export const armNames = Object.keys(ARMS);
@@ -21,7 +22,7 @@ export async function loadArm(name) {
     if (!fs.existsSync(path.join(source, 'SKILL.md'))) throw new Error(`No SKILL.md in ${source}`);
     return { name: path.basename(dir), source, sha256: hashFolder(source) };
   });
-  return { name, invoke: arm.invoke, repo: arm.repo ?? null, commit: arm.commit ?? null, withheld: arm.withheld ?? [], skills };
+  return { name, invoke: arm.invoke, repo: arm.repo ?? null, commit: arm.commit ?? null, withheld: arm.withheld ?? [], shell: arm.shell === true, skills };
 }
 
 // The skill the command starts. A second skill, such as the one `grill-me` calls for, is the partner's to open or not:

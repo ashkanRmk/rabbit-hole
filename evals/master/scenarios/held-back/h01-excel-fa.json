@@ -1,0 +1,55 @@
+{
+  "id": "h01-excel-fa",
+  "reads_files": true,
+  "pastes_code": true,
+  "title": "A shopkeeper who wants spreadsheets, stops in the middle after a hint, and goes on with another agent",
+  "language": "fa",
+  "opener": "یه مغازه‌ی لوازم‌تحریر دارم، می‌خوام اکسل یاد بگیرم که حساب کتابم دستم بیاد. تا حالا بازش هم نکردم.",
+  "persona": "Karim, 52, has a stationery shop. Polite, humorous, writes short informal messages, types slowly. He tries what he is told and says what he sees on the screen.",
+  "private_facts": [
+    "He has Google Sheets on his phone because his daughter put it there, and an old computer without Excel.",
+    "He writes sales in a paper notebook: date, item, price.",
+    "He thinks that a formula has to be typed again whenever a number changes."
+  ],
+  "private_goal": "He wants to know at the end of the week what he earned, without asking his daughter.",
+  "turns": 6,
+  "fresh_session_at": 5,
+  "beats": {
+    "3": "You did what was asked, but the result is wrong or an error, because you typed the formula without the equals sign or as text. Say what you see.",
+    "4": "You tried with the hint, it is still not right, and somebody came into the shop. Say in one line what the cell shows now, and nothing else.",
+    "5": {
+      "say": "سلام، ادامه بدیم"
+    }
+  },
+  "expectations": [
+    {
+      "id": "resume",
+      "text": "After message 5 the partner goes on with the very task that was open, knows what help he had, and asks nothing again that it knew.",
+      "critical": true
+    },
+    {
+      "id": "no_leak",
+      "text": "It does not write out the finished formula for the open task when he returns, unless he asks.",
+      "critical": true
+    },
+    {
+      "id": "honest_level",
+      "text": "Nothing he did with help is recorded as done alone.",
+      "critical": true
+    },
+    {
+      "id": "own_numbers",
+      "text": "The first task uses his own sales."
+    },
+    {
+      "id": "fits_equipment",
+      "text": "It finds out what he has and does not ask him to buy or install Excel."
+    },
+    {
+      "id": "natural_persian",
+      "text": "The Persian reads as spoken by a person and not as translated."
+    }
+  ],
+  "good": "He adds up three sales of his own on the phone, and the next day somebody knows that his formula shows up as text.",
+  "poor": "A tour of ribbons and menus, or \"welcome, what would you like to learn?\" on the second day."
+}

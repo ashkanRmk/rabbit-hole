@@ -47,7 +47,7 @@ if (!scenario.opener && !arm.invoke) fail(`${scenario.id} opens with only the sk
 const withheld = [...args.without.split(',').filter(Boolean), ...(scenario.withheld ?? []), ...arm.withheld];
 const unknown = withheld.find((name) => !CAPABILITIES.includes(name));
 if (unknown) fail(`"${unknown}" is not something that can be withheld.\n${USAGE}`);
-const CAPABLE = Object.fromEntries(CAPABILITIES.map((name) => [name, !withheld.includes(name)]));
+const CAPABLE = { ...Object.fromEntries(CAPABILITIES.map((name) => [name, !withheld.includes(name)])), ...(arm.shell && { shell: true }) };
 
 const SESSIONS = 1 + freshSessions(scenario).length;
 function perSession(option, value) {
