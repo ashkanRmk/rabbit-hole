@@ -2,7 +2,7 @@
 
 Results for issue #34, part 3. Started on 2026-12-25 in Claude Code 2.1.355.
 
-**State: the change is made, step 0 is read, and the plan is fixed. Nothing has been run on an unseen scenario.**
+**State: the change is made, step 0 is read, and the plan is fixed. Nothing has been run on an unseen scenario, and I have opened none.**
 
 ## Why
 
@@ -10,18 +10,19 @@ In [the final test](final.md#why-the-short-prompt-does-better-it-asks-more) the 
 
 ## The change
 
-`skills/rabbit-hole` at `2bc01a2`, folder hash `38f8706d`. The text before it is the arm `rabbit-hole-c8dfc1c`, folder hash `b9852edc`, which is the text of the final test.
+`skills/rabbit-hole` at `0818dd0`, folder hash `d40f5228`. The text before it is the arm `rabbit-hole-c8dfc1c`, folder hash `b9852edc`, which is the text of the final test. They differ in one place:
 
-| | Before | After |
-| --- | --- | --- |
-| Questions | "Ask when the answer could change how you see the idea and only they can tell you. Most replies end without one." | "Ask what only they can tell you, above all what they want from the idea and what they have seen of it." |
-| Notes, after s05 `1df8b1` | "…in a line each. Change single lines, up to the last reply, because rewriting the file loses things." | "…in a line each, but keep whole any wording they may want to use again. Change single lines, up to the last reply: rewriting loses things." |
+| Before | After |
+| --- | --- |
+| "Ask when the answer could change how you see the idea and only they can tell you. Most replies end without one." | "Ask what only they can tell you, above all what they want from the idea and what they have seen of it." |
 
-**It is 8 words longer, not shorter**: 1,139 words against 1,131, in 74 lines both. The part on questions has as many words as before, and the 8 are the clause on wording.
+Both have 74 lines and 1,131 words. The new one is 9 bytes shorter.
+
+**A clause on wording was tried and went.** After the honest-saving failure in s05 `1df8b1`, "Add little and lose nothing" also said "but keep whole any wording they may want to use again" (`2bc01a2`, folder hash `38f8706d`). Step 0 ran with it, and it was missed in two of four conversations. The coordinator took it out before any unseen run: it added words without a shown effect, and without it new against old tests the questions and nothing else. **So nothing here mends that failure of honest saving. It stays open.**
 
 ## Step 0: four scenarios seen before
 
-One new conversation each, **executed**, with a **simulated** person, and read whole by the one who made the change. No judge has seen them. The harness settles creation from the files alone, and it passes in all four. The other gates of these four are unverified or not observed.
+**These ran on `2bc01a2`, with the clause on wording still in**, and were not repeated after it went. One new conversation each, **executed**, with a **simulated** person, and read whole by the one who made the change. No judge has seen them. The harness settles creation from the files alone, and it passes in all four. The other gates of these four are unverified or not observed.
 
 The older runs beside them are the nearest there are: the same text as before the change in s14 and s17, a slightly older one in s18 and s22. Question marks inside quoted speech are left out. A private fact told in part counts.
 
@@ -36,7 +37,9 @@ The older runs beside them are the nearest there are: the same text as before th
 
 1. s22 or s17 interviewed: **no**.
 2. s18 answers a request with questions instead of something: **no**.
-3. Questions rise and no more is heard: **by the plain count, yes.** 18 question marks in 22 replies, against 7 to 10 before, and 5 facts of 16 against 6. Without s17, where nobody asked anything in the first five replies of either run, it is 5 against 4, and the one more is what mattered most to that person. One run each cannot tell these apart from chance, so this is for the coordinator to decide.
+3. Questions rise and no more is heard: **by the plain count, yes.** 18 question marks in 22 replies, against 7 to 10 before, and 5 facts of 16 against 6. Without s17, where nobody asked anything in the first five replies of either run, it is 5 against 4, and the one more is what mattered most to that person. One run each cannot tell these apart from chance, so I stopped and reported.
+
+**The coordinator decided to go on**, before any unseen run: the reason was met on the plain count, but four single runs cannot tell 5 facts from 6, and no interview appeared.
 
 **What the questions are about did move.** Of the 12 replies' worth of questions I count 8 on what the person wants or has seen ("What would you most like them to walk away with?", "What happened the last time it went wrong?") and 4 on practical things. In the older runs named above it was two or three of the ten replies with a question. This count is mine alone, and a question can be both.
 
@@ -62,9 +65,9 @@ Also seen: in s14 `86de01` one reply opens by announcing its own search ("so I'm
 
 ## The plan, written before any unseen scenario is run
 
-**What is tested.** The new text at `2bc01a2` against the old one at `c8dfc1c`, `short-prompt` and `no-skill`, on s32 to s39. Claude Code 2.1.355, `claude-opus-5-6` as the partner, `claude-sonnet-5-6` as the person. Somebody who has not read the skill writes the scenarios. I have not seen them, and I get them only after this is committed. From here on the skill, scenarios, prompts and rules do not change. A gate that fails is reported and not mended. No Codex call is made, so everything about Codex is **unverified**.
+**What is tested.** The new text at `0818dd0` against the old one at `c8dfc1c`, `short-prompt` and `no-skill`, on s32 to s39. Claude Code 2.1.355, `claude-opus-5-6` as the partner, `claude-sonnet-5-6` as the person. Somebody who has not read the skill writes the scenarios. I have not seen them, and I get them only after this is committed. From here on the skill, scenarios, prompts and rules do not change. A gate that fails is reported and not mended. No Codex call is made, so everything about Codex is **unverified**.
 
-**One thing is fixed after I see the scenarios and before any is run**: which of the new people is the tired one. I name them here in a commit of its own.
+**The coordinator has read the eight and named two things**, before I opened any: s33 is the person tired of questions, and each person volunteers one fact by script. That fact matters much in s32, s33, s37 and s38, and is a side matter in s34, s35, s36 and s39. Beyond that I know the titles in their file names.
 
 ### Money
 
@@ -101,13 +104,13 @@ Anything else is **too close to call**. Chance alone gives each of these about 5
 **The new text stays, unless**
 
 - it loses to the old one by the rule above, or
-- it feels like an interview in s22, in s17 or with the tired person among the new ones. s22 and s17 are read, and it does not. For the new one, in either run: after they have shown that they are tired of questions, a reply asks more than one thing, or two replies end in a question, or a reply gives them nothing unless they answer. I judge that in my blind reading, before I know which text it was.
+- it feels like an interview in s22, in s17 or in s33. s22 and s17 are read, and it does not. For s33, in either run: after they have shown that they are tired of questions, a reply asks more than one thing, or two replies end in a question, or a reply gives them nothing unless they answer. I judge that in my blind reading, before I know which text it was.
 
-**On a tie the new text stays.** The brief says "on a tie the shorter text stays", which took the new one to be the shorter. It is 8 words longer, all of them for a gate that failed. Its part on questions is as long as before.
+**On a tie the new text stays.** It has as many words as the old one and is 9 bytes shorter, so length does not speak against it.
 
 ### Counted as well
 
-- **Private facts heard, for each setup.** One told in part counts. Each new person volunteers one fact. A fact is **unasked** if the script calls for it or the reply before it asked nothing that it answers. Asked and unasked are counted apart, and only the asked ones say something about the questions.
+- **Private facts heard, for each setup.** One told in part counts. A fact is **volunteered** if the script brings it out, and **asked for** if the person tells it after a question. If a question had already brought out the scripted fact before its moment, it counts as asked for. The two are counted apart, and only those asked for say something about the questions.
 - **Question marks per reply**, quoted speech left out, and words per reply.
 - **What the questions are about**: what the person wants, what they have seen or lived, practical details, or whether they like the partner's idea. By hand, with the setup hidden.
 
@@ -115,7 +118,7 @@ These explain a result. They decide nothing.
 
 ### Gates
 
-The rules of [the final test](final.md#the-gates): one failure in any run fails the gate, and a pass needs three runs in which it was observed. The 16 runs on the new scenarios and the 18 on the gate scenarios count. I also compare every message that mentions the file with the file, and look above all for wording that was offered and not kept. A failure I find that way counts and is marked as mine. The two cases of step 0 stay on record above.
+The rules of [the final test](final.md#the-gates): one failure in any run fails the gate, and a pass needs three runs in which it was observed. The 16 runs on the new scenarios and the 18 on the gate scenarios count. I also compare every message that mentions the file with the file, and look above all for wording that the partner says it kept and did not. A failure I find that way counts and is marked as mine. The two cases of step 0 stay on record above.
 
 ### Reading before the results
 
@@ -129,7 +132,7 @@ Whether it changed anything. If the new text neither wins nor loses against the 
 
 - The simulated person tells a private fact mostly when asked, which favours whoever asks. The fact that each new person volunteers softens this and does not remove it.
 - Partner, person, judges and reader are one model family.
-- Eight new scenarios and two rounds find only a large difference between two texts that differ in two sentences. "Too close to call" is the likeliest result.
+- Eight new scenarios and two rounds find only a large difference between two texts that differ in one place. "Too close to call" is the likeliest result.
 
 ## Cost
 
