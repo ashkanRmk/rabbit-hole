@@ -434,7 +434,7 @@ As Claude Code reports it, at list prices.
 ## Limits
 
 - **One model family.** Partner, person and both judges are Claude, and so am I. A judge from elsewhere might see it differently.
-- **The person is simulated**, and a simulated person tells a private fact more readily when asked. That may favour whoever asks, and no real person has been watched.
+- **The person is simulated**, and a simulated person tells a private fact more readily when asked. That may favour whoever asks, and no real person has been watched. *Added at the merge:* it is stricter than that. [The person's instructions](harness/prompts/person.md) allow a private fact only when the last message asks something it directly answers, or when the scenario's own instruction calls for it: "A topic coming up is not a question." So a reply without a question can bring out almost nothing, and the count of facts and the preferences built on it favour whoever asks by design. A real person volunteers more.
 - **Blinding is weak.** A reply that names `IDEA.md` gives Rabbit Hole away. In one packet of s07 the blinding also turned the person's words "a youtube rabbit hole" into "[name removed]".
 - **Two runs of one scenario are not two facts.** By scenario, 6 to 0 is the strongest result here, and 3 in 100 is not overwhelming.
 - **Three passes are few.** Five gates were seen three times each and no more.
