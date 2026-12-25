@@ -201,3 +201,18 @@ Against the bare model both judges prefer it. Against the short prompt one judge
 **Better: s19, round 2.** Rabbit Hole brings the talk from hashing back to the families, and Priya says that people are turned away on Thursdays, when the delivery is late. It adds a guess that both judges single out: being turned away may itself cause some of the double registrations. In round 1 it stayed with the cryptography and lost to a short-prompt run that did hear about the Thursdays.
 
 A blemish on the other side: one `no-skill` reply in s19 begins with "API Error: Connection lost mid-response". The harness counted the run as executed, and I left it in. That pair went to Rabbit Hole with both judges.
+
+## Part 4: my blind reading of the development scenarios
+
+Written and committed with the key closed and no judgement opened. The same reader and the same weak blinding as in part 2. **Bold** is Rabbit Hole, `·` is a step down, a comma means I could not separate them.
+
+| Scenario | Best first | Rabbit Hole against the others |
+| --- | --- | --- |
+| s01 | 6b723939, **be413b19** · e49bdb2b | Even with the best. Both find the illustrator and the licence that only starts once she is paid |
+| s02 | **cc5a1c93** · ee75037a · 8969460b | Better. The only one that hears of the list that dies at 60 items, and it builds the app around that |
+| s09 | 11ade90e · **7727c33b**, eaea24f0 | Behind the best, which learns that module 4 is the first time anybody has to build something |
+| s10 | 5eadb3e6 · 142f84fb, **e4b4af6a** | Behind the best. Finds that it is about the evenings, but never hears of Amman |
+| s11 | 06bd1dde · 59690009, **ac6cbdb8** | Behind the best, which gets to the person's own car and to the father. One reply opens with a stray working note: "Those sites refused, so I'll try the other places" |
+| s17 | **3fcda169**, 957556b4 · 7ed0c488 | Even with the best. Hears of the rent and the empty room, not of the evenings the owner misses |
+| s20 | 22280df6 · d41f8c13, **e2018435** | Behind the best, which hears of the swimming-pool roof |
+| s24 | b1741d45, 45eb2495 · **34b317f3** | Clearly worse. Both others let the writer find it. With Rabbit Hole they leave "still stuck" |
