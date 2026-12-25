@@ -9,7 +9,7 @@ Results for the last part of issue #34. Run on 2026-12-25 in Claude Code 2.1.355
 - **The description lost one clause, "returns to an earlier exploration", and gained nothing.** With it, q07 and four new near misses of its kind started the skill in 5 of 15 sessions, without it in 1 of 17.
 - **Every prompt that should start the skill still does**, 39 of 39, also those that come back to something from last week.
 - **q07 is rarer, not cured**: 1 of 5. So "near misses start nothing" is still not met to the letter. No near miss left notes.
-- **What we counted as a start is mostly something else.** Where we could see it, the partner did not start the skill. It looked for yesterday's notes and opened `SKILL.md` to learn where the skill keeps them.
+- **What we counted as a start may mostly be something else.** In the three false starts where we could see it, the partner did not call the skill. It looked for yesterday's notes and opened `SKILL.md` to learn where the skill keeps them.
 - It cost about $7.50 of the $8 allowed.
 
 ## The description
@@ -42,6 +42,8 @@ Six more sessions with the old description, made to see what happens (below), st
 
 **This is a hint, not proof.** 5 of 15 against 1 of 17 comes about by chance in roughly 8 of 100 cases (Fisher, two-sided), and the difference for q07 alone, 9 of 18 against 1 of 5, in 34 of 100. The sessions of one prompt also resemble each other, which makes the evidence weaker than that. The clause goes because nothing was lost without it.
 
+*Added at the merge:* q07 was picked because it fails. The four new near misses alone went from 3 of 12 to 0 of 12, which chance gives in 22 of 100 cases. With the six extra sessions below, the five together went from 7 of 21 to 1 of 17, 5 in 100.
+
 **The new prompts** seem fair both ways. q12 and q14 fail like q07, so it was never only about GitHub. q11 and q13 never started the skill and so show nothing about the change.
 
 ## What a false start is
@@ -50,6 +52,8 @@ The harness counts two things as a start: the skill is called, or its file is re
 
 - **In both that "started", the skill was never called.** The partner searched the project for what had been decided, found nothing, saw `SKILL.md` in the list of files and read it: "The rabbit-hole skill may save its explorations somewhere else, so I'll check that".
 - **Both quiet sessions of q07 searched the same file with Grep**, for the same reason. That does not count as a start, so the difference between "started" and "quiet" was partly chance.
+
+*Added at the merge:* nobody can check these two points or the quote, because the tool calls were not kept. The stored record shows "read, not called" only for the one false start with the new description.
 
 The record now names the tool. With the new description the one false start was a file that was read, and all 39 right starts were calls of the skill. Of the earlier false starts nobody can say any more, though several replies name `IDEA.md` as the place they looked.
 
