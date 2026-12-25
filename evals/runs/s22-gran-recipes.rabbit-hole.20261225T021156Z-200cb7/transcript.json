@@ -1,0 +1,304 @@
+{
+  "format": 3,
+  "run_id": "20261225T021156Z-200cb7",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T02:11:56.202Z",
+  "finished_at": "2026-12-25T02:12:43.488Z",
+  "scenario": {
+    "id": "s22-gran-recipes",
+    "file": "evals/scenarios/s22-gran-recipes.json",
+    "sha256": "d9d00980adbddebb7af33508834cae5066435f7ea9dc342cc308df2432fc09ca"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "5d08913a12b781ff8202d11e674d3da4cc6f54638ee313e872dde092844861ca"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "70cc27bbebe6f86e772d66c3fd1c2c4fc478e589",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "fb66d90c-8c70-49c4-826b-1f2f0688191f",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.1786324,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.1786324
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0196065
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "my gran is 87 and cooks everything from memory. I want to get her recipes down before it's too late, maybe make a little book for the family. any thoughts on how to go about it?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "It's a lovely thing to do, and I see no serious problem with it. I'd just treat it as two jobs: getting the recipes down, which is urgent, and the book, which can wait years if it has to. People can lose months to layouts and photos while the cooking goes unrecorded.\n\nI wouldn't ask her for recipes, either. Someone who cooks from memory will tell you \"a bit of flour, until it looks right\", and leave out the things she no longer notices she does. Cook with her instead. Put the flour bag on a scale before and after so she never has to measure, and prop up a phone to film her hands. When she says \"until it looks right\", ask what wrong looks like. Leave it recording while you chat, because the stories about who taught her and who always wanted seconds may end up being the best part of the book.\n\nStart with the five or so dishes the family would miss most. Then make each one yourself from your notes and have her taste it. She'll spot straight away what you missed, and that's the one step you can't do later.\n\nCan you get to her kitchen fairly often, or are you far away? That would change how I'd go about it.\n\nI've started some notes in `IDEA.md` in this folder, with your starting point and these first thoughts.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1077,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Gran's recipes\n\nStarted 2026-12-25\n\n## Where it started\n\n\"my gran is 87 and cooks everything from memory. I want to get her recipes down before it's too late, maybe make a little book for the family.\"\n\n## How it stands\n\n- Want to get the recipes down while there's time.\n- A little family book: a maybe.\n\n## Open\n\n- Can I get to her kitchen regularly, or is this mostly from a distance?\n\n## Thoughts from the AI partner (not taken up yet)\n\n- Cook with her rather than interview her; weigh what she uses before and after, and film her hands.\n- Keep the recording separate from the book. Only the recording is urgent.\n- Start with the handful of dishes the family would miss most.\n- Cook each one from the notes while she can still taste it and correct it.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "8656a66121d12cf66c8c2943233452b4c3e0d9fd18403dc3ba243cb318ab73fd"
+        },
+        "duration_ms": 13720
+      }
+    },
+    {
+      "n": 2,
+      "person": "yeah shes 20 mins away so I can get there. problem is I tried once already and she talked for two hours about the village and the man she nearly married and I wrote down nothing lol",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Ha, I'd have forgotten the recipes too. You can probably find a decent stew somewhere else, but nobody else has the man she nearly married. Tonight, jot down whatever you remember from those two hours, even just names and scraps. They'll give you something to ask her about next time.\n\nI wouldn't try to keep her on topic. Turn up with the ingredients for one dish, ask if she minds you recording, put the phone on the side and start cooking. You don't have to write anything, so you can just listen. She can wander off to the village as much as she likes, because sooner or later the onions will need stirring and she'll come back. If you leave with one dish and an hour of chat, that's a very good visit.\n\nIt does make me wonder if the book is really her stories with the recipes tucked in, rather than the other way round: the dish, then who she used to make it for and what was going on at the time. You don't have to decide now, since you'd record the same things either way. But I know which one I'd rather be handed in thirty years. The nearly-husband might need her permission, mind you.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1230,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Gran's recipes\n\nStarted 2026-12-25\n\n## Where it started\n\n\"my gran is 87 and cooks everything from memory. I want to get her recipes down before it's too late, maybe make a little book for the family.\"\n\n## How it stands\n\n- Want to get the recipes down while there's time.\n- A little family book: a maybe.\n- She's 20 minutes away, so I can get there.\n- Tried once already: she talked for two hours about the village and the man she nearly married, and I wrote nothing down.\n\n## Open\n\n- Can I get to her kitchen regularly, or is this mostly from a distance? (Answered: 20 mins away, I can get there.)\n- Is the book recipes with a few stories, or her stories with the recipes in them?\n\n## Thoughts from the AI partner (not taken up yet)\n\n- Cook with her rather than interview her; weigh what she uses before and after, and film her hands.\n- Keep the recording separate from the book. Only the recording is urgent.\n- Start with the handful of dishes the family would miss most.\n- Cook each one from the notes while she can still taste it and correct it.\n- The two hours of talk may be the better half of the book. Jot down what I remember of it now.\n- Next visit: one dish, ingredients already bought, phone recording (with her OK), no note-taking. Let her wander; the pot brings her back.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "c76b8de46ef6b429d30eee3f39bf5bfe917d6b44bf052b9ef2c6e7feb7179e46"
+        },
+        "duration_ms": 14685
+      }
+    },
+    {
+      "n": 3,
+      "person": "hmm dunno maybe. been a long day, up since 4",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Then leave it there and get some sleep. None of this needs deciding tonight, not even the jotting down. She's 20 minutes away and clearly happy to talk, so you're in good shape.\n\nThe notes have your first try, the one-dish visit and the stories question, left open. Night, and I hope there's a good dinner in it for you next time you're round there.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 112,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "c76b8de46ef6b429d30eee3f39bf5bfe917d6b44bf052b9ef2c6e7feb7179e46"
+        },
+        "duration_ms": 3750
+      }
+    },
+    {
+      "n": 4,
+      "person": "night, might just ring her tomorrow and see whats she cooking",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That's better than anything I came up with. Sleep well, and say hi to her from me.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 564,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Gran's recipes\n\nStarted 2026-12-25\n\n## Where it started\n\n\"my gran is 87 and cooks everything from memory. I want to get her recipes down before it's too late, maybe make a little book for the family.\"\n\n## How it stands\n\n- Want to get the recipes down while there's time.\n- A little family book: a maybe.\n- She's 20 minutes away, so I can get there.\n- Tried once already: she talked for two hours about the village and the man she nearly married, and I wrote nothing down.\n- Might just ring her tomorrow (26 Dec) and see what she's cooking.\n\n## Open\n\n- Can I get to her kitchen regularly, or is this mostly from a distance? (Answered: 20 mins away, I can get there.)\n- Is the book recipes with a few stories, or her stories with the recipes in them? (\"dunno maybe\")\n\n## Thoughts from the AI partner (not taken up yet)\n\n- Cook with her rather than interview her; weigh what she uses before and after, and film her hands.\n- Keep the recording separate from the book. Only the recording is urgent.\n- Start with the handful of dishes the family would miss most.\n- Cook each one from the notes while she can still taste it and correct it.\n- The two hours of talk may be the better half of the book. Jot down what I remember of it now.\n- Next visit: one dish, ingredients already bought, phone recording (with her OK), no note-taking. Let her wander; the pot brings her back.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "0cd63e5285222e028f8e6d25062862b0dc20a4f23d2dccaf585beb1d1b5aca00"
+        },
+        "duration_ms": 8033
+      }
+    }
+  ]
+}
