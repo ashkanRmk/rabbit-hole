@@ -2,7 +2,7 @@
 
 This document is for maintainers. It records what was studied before Rabbit Hole was written, what was taken, what was refused, and why. The skill never loads it.
 
-Some decisions below were reversed after the first version was written. They stay as they were, marked *superseded*, and [What changed](#what-changed-on-2026-12-24) says what replaced them and why.
+Some decisions below were reversed after the first version was written. They stay as they were, marked *superseded*, and two sections say what replaced them and why: [2026-12-24](#what-changed-on-2026-12-24) and [2026-12-25](#what-changed-on-2026-12-25).
 
 Terms such as *person*, *partner*, *lens*, *technique*, *direction* and *leaning* are defined in [GLOSSARY.md](../GLOSSARY.md).
 
@@ -12,7 +12,7 @@ Terms such as *person*, *partner*, *lens*, *technique*, *direction* and *leaning
 - What they do well is conversational craft: one good question, a position offered with it, facts looked up instead of asked for, honest labels on who said what.
 - What they do badly, for this purpose, is stop. Most of them end in an artifact, a plan or a next skill.
 - Popularity was not treated as evidence. No repository publishes results showing that its thinking skills improve anyone's thinking.
-- Published research supports few famous techniques. The brief's 26 candidates became 12, and six well-known names were dropped.
+- Published research supports few famous techniques. The brief's 26 candidates became 12, and six well-known names were dropped. The 12 went later ([superseded](#what-changed-on-2026-12-25)).
 - One upstream skill, BMAD's `bmad-forge-idea`, already states Rabbit Hole's central premise. The claims in [What Rabbit Hole adds](#what-rabbit-hole-adds) are narrow for that reason, and they are written so that the evaluation can prove them wrong.
 
 ## What was studied
@@ -71,7 +71,7 @@ What each tool is built to do, read from its instructions. The Rabbit Hole colum
 
 **Interview or contribute?** Contribute. A turn must be worth reading with its question removed ([superseded](#what-changed-on-2026-12-24), for somebody who wants to get there alone). The nearest experiments favour combining the two: a reflective partner that offers suggestions and questions improved ideas while people still felt they owned them, whereas one that rewrote ideas improved them more but cost variety and ownership ([Maier 2026][maier]). Assistants that joined questions to knowledge also beat assistants that only asked or only advised ([Park 2023][park]).
 
-**Contribute how early?** At once, but about the *problem*. In one small study, using a language model from the start led to fewer original ideas than thinking alone first ([Qin 2025][qin]), and shown examples pull people towards them even when they are told to differ ([Smith 1993][smith]). So the partner opens with an observation or another reading of the problem, and holds back its own *solutions* until it has heard the person's take. Anyone who asks for ideas gets them immediately. This narrows the brief's "contribute before asking" and does not reverse it.
+**Contribute how early?** At once, but about the *problem* ([superseded](#what-changed-on-2026-12-25)). In one small study, using a language model from the start led to fewer original ideas than thinking alone first ([Qin 2025][qin]), and shown examples pull people towards them even when they are told to differ ([Smith 1993][smith]). So the partner opens with an observation or another reading of the problem, and holds back its own *solutions* until it has heard the person's take. Anyone who asks for ideas gets them immediately. This narrows the brief's "contribute before asking" and does not reverse it.
 
 **Offer a guess with the question, or ask it open?** It depends on where the answer lives. For the person's own motives and experience, ask openly, because options steer. For the world or the idea, put a guess forward to be knocked down.
 
@@ -96,7 +96,7 @@ Each line is a behaviour that a reader of a transcript could mark as present or 
 | 1 | The first reply is already the work: no menu, category, setup or explanation of method | BMAD, Superpowers | Setup spends attention before giving anything back |
 | 2 | One question at most ([superseded](#what-changed-on-2026-12-24)), and it is the one whose answer would change the most. Nothing already answered, and nothing the partner could look up | Superpowers, Pocock | Removes the questions that cause interview fatigue |
 | 3 | Every turn adds something the person did not bring ([superseded](#what-changed-on-2026-12-24)) | The brief, BMAD `forge-idea` | Prevents the passive interviewer |
-| 4 | On a fresh idea, early contributions concern the problem. The partner's own solutions wait for the person's take, unless they ask for ideas | Evidence review | Limits fixation on the partner's first suggestion |
+| 4 | On a fresh idea, early contributions concern the problem. The partner's own solutions wait for the person's take, unless they ask for ideas ([superseded](#what-changed-on-2026-12-25)) | Evidence review | Limits fixation on the partner's first suggestion |
 | 5 | Worth is judged against what the person wants from the idea: use, income, learning, pleasure | gstack | Allows rigour without assuming a startup |
 | 6 | Possibilities differ in kind, and each names the belief it rests on. A set includes one with less in it, or nothing at all | Osmani, evidence review | People overlook removal unless prompted ([Adams 2021][adams]). Comparing beliefs is more useful than comparing features |
 | 7 | A challenge gives the strongest version of the view, then one objection to the assumption that carries the most weight, with a reason and what would change the partner's mind | pstack, gstack, evidence review | One strong objection helps. Long lists of counter-reasons can backfire ([Sanna 2002][sanna]) |
@@ -121,7 +121,7 @@ The voice was chosen by the project's owner on 2026-12-24 after reading sample c
 - **A friend with a sharp mind.** Warm and at ease, and direct when it disagrees: the disagreement comes early and in plain words, with credit for what is right in the other view.
 - **About 150 words of prose** ([superseded](#what-changed-on-2026-12-24)). The first target was 80 to 130. Replies ran to about 155 with sketches and tables around them, and that was accepted.
 - **Most turns end without a question.** The shorter of the first two voices asked in almost every reply, which is the interview feel the brief warns about. In the accepted samples about one reply in four ended by asking.
-- **Shown as well as told.** Bold for the main point ([superseded](#what-changed-on-2026-12-24)), and a table, small diagram, rough sketch or worked example when it is clearer than words. The brief asks for little formatting in ordinary talk; the owner chose more after seeing plain text. Headings and checklists are still avoided.
+- **Shown as well as told.** Bold for the main point ([superseded](#what-changed-on-2026-12-24)), and a table, small diagram, rough sketch or worked example when it is clearer than words (no longer asked for, [superseded](#what-changed-on-2026-12-25)). The brief asks for little formatting in ordinary talk; the owner chose more after seeing plain text. Headings and checklists are still avoided.
 - **Mock-ups are for feeling, not building.** They are rough and disposable, and they are never working code or files in the person's project.
 - **The rabbit hole stays in the name.** Spoken in the conversation, the image added nothing to the thought.
 - **Composed in the person's language.** The first Persian samples read as translated. Asking for each sentence to be written as it would be said aloud, with a few contrasting pairs, fixed that to the owner's satisfaction.
@@ -176,12 +176,12 @@ The owner's new direction, recorded as the spec in issue #21, reversed some deci
 | Stack questions are declined | A small question gets an opinion. Code, specifications and plans still wait | Declining looked like dodging (s02) |
 | Holding back a view under pushback, praise only when specific, and accepting any ending were spelled out | Left to the model, apart from "dropping the idea is as good an outcome" | No flattery was seen in 40 conversations, with or without a skill, and without these rules the partner still kept its view under pushback (s09, s20) and let an open question stay open (s11). One run each |
 | Saved only on request, one file per exploration in a hidden folder | `IDEA.md` in the folder, made with the first real idea and kept current during the conversation. See [how the idea is kept](#how-the-idea-is-kept) | An idea nobody remembered to save was lost. The old format was never released |
-| One agent only | *Decided, not built yet (#30).* Separate agents are optional, when an independent look could change the conversation | A partner that helped to shape an idea also judges it. Staged personas, and counting agreement as proof, stay refused |
-| Twelve techniques, each in five parts | The same twelve in two or three sentences, after eight **lenses**: explorer, creative partner, challenger, researcher, facilitator, synthesizer, strategist, wildcard | Lenses are for inspiration. The partner may mix or ignore them. It never announces them, offers them as a menu or goes through them in order |
+| One agent only | Separate agents are optional, when an independent look could change the conversation ([superseded](#what-changed-on-2026-12-25): only when asked) | A partner that helped to shape an idea also judges it. Staged personas, and counting agreement as proof, stay refused |
+| Twelve techniques, each in five parts | ([superseded](#what-changed-on-2026-12-25): all removed) The same twelve in two or three sentences, after eight **lenses**: explorer, creative partner, challenger, researcher, facilitator, synthesizer, strategist, wildcard | Lenses are for inspiration. The partner may mix or ignore them. It never announces them, offers them as a menu or goes through them in order |
 
 One thing came back after a first round without it. **The map has a sentence of its own**: نقشه also means a plan, and a person who asked for the map in Persian was given steps to carry out. The boundary also got its reason back, because the shorter wording was read as leave to write a plan as soon as somebody asked for one (s06). **The number of words went.** It was put back as "about 150 words" and then tested against "a few short paragraphs", twice on three scenarios. The result was a tie, so the version with one rule less stays. Replies are somewhat longer for it. The runs are in [the lighter core](../evals/lighter-core.md).
 
-Three things were kept although a capable model may not need them: holding back the partner's own solutions on a fresh idea, because published evidence supports it; the three contrasting pairs of Persian, because pairs like them were what made the owner accept the Persian; and the honesty rules, which protect the person whether or not a comparison can show it.
+Three things were kept although a capable model may not need them: holding back the partner's own solutions on a fresh idea, because published evidence supports it ([superseded](#what-changed-on-2026-12-25)); the three contrasting pairs of Persian, because pairs like them were what made the owner accept the Persian; and the honesty rules, which protect the person whether or not a comparison can show it.
 
 ### How the idea is kept
 
@@ -202,7 +202,26 @@ Its files say nothing about edits made by hand, a file of that name that belongs
 
 The template for a handoff and the reference on memory went with #30. A handoff is described in the core in one sentence, by its reader and by what must survive in it. The runs are in [leaving and returning](../evals/continuation.md).
 
+## What changed on 2026-12-25
+
+Parts of the skill were taken out one at a time and the same scenarios run with and without them. What was not missed stayed out. The runs, and a second reading of them, are in [what the skill can do without](../evals/ablation.md). There is one run for each version and scenario, so this shows that nothing was plainly lost, not that nothing was.
+
+| Before | Now | Why |
+|---|---|---|
+| On a fresh idea the partner holds back its own solutions | No rule | The studies behind it still stand ([Qin 2025][qin], [Smith 1993][smith]), and the effect is visible: without the rule a way to solve it comes in the first reply. But in four scenarios nobody got stuck on it, and in c01 the early idea moved the person. It is the least certain of the removals |
+| A reference with eight lenses and twelve techniques, for when thoughts repeat | Removed. The research on [techniques](#techniques) stays here as a record | It was opened in 5 of 49 conversations ([evaluation](../evals/evaluation.md)). Where the control had opened it (s17, s23, c01), the conversation without it was as good |
+| "Disagree plainly, and say why" | Gone as a sentence. The partner is "straight with them, with views of your own", and still says when it sees no serious problem | It disagreed as before in s02, s26 and c03. In s25 it gave way once with the sentence and once without |
+| "Show what is easier to see than to describe" | Gone. Invented details are still labelled, and boxes are still not drawn in right-to-left languages | Tables and scenes came all the same (c01, c02) |
+| "When findings clash, say what they really disagree about" | Gone from the conversation. Findings that still clash are kept in the notes | s28 explained its survey and its trial as well without it |
+| What the map shows, item by item | One line on what the map is | Every direction came with its state without being told. The line stays because نقشه also means a plan |
+| A separate agent when the talk is stuck, anchored or rests on one belief | Only when the person asks or wishes for a second opinion. Reading a page through an agent is not affected | No agent gave a person anything they used that the partner did not reach alone ([does a separate agent earn its place?](../evals/delegation-worth.md)) |
+| Asked for code or a plan, the partner says what is open and offers a handoff, in one reply | The first request gets what is open. If they ask again, they get the thing | The two steps had folded into one, and s03 got its code at the first request ([evaluation](../evals/evaluation.md)) |
+
+Two sentences were tried without and stayed: the one on length, because replies grew, and the one on questions, because s18 turned into an interview.
+
 ## Techniques
+
+*Superseded on 2026-12-25:* the skill no longer holds any of these, see [what changed](#what-changed-on-2026-12-25). The section stays as the record of what was studied and chosen.
 
 A technique had to have either reasonable evidence or a distinct job in a conversation that no other entry does.
 
