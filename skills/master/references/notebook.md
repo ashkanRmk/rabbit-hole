@@ -1,0 +1,54 @@
+# The notebook in detail
+
+Read this when you need something the skill does not say. `NB` is the command given there.
+
+## Commands
+
+| | |
+| --- | --- |
+| `NB open [--in FOLDER]` | Where things stand. Several notebooks: it lists them, and you name one with `--in` |
+| `NB start [--in FOLDER] < json` | A new notebook, in the folder if it is empty, otherwise in a new folder inside it. The answer says where |
+| `NB save --rev N [--in FOLDER] < json` | Adds one step |
+| `NB skill NAME [--in FOLDER]` | Everything known about one skill, with the ids of the evidence |
+
+## Fields, all optional but `title` at the start
+
+| Field | Holds |
+| --- | --- |
+| `title`, `lang` | In the learner's language; `fa`, `en`, … |
+| `labels` | Words of the made pages, for a language other than English and Persian. The names are under `LABELS` in `scripts/notebook.py` |
+| `goal` | `text`, `done_when`, and what else matters. Only the parts you send change |
+| `now` | The one open task: `task`, `link`, `done_when`, `why`, `minutes`, `left_off`, `help` (a list), `private`. It replaces the last one whole. `null` when nothing is open |
+| `evidence` | A list: `skill` (a short name that stays the same), `kind`, `did`, `ok`, `help` (a list), `allowed` (what they could use: documentation, AI), `ref` (their file), and `title`, `note`, `ask`, `important` for the skill itself |
+| `skills` | The same last four by skill name, and `due` (a date) when they want a review later |
+| `mistakes` | A list: `id`, `believed`, `really`, `state` (`open`, `fixed`, `back`), `note` |
+| `facts` | What to remember about them, by name: time, equipment, wishes. `null` forgets one |
+| `decisions` | A list of what was decided and why |
+| `retract` | A list of `evidence` (its id) and `why`. It stays on record and no longer counts |
+| `finished` | What they can do now, and what is thin. `null` if they take the goal up again |
+
+`help` written in `now` is what this task has already had: keep adding to it, so that the next mentor does not begin again. Put into `private` what the next mentor must know and the learner should not read yet, such as where the error is.
+
+`Review.md` shows `ask` with its date, so write it so that it can be answered without you, and without giving the answer away. Later evidence decides again: one failure takes a skill down until it is shown anew.
+
+## When the answer is not `"saved": true`
+
+- **"somebody saved in the meantime"**: `open`, compare, and save again what still holds.
+- **"NOT saved"**: tell them once, plainly. Name the last step that was saved. Offer goal, open task, help given and what they can do as a short Markdown text to keep.
+- **`pages_not_updated`**: the progress is safe. The pages follow at the next `open`.
+- **`problems`**: a damaged line or a newer version. Nothing was deleted. Say what is missing and ask about it if it matters; never repair the log by guessing.
+- **`fix`**: a link that leads nowhere or a page without a way home. Mend it in the pages, or save the new path if something was renamed.
+- **`learner_edits_moved_below_in`**: they wrote in a part that is made anew each time. Their lines now stand below it. Work them in or leave them.
+- **`changed_since_last_save`**: they, or a mentor who was cut off, changed these files. Read those that matter now. An answer they worked out on their own is `self` until you have seen how they do it.
+
+## Without Python 3
+
+Try `python3`, `python` and `py -3`. If there is none, or no shell, keep the notebook by hand and say that it is less protected that way:
+
+- Read `.master/state.json`, or the last lines of `.master/events.jsonl` if they are newer.
+- Add one line at the end of `.master/events.jsonl`, and never change an earlier one: `{"v": 1, "id": "<random>", "at": "2026-12-26T20:00:00+03:30", "data": { the fields above }}`. A session with Python understands it.
+- Write the task, the way home and the dates into `Overview.md` yourself, outside the part between the `mentor` marks.
+
+## Obsidian
+
+The folder is ordinary Markdown. "Open folder as vault", choose it, then open `Overview.md`. Change none of its settings.
