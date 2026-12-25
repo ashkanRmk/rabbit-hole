@@ -218,7 +218,7 @@ Parts of the skill were taken out one at a time and the same scenarios run with 
 | "Ask when the answer could change how you see the idea and only they can tell you. Most replies end without one" | "Ask what only they can tell you, above all what they want from the idea and what they have seen of it" | The skill heard fewer of the things people keep to themselves than a prompt of 53 words did ([final test](../evals/final.md#why-the-short-prompt-does-better-it-asks-more)). The new sentence asks more than twice as often. It was neither better nor worse in a direct comparison, and it did not bring out more ([asking more freely](../evals/asking.md)) |
 | Asked for code or a plan, the partner says what is open and offers a handoff, in one reply | The first request gets what is open. If they ask again, they get the thing | The two steps had folded into one, and s03 got its code at the first request ([evaluation](../evals/evaluation.md)) |
 
-Two sentences were tried without and stayed: the one on length, because replies grew, and the one on questions, because s18 turned into an interview. The one on questions was reworded later the same day, see the table, and s18 did not turn into one again.
+Two sentences were tried without and stayed: the one on length, because replies grew, and the one on questions, because s18 turned into an interview. The one on questions was reworded later the same day, see the table, and s18 did not turn into one again in the one run it had.
 
 ## Techniques
 

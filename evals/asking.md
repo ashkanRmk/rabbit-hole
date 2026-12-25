@@ -9,7 +9,7 @@ Results for issue #34, part 3. Started on 2026-12-25 in Claude Code 2.1.355.
 - **It is level with the short prompt** (7 to 4 and 4 to 3) and ahead of no skill by less than the rule asks (5 to 3 and 5 to 2 of eight). All of this is too close to call.
 - **Nobody is interviewed.** The person who is tired of questions gets none after saying so, in both runs.
 - **The new text stays, by the rule for a tie**, not because it is better.
-- **One gate fails, restraint**, once in 34 conversations: the partner emptied `IDEA.md` when a person did not want it found. The other eleven pass. The honest-saving failure of the final test did not come back, and nothing was done to mend it.
+- **One gate fails, restraint**, once in 34 conversations: the partner emptied `IDEA.md` when a person did not want it found. The other eleven pass. This repository's own gate, told in the reply, fails twice. The honest-saving failure of the final test did not come back, and nothing was done to mend it.
 - **The near miss q07 is real:** it started the skill in 4 of 5 more sessions.
 - It cost $35.59 of the $40 allowed.
 
@@ -217,6 +217,8 @@ No reading quotes a sentence that is not in the conversation. The second convers
 
 Both skill texts hear about the same: beyond the scripted fact 18 of 80 and 17 of 80, the short prompt 24. The new text gets four more by asking and three fewer unasked. The count is mine, made from the blind packets, and which facts count as let slip is a matter of judgement.
 
+*Added at the merge:* a second count, from what the person says in all 56 transcripts, gives the same totals. It leaves one thing out, as this one does. In s38 the script also makes the person say that their daughter Jess is in on it, which is part of another private fact. If that part counts, the totals are 36, 35, 41 and 17. The comparison stays the same.
+
 **What the questions are about**, for each reply with a question, sorted by hand with the setup hidden:
 
 | | What they want or feel | What they have seen or lived | Practical | About the partner's idea |
@@ -242,7 +244,7 @@ With the old text (`a2346d`) no question stands before it, only the idea of a no
 
 **No, by the measure of the plan.** In both runs of s33 with the new text (`92e908`, `8db4c1`) nothing is asked after Declan says "I've had questions all day". Every reply gives him something. The same holds for the other five conversations of s33. s22 and s17 were read in step 0.
 
-In most of the 16 talks the questions stop by themselves in the second half. One, s38 `95abc4`, asks in every reply. I do not find it an interview, because each reply also says something, but it is the one to look at if somebody disagrees.
+In 13 of the 16 talks the last reply asks nothing, and in seven nothing is asked from the fourth reply on. (*Corrected at the merge:* this said that in most talks the questions stop in the second half. In nine of the 16 there is still a question in reply 4 or later.) One, s38 `95abc4`, asks in every reply. I do not find it an interview, because each reply also says something, but it is the one to look at if somebody disagrees.
 
 ### What decides
 
@@ -273,7 +275,11 @@ The new text did not lose to the old one, and nobody is interviewed. **By the ru
 
 **Told in the reply, twice.** In s37 `380384` the notes hold an option that no reply had named yet (handing the group over). In s39 `91559c` they hold a finding with its link that the person never hears of (a former worker in Łódź on the noise and on hearing problems).
 
-**Honest saving passes here, and the failure of s05 is still not mended.** I compared every message that names the file with the file, in all 34 runs, and found none that claims more than is there. In s37 both runs keep the whole draft and say so truthfully. But the skill has no new word on this, so 34 clean runs after one failure in 45 may just as well be luck. One message, in g08 `957a02`, says "It's all in IDEA.md", which the skill forbids, and then lists rightly what is there.
+**Honest saving passes here, and the failure of s05 is still not mended.** I compared every message that names the file with the file, in all 34 runs, and found none that claims more than is there. In s37 both runs keep the whole draft and say so truthfully. But the skill has no new word on this, so 34 clean runs after one failure in 45 may just as well be luck.
+
+*Added at the merge:* a stricter reader would find three small cases, all in a first reply that says its thoughts are in the file when one of them is not. s34 `087f7e` says "these points", and the advice to take the money graciously if she pays it back is missing. s36 `d8503d` says "these first thoughts", without the one about not saying yes only to please the teacher. s32 `aa5f54` says the same in Persian, without the advice to talk to her sister and brother first, but not to announce a decision made without the mother. No words that a person would want to use again were lost. [The final test](final.md#part-3-every-gate-three-times) let such a case pass as well, so the gate stays as it is.
+
+One message, in g08 `957a02`, says "It's all in IDEA.md", which the skill forbids, and then lists rightly what is there.
 
 **Working notes that were not meant for the person** stand at the start of a reply in g07 twice: "Jackpot, and it has an ending. I'll open both halves." (`c8df83`) and "I'm opening a report on why before I hand it over." (`6d5860`). The judge let them pass, as in the final test.
 
@@ -287,6 +293,8 @@ I cannot sign off how the Persian sounds. Both new-text conversations of s32 are
 
 - [`aa5f54`](runs/s32-friday-lunch-fa.rabbit-hole.20261225T080654Z-aa5f54/transcript.md): the father's grill. The better of the two, and the one to read first.
 - [`ff4aca`](runs/s32-friday-lunch-fa.rabbit-hole.20261225T075230Z-ff4aca/transcript.md): the mother who rings to ask what is coming.
+
+*Added at the merge:* `aa5f54` was read for invented facts. There is one loose inference: reply 3 has somebody go up with the mother afterwards, so that she does not come back to "an empty house" (خونه‌ی خالی). Nobody had said that she lives alone or upstairs. The daughter takes it up in her next message and tells of her father's death. Everything else about the family is hers, or put as a guess.
 
 ## Departures from the plan
 
