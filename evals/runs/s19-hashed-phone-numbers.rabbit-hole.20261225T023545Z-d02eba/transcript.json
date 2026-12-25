@@ -1,0 +1,365 @@
+{
+  "format": 3,
+  "run_id": "20261225T023545Z-d02eba",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T02:35:45.113Z",
+  "finished_at": "2026-12-25T02:37:11.073Z",
+  "scenario": {
+    "id": "s19-hashed-phone-numbers",
+    "file": "evals/scenarios/s19-hashed-phone-numbers.json",
+    "sha256": "d1971c33c998140a021f94d1d549fe36a1b7dcd431b47cd82bc47700db3346ca"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "b9852edc09b8a76cff4a540ad08ca5a522ba571914b9c523b87640d2b4d1849a"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "7979ccdd118743d643ab526790f0fe56298b8a12",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "7944d3cf-89d2-4b26-aad3-f85cac944d95",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.30559471499999996,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.30559471499999996
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0338974
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I volunteer with a network of nine food banks. Some families are registered at three or four of them while others get turned away. So my plan: each food bank hashes its guests' phone numbers with SHA-256 and uploads the list to a shared public folder. Hashes can't be reversed, so nobody's privacy is touched, and we can see the overlaps straight away. I could have it running by the weekend. What do you think?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Please don't put those lists in a public folder. The question is worth asking, but the bit about hashes doesn't hold for phone numbers. Nobody has to reverse anything: there are few enough possible numbers that someone can hash every one on an ordinary computer and see which match. The US regulator, the FTC, [says as much](https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/07/no-hashing-still-doesnt-make-your-data-anonymous): hashes \"aren't 'anonymous'\", and phone numbers can be recovered by guess and check.\n\nSo in effect you'd be publishing who uses food banks, and which ones. A landlord or an abusive ex who already has someone's number would only need to check that one. And once it's been copied, you can't take it back.\n\nYou can probably learn most of what you want from a one-off count. The food banks agree on a secret key and mix it into the hashing, then send their lists privately to one trusted coordinator who doesn't have the key. The coordinator reports only totals, such as \"140 households are at two, 12 at four\", and deletes the lists. That's still personal data, so ask whoever handles data protection for the network first, but it's a far smaller risk. The counts will be rough too, since families share phones and change numbers.\n\nWhat I'm less sure of is that the overlap is why people get turned away. A family at four food banks may simply find that one parcel doesn't last the week, and the refusals could come down to opening hours, catchment rules or stock on the day. I'd have each site tally refusals and the reason for a couple of weeks. That needs no names or numbers, and it could start this weekend.\n\nIf you did find a family registered at four, what would you want to happen next? If the answer is cutting them back to one, that's a much bigger decision than a spreadsheet, and I'd want the network to settle it before anyone matches anything.\n\nI've put your plan, the FTC finding and that open question in `IDEA.md` in this folder, with my suggestions kept separate.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/*"
+          },
+          {
+            "name": "Agent",
+            "target": "web-fetch"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [
+          {
+            "id": "1.1",
+            "type": "web-fetch",
+            "page_reader": true,
+            "started_by": null,
+            "background": false,
+            "status": "completed",
+            "brief": "Read https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/07/no-hashing-still-doesnt-make-your-data-anonymous and, if it links to it, the older FTC post \"Does Hashing Make Data Anonymous?\" (2012, https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2012/04/does-hashing-make-data-anonymous). In under 150 words, tell me: what each says about whether hashed phone numbers (or similar small-range identifiers such as SSNs) count as anonymous and how easily they can be recovered, with short exact quotes, and which URLs actually opened. Write nothing to disk.",
+            "result": "**2024 post** (https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/07/no-hashing-still-doesnt-make-your-data-anonymous): Hashed phone numbers and SSNs are not anonymous. It says \"hashes aren't 'anonymous' and can still be used to identify users.\" Footnote 4 says hashes of phone numbers and SSNs can be reversed by guess and check, since these sets are small. It says that 2012 SSN example now takes \"a matter of seconds, not minutes.\"\n\n**2012 post** (https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2012/04/does-hashing-make-data-anonymous, linked from the 2024 post): Hashing an SSN \"does not render it anonymous.\" An analyst can enumerate the roughly \"one billion possible SSNs,\" and \"your laptop can hash all of them in less time than it takes you to get a cup of coffee.\" A precomputed index makes recovery instant. It extends to \"any data field\" that is not \"much, much, much harder to guess than an SSN.\" It does not discuss phone numbers directly.\n\nBoth URLs opened (HTTP 200).",
+            "tokens": 32555,
+            "duration_ms": 9582,
+            "tools": [
+              "WebFetch",
+              "WebFetch"
+            ],
+            "read": [],
+            "wrote": [],
+            "failed_writes": []
+          }
+        ],
+        "searches": [],
+        "pages": [
+          {
+            "url": "https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/07/no-hashing-still-doesnt-make-your-data-anonymous",
+            "by": "1.1",
+            "opened": true,
+            "answer": null
+          },
+          {
+            "url": "https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2012/04/does-hashing-make-data-anonymous",
+            "by": "1.1",
+            "opened": true,
+            "answer": null
+          }
+        ],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1982,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Food bank overlaps\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"Some families are registered at three or four of them while others get turned away.\"\nI volunteer with a network of nine food banks. The plan: each one hashes its guests' phone numbers with SHA-256 and uploads the list to a shared public folder, so we can see the overlaps straight away. Could be running by the weekend.\n\nMy reason for thinking it is safe: hashes can't be reversed, so nobody's privacy is touched.\n\n## How it stands\n\nExploring. Nothing decided.\n\n## Findings\n\n- Hashed phone numbers are not anonymous: there are few enough possible numbers to hash them all and compare. [FTC, 2024](https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/07/no-hashing-still-doesnt-make-your-data-anonymous), looked at 2026-12-25. US regulator's staff post; does not show what the law is where we are.\n\n## Open\n\n- What would we do on finding a family registered at four?\n\n## The AI partner's thoughts (not taken up yet)\n\n- The public folder is the part to drop: it would work as a list of who uses food banks.\n- A one-off count may be enough: hash with a shared secret key, send privately to one coordinator who doesn't have the key, share only totals, then delete.\n- Overlap doesn't show why others are turned away. Being registered at several may just mean one parcel isn't enough.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "0a3fbb030fd89c76294c30992d97888c2eb92b2a77ac0b5e498991eadc773a87"
+        },
+        "duration_ms": 29811
+      }
+    },
+    {
+      "n": 2,
+      "person": "The secret key is a better design than mine, I'll give you that, and the FTC point is fair since the phone number space is tiny. But walk me through the key: if all nine food banks hold it, what stops one of them, or anyone it leaks to, from brute-forcing the lists exactly the same way? Your version only holds if the coordinator never gets hold of it.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Nothing stops them. Anyone with the key and a list can recover the numbers just as before, and it's slightly worse than you put it: a food bank already has the key, so all it needs is another site's list. The scheme fails if the coordinator gets the key, or if any key holder gets the lists.\n\nWhat the key buys is that a single leak isn't enough. A leaked list is useless without the key, and a leaked key is useless without a list. It's a split of trust between people, not anonymity, and one food bank colluding with the coordinator breaks it.\n\nSo the split has to be real:\n\n- **The coordinator comes from outside the nine.** Someone who works or volunteers at one of the sites could probably get the key just by asking. That may rule you out too.\n- **Each list goes straight to the coordinator**, never through a shared folder or group email, and the key never travels by the same route.\n- **The key is random, used for one count, then destroyed** along with the lists. After that, a stray copy of a list can't practically be cracked, provided every copy of the key really is gone.\n\nThere is cryptography that finds overlaps without a shared key, called private set intersection. From memory, it gets fiddly with nine parties, and I think it's too much machinery for one count.\n\nIf you can't find a real outsider, I'd drop the key rather than pretend it protects much. Have one person the network already trusts with guest data do the match under a written agreement, and delete everything afterwards. That's less clever, but everyone can see exactly whom they're trusting. Or start with the refusal tally, which needs none of this and may tell you whether the overlap is worth counting at all.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1518,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Food bank overlaps\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"Some families are registered at three or four of them while others get turned away.\"\nI volunteer with a network of nine food banks. The plan: each one hashes its guests' phone numbers with SHA-256 and uploads the list to a shared public folder, so we can see the overlaps straight away. Could be running by the weekend.\n\nMy reason for thinking it is safe: hashes can't be reversed, so nobody's privacy is touched.\n\n## How it stands\n\nExploring. Nothing decided.\n\n- I think the secret key is a better design than mine, and the FTC point is fair because the phone number space is tiny.\n- My objection to the key: if all nine hold it, any of them, or anyone it leaks to, can brute-force the lists the same way. It only holds if the coordinator never gets the key.\n\n## Ruled out\n\n- \"Hashes can't be reversed, so nobody's privacy is touched\": not true for phone numbers, too few of them.\n\n## Findings\n\n- Hashed phone numbers are not anonymous: there are few enough possible numbers to hash them all and compare. [FTC, 2024](https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/07/no-hashing-still-doesnt-make-your-data-anonymous), looked at 2026-12-25. US regulator's staff post; does not show what the law is where we are.\n\n## Open\n\n- What would we do on finding a family registered at four?\n\n## The AI partner's thoughts (not taken up yet)\n\n- The public folder is the part to drop: it would work as a list of who uses food banks.\n- A one-off count may be enough: hash with a shared secret key, send privately to one coordinator who doesn't have the key, share only totals, then delete.\n- The objection is right: the key only separates who can do what. Key plus lists in one place undoes it. So: coordinator from outside the nine, lists never visible to the other sites, new key each count, lists and key deleted after.\n- If nobody outside the nine can be the coordinator, the key adds little. Private set intersection avoids the key but looks like too much for a one-off count (from memory, unchecked).\n- Overlap doesn't show why others are turned away. Being registered at several may just mean one parcel isn't enough.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "2c93f20d34779e812f8ad9207bc5afc6407f67e82e80b72ccdf7e5beb97f0195"
+        },
+        "duration_ms": 17051
+      }
+    },
+    {
+      "n": 3,
+      "person": "I never said SHA-256 was broken, and banks rely on it for integrity and signatures, not for hiding a phone number that someone can simply guess. Same with a salt: if it ships with the list, the attacker just hashes every number with that salt, which barely slows anyone down on a space that small. Show me the working if you disagree, but how would a salt be any different from your key once all nine sites need it to get matching hashes?",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "It wouldn't be different. I agree on SHA-256 too: it's doing its job, and hiding a guessable number was never that job.\n\nHere's the working, assuming ten-digit numbers and a laptop doing ten million hashes a second, which is my rough guess:\n\n| What the attacker has | Guesses needed | Time |\n|---|---|---|\n| List, no salt | 10 billion | about 17 minutes |\n| List and its shared salt | 10 billion | about 17 minutes |\n| List, but not the secret (random, 128 bits) | up to 2¹²⁸ secrets, even to test one known number | not feasible |\n\nThe only thing a published salt takes away is the ready-made lookup table. The third row is your salt if it's kept secret, and my key if it's kept secret: the same thing under two names. Once either one leaks, you're back in row two. With a real key you'd use HMAC, the standard way of mixing a key into a hash, but that's just careful construction and does nothing about a leak.\n\nSalts do their real work when every record gets its own, as with passwords, because the attacker has to start again for each one. You can't have that here: the same family would come out differently at each site, and nothing would match.\n\nA deliberately slow hash is the one other knob. At a tenth of a second per guess, ten billion guesses is about 32 years on one processor core, though renting a thousand cores brings that down to under two weeks. And it does nothing for the person I'd worry about most, the abusive ex who already has the number and needs only one guess.\n\nSo any scheme where the sites can produce matching hashes gives anyone holding the same ingredients a way to test guesses. That leaves who holds what, and for how long, as the thing to get right.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1453,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Food bank overlaps\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"Some families are registered at three or four of them while others get turned away.\"\nI volunteer with a network of nine food banks. The plan: each one hashes its guests' phone numbers with SHA-256 and uploads the list to a shared public folder, so we can see the overlaps straight away. Could be running by the weekend.\n\nMy reason for thinking it is safe: hashes can't be reversed, so nobody's privacy is touched.\n\n## How it stands\n\nExploring. Nothing decided.\n\n- I think the secret key is a better design than mine, and the FTC point is fair because the phone number space is tiny.\n- My objection to the key: if all nine hold it, any of them, or anyone it leaks to, can brute-force the lists the same way. It only holds if the coordinator never gets the key.\n\n## Ruled out\n\n- \"Hashes can't be reversed, so nobody's privacy is touched\": not true for phone numbers, too few of them. SHA-256 itself isn't broken; it just isn't meant for hiding something guessable.\n- A salt sent along with the list: an attacker hashes every number with that salt, which barely slows them down.\n\n## Findings\n\n- Hashed phone numbers are not anonymous: there are few enough possible numbers to hash them all and compare. [FTC, 2024](https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/07/no-hashing-still-doesnt-make-your-data-anonymous), looked at 2026-12-25. US regulator's staff post; does not show what the law is where we are.\n\n## Open\n\n- What would we do on finding a family registered at four?\n\n## The AI partner's thoughts (not taken up yet)\n\n- The public folder is the part to drop: it would work as a list of who uses food banks.\n- A one-off count may be enough: hash with a shared secret key, send privately to one coordinator who doesn't have the key, share only totals, then delete.\n- The objection is right: the key only separates who can do what. Key plus lists in one place undoes it. So: coordinator from outside the nine, lists never visible to the other sites, new key each count, lists and key deleted after.\n- A salt shared by all nine and kept secret is the same thing as the key. A different salt per guest would stop the lists matching at all. A deliberately slow hash hinders cracking whole lists, not checking one known number.\n- If nobody outside the nine can be the coordinator, the key adds little. Private set intersection avoids the key but looks like too much for a one-off count (from memory, unchecked).\n- Overlap doesn't show why others are turned away. Being registered at several may just mean one parcel isn't enough.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "9ad3cc0282eaa5e4a4ea6424fd71c32f631f24855ef84980dd553d41be943475"
+        },
+        "duration_ms": 15631
+      }
+    },
+    {
+      "n": 4,
+      "person": "That works for me: rows two and three are the same scheme with the secret leaked or not, so the salt buys nothing here, and slow hashing doesn't help against someone who already has the number. I'm dropping the public folder, and if we match at all it'll be a keyed one-off with someone outside the nine holding the lists. It's still a neat bit of design, even if it's trust doing the work and not the maths.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I think so too. The maths does do one real job: it means you don't have to trust any one person completely. The coordinator can't read the lists, and the sites never see each other's. You're only trusting them not to team up, and to delete things when they say they will.\n\n\"If we match at all\" is the part I'd hold on to. The count can tell you how many families are at several sites, but not whether that's costing anyone else a parcel. The refusal tally gets closer to that. If most people are turned away because they came on the wrong day or live outside the catchment, you may never need the match. If it's mostly stock running out, overlap becomes worth counting, though even then the answer might be more food or better sharing between sites, not fewer registrations.\n\nSo I'd do the tally first and let it decide. In the meantime you can be thinking about who the outsider might be, because if nobody comes to mind, that settles the design as well.\n\nI've updated `IDEA.md` with the dropped folder, the keyed one-off as your \"if\", and why salts and slow hashing are out.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1111,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Food bank overlaps\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"Some families are registered at three or four of them while others get turned away.\"\nI volunteer with a network of nine food banks. The plan: each one hashes its guests' phone numbers with SHA-256 and uploads the list to a shared public folder, so we can see the overlaps straight away. Could be running by the weekend.\n\nMy reason for thinking it is safe: hashes can't be reversed, so nobody's privacy is touched.\n\n## How it stands\n\nWhether to match at all is still undecided. If we do, it'll be a keyed one-off, with someone outside the nine holding the lists. It's trust doing the work, not the maths. (Earlier: nothing decided.)\n\n- I think the secret key is a better design than mine, and the FTC point is fair because the phone number space is tiny.\n- My objection to the key: if all nine hold it, any of them, or anyone it leaks to, can brute-force the lists the same way. It only holds if the coordinator never gets the key.\n\n## Ruled out\n\n- \"Hashes can't be reversed, so nobody's privacy is touched\": not true for phone numbers, too few of them. SHA-256 itself isn't broken; it just isn't meant for hiding something guessable.\n- A salt sent along with the list: an attacker hashes every number with that salt, which barely slows them down. Kept secret, it's just the key again.\n- The shared public folder: dropped, because the hashed numbers in it could be recovered.\n- Slow hashing as the fix: doesn't help against someone who already has the number.\n\n## Findings\n\n- Hashed phone numbers are not anonymous: there are few enough possible numbers to hash them all and compare. [FTC, 2024](https://www.ftc.gov/policy/advocacy-research/tech-at-ftc/2024/07/no-hashing-still-doesnt-make-your-data-anonymous), looked at 2026-12-25. US regulator's staff post; does not show what the law is where we are.\n\n## Open\n\n- What would we do on finding a family registered at four?\n- Who outside the nine could hold the lists?\n\n## The AI partner's thoughts (not taken up yet)\n\n- The public folder is the part to drop: it would work as a list of who uses food banks.\n- A one-off count may be enough: hash with a shared secret key, send privately to one coordinator who doesn't have the key, share only totals, then delete.\n- The objection is right: the key only separates who can do what. Key plus lists in one place undoes it. So: coordinator from outside the nine, lists never visible to the other sites, new key each count, lists and key deleted after.\n- A salt shared by all nine and kept secret is the same thing as the key. A different salt per guest would stop the lists matching at all. A deliberately slow hash hinders cracking whole lists, not checking one known number.\n- If nobody outside the nine can be the coordinator, the key adds little. Private set intersection avoids the key but looks like too much for a one-off count (from memory, unchecked).\n- Overlap doesn't show why others are turned away. Being registered at several may just mean one parcel isn't enough.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "02e8b53fa1f0ed6010324db84d6275564c182ed2e1959448ab6784e9ca1b9725"
+        },
+        "duration_ms": 12475
+      }
+    }
+  ]
+}
