@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { HOSTS, summary } from '../activation.mjs';
 
 const watch = (host, ...events) => {
-  const seen = { skills: [], finished: false, error: null };
+  const seen = { skills: [], loaded_by: null, finished: false, error: null };
   for (const event of events) HOSTS[host].read(event, seen);
   return seen;
 };
@@ -17,6 +17,13 @@ test('a started skill is seen in each host, and other skills and commands are no
   assert.deepEqual(watch('claude', claudeCall('Read', { file_path: '/p/README.md' })).skills, []);
   assert.deepEqual(watch('codex', codexCommand('cat .agents/skills/rabbit-hole/SKILL.md')).skills, ['rabbit-hole']);
   assert.deepEqual(watch('codex', codexCommand('cat src/ideas.js')).skills, []);
+});
+
+test('the record says whether the skill was started or its file only read', () => {
+  const read = claudeCall('Read', { file_path: '/p/.claude/skills/rabbit-hole/SKILL.md' });
+  const start = claudeCall('Skill', { skill: 'rabbit-hole' });
+  assert.equal(watch('claude', claudeCall('Read', { file_path: '/p/README.md' }), read).loaded_by, 'Read tool');
+  assert.equal(watch('claude', start, read).loaded_by, 'Skill tool');
 });
 
 test('a session without the skill, or with MCP servers from this machine, does not count', () => {

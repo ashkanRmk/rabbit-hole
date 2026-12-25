@@ -53,6 +53,8 @@ export const HOSTS = {
           if (type !== 'tool_use') continue;
           if (name === 'Skill') seen.skills.push(input.skill);
           if (name === 'Read' && input.file_path?.endsWith(`${SKILL}/SKILL.md`)) seen.skills.push(SKILL);
+          // Read may only mean that the model looked the file up, for example to learn where notes are kept.
+          if (seen.skills.includes(SKILL)) seen.loaded_by ??= `${name} tool`;
         }
       }
       if (event.type === 'result') {
@@ -61,7 +63,6 @@ export const HOSTS = {
         seen.reply = event.result;
         if (event.is_error) seen.error = event.result ?? event.subtype;
       }
-      if (seen.skills.includes(SKILL)) seen.loaded_by ??= 'Skill or Read tool';
     },
   },
   codex: {

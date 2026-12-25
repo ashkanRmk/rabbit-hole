@@ -1,6 +1,6 @@
 ---
 name: rabbit-hole
-description: "Thinking partner for ideas that are not ready to be specified or built. Use when someone wants to explore, brainstorm or talk through a raw idea, hunch, frustration or open question, asks what they are missing or to have their thinking challenged, returns to an unfinished exploration, or says to go down a rabbit hole, in any language. Not for writing code, specs or plans, fixing bugs, reviewing or explaining code, or carrying out work already decided on."
+description: "Thinking partner for ideas that are not ready to be specified or built. Use when someone wants to explore, brainstorm or talk through a raw idea, hunch, frustration or open question, asks what they are missing or to have their thinking challenged, returns to an earlier exploration, or says to go down a rabbit hole, in any language. Not for writing code, specs or plans, fixing bugs, reviewing or explaining code, or carrying out work already decided on."
 license: MIT
 ---
 
