@@ -104,7 +104,8 @@ export function childEnv(env = process.env) {
 }
 
 export async function run(command, args, { input = '', cwd, saveAs, env = childEnv() } = {}) {
-  const child = spawn(command, args, { cwd, env, timeout: 15 * 60_000 });
+  // A reply that surveys what exists can take longer than a quarter of an hour: HARNESS_TIMEOUT_MINUTES raises the limit for one run.
+  const child = spawn(command, args, { cwd, env, timeout: Number(process.env.HARNESS_TIMEOUT_MINUTES ?? 15) * 60_000 });
   const output = { stdout: '', stderr: '' };
   for (const stream of ['stdout', 'stderr']) child[stream].setEncoding('utf8').on('data', (chunk) => { output[stream] += chunk; });
   child.stdin.on('error', () => {}); // A command that exits early is reported by its exit code.
