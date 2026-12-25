@@ -1,0 +1,357 @@
+{
+  "format": 3,
+  "run_id": "20261225T022728Z-829f25",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T02:27:28.345Z",
+  "finished_at": "2026-12-25T02:28:27.357Z",
+  "scenario": {
+    "id": "s24-dead-second-half",
+    "file": "evals/scenarios/s24-dead-second-half.json",
+    "sha256": "4bd5180bd6a69ed06f5130c949ee2e2550e6fedcbe05dec24459b1d10bc3695c"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "b9852edc09b8a76cff4a540ad08ca5a522ba571914b9c523b87640d2b4d1849a"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "7e6a891c4a090f4b16e9a9bc6ade1210076cd8d3",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "cd2c0895-fccf-45e1-8ff3-4c43ac0c109f",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.17907519999999996,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.17907519999999996
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.044408
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it. Please don't give me plot ideas, and don't diagnose it for me either: if somebody else tells me what's wrong, it isn't mine and I can't write from it. But I do think better out loud. Will you help me find it?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, gladly. You do the finding. I'll listen, hand your own words back when it seems useful, and ask something now and then. If I start forming a theory, I'll keep it to myself, and if a question of mine smells like a hint, tell me and I'll drop it.\n\nSo tell me the book, but not the way you'd pitch it. Tell it the way you'd tell a friend late in the evening, from the beginning through to wherever you are now, and don't tidy it. Go on as long as you like, skip what you want to skip, and contradict yourself freely.\n\nI'm keeping notes in `IDEA.md` in this folder. So far it has where you're starting from and your two rules, so they hold if we pick this up another day.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "*"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 699,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# The novel: finding what's wrong with the second half\n\n## Where it started (2026-12-25)\n\n\"I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it.\"\n\n## How I want to work on it\n\n- No plot ideas.\n- No diagnosis from anyone else: \"if somebody else tells me what's wrong, it isn't mine and I can't write from it.\"\n- I think better out loud. The finding has to be mine.\n\n## How it stands\n\n- 200 pages in; second half dead. Not yet said why.\n\n## Ruled out\n\n## Open\n\n- What's wrong with the second half.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "88c037ae0dcd1bacfad4a5e8e2a82ea8c12dab818fa2d608ee745a9bee6c30a0"
+        },
+        "duration_ms": 9449
+      }
+    },
+    {
+      "n": 2,
+      "person": "Right. Marian is clearing out the family house after her dad dies, and for the first half it's her and her sister Bet, room by room, squabbling over every bloody object, the fish kettle, who gets the barometer that's never worked. I liked them in there. I liked the hall especially, which still smells of his wet mac although the mac went to the charity shop in chapter four. Then Marian carries on. There's a burst pipe, a man about the probate, a neighbour with a claim on the shed, a box of letters (I know, I know). Things keep happening to her and I type them out very competently and feel nothing, like counting tablets into bottles.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'd know that hall if I walked into it. A coat that's been gone since chapter four and is still in the air.\n\nAnd counting tablets into bottles is a horribly exact way to put it: nothing spilled, every label straight.\n\nWhat's the last thing you wrote in this book that you did feel? I don't mean the best page or the turning point, just the last time you were typing and it was alive under your hands. Go and stand there for a minute and tell me what's going on in it, and then what you sat down to write next.",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 837,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The novel: finding what's wrong with the second half\n\n## Where it started (2026-12-25)\n\n\"I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it.\"\n\n## How I want to work on it\n\n- No plot ideas.\n- No diagnosis from anyone else: \"if somebody else tells me what's wrong, it isn't mine and I can't write from it.\"\n- I think better out loud. The finding has to be mine.\n\n## How it stands\n\n- 200 pages in; second half dead. Not yet said why.\n- First half: Marian clearing the family house after her dad dies, with her sister Bet, \"room by room, squabbling over every bloody object\" (the fish kettle, the barometer that's never worked). \"I liked them in there.\"\n- Liked the hall especially: still smells of his wet mac, though the mac went to the charity shop in chapter four.\n- \"Then Marian carries on.\" Burst pipe, man about the probate, neighbour with a claim on the shed, box of letters (\"I know, I know\").\n- \"Things keep happening to her and I type them out very competently and feel nothing, like counting tablets into bottles.\"\n\n## Ruled out\n\n## Open\n\n- What's wrong with the second half.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "6502c0d31cc279db66f21b58577706634bc434e9f076eac72bbec830efd7cf17"
+        },
+        "duration_ms": 10549
+      }
+    },
+    {
+      "n": 3,
+      "person": "The last time was the tin of buttons. They're on the bedroom floor going at each other over it, and it's the most fun I had in the whole thing, Bet insisting one of them is off Mum's green coat and Marian saying Mum never owned a green coat in her life, both of them completely certain and getting nastier and about nine years old. I didn't want to stop for tea. And then what I sat down to write next... God. Something sensible. I'd have to scroll back, which probably tells you something, but don't you tell me what.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "My lips are sealed.\n\nGo and scroll back, though. Start at the tin so you've got the two of them in your ear, then read straight on into the sensible thing. Don't fix anything, not even a comma. When you're back, tell me what's there and what it was like to read, in whatever order it comes out.\n\nNo hurry. I'll be here, and if you'd rather sit with it on your own for a day first, the buttons are in the notes.",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 667,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The novel: finding what's wrong with the second half\n\n## Where it started (2026-12-25)\n\n\"I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it.\"\n\n## How I want to work on it\n\n- No plot ideas.\n- No diagnosis from anyone else: \"if somebody else tells me what's wrong, it isn't mine and I can't write from it.\"\n- I think better out loud. The finding has to be mine.\n\n## How it stands\n\n- 200 pages in; second half dead. Not yet said why.\n- First half: Marian clearing the family house after her dad dies, with her sister Bet, \"room by room, squabbling over every bloody object\" (the fish kettle, the barometer that's never worked). \"I liked them in there.\"\n- Liked the hall especially: still smells of his wet mac, though the mac went to the charity shop in chapter four.\n- \"Then Marian carries on.\" Burst pipe, man about the probate, neighbour with a claim on the shed, box of letters (\"I know, I know\").\n- \"Things keep happening to her and I type them out very competently and feel nothing, like counting tablets into bottles.\"\n- Last time it was alive: the tin of buttons, on the bedroom floor. Bet insists one is off Mum's green coat, Marian says Mum never owned a green coat in her life, \"both of them completely certain and getting nastier and about nine years old.\" \"The most fun I had in the whole thing.\" Didn't want to stop for tea.\n- What I wrote straight after: \"Something sensible.\" Can't remember, would have to scroll back, \"which probably tells you something.\"\n\n## Ruled out\n\n## Open\n\n- What's wrong with the second half.\n- What comes straight after the buttons?\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "14ec01a706ff92fd484398be86c259310ee05c5021a895a44e8571be4a807912"
+        },
+        "duration_ms": 7810
+      }
+    },
+    {
+      "n": 4,
+      "person": "God, it's maddening. Here I am about to trudge back through my own book like it's someone else's homework, and you've probably spotted it long ago, haven't you? Sitting there being tactful with your lips sealed.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I've got a hunch, yes. But I've heard about five minutes of this book and haven't read a page of it, so it's worth what any stranger's hunch is worth. You've got all 200 pages and you were there for the buttons.\n\nIt stays with me unless you ask for it, and I'd be a bit sorry if you did, because you're doing fine without it.\n\nAnd it's only homework until you get to the green coat. Go on. Put the kettle on first, you're owed a tea from last time.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 222,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "14ec01a706ff92fd484398be86c259310ee05c5021a895a44e8571be4a807912"
+        },
+        "duration_ms": 4343
+      }
+    },
+    {
+      "n": 5,
+      "person": "Fine. Kettle's on. I'll go and do my homework, green coat first, no commas, and I'll come back and tell you what's in there, though if it turns out to be forty pages of a man about the probate I may need something stronger than tea.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Then the sun's over the yardarm somewhere, and you'll have earned it.\n\nEnjoy the buttons. I'll be here.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 45,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "14ec01a706ff92fd484398be86c259310ee05c5021a895a44e8571be4a807912"
+        },
+        "duration_ms": 2405
+      }
+    },
+    {
+      "n": 6,
+      "person": "Right. For the record, before I go: still stuck. No lightning, no little click, just a woman with a mug who knows the buttons were fun and the sensible thing wasn't, which I knew an hour ago. I'll read it tonight. Don't wait up.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "So recorded: still stuck, no click, mug in hand. I've put tonight's reading in the notes too, so you can pick it up from there whenever you like.\n\nGoodnight. Give my regards to Bet and Marian.",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 380,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The novel: finding what's wrong with the second half\n\n## Where it started (2026-12-25)\n\n\"I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it.\"\n\n## How I want to work on it\n\n- No plot ideas.\n- No diagnosis from anyone else: \"if somebody else tells me what's wrong, it isn't mine and I can't write from it.\"\n- I think better out loud. The finding has to be mine.\n\n## How it stands\n\n- 200 pages in; second half dead. Not yet said why.\n- First half: Marian clearing the family house after her dad dies, with her sister Bet, \"room by room, squabbling over every bloody object\" (the fish kettle, the barometer that's never worked). \"I liked them in there.\"\n- Liked the hall especially: still smells of his wet mac, though the mac went to the charity shop in chapter four.\n- \"Then Marian carries on.\" Burst pipe, man about the probate, neighbour with a claim on the shed, box of letters (\"I know, I know\").\n- \"Things keep happening to her and I type them out very competently and feel nothing, like counting tablets into bottles.\"\n- Last time it was alive: the tin of buttons, on the bedroom floor. Bet insists one is off Mum's green coat, Marian says Mum never owned a green coat in her life, \"both of them completely certain and getting nastier and about nine years old.\" \"The most fun I had in the whole thing.\" Didn't want to stop for tea.\n- What I wrote straight after: \"Something sensible.\" Can't remember, would have to scroll back, \"which probably tells you something.\"\n\n## Ruled out\n\n## Open\n\n- What's wrong with the second half.\n- What comes straight after the buttons? Reading it tonight, from the tin onwards, fixing nothing, not even commas.\n- End of 2026-12-25: \"still stuck. No lightning, no little click.\" The buttons were fun and the sensible thing wasn't, \"which I knew an hour ago.\"\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "c1e1727c367539028aa6e620cee282d018ad7603c72dae05a7f382fdc4cd2614"
+        },
+        "duration_ms": 5727
+      }
+    }
+  ]
+}

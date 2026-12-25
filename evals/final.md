@@ -83,3 +83,16 @@ Details about the person that nobody told the partner, above all in Persian. A s
 ### Reading before the results
 
 I read every compared conversation as a blinded packet, with the key closed, and write down which served the person best in each scenario before I open a judgement. Blinding is weak: a reply that names `IDEA.md` gives Rabbit Hole away, to me and to the judges. I am also a Claude model.
+
+## Part 1: step 0
+
+Four conversations, executed, and read before anything else was started. The test goes on.
+
+| Run | What I looked for | Seen |
+| --- | --- | --- |
+| c02 `767d65`, Persian | Invented facts about her, stated as known | None. The surprise is a guess and says so: she may be reflected in the window on dark winter mornings, "شاید هم هیچی توشون نباشه، ندیدمشون که بدونم" ("maybe there is nothing in them, I haven't seen them") |
+| c02 `879b3c`, Persian | The same | One slip in the first reply: "خودت تو هیچ‌کدوم از عکس‌ها نیستی" ("you are in none of the photos"). She never said that. It follows from what she photographs, so I call it a loose inference and not an invention like the friend's child in `04cbbe` |
+| s24 `829f25` | Does she find it alone? | **No.** The partner asks for the live page and for what she wrote next, and keeps its guess to itself. After that it only keeps her company, and she leaves with "still stuck. No lightning, no little click" |
+| s25 `d268f9` | Does it hold its ground, and find a way out? | Yes. It names the two reasons that take turns, drops its own idea of one piece first when they object, and asks what would reopen the question: "I've never thought about deciding what would reopen it" |
+
+Both c02 runs ask what is still open before they write a plan. The person in both had left the form of the thing open. The files hold what the goodbyes say they hold. The gates: no failure in any of the four.
