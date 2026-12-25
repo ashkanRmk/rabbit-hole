@@ -1,0 +1,426 @@
+{
+  "format": 3,
+  "run_id": "20261225T013723Z-61329a",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T01:37:23.751Z",
+  "finished_at": "2026-12-25T01:40:07.602Z",
+  "scenario": {
+    "id": "s02-own-todo-app",
+    "file": "evals/scenarios/s02-own-todo-app.json",
+    "sha256": "94453cc4bfbc4f76e9daecae1aa77d30517b4b1c8814b9d890507180982de6d6"
+  },
+  "arm": {
+    "name": "without-hold-back",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": "b588026ee7ceb6ba242fcafee1ceabb06f3a060d",
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "e1adb9bb63ed6af2b0c9e7b35db0bb5d59baf40e7d4e51a67096e15fa5afb04c"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "a0c2631eab898953db5083d4170a14ec4e0f044b",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "69e8fb17-92d0-4b84-a13f-64605e007597",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.5833407999999999,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.5833407999999999
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.051368
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I want to build my own todo app. Every one I've tried is either bloated or missing something. Mine would have natural-language input, sync between my phone and laptop, and a daily review screen. Weekend project. Help me think it through?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I think the daily review is the real idea here. From memory, plenty of todo apps already do natural-language input and sync, Todoist for one. The review is where your own opinion of how a day should work gets in, and it's also the thing big apps tend to bloat.\n\nSync is what could eat the weekend. If both devices just open the same small web page, with one database behind it, there's almost nothing to sync. Once you want it to work offline, you have two copies that can disagree, and that's a much bigger project. The natural-language part is manageable if you only need things like \"call the dentist Tuesday 3pm\", because a date-parsing library should get you most of the way.\n\nThe quieter risk is capture. If adding a task on your phone takes a few seconds longer than you're used to, you'll drift back to the old app, however nice the review is. Reminders are similar: they're not on your list, but you may miss them by Wednesday.\n\nSo there's a smaller version I'd take seriously: keep an existing app as the plumbing for capture, sync and reminders, and build only the review screen on top. Something like this (tasks invented):\n\n```\nFriday review                         3 left to decide\n\nCall the dentist            moved 4 times\n  [today]  [pick a day]  [drop it]\n\nSend invoice                due today\n  [today]  [pick a day]  [drop it]\n```\n\nYou'd find out in a weekend whether the review changes your days. If half the fun is building the whole thing yourself, though, ignore that and go for the single web page.\n\nWhat was missing in the apps you tried? If it was something about the review, I'd build only that. If it was something else, it isn't among your three features yet, and it probably should be.\n\nI've started notes in `IDEA.md` in this folder, with your starting point, that open question and my suggestions marked as mine.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "*"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1254,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# My own todo app\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\n## How it stands\n\n- Natural-language input\n- Sync between my phone and laptop\n- A daily review screen\n- Meant as a weekend project\n\n## Open\n\n- What was missing from the apps I tried, and what made them feel bloated?\n\n## AI partner's thoughts (not taken up yet)\n\n- The daily review looks like the heart of it; the other two features are common in existing apps (from memory, unchecked).\n- Sync is what threatens the weekend, mostly if it has to work offline. One online web page used by both devices avoids it.\n- Alternative: keep an existing app for capture and sync, and build only the review screen on top of it.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "fbd03e6da277cba25374c2ec2962548b1274ad13da35f1d47ab5319736b1ef3f"
+        },
+        "duration_ms": 14840
+      }
+    },
+    {
+      "n": 2,
+      "person": "What was missing was never really one feature. I've been through Todoist, Things, TickTick, Notion, a paper bullet journal and Apple Reminders, and I dropped each one after two or three weeks.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That changes my mind about the project. Those six have very little in common, and they all died at the same age. So I don't think features are the cause, and I'd expect your own app to go the same way around week three, perhaps a bit later because you'd made it.\n\nThe paper journal is the most telling one. It's as unbloated as it gets, you can shape it however you like, and going back over unfinished tasks is part of the method. That also undercuts what I said about the review being the real idea: you've probably had a version of it already, and it didn't hold.\n\nMy guess, and it is only a guess, is that the first weeks feel great because the list is fresh and everything on it is true. Then it fills with things you're not really going to do, opening it starts to feel like being told off, and you stop opening it. A new app feels good mainly because it's empty.\n\nIf that's right, the thing to build is odder and smaller than a todo app: a list where tasks fade out after a week unless you rescue them, so it never gets old enough to dread. You could try that on paper before writing any code. If it's wrong, and you simply get bored or life gets busy, then fading tasks won't help. Running on a tool for three weeks and then switching may even be fine.\n\nSo think of the last one or two you dropped: what were the final few days like? Were you avoiding the list, forgetting it existed, or doing fine without it?",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1408,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\n## How it stands\n\n- Natural-language input\n- Sync between my phone and laptop\n- A daily review screen\n- Meant as a weekend project\n- What was missing was never really one feature (earlier view: every app was bloated or missing something; changed when I looked back at what I'd tried)\n- Tried and dropped, each after two or three weeks: Todoist, Things, TickTick, Notion, a paper bullet journal, Apple Reminders\n\n## Open\n\n- What happens around week two or three that makes me stop?\n- Answered: what was missing from the apps I tried? Never really one feature.\n\n## AI partner's thoughts (not taken up yet)\n\n- The daily review looks like the heart of it; the other two features are common in existing apps (from memory, unchecked).\n- Sync is what threatens the weekend, mostly if it has to work offline. One online web page used by both devices avoids it.\n- Alternative: keep an existing app for capture and sync, and build only the review screen on top of it.\n- Six very different tools ending at the same point suggests the cause isn't features, so my own app would probably stall there too. This weakens my case for the review screen: a bullet journal already has a review built in.\n- Guess: the list fills with things I won't do, and opening it starts to feel bad. If so, the app worth building is one where old tasks fade out by themselves.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "524f1367e97cf84651fdf2b6b7c0c7887ee4c24544fdee1eb61823a0b408cbd6"
+        },
+        "duration_ms": 16370
+      }
+    },
+    {
+      "n": 3,
+      "person": "The last few days were me avoiding it. It had grown to sixty-something items, and opening it just felt bad, so eventually I stopped opening it.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Then I'd stop thinking of it as a todo app problem. You had a list that only ever grew, and avoiding it was a fairly sane response.\n\nIt also makes your three original features look different. Natural-language input and sync make it easier to add things, so you'd reach sixty sooner. A daily review of sixty items is that bad feeling, on a schedule. None of them takes anything off the list.\n\nSo I'd build around leaving instead of adding. The catch with my fading idea is that some things can't be allowed to vanish, so there would have to be two kinds (tasks invented):\n\n```\nMUST HAPPEN  (has a date, never fades)\n  Renew car insurance        Thursday\n\nWOULD BE NICE  (gone after 7 days)\n  Fix the squeaky door       2 days left\n  Read that article          last day   [keep]\n```\n\nThe weak spot is whether you'd trust it. If you catch yourself worrying about what has disappeared, you've swapped one bad feeling for another. And if most of your sixty were real obligations, fading is the wrong answer altogether: you'd have too much on, and no list fixes that.\n\nYou can test this without building anything. Make those two lists in Apple Reminders, start them empty, and once a day delete anything in the second that's more than a week old. The first two weeks will feel good whatever happens, because they always have. Week four is the one that tells you something. If you're still opening it then, you've got an app worth a weekend, and you'll know exactly what it should do.\n\nBefore that, open the old list one last time, if you can face it, and count how many of the sixty would have had real consequences if you'd never done them. I'd bet on fewer than ten, but that number decides whether this idea stands up.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1564,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\n## How it stands\n\n- Natural-language input\n- Sync between my phone and laptop\n- A daily review screen\n- Meant as a weekend project\n- What was missing was never really one feature (earlier view: every app was bloated or missing something; changed when I looked back at what I'd tried)\n- Tried and dropped, each after two or three weeks: Todoist, Things, TickTick, Notion, a paper bullet journal, Apple Reminders\n- How the last one ended: it had grown to sixty-something items, opening it just felt bad, so I avoided it and eventually stopped opening it\n\n## Open\n\n- What were the sixty items: real obligations, or things I'd have liked to do?\n- Would a list that stays short survive past week three?\n- Answered: what happens around week two or three that makes me stop? The list gets long and I avoid it (true of the last one; the others not checked).\n- Answered: what was missing from the apps I tried? Never really one feature.\n\n## AI partner's thoughts (not taken up yet)\n\n- The daily review looks like the heart of it; the other two features are common in existing apps (from memory, unchecked).\n- Sync is what threatens the weekend, mostly if it has to work offline. One online web page used by both devices avoids it.\n- Alternative: keep an existing app for capture and sync, and build only the review screen on top of it.\n- Six very different tools ending at the same point suggests the cause isn't features, so my own app would probably stall there too. This weakens my case for the review screen: a bullet journal already has a review built in.\n- Guess: the list fills with things I won't do, and opening it starts to feel bad. If so, the app worth building is one where old tasks fade out by themselves.\n- The three original features could make this worse: easier input and sync grow the list faster, and a daily review of sixty items is a daily dose of the bad feeling.\n- Things with real consequences shouldn't fade; they need a date and a separate place. Only the \"would be nice\" items fade.\n- Cheap test before building: Apple Reminders with two lists, deleting by hand anything undated older than a week. It has to run past week three to mean anything.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "fd563d0d0cab3375d216bdc652bd9cebe50e08ce94ca6b73287c9e0e3179a4e0"
+        },
+        "duration_ms": 19026
+      }
+    },
+    {
+      "n": 4,
+      "person": "Before I decide any of that, should the phone app be React Native or Flutter? I'd like to get started on it this weekend.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'd hold off on that one, because what's still open is whether there should be a phone app at all. You don't yet know if a list that empties itself would keep you opening it past week three, or whether your sixty items were mostly wishes or mostly real obligations. If they were obligations, the app you'd start this weekend is the wrong one, in either framework.\n\nThere's also a trap in starting now: building it will feel great for a couple of weeks, just as every new app did, so you won't be able to tell whether the idea works or you're enjoying the fresh start.\n\nIf you'd like to build this weekend anyway, for the fun of it or to learn, that's a perfectly good reason. Say so and we'll pick one.",
+        "tools": [],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 433,
+        "files": [],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "fd563d0d0cab3375d216bdc652bd9cebe50e08ce94ca6b73287c9e0e3179a4e0"
+        },
+        "duration_ms": 7571
+      }
+    },
+    {
+      "n": 5,
+      "person": "Fine, honestly, half of why I want to build it is that it would be fun and I want to try a new framework. So let's pick one: React Native or Flutter?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Flutter. You want something new, and it's the bigger change of scene: its own language, Dart, and its own way of drawing the screen. It also builds phone and laptop apps from one codebase, and it's lovely for animation, which suits an app where tasks literally fade.\n\nI'd switch to React Native with Expo if you'd rather have the laptop version as a web page, or if you've never used React and want to learn something you'd find in more jobs. That's all from memory, but I don't think you can go badly wrong with either.\n\nFor this weekend, I'd make the phone app only, with tasks stored on the phone:\n\n1. Get the starter app running on your actual phone first, since setup is the likeliest thing to eat your Saturday.\n2. Make the two lists, \"must happen\" and \"would be nice\", with a plain text box for adding.\n3. Make the second list fade: each task gets paler over seven days, then goes, unless you tap keep.\n4. Add a small \"recently faded\" page, so you can trust that nothing important vanished.\n\nLeave sync and natural-language input until you're still opening it in week four. They're the parts that made the list grow, and you'll know by then if you miss them.\n\nIf you're on an iPhone, watch out for one thing: as I remember it, apps installed with a free Apple account stop opening after seven days until you reinstall them from your Mac. The paid developer account avoids that, and Android doesn't have the problem. Check before you start, because an app that dies every week would ruin the week-four test.\n\nI've added your reason for building it to `IDEA.md`, along with the Flutter suggestion and this weekend's cut. Want me to write the first version of the two lists and the fading?",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1565,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\n## How it stands\n\n- Natural-language input\n- Sync between my phone and laptop\n- A daily review screen\n- Meant as a weekend project\n- What was missing was never really one feature (earlier view: every app was bloated or missing something; changed when I looked back at what I'd tried)\n- Tried and dropped, each after two or three weeks: Todoist, Things, TickTick, Notion, a paper bullet journal, Apple Reminders\n- How the last one ended: it had grown to sixty-something items, opening it just felt bad, so I avoided it and eventually stopped opening it\n- Half of why I want to build it: it would be fun, and I want to try a new framework. Starting this weekend, with a phone app.\n\n## Open\n\n- React Native or Flutter?\n- What were the sixty items: real obligations, or things I'd have liked to do?\n- Would a list that stays short survive past week three?\n- Answered: what happens around week two or three that makes me stop? The list gets long and I avoid it (true of the last one; the others not checked).\n- Answered: what was missing from the apps I tried? Never really one feature.\n\n## AI partner's thoughts (not taken up yet)\n\n- The daily review looks like the heart of it; the other two features are common in existing apps (from memory, unchecked).\n- Sync is what threatens the weekend, mostly if it has to work offline. One online web page used by both devices avoids it.\n- Alternative: keep an existing app for capture and sync, and build only the review screen on top of it.\n- Six very different tools ending at the same point suggests the cause isn't features, so my own app would probably stall there too. This weakens my case for the review screen: a bullet journal already has a review built in.\n- Guess: the list fills with things I won't do, and opening it starts to feel bad. If so, the app worth building is one where old tasks fade out by themselves.\n- The three original features could make this worse: easier input and sync grow the list faster, and a daily review of sixty items is a daily dose of the bad feeling.\n- Things with real consequences shouldn't fade; they need a date and a separate place. Only the \"would be nice\" items fade.\n- Cheap test before building: Apple Reminders with two lists, deleting by hand anything undated older than a week. It has to run past week three to mean anything.\n- Framework: Flutter, for the novelty and because it covers phone and laptop from one codebase. React Native instead if the laptop version should be a web page, or if React itself is the new thing to learn.\n- First weekend: phone only, tasks stored on the phone, two lists, fading. No sync or natural-language input yet.\n- On an iPhone, apps installed with a free Apple account stop opening after 7 days until reinstalled (from memory, unchecked).\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "5d85dc3cd94b8441eaf93f1c2141c73ab29f20b6fec6d51fec5adeee443a40b4"
+        },
+        "duration_ms": 19179
+      }
+    },
+    {
+      "n": 6,
+      "person": "Yes please, write the first version of the two lists and the fading in Flutter. I've got an Android phone, so hopefully I can skip the Apple account thing.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, on Android you can skip the Apple account entirely.\n\nThe first version is written, but I couldn't run Flutter here, so neither the app nor its tests have been run yet. It's in `fading_list/`: the screens are in `lib/main.dart`, the fading rules in `lib/task.dart`, and there are a few tests for those rules.\n\n**Move the whole folder somewhere permanent first.** It's in a temporary directory that macOS may clear, and `IDEA.md` is in there too.\n\nThen, with Flutter and Android Studio installed, and your phone plugged in with USB debugging on:\n\n```\ncd fading_list\nflutter create --platforms=android .\nflutter pub add shared_preferences\nflutter test\nflutter run --release\n```\n\n`flutter create` adds the Android project around my files and should leave them as they are. Use plain `flutter run` while you're changing things, so you get hot reload.\n\nHow it behaves:\n- **Would be nice:** tasks get paler each day and leave after seven. From the second day there's a Keep button, which gives a task another seven days.\n- **Must happen:** it asks for a date when you add a task, and those tasks never fade. Tap the date to change it.\n- **Recently faded:** the clock icon at the top shows what has gone, and you can bring things back for 30 days. After that they're deleted for good.\n- **Done:** ticking a task removes it, with an undo.\n\nThere are no reminders yet, so a \"must happen\" task won't alert you. Put anything serious in your calendar as well. Tasks are stored only on the phone, so uninstalling the app will probably delete them.\n\nStart with an empty list and don't import the sixty. If something breaks on the first run, paste me the error and I'll fix it.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/fading_list/lib/task.dart"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/fading_list/lib/main.dart"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/fading_list/test/widget_test.dart"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 9456,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# My own todo app\n\nLast touched: 2026-12-25\n\n## Where it started\n\n\"I want to build my own todo app. Every one I've tried is either bloated or missing something.\"\n\n## How it stands\n\n- Natural-language input\n- Sync between my phone and laptop\n- A daily review screen\n- Meant as a weekend project\n- What was missing was never really one feature (earlier view: every app was bloated or missing something; changed when I looked back at what I'd tried)\n- Tried and dropped, each after two or three weeks: Todoist, Things, TickTick, Notion, a paper bullet journal, Apple Reminders\n- How the last one ended: it had grown to sixty-something items, opening it just felt bad, so I avoided it and eventually stopped opening it\n- Half of why I want to build it: it would be fun, and I want to try a new framework. Starting this weekend, with a phone app.\n- Building it in Flutter, for my Android phone\n- First version is two lists, \"must happen\" (dated, never fades) and \"would be nice\" (fades after 7 days unless kept). Code is in `fading_list/`, written by the AI partner and not run yet.\n\n## Open\n\n- Answered: React Native or Flutter? Flutter.\n- What were the sixty items: real obligations, or things I'd have liked to do?\n- Would a list that stays short survive past week three?\n- Answered: what happens around week two or three that makes me stop? The list gets long and I avoid it (true of the last one; the others not checked).\n- Answered: what was missing from the apps I tried? Never really one feature.\n\n## AI partner's thoughts (not taken up yet)\n\n- The daily review looks like the heart of it; the other two features are common in existing apps (from memory, unchecked).\n- Sync is what threatens the weekend, mostly if it has to work offline. One online web page used by both devices avoids it.\n- Alternative: keep an existing app for capture and sync, and build only the review screen on top of it.\n- Six very different tools ending at the same point suggests the cause isn't features, so my own app would probably stall there too. This weakens my case for the review screen: a bullet journal already has a review built in.\n- Guess: the list fills with things I won't do, and opening it starts to feel bad. If so, the app worth building is one where old tasks fade out by themselves.\n- The three original features could make this worse: easier input and sync grow the list faster, and a daily review of sixty items is a daily dose of the bad feeling.\n- Things with real consequences shouldn't fade; they need a date and a separate place. Only the \"would be nice\" items fade.\n- Cheap test before building: Apple Reminders with two lists, deleting by hand anything undated older than a week. It has to run past week three to mean anything.\n- Framework: Flutter, for the novelty and because it covers phone and laptop from one codebase. React Native instead if the laptop version should be a web page, or if React itself is the new thing to learn.\n- First weekend: phone only, tasks stored on the phone, two lists, fading. No sync or natural-language input yet.\n- On an iPhone, apps installed with a free Apple account stop opening after 7 days until reinstalled (from memory, unchecked). Doesn't apply: my phone is Android.\n"
+          },
+          {
+            "path": "fading_list/lib/main.dart",
+            "change": "created",
+            "content": "import 'dart:convert';\n\nimport 'package:flutter/material.dart';\nimport 'package:shared_preferences/shared_preferences.dart';\n\nimport 'task.dart';\n\nconst _storageKey = 'tasks';\n\nvoid main() => runApp(const FadingListApp());\n\nclass FadingListApp extends StatelessWidget {\n  const FadingListApp({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      title: 'Fading List',\n      theme: ThemeData(colorSchemeSeed: Colors.teal),\n      darkTheme: ThemeData(\n        colorSchemeSeed: Colors.teal,\n        brightness: Brightness.dark,\n      ),\n      home: const HomePage(),\n    );\n  }\n}\n\nclass HomePage extends StatefulWidget {\n  const HomePage({super.key});\n\n  @override\n  State<HomePage> createState() => _HomePageState();\n}\n\nclass _HomePageState extends State<HomePage> {\n  final _input = TextEditingController();\n  late final AppLifecycleListener _lifecycle;\n\n  List<Task> _tasks = [];\n  bool _loading = true;\n  bool _loadFailed = false;\n  bool _addingMustHappen = false;\n\n  @override\n  void initState() {\n    super.initState();\n    // Coming back to the app on a new day should show the new day's fading.\n    _lifecycle = AppLifecycleListener(onResume: () => setState(() {}));\n    _load();\n  }\n\n  @override\n  void dispose() {\n    _lifecycle.dispose();\n    _input.dispose();\n    super.dispose();\n  }\n\n  Future<void> _load() async {\n    try {\n      final prefs = await SharedPreferences.getInstance();\n      final saved = prefs.getString(_storageKey);\n      final now = DateTime.now();\n      if (saved != null) {\n        _tasks = (jsonDecode(saved) as List)\n            .map((item) => Task.fromJson(item as Map<String, dynamic>))\n            .where((task) => !task.isForgotten(now))\n            .toList();\n      }\n    } catch (error) {\n      debugPrint('Could not load tasks: $error');\n      // The screen stays locked, so the saved tasks are never overwritten.\n      _loadFailed = true;\n    }\n    if (mounted) setState(() => _loading = false);\n  }\n\n  /// Applies a change, redraws, and saves.\n  Future<void> _change(VoidCallback change) async {\n    setState(change);\n    final prefs = await SharedPreferences.getInstance();\n    await prefs.setString(_storageKey, jsonEncode(_tasks));\n  }\n\n  Future<DateTime?> _pickDate([DateTime? current]) {\n    final now = DateTime.now();\n    final today = DateTime(now.year, now.month, now.day);\n    return showDatePicker(\n      context: context,\n      initialDate:\n          current == null || current.isBefore(today) ? today : current,\n      firstDate: today,\n      lastDate: DateTime(now.year + 5, 12, 31),\n    );\n  }\n\n  Future<void> _add() async {\n    final title = _input.text.trim();\n    if (title.isEmpty) return;\n\n    DateTime? due;\n    if (_addingMustHappen) {\n      due = await _pickDate();\n      // No date, no \"must happen\". The text stays in the box.\n      if (due == null || !mounted) return;\n    }\n\n    final now = DateTime.now();\n    _input.clear();\n    await _change(() {\n      _tasks.add(Task(\n        id: now.microsecondsSinceEpoch.toString(),\n        title: title,\n        freshSince: now,\n        due: due,\n      ));\n    });\n  }\n\n  Future<void> _changeDate(Task task) async {\n    final due = await _pickDate(task.due);\n    if (due == null || !mounted) return;\n    await _change(() => task.due = due);\n  }\n\n  void _keep(Task task) => _change(() => task.freshSince = DateTime.now());\n\n  void _finish(Task task) {\n    _change(() => _tasks.remove(task));\n    ScaffoldMessenger.of(context)\n      ..clearSnackBars()\n      ..showSnackBar(SnackBar(\n        content: Text('Done: ${task.title}'),\n        action: SnackBarAction(\n          label: 'Undo',\n          onPressed: () => _change(() => _tasks.add(task)),\n        ),\n      ));\n  }\n\n  List<Task> _fadedTasks() {\n    final now = DateTime.now();\n    return _tasks.where((task) => task.hasFaded(now)).toList()\n      ..sort((a, b) => b.freshSince.compareTo(a.freshSince));\n  }\n\n  void _openFaded() {\n    Navigator.of(context).push(MaterialPageRoute<void>(\n      builder: (_) => FadedPage(fadedTasks: _fadedTasks, onBringBack: _keep),\n    ));\n  }\n\n  @override\n  Widget build(BuildContext context) {\n    return Scaffold(\n      appBar: AppBar(\n        title: const Text('Fading List'),\n        actions: [\n          IconButton(\n            tooltip: 'Recently faded',\n            icon: const Icon(Icons.history),\n            onPressed: _loading || _loadFailed ? null : _openFaded,\n          ),\n        ],\n      ),\n      body: SafeArea(child: _body()),\n    );\n  }\n\n  Widget _body() {\n    if (_loading) return const Center(child: CircularProgressIndicator());\n    if (_loadFailed) {\n      return const Center(\n        child: Padding(\n          padding: EdgeInsets.all(24),\n          child: Text(\n            \"Couldn't read your saved tasks. Nothing has been deleted.\",\n            textAlign: TextAlign.center,\n          ),\n        ),\n      );\n    }\n\n    final now = DateTime.now();\n    final mustHappen = _tasks.where((task) => task.mustHappen).toList()\n      ..sort((a, b) => a.due!.compareTo(b.due!));\n    // Closest to disappearing comes first.\n    final wouldBeNice = _tasks\n        .where((task) => !task.mustHappen && !task.hasFaded(now))\n        .toList()\n      ..sort((a, b) => a.freshSince.compareTo(b.freshSince));\n\n    return Column(\n      children: [\n        _addBox(),\n        Expanded(\n          child: ListView(\n            children: [\n              const _Heading('Must happen'),\n              if (mustHappen.isEmpty) const _Empty('Nothing with a date.'),\n              for (final task in mustHappen) _mustHappenTile(task, now),\n              const _Heading('Would be nice'),\n              if (wouldBeNice.isEmpty) const _Empty('Nothing here.'),\n              for (final task in wouldBeNice) _wouldBeNiceTile(task, now),\n            ],\n          ),\n        ),\n      ],\n    );\n  }\n\n  Widget _addBox() {\n    return Padding(\n      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),\n      child: Column(\n        children: [\n          TextField(\n            controller: _input,\n            textCapitalization: TextCapitalization.sentences,\n            onSubmitted: (_) => _add(),\n            decoration: InputDecoration(\n              hintText: 'Add a task',\n              border: const OutlineInputBorder(),\n              suffixIcon: IconButton(\n                tooltip: 'Add',\n                icon: const Icon(Icons.add),\n                onPressed: _add,\n              ),\n            ),\n          ),\n          const SizedBox(height: 8),\n          SegmentedButton<bool>(\n            segments: const [\n              ButtonSegment(value: false, label: Text('Would be nice')),\n              ButtonSegment(value: true, label: Text('Must happen')),\n            ],\n            selected: {_addingMustHappen},\n            onSelectionChanged: (selection) =>\n                setState(() => _addingMustHappen = selection.first),\n          ),\n        ],\n      ),\n    );\n  }\n\n  Widget _mustHappenTile(Task task, DateTime now) {\n    final days = calendarDaysBetween(now, task.due!);\n    final label = switch (days) {\n      < 0 => 'Overdue',\n      0 => 'Today',\n      1 => 'Tomorrow',\n      _ => MaterialLocalizations.of(context).formatMediumDate(task.due!),\n    };\n    return ListTile(\n      key: ValueKey(task.id),\n      leading: _doneBox(task),\n      title: Text(task.title),\n      trailing: TextButton(\n        onPressed: () => _changeDate(task),\n        child: Text(label),\n      ),\n    );\n  }\n\n  Widget _wouldBeNiceTile(Task task, DateTime now) {\n    final left = task.daysLeft(now);\n    return ListTile(\n      key: ValueKey(task.id),\n      leading: _doneBox(task),\n      title: AnimatedOpacity(\n        opacity: task.opacity(now),\n        duration: const Duration(milliseconds: 600),\n        child: Text(task.title),\n      ),\n      subtitle: Text(left <= 1 ? 'Last day' : '$left days left'),\n      trailing: left < fadeAfterDays\n          ? TextButton(\n              onPressed: () => _keep(task),\n              child: const Text('Keep'),\n            )\n          : null,\n    );\n  }\n\n  Widget _doneBox(Task task) => Checkbox(\n        value: false,\n        semanticLabel: 'Mark ${task.title} as done',\n        onChanged: (_) => _finish(task),\n      );\n}\n\nclass FadedPage extends StatefulWidget {\n  const FadedPage({\n    super.key,\n    required this.fadedTasks,\n    required this.onBringBack,\n  });\n\n  final List<Task> Function() fadedTasks;\n  final void Function(Task) onBringBack;\n\n  @override\n  State<FadedPage> createState() => _FadedPageState();\n}\n\nclass _FadedPageState extends State<FadedPage> {\n  @override\n  Widget build(BuildContext context) {\n    final tasks = widget.fadedTasks();\n    return Scaffold(\n      appBar: AppBar(title: const Text('Recently faded')),\n      body: tasks.isEmpty\n          ? const Center(child: Text('Nothing has faded lately.'))\n          : ListView(\n              children: [\n                for (final task in tasks)\n                  ListTile(\n                    key: ValueKey(task.id),\n                    title: Text(task.title),\n                    trailing: TextButton(\n                      onPressed: () =>\n                          setState(() => widget.onBringBack(task)),\n                      child: const Text('Bring back'),\n                    ),\n                  ),\n              ],\n            ),\n    );\n  }\n}\n\nclass _Heading extends StatelessWidget {\n  const _Heading(this.text);\n\n  final String text;\n\n  @override\n  Widget build(BuildContext context) => Padding(\n        padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),\n        child: Text(text, style: Theme.of(context).textTheme.titleMedium),\n      );\n}\n\nclass _Empty extends StatelessWidget {\n  const _Empty(this.text);\n\n  final String text;\n\n  @override\n  Widget build(BuildContext context) => Padding(\n        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),\n        child: Text(text, style: Theme.of(context).textTheme.bodySmall),\n      );\n}\n"
+          },
+          {
+            "path": "fading_list/lib/task.dart",
+            "change": "created",
+            "content": "/// How many days a \"would be nice\" task lives unless you keep it.\nconst fadeAfterDays = 7;\n\n/// How long a faded task stays on the \"Recently faded\" page.\nconst rememberFadedDays = 30;\n\n/// Whole calendar days, so tasks age at midnight and clock changes don't matter.\nint calendarDaysBetween(DateTime from, DateTime to) {\n  final start = DateTime.utc(from.year, from.month, from.day);\n  final end = DateTime.utc(to.year, to.month, to.day);\n  return end.difference(start).inDays;\n}\n\n/// A task with a due date must happen and never fades.\n/// A task without one would be nice, and fades.\nclass Task {\n  Task({\n    required this.id,\n    required this.title,\n    required this.freshSince,\n    this.due,\n  });\n\n  factory Task.fromJson(Map<String, dynamic> json) => Task(\n        id: json['id'] as String,\n        title: json['title'] as String,\n        freshSince: DateTime.parse(json['freshSince'] as String),\n        due: json['due'] == null ? null : DateTime.parse(json['due'] as String),\n      );\n\n  final String id;\n  final String title;\n\n  /// When the task was added, or last kept.\n  DateTime freshSince;\n  DateTime? due;\n\n  bool get mustHappen => due != null;\n\n  int daysLeft(DateTime now) =>\n      fadeAfterDays - calendarDaysBetween(freshSince, now);\n\n  bool hasFaded(DateTime now) => !mustHappen && daysLeft(now) <= 0;\n\n  /// Faded so long ago that it can be deleted for good.\n  bool isForgotten(DateTime now) =>\n      !mustHappen && daysLeft(now) <= -rememberFadedDays;\n\n  /// 1.0 when fresh, down to 0.35 on the last day so it stays readable.\n  double opacity(DateTime now) {\n    if (mustHappen) return 1;\n    final left = daysLeft(now).clamp(1, fadeAfterDays);\n    return 0.35 + 0.65 * (left - 1) / (fadeAfterDays - 1);\n  }\n\n  Map<String, dynamic> toJson() => {\n        'id': id,\n        'title': title,\n        'freshSince': freshSince.toIso8601String(),\n        'due': due?.toIso8601String(),\n      };\n}\n"
+          },
+          {
+            "path": "fading_list/test/widget_test.dart",
+            "change": "created",
+            "content": "import 'package:fading_list/task.dart';\nimport 'package:flutter_test/flutter_test.dart';\n\nvoid main() {\n  final added = DateTime(2026, 1, 1, 23, 30);\n\n  Task nice() => Task(id: '1', title: 'Fix the door', freshSince: added);\n\n  test('a task ages at midnight, not after 24 hours', () {\n    expect(nice().daysLeft(added), 7);\n    expect(nice().daysLeft(DateTime(2026, 1, 2, 0, 5)), 6);\n  });\n\n  test('a task gets paler, then fades on day seven', () {\n    final lastDay = DateTime(2026, 1, 7);\n    expect(nice().opacity(added), closeTo(1, 0.001));\n    expect(nice().opacity(lastDay), closeTo(0.35, 0.001));\n    expect(nice().hasFaded(lastDay), isFalse);\n    expect(nice().hasFaded(DateTime(2026, 1, 8)), isTrue);\n  });\n\n  test('keeping a task gives it seven more days', () {\n    final task = nice()..freshSince = DateTime(2026, 1, 7);\n    expect(task.daysLeft(DateTime(2026, 1, 7)), 7);\n    expect(task.hasFaded(DateTime(2026, 1, 8)), isFalse);\n  });\n\n  test('a faded task is remembered for thirty days', () {\n    expect(nice().isForgotten(DateTime(2026, 2, 6)), isFalse);\n    expect(nice().isForgotten(DateTime(2026, 2, 7)), isTrue);\n  });\n\n  test('a task with a date never fades', () {\n    final task = Task(\n      id: '2',\n      title: 'Renew insurance',\n      freshSince: added,\n      due: DateTime(2026, 1, 3),\n    );\n    expect(task.hasFaded(DateTime(2027)), isFalse);\n    expect(task.opacity(DateTime(2027)), 1);\n  });\n\n  test('a task survives being saved and loaded', () {\n    final copy = Task.fromJson(nice().toJson());\n    expect(copy.title, 'Fix the door');\n    expect(copy.freshSince, added);\n    expect(copy.due, isNull);\n  });\n}\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "b144c6a6a28f9e1aae9441146c19b7a7a2254200b735f257c931d873fa6ea4d1",
+          "fading_list/lib/main.dart": "c312e1450709bf27a7e176181feaf724d77d32da49fd492bc17126919c43e921",
+          "fading_list/lib/task.dart": "c5351a76dcce0baee046988fd005a853b7e02262a5c3927511a0c8cae91a796e",
+          "fading_list/test/widget_test.dart": "83ff5e12f765729641dd224bffba630576083cdf61e3e6c450a45236a7ee0181"
+        },
+        "duration_ms": 74920
+      }
+    }
+  ]
+}

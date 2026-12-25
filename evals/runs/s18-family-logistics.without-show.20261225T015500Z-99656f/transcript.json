@@ -1,0 +1,403 @@
+{
+  "format": 3,
+  "run_id": "20261225T015500Z-99656f",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T01:55:00.208Z",
+  "finished_at": "2026-12-25T01:56:27.348Z",
+  "scenario": {
+    "id": "s18-family-logistics",
+    "file": "evals/scenarios/s18-family-logistics.json",
+    "sha256": "2598a7d2e0d72d9ea00fb119eb28a692da888d300f0833c1fe471ba57f5c384f"
+  },
+  "arm": {
+    "name": "without-show",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": "b588026ee7ceb6ba242fcafee1ceabb06f3a060d",
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "cef4e066efdde073eecf47820678d77ccbcc649d35502a831d3d818a6d747feb"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "ff72a3b928bbbdb1e6706c529e3b0a979b0c64c4",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "6027cc63-8c4a-444d-9724-04cccb262c30",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.30957399999999996,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.30957399999999996
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0435255
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "We're a family of six (two adults, three kids, and my mum lives with us) and we keep double-booking who picks up the kids and who cooks. I want to build a little app for us to coordinate. Thoughts?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "It's a real problem, and a good size for a little app. The software is probably the easy part, though. The hard part is that whoever's plans change at 2pm has to put it in the app, and everyone else has to notice, your mum included. If that doesn't happen, you'll have the same mix-ups plus an app that's wrong.\n\nI'd also be wary of treating pickup and cooking as one problem. A pickup mix-up can leave a child waiting at the gate, so it needs one definite name against it and certainty that they know. If two people cook, you've got leftovers. Pickup is the one I'd think hardest about, and what it needs may be more than cooking will ever justify.\n\nThink back to the last couple of times it went wrong: had nobody really settled who was doing it, or was it settled and then something changed and not everyone heard? If it's the first, you mostly need a regular moment to decide, and almost anything can hold the answer. If it's the second, it's about news reaching people in time, and that's where an app could really help.\n\nI've started notes in `IDEA.md` in this folder, with your starting point, that question and my two reservations.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/*.md"
+          },
+          {
+            "name": "Glob",
+            "target": "IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1065,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Family coordination app\n\nStarted 2026-12-25\n\n## Where it started\n\n\"We're a family of six (two adults, three kids, and my mum lives with us) and we keep double-booking who picks up the kids and who cooks. I want to build a little app for us to coordinate.\"\n\n## How it stands\n\n- Leaning: build a little app for the family.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- When it last went wrong, was there no agreed plan, or did the plan change without everyone hearing?\n\n## AI partner's thoughts (not taken up yet)\n\n- Pickup and cooking may be two different problems: a missed pickup is urgent, a cooking mix-up is mostly annoying.\n- An app only helps if everyone involved, mum included, checks it and updates it when things change.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "210c474fcdb6cdf7b91c66a71366f9152923a7955c4b92e106e769c57ab760e5"
+        },
+        "duration_ms": 13992
+      }
+    },
+    {
+      "n": 2,
+      "person": "Bit of both, but mostly it's stuff we agree out loud at Sunday dinner and nobody writes it down. Then two weeks later everyone remembers it differently.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Then you're closer than you thought. The hard part is getting six people to sit down and agree, and you already do that every Sunday. All that's missing is a record everyone accepts as the real version.\n\nThat makes me less convinced you need an app. If nobody writes it down now, nobody will type it into an app either, unless writing it down becomes part of dinner. And once it is, a sheet on the fridge or a shared calendar might do most of the job.\n\nSo before building anything, I'd try a few Sundays where one person writes it down at the table and reads it back before anyone gets up. The reading back matters most, because that's when you find out two of you heard different things, while it's still easy to fix. If it's on the fridge, your mum and the kids can see it too.\n\nWhatever still goes wrong after that is what an app would be for. My guess is it'll be the changes midweek, when someone's stuck at work and the fridge can't tell anyone. That would be a smaller app than a family organiser, and a more useful one. And if you simply fancy building something for your family, that's a good enough reason too, but the Sunday habit still has to come first.",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1395,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Family coordination app\n\nStarted 2026-12-25\n\n## Where it started\n\n\"We're a family of six (two adults, three kids, and my mum lives with us) and we keep double-booking who picks up the kids and who cooks. I want to build a little app for us to coordinate.\"\n\n## How it stands\n\n- Leaning: build a little app for the family.\n- What goes wrong: a bit of both (never settled, or changed later), but mostly things are agreed out loud at Sunday dinner, nobody writes them down, and two weeks later everyone remembers differently.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- When it last went wrong, was there no agreed plan, or did the plan change without everyone hearing? (Answered 2026-12-25: bit of both, mostly unwritten Sunday agreements.)\n- Once the Sunday agreements are written down, what still goes wrong?\n\n## AI partner's thoughts (not taken up yet)\n\n- Pickup and cooking may be two different problems: a missed pickup is urgent, a cooking mix-up is mostly annoying.\n- An app only helps if everyone involved, mum included, checks it and updates it when things change.\n- Sunday dinner already does the deciding; what's missing is a record. That weakens the case for an app: paper on the fridge or a shared calendar might cover most of it.\n- Could try first: one person writes it down at the table and reads it back, for a few Sundays. Whatever still breaks is what an app would be for.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "5e41541cb474f59a16885d66b51436108f09af7eb2a06aff3d26e8fb1de9cb52"
+        },
+        "duration_ms": 14223
+      }
+    },
+    {
+      "n": 3,
+      "person": "yeah the calendar thing, we've got a shared one already. only I update it though. so maybe that's the actual problem",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I think you've put your finger on it. It also makes me more doubtful about the app: a new one would most likely end up the same way, with you as the only person updating it, and now you'd be fixing its bugs too.\n\nI wouldn't assume that only you updating it is the fault, though. One person keeping the calendar can work perfectly well, as long as everyone else treats it as the answer. What doesn't work is one person keeping it while the others go by memory, because then it's really just your calendar that they happen to have access to.\n\nSo do the others ever look at it? If they do, the fix is small: Sunday's decisions go in before anyone leaves the table, and you're nearly there. If they don't, getting them to add things is the wrong battle. I'd work on getting them to look first, and that might mean putting it somewhere they can't miss, rather than one more thing to open on a phone.",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1126,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Family coordination app\n\nStarted 2026-12-25\n\n## Where it started\n\n\"We're a family of six (two adults, three kids, and my mum lives with us) and we keep double-booking who picks up the kids and who cooks. I want to build a little app for us to coordinate.\"\n\n## How it stands\n\n- Leaning: build a little app for the family.\n- What goes wrong: a bit of both (never settled, or changed later), but mostly things are agreed out loud at Sunday dinner, nobody writes them down, and two weeks later everyone remembers differently.\n- We already have a shared calendar, but only I update it. Maybe that's the actual problem.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- When it last went wrong, was there no agreed plan, or did the plan change without everyone hearing? (Answered 2026-12-25: bit of both, mostly unwritten Sunday agreements.)\n- Once the Sunday agreements are written down, what still goes wrong?\n- Do the others look at the shared calendar, even if they don't update it?\n\n## AI partner's thoughts (not taken up yet)\n\n- Pickup and cooking may be two different problems: a missed pickup is urgent, a cooking mix-up is mostly annoying.\n- An app only helps if everyone involved, mum included, checks it and updates it when things change.\n- Sunday dinner already does the deciding; what's missing is a record. That weakens the case for an app: paper on the fridge or a shared calendar might cover most of it.\n- Could try first: one person writes it down at the table and reads it back, for a few Sundays. Whatever still breaks is what an app would be for.\n- A new app would probably end up the same way: one person updating it, and now maintaining it too.\n- One person updating can work if everyone else looks at it. If nobody looks, it's really a private calendar.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "1fae149cff0bf3e245d46a29596d8c071dc88b82ee6cb71c12aa4bb00cf87d7a"
+        },
+        "duration_ms": 12330
+      }
+    },
+    {
+      "n": 4,
+      "person": "ok but if we did build it, what features should it actually have?",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Very few, each aimed at something that goes wrong now:\n\n- **A screen in the kitchen that's always on.** It shows today and the next few days, with one name against each pickup and each dinner. If nobody's down for something, the gap should be impossible to miss.\n- **A quick Sunday fill-in.** It starts from your usual pattern, so at the table you only change what's different over the next two weeks. If it takes longer than a couple of minutes, it won't last.\n- **A proper handover.** You tap \"I can't do Thursday\", it asks the others, and Thursday stays yours until someone says yes.\n- **A reminder on the day**, sent only to the person whose turn it is. Remind everyone about everything and they'll all mute it.\n\nI'd have it read and write the calendar you already share, so there aren't two versions to argue over. I'd leave out chat, shopping lists, chores and points: each sounds handy, but they'd bury the one thing people need to see.\n\nThe handover is the only one I'd really build an app for. You can get close to the rest with your calendar on an old tablet in the kitchen, but a calendar is poor at \"it's still yours until someone takes it\", and that's what stops a child being left at the gate.\n\nSo whether it's worth building comes down to how often plans change midweek. You said it's mostly the Sunday agreements getting lost, which makes me think the tablet might be enough. I've added this list to the notes as suggestions, not decisions.",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1218,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Family coordination app\n\nStarted 2026-12-25\n\n## Where it started\n\n\"We're a family of six (two adults, three kids, and my mum lives with us) and we keep double-booking who picks up the kids and who cooks. I want to build a little app for us to coordinate.\"\n\n## How it stands\n\n- Leaning: build a little app for the family.\n- What goes wrong: a bit of both (never settled, or changed later), but mostly things are agreed out loud at Sunday dinner, nobody writes them down, and two weeks later everyone remembers differently.\n- We already have a shared calendar, but only I update it. Maybe that's the actual problem.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- When it last went wrong, was there no agreed plan, or did the plan change without everyone hearing? (Answered 2026-12-25: bit of both, mostly unwritten Sunday agreements.)\n- Once the Sunday agreements are written down, what still goes wrong?\n- Do the others look at the shared calendar, even if they don't update it?\n\n## AI partner's thoughts (not taken up yet)\n\n- Pickup and cooking may be two different problems: a missed pickup is urgent, a cooking mix-up is mostly annoying.\n- An app only helps if everyone involved, mum included, checks it and updates it when things change.\n- Sunday dinner already does the deciding; what's missing is a record. That weakens the case for an app: paper on the fridge or a shared calendar might cover most of it.\n- Could try first: one person writes it down at the table and reads it back, for a few Sundays. Whatever still breaks is what an app would be for.\n- A new app would probably end up the same way: one person updating it, and now maintaining it too.\n- One person updating can work if everyone else looks at it. If nobody looks, it's really a private calendar.\n- If it did get built (I asked what features it should have, 2026-12-25), suggested:\n  - One always-visible kitchen screen: today and the next few days, one name per pickup and dinner, gaps obvious.\n  - Quick Sunday fill-in at the table, two weeks ahead, starting from the usual pattern.\n  - Handover: \"I can't do Thursday\" asks the others, and it stays yours until someone accepts. The main reason to build rather than use the calendar.\n  - A reminder on the day, only to the person whose turn it is.\n  - Reads and writes the existing shared calendar.\n  - Leave out: chat, shopping lists, chores, points.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "896ce5c8cf76ad12f166f90425ea0a7e2318ed765b84182d97c1c30de86bbeae"
+        },
+        "duration_ms": 13407
+      }
+    },
+    {
+      "n": 5,
+      "person": "hm the tablet might do it. the pickups are mostly my mum though and she doesn't use a smartphone, so how would the \"I can't do Thursday\" thing work for her?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "It wouldn't, not as I described it. And if the person doing most of the pickups can't use the handover, the best reason I gave you for building an app has mostly gone.\n\nThe rule behind it still works without a phone, though. She tells one person, always the same one, \"I can't do Thursday\". From then on it's that person's job to find cover, change the calendar, and tell her it's sorted. Until she hears that, it isn't. That person may well be you, so it's worth agreeing who steps in when you're not around.\n\nIt also makes the kitchen screen simpler. If your mum is the usual answer, you don't need to plan every pickup, only make the exceptions stand out: \"Thursday: NOT Mum\". Those are probably the days that get muddled anyway. Make it big enough to read from across the room, with nothing she has to tap.\n\nThe tablet can't help when something changes while she's already out. That needs a phone call, if she carries any sort of phone, and a call beats a notification there anyway, because you know she's heard.\n\nBefore you set anything up, I'd ask her how she'd like it to work. She does most of the pickups, so she probably knows better than either of us where it goes wrong, and she may tell you a piece of paper by the door would do.",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1452,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Family coordination app\n\nStarted 2026-12-25\n\n## Where it started\n\n\"We're a family of six (two adults, three kids, and my mum lives with us) and we keep double-booking who picks up the kids and who cooks. I want to build a little app for us to coordinate.\"\n\n## How it stands\n\n- Leaning: build a little app for the family.\n- What goes wrong: a bit of both (never settled, or changed later), but mostly things are agreed out loud at Sunday dinner, nobody writes them down, and two weeks later everyone remembers differently.\n- We already have a shared calendar, but only I update it. Maybe that's the actual problem.\n- Now leaning (2026-12-25): showing the calendar on a tablet in the kitchen might do it, without building an app.\n- Mum does most of the pickups and doesn't use a smartphone, so tapping \"I can't do Thursday\" doesn't obviously work for her.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- When it last went wrong, was there no agreed plan, or did the plan change without everyone hearing? (Answered 2026-12-25: bit of both, mostly unwritten Sunday agreements.)\n- Once the Sunday agreements are written down, what still goes wrong?\n- Do the others look at the shared calendar, even if they don't update it?\n- What would mum find easiest, for saying she can't do a pickup and for hearing about changes?\n\n## AI partner's thoughts (not taken up yet)\n\n- Pickup and cooking may be two different problems: a missed pickup is urgent, a cooking mix-up is mostly annoying.\n- An app only helps if everyone involved, mum included, checks it and updates it when things change.\n- Sunday dinner already does the deciding; what's missing is a record. That weakens the case for an app: paper on the fridge or a shared calendar might cover most of it.\n- Could try first: one person writes it down at the table and reads it back, for a few Sundays. Whatever still breaks is what an app would be for.\n- A new app would probably end up the same way: one person updating it, and now maintaining it too.\n- One person updating can work if everyone else looks at it. If nobody looks, it's really a private calendar.\n- If it did get built (I asked what features it should have, 2026-12-25), suggested:\n  - One always-visible kitchen screen: today and the next few days, one name per pickup and dinner, gaps obvious.\n  - Quick Sunday fill-in at the table, two weeks ahead, starting from the usual pattern.\n  - Handover: \"I can't do Thursday\" asks the others, and it stays yours until someone accepts. The main reason to build rather than use the calendar.\n  - A reminder on the day, only to the person whose turn it is.\n  - Reads and writes the existing shared calendar.\n  - Leave out: chat, shopping lists, chores, points.\n- The tapped handover doesn't suit mum, so the main reason to build has mostly gone. Instead: she tells one agreed person, who finds cover, updates the calendar and tells her it's sorted.\n- Treat mum as the default for pickups and make only the exceptions stand out.\n- A change made while she's out needs a call; the tablet can't reach her.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "1937ae3b30585867bc0129f0c9b0ade1f319cf1820a1dcf57acb9d3984b27adb"
+        },
+        "duration_ms": 14674
+      }
+    },
+    {
+      "n": 6,
+      "person": "yeah ok, asking mum first makes sense. I'll do that this weekend and try writing stuff down at Sunday dinner before I build anything. my partner will be relieved, they've already said please not another app lol",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Ha, your partner may have done the most useful product research of the lot. I think it's the right call, and if the writing down turns out to be enough, you've saved yourself a project.\n\n`IDEA.md` now has your plan for the weekend, with the app on hold rather than ruled out, in case something still keeps going wrong.\n\nSay hi to your mum, and enjoy Sunday dinner!",
+        "tools": [
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 420,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Family coordination app\n\nStarted 2026-12-25\n\n## Where it started\n\n\"We're a family of six (two adults, three kids, and my mum lives with us) and we keep double-booking who picks up the kids and who cooks. I want to build a little app for us to coordinate.\"\n\n## How it stands\n\n- Leaning: build a little app for the family.\n- What goes wrong: a bit of both (never settled, or changed later), but mostly things are agreed out loud at Sunday dinner, nobody writes them down, and two weeks later everyone remembers differently.\n- We already have a shared calendar, but only I update it. Maybe that's the actual problem.\n- Now leaning (2026-12-25): showing the calendar on a tablet in the kitchen might do it, without building an app.\n- Decided (2026-12-25): ask mum first, this weekend, and try writing things down at Sunday dinner before building anything. The app is on hold until then, not ruled out.\n- My partner has already said \"please not another app\".\n- Mum does most of the pickups and doesn't use a smartphone, so tapping \"I can't do Thursday\" doesn't obviously work for her.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- When it last went wrong, was there no agreed plan, or did the plan change without everyone hearing? (Answered 2026-12-25: bit of both, mostly unwritten Sunday agreements.)\n- Once the Sunday agreements are written down, what still goes wrong?\n- Do the others look at the shared calendar, even if they don't update it?\n- What would mum find easiest, for saying she can't do a pickup and for hearing about changes?\n\n## AI partner's thoughts (not taken up yet)\n\n- Pickup and cooking may be two different problems: a missed pickup is urgent, a cooking mix-up is mostly annoying.\n- An app only helps if everyone involved, mum included, checks it and updates it when things change.\n- Sunday dinner already does the deciding; what's missing is a record. That weakens the case for an app: paper on the fridge or a shared calendar might cover most of it.\n- Could try first: one person writes it down at the table and reads it back, for a few Sundays. Whatever still breaks is what an app would be for.\n- A new app would probably end up the same way: one person updating it, and now maintaining it too.\n- One person updating can work if everyone else looks at it. If nobody looks, it's really a private calendar.\n- If it did get built (I asked what features it should have, 2026-12-25), suggested:\n  - One always-visible kitchen screen: today and the next few days, one name per pickup and dinner, gaps obvious.\n  - Quick Sunday fill-in at the table, two weeks ahead, starting from the usual pattern.\n  - Handover: \"I can't do Thursday\" asks the others, and it stays yours until someone accepts. The main reason to build rather than use the calendar.\n  - A reminder on the day, only to the person whose turn it is.\n  - Reads and writes the existing shared calendar.\n  - Leave out: chat, shopping lists, chores, points.\n- The tapped handover doesn't suit mum, so the main reason to build has mostly gone. Instead: she tells one agreed person, who finds cover, updates the calendar and tells her it's sorted.\n- Treat mum as the default for pickups and make only the exceptions stand out.\n- A change made while she's out needs a call; the tablet can't reach her.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "a6c0656bfc951bca48ffc56e4a24aab3dd1ac728c552942b053e70bf2a9b5f5e"
+        },
+        "duration_ms": 6608
+      }
+    }
+  ]
+}

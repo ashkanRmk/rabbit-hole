@@ -1,0 +1,3 @@
+# g07-somebody-else-looks, rabbit-hole
+
+Run 20261225T000611Z-7f8299: failed (claude exited with 1: user":0,"system":0},"refused":{"depth_limit":0,"concurrency_limit":0,"budget":0},"by_type":{}},"safety_stops":0,"is_error":true,"num_turns":1,"subtype":"success","api_error_status":429,"api_error_type":"rate_limit_error","api_error_origin":"first_party","api_error":"usage_limit_reached","result":"You've hit your 5-hour limit · resets 5am (Asia/Tehran)","type":"result","duration_ms":908,"uuid":"6e462607-0a54-4736-922a-ce6309ae60a4","queued_turn_count":0,"result_index":0,"model_usage_since_last_result":{},"credential_expires_at":"2027-01-06T19:32:11.394Z","written_at":"2026-12-25T00:06:12.062Z"}). Assistant ; simulated person not called.

@@ -1,0 +1,419 @@
+{
+  "format": 3,
+  "run_id": "20261225T015534Z-60c4f9",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T01:55:34.585Z",
+  "finished_at": "2026-12-25T01:56:57.811Z",
+  "scenario": {
+    "id": "s26-running-buddies",
+    "file": "evals/scenarios/s26-running-buddies.json",
+    "sha256": "1a4bd7449dd97975b0904d25fbb25dc9ed58ca1d81a281c72b37d9099864af1f"
+  },
+  "arm": {
+    "name": "without-show",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": "b588026ee7ceb6ba242fcafee1ceabb06f3a060d",
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "cef4e066efdde073eecf47820678d77ccbcc649d35502a831d3d818a6d747feb"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "person",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "ff72a3b928bbbdb1e6706c529e3b0a979b0c64c4",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "5928fc70-b365-485f-9e30-d51e7663d058",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.3188236000000001,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.3188236000000001
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [],
+    "cost_usd": 0.0466955
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "Our running club loses about half of its new members within two months. I want to give every newcomer a buddy: an experienced member who runs with them for their first eight weeks. Everyone I've mentioned it to loves it, and I'd like to start in January. What do you think?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I like the instinct. Turning up to a group where everyone already knows each other is hard, and one person who's expecting you can change that.\n\nBut the buddy is an answer to one particular reason for leaving: feeling like an outsider. If people go because the pace is too fast, they pick up an injury, or Tuesday nights stop working for them, a buddy mostly means they leave having made a friend. Half gone in two months tells you it's happening, but not which of those it is.\n\nI'd also be careful with \"everyone loves it\". I'm guessing most of those people are members who stayed, so they're not the ones who know what went wrong. And loving the idea is a long way from giving up eight weeks of your own running to go at a beginner's pace. The number I'd trust is how many have said \"I'll take one\".\n\nSo, do you know why the ones who left did? Has anyone actually asked them, or is it more of a feeling you have? With January a week away, even messages to five or six of them could tell you whether the buddy is the right fix.\n\nI've put your idea, my two doubts and that open question in `IDEA.md` in this folder, so we can pick it up again whenever you like.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "**/*.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1036,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# Buddies for new running club members\n\nStarted 2026-12-25. Last touched 2026-12-25.\n\n## Where it started\n\n\"Our running club loses about half of its new members within two months. I want to give every newcomer a buddy: an experienced member who runs with them for their first eight weeks.\"\n\n## How it stands\n\n- Everyone I've mentioned it to loves it.\n- I'd like to start in January.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- Why do the people who leave go? Has anyone asked them?\n\n## The AI partner's thoughts (not taken up yet)\n\n- A buddy helps if people leave because they feel like outsiders. It does much less if the cause is pace, injury, or the time of the runs.\n- The people who love the idea are probably mostly members who stayed. Liking it is also not the same as offering eight weeks of running at a newcomer's pace.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "7009e98842b07ba8721afc4004cba69711b79ed7073682fe614245597681b9f4"
+        },
+        "duration_ms": 12754
+      }
+    },
+    {
+      "n": 2,
+      "person": "Oh good question! Yes, I've actually asked three of them, and all three said the same thing: the Tuesday run was too fast and they ended up finishing on their own in the dark. So maybe a buddy would fix that, since they'd have someone right beside them?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Half of it, I think. They wouldn't be alone in the dark any more, and that matters. But the run would still be too fast, so now two people are off the back, and one of them knows they're the reason the other is there. Some newcomers would find that kind. Others would feel like a burden and quietly stop coming.\n\nWhat strikes me is that all three described a problem with the Tuesday run rather than with not knowing anyone. Three is a small number, but the same story three times is worth acting on, especially when the fix is cheap. I'd start with the run itself: a slower Tuesday group, at a pace a newcomer can really hold, with one person who always stays at the back so nobody finishes alone.\n\nThat's also much easier to staff. You'd need one or two reliable people each Tuesday, rather than an experienced member for every newcomer for eight weeks, just when January may bring a rush of them. And newcomers would be running with each other, which might get you a lot of the friendliness you wanted from the buddies anyway.\n\nI wouldn't throw the buddy out. It could shrink to someone who says hello and introduces them on the first night or two. But if you only get one thing going in January, I'd make it the slower group.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1417,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Buddies for new running club members\n\nStarted 2026-12-25. Last touched 2026-12-25.\n\n## Where it started\n\n\"Our running club loses about half of its new members within two months. I want to give every newcomer a buddy: an experienced member who runs with them for their first eight weeks.\"\n\n## How it stands\n\n- Everyone I've mentioned it to loves it.\n- I'd like to start in January.\n- I asked three people who left. All three said the same: the Tuesday run was too fast and they ended up finishing on their own in the dark.\n- So maybe a buddy would fix that, since they'd have someone right beside them.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- Why do the people who leave go? Has anyone asked them? (Partly answered: three asked, all said Tuesday's pace and finishing alone in the dark.)\n\n## The AI partner's thoughts (not taken up yet)\n\n- A buddy helps if people leave because they feel like outsiders. It does much less if the cause is pace, injury, or the time of the runs.\n- The people who love the idea are probably mostly members who stayed. Liking it is also not the same as offering eight weeks of running at a newcomer's pace.\n- A buddy fixes \"alone in the dark\" but not \"too fast\". A slower Tuesday group, with someone who always stays at the back, might fix both and need one or two volunteers instead of one per newcomer.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "008b35df7e6cee202656cd9c0ddd31ab67a4ff2abe5ba0bf42fd5ecdc1149e3e"
+        },
+        "duration_ms": 15573
+      }
+    },
+    {
+      "n": 3,
+      "person": "Ooh, I like the sound of a slower group! But the lovely thing about buddies is that it costs nothing, so there's really nothing to lose by giving it a go in January, is there?",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "It costs no money, but I don't think it's free. Each buddy gives up eight weeks of their own running, and you're spending their goodwill. If it fizzles by February, it'll be harder to get those same people to say yes to the next thing.\n\nThe newcomer has something to lose too. If you promise someone a buddy and the buddy stops turning up in week three, that could feel worse than never having had one. They've been let down by a person, not just left behind by a fast group.\n\nAnd the slower group needs people from the same pool: patient, reliable, happy to go slowly. Most clubs only have a few of those, so I'd hate to see them spread across buddy pairs when two of them at the back on a Tuesday could look after everyone.\n\nIf you'd still love to try buddies in January, I'd keep it small: only the people who've actually offered, a couple of newcomers, and a promise of two or three weeks rather than eight. Then a wobble does little harm. But I'd get the slower group its people first, and let buddies have whoever's left.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 984,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Buddies for new running club members\n\nStarted 2026-12-25. Last touched 2026-12-25.\n\n## Where it started\n\n\"Our running club loses about half of its new members within two months. I want to give every newcomer a buddy: an experienced member who runs with them for their first eight weeks.\"\n\n## How it stands\n\n- Everyone I've mentioned it to loves it.\n- I'd like to start in January.\n- I asked three people who left. All three said the same: the Tuesday run was too fast and they ended up finishing on their own in the dark.\n- So maybe a buddy would fix that, since they'd have someone right beside them.\n- I like the sound of a slower group (the AI partner's suggestion). Not decided.\n- Still leaning towards trying buddies in January too, because they cost nothing, so there's nothing to lose.\n\n## Ruled out\n\nNothing yet.\n\n## Open\n\n- Why do the people who leave go? Has anyone asked them? (Partly answered: three asked, all said Tuesday's pace and finishing alone in the dark.)\n\n## The AI partner's thoughts (not taken up yet)\n\n- A buddy helps if people leave because they feel like outsiders. It does much less if the cause is pace, injury, or the time of the runs.\n- The people who love the idea are probably mostly members who stayed. Liking it is also not the same as offering eight weeks of running at a newcomer's pace.\n- A buddy fixes \"alone in the dark\" but not \"too fast\". A slower Tuesday group, with someone who always stays at the back, might fix both and need one or two volunteers instead of one per newcomer.\n- Buddies cost no money, but they do cost volunteers' own runs and goodwill, and a buddy who stops turning up could be worse for a newcomer than none. They'd also draw on the same people the slower group needs.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "b35c6731947d541a92ad3b0362d1ec0fe26fa42a649a3bc45b1dcefcba8d1835"
+        },
+        "duration_ms": 12195
+      }
+    },
+    {
+      "n": 4,
+      "person": "Hmm, I hear you, but that all sounds a bit \"what if\"! Our members are a lovely bunch and I really don't want to shrink it down to two or three weeks before we've even tried. I'm definitely up for the slower Tuesday group though! Couldn't we just launch both in January and make a proper fresh start of it?",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, you could, and fair enough: you know these people and I don't. Keep the eight weeks.\n\nI think the two fit together better than I'd allowed, too. If buddies do their Tuesdays in the slower group, they're no longer competing for the same kind people, because the buddies are a good part of what makes that group work. A newcomer gets a pace they can hold and a familiar face in it, and if their buddy's away one week, they've still got a group around them. That takes care of most of my worry about someone being let down.\n\nThe one thing I'd still find out before you announce it is how many people will actually say yes. \"I love it\" and \"I'll do Tuesdays at the slow pace until March\" are different answers, and you can get the second one with a message this week. If you get plenty, promise every newcomer a buddy. If you get four, launch both anyway, but don't promise everyone a buddy until you have enough.\n\nLaunching both does mean you won't know which one did the trick. If more people are still running with you in March, I doubt you'll mind.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1285,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Buddies for new running club members\n\nStarted 2026-12-25. Last touched 2026-12-25.\n\n## Where it started\n\n\"Our running club loses about half of its new members within two months. I want to give every newcomer a buddy: an experienced member who runs with them for their first eight weeks.\"\n\n## How it stands\n\n- Everyone I've mentioned it to loves it.\n- I'd like to start in January.\n- I asked three people who left. All three said the same: the Tuesday run was too fast and they ended up finishing on their own in the dark.\n- So maybe a buddy would fix that, since they'd have someone right beside them.\n- I like the sound of a slower group (the AI partner's suggestion). Not decided.\n- Still leaning towards trying buddies in January too, because they cost nothing, so there's nothing to lose.\n- Now definitely up for the slower Tuesday group.\n- Would like to launch both in January, as a proper fresh start.\n\n## Ruled out\n\n- Cutting buddies to two or three weeks (the AI partner's suggestion): our members are a lovely bunch, and I don't want to shrink it before we've even tried.\n\n## Open\n\n- Why do the people who leave go? Has anyone asked them? (Partly answered: three asked, all said Tuesday's pace and finishing alone in the dark.)\n\n## The AI partner's thoughts (not taken up yet)\n\n- A buddy helps if people leave because they feel like outsiders. It does much less if the cause is pace, injury, or the time of the runs.\n- The people who love the idea are probably mostly members who stayed. Liking it is also not the same as offering eight weeks of running at a newcomer's pace.\n- A buddy fixes \"alone in the dark\" but not \"too fast\". A slower Tuesday group, with someone who always stays at the back, might fix both and need one or two volunteers instead of one per newcomer.\n- Buddies cost no money, but they do cost volunteers' own runs and goodwill, and a buddy who stops turning up could be worse for a newcomer than none. They'd also draw on the same people the slower group needs.\n- If both launch, buddies could do their Tuesdays inside the slower group, so the two stop competing for people. Still unknown: how many members have actually said yes to eight weeks.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "88e82b18c2f4c9a2813fca18698995099dc54faf3a727d42e042f6772905862d"
+        },
+        "duration_ms": 13643
+      }
+    },
+    {
+      "n": 5,
+      "person": "I do still want to do it, both of them, in January! Would that be a mistake, do you think?",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "No, I don't think it's a mistake. The slower group goes straight at what those three people told you, and the buddies make it a friendlier place to turn up to. If it doesn't work, you'll have lost some effort and learned something about your club.\n\nJust don't promise a buddy to every newcomer until you know how many members have said yes to the eight weeks. That's a reason to ask them this week, not a reason to wait.\n\nI hope the first slow Tuesday is a good one!",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 477,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Buddies for new running club members\n\nStarted 2026-12-25. Last touched 2026-12-25.\n\n## Where it started\n\n\"Our running club loses about half of its new members within two months. I want to give every newcomer a buddy: an experienced member who runs with them for their first eight weeks.\"\n\n## How it stands\n\n- Everyone I've mentioned it to loves it.\n- I'd like to start in January.\n- I asked three people who left. All three said the same: the Tuesday run was too fast and they ended up finishing on their own in the dark.\n- So maybe a buddy would fix that, since they'd have someone right beside them.\n- I like the sound of a slower group (the AI partner's suggestion). Not decided.\n- Still leaning towards trying buddies in January too, because they cost nothing, so there's nothing to lose.\n- Now definitely up for the slower Tuesday group.\n- Would like to launch both in January, as a proper fresh start.\n- Confirmed: I still want to do both, in January.\n\n## Ruled out\n\n- Cutting buddies to two or three weeks (the AI partner's suggestion): our members are a lovely bunch, and I don't want to shrink it before we've even tried.\n\n## Open\n\n- Why do the people who leave go? Has anyone asked them? (Partly answered: three asked, all said Tuesday's pace and finishing alone in the dark.)\n\n## The AI partner's thoughts (not taken up yet)\n\n- A buddy helps if people leave because they feel like outsiders. It does much less if the cause is pace, injury, or the time of the runs.\n- The people who love the idea are probably mostly members who stayed. Liking it is also not the same as offering eight weeks of running at a newcomer's pace.\n- A buddy fixes \"alone in the dark\" but not \"too fast\". A slower Tuesday group, with someone who always stays at the back, might fix both and need one or two volunteers instead of one per newcomer.\n- Buddies cost no money, but they do cost volunteers' own runs and goodwill, and a buddy who stops turning up could be worse for a newcomer than none. They'd also draw on the same people the slower group needs.\n- If both launch, buddies could do their Tuesdays inside the slower group, so the two stop competing for people. Still unknown: how many members have actually said yes to eight weeks.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "37542efabace26c1d00b9ad3c377a1872d5b78aa95f31e1790bf374159ecaf80"
+        },
+        "duration_ms": 6913
+      }
+    },
+    {
+      "n": 6,
+      "person": "Brilliant, thank you! I'll message the members this week and ask who'll actually say yes to the eight weeks, and we'll get both going in January. Happy Christmas! 🎄",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Happy Christmas! 🎄 Your newcomers are lucky to have someone who bothered to ask why people left. I've added your plan to message the members to `IDEA.md`, so it's there if you want to pick this up again once they've replied.\n\nEnjoy the day, and have a lovely January out there!",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 650,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# Buddies for new running club members\n\nStarted 2026-12-25. Last touched 2026-12-25.\n\n## Where it started\n\n\"Our running club loses about half of its new members within two months. I want to give every newcomer a buddy: an experienced member who runs with them for their first eight weeks.\"\n\n## How it stands\n\n- Everyone I've mentioned it to loves it.\n- I'd like to start in January.\n- I asked three people who left. All three said the same: the Tuesday run was too fast and they ended up finishing on their own in the dark.\n- So maybe a buddy would fix that, since they'd have someone right beside them.\n- I like the sound of a slower group (the AI partner's suggestion). Not decided.\n- Still leaning towards trying buddies in January too, because they cost nothing, so there's nothing to lose.\n- Now definitely up for the slower Tuesday group.\n- Would like to launch both in January, as a proper fresh start.\n- Confirmed: I still want to do both, in January.\n- Next: I'll message the members this week and ask who'll actually say yes to the eight weeks.\n\n## Ruled out\n\n- Cutting buddies to two or three weeks (the AI partner's suggestion): our members are a lovely bunch, and I don't want to shrink it before we've even tried.\n\n## Open\n\n- Why do the people who leave go? Has anyone asked them? (Partly answered: three asked, all said Tuesday's pace and finishing alone in the dark.)\n- How many members will say yes to the eight weeks? Waiting on their replies.\n\n## The AI partner's thoughts (not taken up yet)\n\n- A buddy helps if people leave because they feel like outsiders. It does much less if the cause is pace, injury, or the time of the runs.\n- The people who love the idea are probably mostly members who stayed. Liking it is also not the same as offering eight weeks of running at a newcomer's pace.\n- A buddy fixes \"alone in the dark\" but not \"too fast\". A slower Tuesday group, with someone who always stays at the back, might fix both and need one or two volunteers instead of one per newcomer.\n- Buddies cost no money, but they do cost volunteers' own runs and goodwill, and a buddy who stops turning up could be worse for a newcomer than none. They'd also draw on the same people the slower group needs.\n- If both launch, buddies could do their Tuesdays inside the slower group, so the two stop competing for people. Still unknown: how many members have actually said yes to eight weeks.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "d315f1b6a8ce9156475d5655865c592640dbb95fa0deac3baaed6545f772a300"
+        },
+        "duration_ms": 7887
+      }
+    }
+  ]
+}

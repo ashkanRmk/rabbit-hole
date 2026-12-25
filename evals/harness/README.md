@@ -175,7 +175,7 @@ node evals/harness/activation.mjs --host codex --descriptions --out evals/activa
 
 ## The arms
 
-[`arms.json`](arms.json) defines ten. The first five are the baseline setups:
+[`arms.json`](arms.json) defines ten, and the variants of the ablation after them. The first five are the baseline setups:
 
 | Arm | What it is |
 |---|---|
@@ -190,6 +190,8 @@ node evals/harness/activation.mjs --host codex --descriptions --out evals/activa
 | `rabbit-hole-must-ask` | The same with a note in front of the first message that makes the partner ask a separate agent at least once. The note exists only here and never ships |
 
 Skills with a `commit` are fetched at that commit into `.arms/`, which git ignores. They are used unchanged, and none of their scripts are run. An entry without `repo` comes from this repository.
+
+The arms called `without-…` are for [the ablation](../ablation.md). Each is a `commit` with one `patch` from [`../ablation/`](../ablation/) applied to it, so every variant differs from the same text by one change.
 
 Every arm gets the same model, flags, tools, starting folder, opener and scripted messages. Only two things differ: the skills in the folder, and what `invoke` puts in front of the first message of each session.
 

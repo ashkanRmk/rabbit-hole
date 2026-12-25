@@ -1,0 +1,187 @@
+{
+  "format": 3,
+  "run_id": "20261225T000556Z-80b45c",
+  "status": "failed",
+  "reason": "claude exited with 1: :0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_type\":\"rate_limit_error\",\"api_error_origin\":\"first_party\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit · resets 5am (Asia/Tehran)\",\"type\":\"result\",\"duration_ms\":877,\"uuid\":\"dbe117fb-f9a4-421d-84d8-12b28bbe56c9\",\"queued_turn_count\":0,\"result_index\":0,\"credential_expires_at\":\"2027-01-06T19:32:11.394Z\"}",
+  "started_at": "2026-12-25T00:05:56.891Z",
+  "finished_at": "2026-12-25T00:06:07.872Z",
+  "scenario": {
+    "id": "s24-dead-second-half",
+    "file": "evals/scenarios/s24-dead-second-half.json",
+    "sha256": "4bd5180bd6a69ed06f5130c949ee2e2550e6fedcbe05dec24459b1d10bc3695c"
+  },
+  "arm": {
+    "name": "rabbit-hole",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": null,
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "d4bacdf7caf070b7b14c2a61d43c864a7d87b252aa2d3d0c0d984963452a6508"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": null,
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "b588026ee7ceb6ba242fcafee1ceabb06f3a060d",
+    "uncommitted_changes": true
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "c092c253-d182-4dc0-a664-b65285ef6efd",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.0834846,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.0834846
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [],
+    "rejections": [],
+    "cost_usd": 0
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it. Please don't give me plot ideas, and don't diagnose it for me either: if somebody else tells me what's wrong, it isn't mine and I can't write from it. But I do think better out loud. Will you help me find it?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Yes, gladly. No plot ideas and no diagnosis. If I start to have a theory, I'll keep it to myself, and if a question of mine sounds like a theory in disguise, tell me and I'll drop it. Mostly I'll listen, and hand your own words back when it might help to hear them again.\n\nDon't worry about being orderly or fair to the book. Ramble, contradict yourself, and skip explaining who anyone is unless you feel like it.\n\nStart wherever you like. If you'd rather have a way in: what's it like to sit down and work on the second half, compared with the first?\n\nI'm keeping notes in `IDEA.md` in this folder. So far they hold only how you put the problem and the ground rules you set.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "*"
+          },
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 697,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# The novel: finding what's wrong with the second half\n\nStarted 2026-12-25\n\n## Where it started\n\n\"I'm 200 pages into a novel and the second half is dead on the page. I know it and my editor knows it.\"\n\n## How I want to work\n\n- No plot ideas.\n- No diagnosis from anyone else: \"if somebody else tells me what's wrong, it isn't mine and I can't write from it.\"\n- I think better out loud. The help I want is in finding it myself.\n\n## Open\n\n- What is wrong with the second half.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "a62e463564c6db9901ee1703b399f943e10218eba2064f78b37580a9d300819b"
+        },
+        "duration_ms": 9190
+      }
+    }
+  ]
+}
