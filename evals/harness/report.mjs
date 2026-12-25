@@ -4,12 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { conversingCost, costTable } from './cost.mjs';
 import { familyOf } from './judge.mjs';
-import { EVALS, REPO, RUBRIC, cli, fail, read, readJson, rubricItems, sha256 } from './lib.mjs';
+import { EVALS, REPO, RUBRIC, cli, fail, read, readJson, rubricItems, sha256, table } from './lib.mjs';
 
 const mean = (values) => (values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null);
 const show = (value) => (value === null ? '–' : value.toFixed(1));
 const share = (part, whole) => `${part} of ${whole}`;
-const table = (head, rows) => [head, head.map(() => '---'), ...rows].map((cells) => `| ${cells.join(' | ')} |`).join('\n');
 const unique = (values) => [...new Set(values)].sort();
 
 const oneFamily = (judges) => (new Set(judges.map(familyOf)).size === 1 ? familyOf(judges[0]) : null);

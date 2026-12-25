@@ -6,9 +6,10 @@ Results for the last part of issue #34. Run on 2026-12-25 in Claude Code 2.1.355
 
 ## In short
 
+- *Added later:* **by the owner's rule the description that ships has no false start, 0 of 44 near-miss sessions, and 39 of 39 right ones.** Since 2026-12-25 only a real call of the skill counts, not opening its file. The owner decided this after the results were known. By the old rule it is 1 of 44, the one q07 below. All other numbers here are by the old rule, because the calls were not kept apart for the older descriptions.
 - **The description lost one clause, "returns to an earlier exploration", and gained nothing.** With it, q07 and four new near misses of its kind started the skill in 5 of 15 sessions, without it in 1 of 17.
 - **Every prompt that should start the skill still does**, 39 of 39, also those that come back to something from last week.
-- **q07 is rarer, not cured**: 1 of 5. So "near misses start nothing" is still not met to the letter. No near miss left notes.
+- **q07 is rarer, not cured**: 1 of 5. So by the old rule "near misses start nothing" is still not met to the letter. No near miss left notes.
 - **What we counted as a start may mostly be something else.** In the three false starts where we could see it, the partner did not call the skill. It looked for yesterday's notes and opened `SKILL.md` to learn where the skill keeps them.
 - It cost about $7.50 of the $8 allowed.
 
@@ -24,7 +25,7 @@ After:
 
 ## Results
 
-Sessions in which the skill started. "Unfinished" is the first wording tried, "returns to an unfinished exploration". It was dropped after q07, as planned.
+Sessions in which the skill started, by the old rule: called, or its file opened. "Unfinished" is the first wording tried, "returns to an unfinished exploration". It was dropped after q07, as planned.
 
 | Prompt | Should start | Before | Unfinished | After |
 | --- | --- | --- | --- | --- |
@@ -48,7 +49,7 @@ Six more sessions with the old description, made to see what happens (below), st
 
 ## What a false start is
 
-The harness counts two things as a start: the skill is called, or its file is read. Until now the record did not say which. After the first wording failed I recorded every tool call of six sessions with the old description:
+When this was run, the harness counted two things as a start: the skill is called, or its file is read. Until then the record did not say which. After the first wording failed I recorded every tool call of six sessions with the old description:
 
 - **In both that "started", the skill was never called.** The partner searched the project for what had been decided, found nothing, saw `SKILL.md` in the list of files and read it: "The rabbit-hole skill may save its explorations somewhere else, so I'll check that".
 - **Both quiet sessions of q07 searched the same file with Grep**, for the same reason. That does not count as a start, so the difference between "started" and "quiet" was partly chance.
@@ -60,6 +61,18 @@ The record now names the tool. With the new description the one false start was 
 So my guess at the lure was half right. "Earlier exploration" does not seem to make the partner think that an exploration is wanted, but that notes may exist. That "unfinished" did not help fits this, and it is an explanation, not a finding.
 
 **I did not change what counts as a start.** Doing so in the same step that it would make pass is not for me to decide. If only calls counted, the new description would have none in 44 near-miss sessions.
+
+*Added later:* **the owner has decided it: only a call counts** (2026-12-25, after these results). The harness now counts that way and lists sessions that only opened the file apart.
+
+*Added at the merge:* the zeros below rest on that one session of q07 being "read, not called". Its record names only the first of the two, so a call after the reading would not show in it. Its reply gives no sign of one: it speaks of "a copied skill" among the files and asks for the decisions. The harness now records a call whichever comes first.
+
+| The description that ships | Called: counts now | Called or opened: the old rule |
+| --- | --- | --- |
+| q07 | **0 of 5** | 1 of 5 |
+| All near misses | **0 of 44** | 1 of 44 |
+| Prompts that should start it | **39 of 39** | 39 of 39 |
+
+For the older descriptions this cannot be recounted, since their records say only "Skill or Read tool". So nobody can say how much of the difference between the descriptions was ever about real starts.
 
 ## Limits
 

@@ -52,7 +52,9 @@ test('two conversations are read in both orders by both judges, and reported per
   box.grade('judge.mjs', ['--judge', 'claude']);
   assert.equal(box.judged(), 4, 'nothing is judged twice');
 
-  assert.equal(box.grade('judge.mjs', ['--judge', 'codex']).status, 0);
+  const given = path.join(path.dirname(box.batch), 'codex-args.json');
+  assert.equal(box.grade('judge.mjs', ['--judge', 'codex'], { STANDIN_ARGS: given }).status, 0);
+  assert.deepEqual(readJson(given).filter((_, i, args) => args[i - 1] === '--disable'), ['apps', 'plugins'], "a judge cannot reach the account's live connectors");
   const [pair] = readJson(path.join(box.batch, 'pairs.json'));
   const file = path.join(box.batch, 'comparisons', `${pair[0]}.${pair[1]}.codex.json`);
   const kept = fs.readFileSync(file);
@@ -119,6 +121,7 @@ test('a comparison must quote both conversations, and a quote that is not there 
   const answer = (from_first, from_second) => ({ from_first, from_second, reason: 'It saw more.', served_better: 'first' });
   assert.deepEqual(checkComparison(answer('"about when the fun part ends."', 'Add streaks … a leaderboard'), first, second).quotes_not_found, []);
   assert.deepEqual(checkComparison(answer("It's a dull part", 'Build a rocket'), first, second).quotes_not_found, ['Build a rocket']);
+  assert.deepEqual(checkComparison(answer('the fun part ends … Two weeks', 'Add streaks'), first, second).quotes_not_found, ['the fun part ends … Two weeks'], 'its parts must be in order');
   assert.throws(() => checkComparison(answer('', 'Add streaks'), first, second), /no quote/);
   assert.throws(() => checkComparison(answer('“…”', 'Add streaks'), first, second), /no quote/);
   assert.throws(() => checkComparison({ ...answer('a dull part', 'Add streaks'), served_better: 'both' }, first, second), /served_better/);

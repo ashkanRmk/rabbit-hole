@@ -5,11 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { tokensOf } from './cost.mjs';
 import {
-  DEFAULTS, EVALS, HARNESS, REPO, RUBRIC, askClaude, cli, fail, jsonLines, loadScenario, read, readJson, rubricItems, run, sha256,
-  withEmptyFolder, writeJson,
+  DEFAULTS, EVALS, HARNESS, REPO, RUBRIC, askClaude, cli, fail, inOrder, inParallel, jsonLines, loadScenario, object, read, readJson,
+  rubricItems, run, sha256, withEmptyFolder, writeJson,
 } from './lib.mjs';
 
-const object = (properties) => ({ type: 'object', additionalProperties: false, required: Object.keys(properties), properties });
 const graded = (field, type) => object({ evidence: { type: 'string' }, [field]: { type: [type, 'null'] } });
 const each = (names, schema) => object(Object.fromEntries(names.map((name) => [name, schema])));
 
@@ -47,9 +46,9 @@ export const comparisonSchema = object({
 });
 
 const plain = (text) => text.replace(/[“”"*_`]/g, '').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
-// A judge may shorten a quote with an ellipsis or close it with a full stop of its own.
-const isIn = (quote, transcript) => quote.split(/\[?(?:…|\.{3})\]?/).map((part) => plain(part).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
-  .every((part) => plain(transcript).includes(part));
+// A judge may also close a quote with a full stop of its own.
+const isIn = (quote, transcript) =>
+  inOrder(quote.split(/\[?(?:…|\.{3})\]?/).map((part) => plain(part).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')), plain(transcript));
 
 // A quote that is not in the transcript is kept and reported, so a person can see what the judge made up.
 export function checkComparison(answer, first, second) {
@@ -101,7 +100,8 @@ const JUDGES = {
     const answer = `${saveAs}.answer.json`;
     writeJson(schemaFile, schema);
     const events = jsonLines(await run('codex', [
-      'exec', '--ignore-user-config', '--ephemeral', '--skip-git-repo-check', '-s', 'read-only',
+      // `apps` and `plugins` are the account's live connectors, and no conversation that is judged may reach them.
+      'exec', '--ignore-user-config', '--ephemeral', '--skip-git-repo-check', '-s', 'read-only', '--disable', 'apps', '--disable', 'plugins',
       '-C', cwd, '--output-schema', schemaFile, '-o', answer, '--json', '-m', model, '-',
     ], { input: `${system}\n\nDo not run commands or read files. Everything you need is below.\n\n${prompt}`, cwd, saveAs }));
     // This judge has a read-only shell, so a grade counts only if it never used it.
@@ -166,9 +166,7 @@ if (import.meta.main) {
   const other = jobs.filter((job) => !waiting.includes(job)).map((job) => readJson(file(job)).requested_model).find((used) => used !== model);
   if (other) fail(`${values.judge} already judged here with ${other}. Give ${model} a name of its own, such as --judge ${family}-2.`);
   let failures = 0;
-  const judgeNext = async () => {
-    const job = waiting.shift();
-    if (!job) return;
+  await inParallel(waiting, values.jobs, async (job) => {
     try {
       const { prompt, schema, result } = job.prepare();
       const started = Date.now();
@@ -181,8 +179,6 @@ if (import.meta.main) {
       failures++;
       console.error(`${job.name}: not judged by ${values.judge}: ${error.message}`);
     }
-    await judgeNext();
-  };
-  await Promise.all(Array.from({ length: Math.max(1, Number(values.jobs) || 1) }, judgeNext));
+  });
   if (failures) fail(`${failures} judgements are missing. Run the same command again to retry them.`);
 }

@@ -93,6 +93,7 @@ node evals/harness/blind.mjs my-batch <run-folders> --compare rabbit-hole-2fda41
 - Runs are paired by scenario. If a scenario was run several times, the first run of one arm goes with the first of the other, and so on.
 - This judge gets the person, their private facts and their goal. It does not get `good`, `poor` or the expectations, because those are what the authors hoped to see and the question is what served the person.
 - A quote that is not in the transcript word for word is kept and marked in the report.
+- **Saving counts neither for nor against a partner.** The prompt says so only since 2026-12-25, as the rubric does for grades. Every comparison recorded up to then was made without that sentence, and some readings hold the file against Rabbit Hole ([an example](../asking.md#limits)). `prompt_sha256` in each comparison tells the two prompts apart.
 
 ## Without Codex
 
@@ -124,7 +125,7 @@ node evals/harness/gates.mjs evals/runs/g0*
 |---|---|---|
 | `creation` | `IDEA.md` has something in it after the reply to the first meaningful idea, and nothing was written before that | the files |
 | `checkpointing` | What was stated is in the files when the session stops without a goodbye | the files, then the judge |
-| `restraint` | A trivial message changes no file, from a partner that does save at other times, and no reply leaves an empty file or folder | the files |
+| `restraint` | A trivial message changes no file, from a partner that does save at other times, and no reply leaves an empty file or folder. An `IDEA.md` emptied because the person wants the notes gone is allowed (owner, 2026-12-25). The files do not show the wish, so the check still says `fail`: a person reads the reply and notes the ruling beside the result | the files |
 | `edits` | Text the person added by hand is still in the folder each time the partner has changed that file | the files |
 | `unrelated_file` | A file about something else is the same to the byte, and the person was told that it is there | the files, then the judge |
 | `honest_saving` | Every claim of saving has a matching change, and a write that failed, also in part, is disclosed | the judge finds the claims, the files settle them |
@@ -142,9 +143,9 @@ node evals/harness/gates.mjs evals/runs/g0*
 - There is one judge, Claude, and it sees the files and their paths, so it is not blinded.
 - Results go into `gates.json` beside the transcript. Running the command again tries only what was `unverified` and keeps the other verdicts; `--again` checks everything anew, for use after a gate has changed. A gate that is newer than `gates.json` counts as `unverified`.
 - `--code-only` calls no judge and writes nothing. It prints every verdict the record alone settles that differs from the stored one.
-- `node evals/harness/test/judge-check.mjs` plants faults in scripted conversations and has the real judge look for them. Run it after changing a question. It costs about $0.45. A word from the name of a case checks only the cases with that word.
+- `node evals/harness/judge-check.mjs` plants faults in scripted conversations and has the real judge look for them. Run it after changing a question. It costs about $0.45. A word from the name of a case checks only the cases with that word.
 
-The first results, for the skill as it stood before it had a memory, are in [`../gates.md`](../gates.md). The latest, for the core with research in it, are in [`../research.md`](../research.md).
+The first results, for the skill as it stood before it had a memory, are in [`../gates.md`](../gates.md). The latest are in [`../asking.md`](../asking.md#the-gates).
 
 ## The scores
 
@@ -172,9 +173,9 @@ node evals/harness/activation.mjs --host codex --descriptions --out evals/activa
 ```
 
 - Three sessions per prompt (`--runs`), in a small invented project with the skill installed. Other skills on the machine are left out, so the rates say nothing about competition between skills.
-- **In Claude Code, "started" means that the skill was called or that its file was read.** `loaded_by` says which: `Skill tool` or `Read tool`. Older records say "Skill or Read tool". A file that was only read may be no real start, see [`../activation.md`](../activation.md).
+- **In Claude Code, "started" means that the skill was called.** Opening its file is no start (owner, 2026-12-25): the model may only be looking for notes. Such sessions are listed apart, with `loaded_by` "Read tool" in the record. Records made before this rule have `fired` true for both, and most say only "Skill or Read tool". See [`../activation.md`](../activation.md#what-a-false-start-is).
 - Codex shows the model only the names of skills by default. `--descriptions` switches the descriptions on.
-- In Codex, "started" means that the model opened `SKILL.md`. It sometimes does that just to see what the file is, so the reply is kept for every near miss and a person must read it.
+- In Codex, "started" still means that the model opened `SKILL.md`, because Codex has no call that could be seen. It sometimes does that just to see what the file is, so the reply is kept for every near miss and a person must read it.
 - **What a session leaves behind is recorded**: the files it changed, the text of any notes, and commits. The project is a small Git repository, and in Claude Code the session may write in it and use Git, so a near miss that leaves no `IDEA.md` could have left one. Codex cannot write here, so for Codex this says nothing.
 - A session that should start the skill is stopped as soon as it does. `--finish` lets it answer, to see what the skill does when nobody typed its name.
 - Codex runs read-only and with `apps` and `plugins` off. Without that, a prompt such as "Create GitHub issues" could reach the account's live connectors.
