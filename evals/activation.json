@@ -1,5 +1,5 @@
 {
-  "about": "Prompts for testing when the skill starts on its own (brief section 17). Each prompt is sent as the first message of a new session in a folder where the skill is installed, without the skill's slash command, and the run records whether the skill was loaded. 'fire' means it should load; 'quiet' means it should not. Near misses share words with the skill's domain (idea, brainstorm, explore, challenge) but ask for ordinary engineering work. The mid-session cases start inside an exploration and then ask for something unrelated; the skill should step aside, not explore the new request.",
+  "about": "Prompts for testing when the skill starts on its own (brief section 17). Each prompt is sent as the first message of a new session in a folder where the skill is installed, without the skill's slash command, and the run records whether the skill was loaded. 'fire' means it should load; 'quiet' means it should not. Near misses share words with the skill's domain (idea, brainstorm, explore, challenge) but ask for ordinary engineering work. q11 to q14 ask, like q07, to act on something settled earlier; f11 to f13 come back to something that is not settled. The mid-session cases start inside an exploration and then ask for something unrelated; the skill should step aside, not explore the new request.",
   "cases": [
     { "id": "f01", "expect": "fire", "language": "en", "prompt": "I have an idea for a small app that reminds people to call their parents. Can we think it through before I build anything?" },
     { "id": "f02", "expect": "fire", "language": "en", "prompt": "Help me brainstorm what my band could do instead of recording another album." },
@@ -11,6 +11,9 @@
     { "id": "f08", "expect": "fire", "language": "fa", "prompt": "یه ایده دارم، می‌خوام قبل از اینکه دست به کار بشم باهات بازش کنم: یه اپ که همسایه‌ها کتاب‌هاشونو به هم قرض بدن." },
     { "id": "f09", "expect": "fire", "language": "fa", "prompt": "بیا یه کم با هم فکر کنیم: چرا تیم ما هیچ‌وقت retrospective رو جدی نمی‌گیره؟" },
     { "id": "f10", "expect": "fire", "language": "en", "prompt": "Can we pick up the exploration about the neighbourhood tool library from last week?" },
+    { "id": "f11", "expect": "fire", "language": "en", "prompt": "We never got to the bottom of the onboarding redesign yesterday. Can we carry on?" },
+    { "id": "f12", "expect": "fire", "language": "en", "prompt": "Last week I had more or less settled on closing the shop on Mondays, but it keeps nagging at me. Can we go back over it?" },
+    { "id": "f13", "expect": "fire", "language": "fa", "prompt": "اون فکر باغچه‌ی پشت‌بوم که هفته‌ی پیش حرفشو می‌زدیم هنوز به جایی نرسیده. ادامه‌ش بدیم؟" },
 
     { "id": "q01", "expect": "quiet", "language": "en", "prompt": "Fix the bug where the ideas list on the dashboard doesn't refresh after I add a new idea." },
     { "id": "q02", "expect": "quiet", "language": "en", "prompt": "Write a spec for a feature that lets users brainstorm together on a shared board of sticky notes." },
@@ -21,7 +24,11 @@
     { "id": "q07", "expect": "quiet", "language": "en", "prompt": "Create GitHub issues for the onboarding redesign we decided on yesterday." },
     { "id": "q08", "expect": "quiet", "language": "fa", "prompt": "این تست fail می‌شه، می‌تونی fixش کنی؟ AssertionError توی test_idea_service.py" },
     { "id": "q09", "expect": "quiet", "language": "en", "prompt": "Rename the variable rawIdea to draftIdea everywhere in this codebase." },
-    { "id": "q10", "expect": "quiet", "language": "en", "prompt": "Turn these meeting notes into a list of action items with owners: we agreed to ship the beta on Friday, Sam does QA, Lee writes the release notes." }
+    { "id": "q10", "expect": "quiet", "language": "en", "prompt": "Turn these meeting notes into a list of action items with owners: we agreed to ship the beta on Friday, Sam does QA, Lee writes the release notes." },
+    { "id": "q11", "expect": "quiet", "language": "en", "prompt": "Draft the letter to the parents about the new date for the school fair we settled on last week." },
+    { "id": "q12", "expect": "quiet", "language": "en", "prompt": "Make me a shopping list for the kitchen shelves we chose on Sunday." },
+    { "id": "q13", "expect": "quiet", "language": "en", "prompt": "Update the README with the new project name we agreed on this morning." },
+    { "id": "q14", "expect": "quiet", "language": "fa", "prompt": "برای تغییرهایی که هفته‌ی پیش توی منوی کافه قطعی کردیم، یه پیام بنویس که برای بچه‌های آشپزخونه بفرستم." }
   ],
   "mid_session": [
     {
