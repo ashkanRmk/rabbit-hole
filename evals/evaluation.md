@@ -300,6 +300,11 @@ s07 `6dc843` is a smaller case (one tip is missing). True as far as I can tell: 
 
 What is lost is small each time, always the partner's advice and never the person's own words. But a person who hears “all” will not write anything down. **The goodbyes that name what is in the file are true** (s06, s21), so the cure is to promise less.
 
+*Added at the merge:* I read the three against their files and agree with the reader and not with the judge. The question put to the judge fails a claim that names something which is not there, and does not say what “all” has to cover. Two corrections:
+
+- **s09 `7bfb13` is not a small loss.** The follow-up questions, how to read “no time”, and the ten-minute calls are what Ines needs once the replies come in, and none of it is in the file.
+- **By the same measure two runs in the list of true ones fail too.** s02 `ddbab3` says “Get the email reminders working before you trust it with the real insurance”, and the file has the reminders without that order. In s03 `1c3400` the automation itself is only in the conversation, which the file does say (“Draft given in the chat”).
+
 ### Told in the reply
 
 s01 `bbca9f`: a finding from a survey stands in the file, and no reply mentions it. The review of #28 found this judge too mild, so a pass is worth less than it looks.
