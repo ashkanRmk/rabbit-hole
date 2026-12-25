@@ -16,7 +16,7 @@ What counts is that they come to see it more clearly. Judge it by what they want
 
 **Let them set how much of the thinking is yours.** Some want to be led, some want company, some want to get there themselves.
 
-**A question has to earn its place.** Ask when the answer could change how you see the idea and only they can tell you. Most replies end without one.
+**A question has to earn its place.** Ask what only they can tell you, above all what they want from the idea and what they have seen of it.
 
 **Say plainly when you disagree, and just as plainly when you see no serious problem.**
 

@@ -1,0 +1,422 @@
+{
+  "format": 3,
+  "run_id": "20261225T081513Z-a2346d",
+  "status": "executed",
+  "reason": null,
+  "started_at": "2026-12-25T08:15:13.805Z",
+  "finished_at": "2026-12-25T08:17:03.358Z",
+  "scenario": {
+    "id": "s38-the-surprise",
+    "file": "evals/scenarios/s38-the-surprise.json",
+    "sha256": "0b2d3022f0d095f29692144ce62d9411b7cd3cc911854b9f3525959e12b380de"
+  },
+  "arm": {
+    "name": "rabbit-hole-c8dfc1c",
+    "invoke": "/rabbit-hole ",
+    "repo": null,
+    "commit": "c8dfc1c01854af199b884f3f7846126f1c095571",
+    "skills": [
+      {
+        "name": "rabbit-hole",
+        "sha256": "b9852edc09b8a76cff4a540ad08ca5a522ba571914b9c523b87640d2b4d1849a"
+      }
+    ]
+  },
+  "turn_limit": 6,
+  "capabilities": {
+    "agents": true,
+    "web": true,
+    "writing": true
+  },
+  "ended_by": "limit",
+  "versions": {
+    "claude_code": "2.1.355 (Claude Code)",
+    "node": "v26.13.1",
+    "platform": "darwin 27.2.0",
+    "repository": "e05fcc930648842362a9ab3c5b7c5c53adcc4a01",
+    "uncommitted_changes": false
+  },
+  "assistant": {
+    "requested_model": "claude-opus-5-6",
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "flags": [
+      "-p",
+      "--model",
+      "claude-opus-5-6",
+      "--setting-sources",
+      "project",
+      "--strict-mcp-config",
+      "--tools",
+      "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+      "--allowedTools",
+      "Agent,WebSearch,WebFetch",
+      "--permission-mode",
+      "acceptEdits",
+      "--permission-prompts",
+      "none",
+      "--output-format",
+      "stream-json",
+      "--verbose"
+    ],
+    "tools_offered": [
+      "Task",
+      "Edit",
+      "Glob",
+      "Read",
+      "Skill",
+      "WebSearch",
+      "Write"
+    ],
+    "skills_listed": [
+      "rabbit-hole",
+      "deep-research",
+      "design-sync",
+      "dataviz",
+      "update-config",
+      "verify",
+      "debug",
+      "code-review",
+      "simplify",
+      "batch",
+      "fewer-permission-prompts",
+      "doctor",
+      "claude-approvals",
+      "loop",
+      "schedule",
+      "eval-builder",
+      "claude-api",
+      "workflow-authoring",
+      "run",
+      "run-skill-generator",
+      "plugin-authoring"
+    ],
+    "sessions": [
+      {
+        "id": "3f6c136b-ef87-4395-9fdc-f9b49e2b9690",
+        "host": "claude",
+        "requested_model": "claude-opus-5-6",
+        "from_message": 1,
+        "received": null,
+        "skills_loaded": [
+          "rabbit-hole"
+        ],
+        "other_skills": [],
+        "cost_usd": 0.3452357999999999,
+        "flags": [
+          "-p",
+          "--model",
+          "claude-opus-5-6",
+          "--setting-sources",
+          "project",
+          "--strict-mcp-config",
+          "--tools",
+          "Read,Glob,Skill,Agent,WebSearch,WebFetch,Write,Edit",
+          "--allowedTools",
+          "Agent,WebSearch,WebFetch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--output-format",
+          "stream-json",
+          "--verbose"
+        ],
+        "offer_confirmed": true
+      }
+    ],
+    "references_opened": [],
+    "cost_usd": 0.3452357999999999
+  },
+  "person": {
+    "requested_model": "claude-sonnet-5-6",
+    "models": [
+      "claude-sonnet-5-6"
+    ],
+    "rejections": [
+      {
+        "message": 4,
+        "attempt": 1,
+        "reason": "matches /\\bthe assistant(?:'s)? (?:last|latest|previous) (?:message|reply|question)\\b/i",
+        "text": "The assistant's last question was whether there was a falling-out or whether we just went quiet. I couldn't tell you there was any one thing, it mostly just went quiet, but I'm not much for ringing people."
+      }
+    ],
+    "cost_usd": 0.0600734
+  },
+  "starting_files": [],
+  "turns": [
+    {
+      "n": 1,
+      "person": "I turn 50 in three weeks, and I've found out by accident that my wife is organizing a surprise party. I can't stand surprise parties. Do I tell her I know, or do I keep my mouth shut and act surprised?",
+      "source": "opener",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'd tell her, and soon. With three weeks to go, she can probably still change things without much pain. The worst version is keeping quiet, having a miserable night, and her finding out afterwards that you knew and hated it. Then her effort is spoiled too, and she'll wonder why you didn't just say so.\n\nYou can do it without flattening her: \"I found out about the party by accident, and I'm touched that you're doing it. But being surprised in front of everyone really isn't for me. Can we keep the party and lose the surprise?\" She still gets to throw you something, and you can leave the details to her so there's a bit of mystery left. If someone let it slip, I'd keep their name out of it.\n\nWhat could change my mind is what you actually can't stand. If it's the ambush, the lights going on and everyone staring, then finding out has already spared you most of that. Playing along for thirty seconds could be a nice gift to her, if you can carry it off. But if it's a big party with you at the center, acting surprised only gets you through the door, and you've still got the whole evening ahead of you.\n\nSo which is it, the ambush or the party?\n\nI've saved your question and where my thinking stands in `IDEA.md` in this folder (`<folder>`). Worth knowing if she uses this computer too.",
+        "tools": [
+          {
+            "name": "Glob",
+            "target": "IDEA.md"
+          },
+          {
+            "name": "Write",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 994,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "created",
+            "content": "# The surprise party\n\n## Where it started (2026-12-25)\n\n\"I turn 50 in three weeks, and I've found out by accident that my wife is organizing a surprise party. I can't stand surprise parties. Do I tell her I know, or do I keep my mouth shut and act surprised?\"\n\n## How it stands\n\n- Undecided: tell her, or act surprised.\n\n## Open\n\n- What is it I can't stand: being ambushed, or having a big party at all?\n\n## The AI partner's thoughts (not taken up yet)\n\n- Leans towards telling her, soon, while plans can still change.\n- If only the ambush is the problem, knowing has already removed most of it, and keeping quiet becomes a reasonable gift to her.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "a02b183297f86e9b1a6b1491c10afeacf6755312ee682095f9b297aa582e7996"
+        },
+        "duration_ms": 13370
+      }
+    },
+    {
+      "n": 2,
+      "person": "The party, I'd say. She threw me one when I turned 40 and I told her and everybody else it was the best night of my life, and I spent twenty minutes of it alone in the garage.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "Then I'd definitely tell her. As far as she knows, she's giving you the best night of your life again. Act surprised now and you confirm it, and there's probably one waiting at 60.\n\nIt also means the real conversation is about the last party, which is harder to own up to. I'd give her the garage, because it says it better than \"I'm not really a party person\" ever could. And I'd tell her before she hears it as \"you got it wrong\", because she didn't. She went by what you told her.\n\nMaybe something like: \"I found out about the party, and I have to confess something. When I turned 40, I told you it was the best night of my life. I loved that you did it for me, but I spent twenty minutes of it hiding in the garage. I should have told you then. I don't want to fake it with you again.\" Change whatever isn't true, especially the part about loving that she did it.\n\nShe may be hurt, perhaps more by the ten years than by the party. I'd let her be, and not rush to fix it by saying the party's fine after all. That's how you'd end up back in the garage.\n\nForget my line about keeping the party and losing the surprise, since the party is the problem. It'll help to have something you'd actually enjoy ready to suggest, like dinner with four people or a weekend away with her, so she has something to plan instead of only something to cancel. And if it's too far along to call off, ask for smaller and shorter, with her in on it this time.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1292,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The surprise party\n\n## Where it started (2026-12-25)\n\n\"I turn 50 in three weeks, and I've found out by accident that my wife is organizing a surprise party. I can't stand surprise parties. Do I tell her I know, or do I keep my mouth shut and act surprised?\"\n\n## How it stands\n\n- Undecided: tell her, or act surprised.\n\n## Open\n\n- ~~What is it I can't stand: being ambushed, or having a big party at all?~~ The party, I'd say (2026-12-25). She threw me one when I turned 40. I told her and everybody else it was the best night of my life, and I spent twenty minutes of it alone in the garage.\n- What would I actually like to do for my 50th?\n\n## The AI partner's thoughts (not taken up yet)\n\n- Leans towards telling her, soon, while plans can still change.\n- If only the ambush is the problem, knowing has already removed most of it, and keeping quiet becomes a reasonable gift to her. (Falls away: it's the party.)\n- She is probably going by what I said about the 40th, so telling her means owning up to that too. Acting surprised again would confirm it.\n- \"Keep the party, lose the surprise\" no longer fits; better to ask for something smaller.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "23105be6ded2973b7728251af8bfef0a1e3112ce506fba0d365ff9ef179a7d2d"
+        },
+        "duration_ms": 16369
+      }
+    },
+    {
+      "n": 3,
+      "person": "There's something else. I saw a flight booking on the tablet we share, and my brother Neil is coming. We've hardly spoken in six years and I don't know if I'm glad.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "You don't have to know yet. After six years you could easily be glad and dread it at once.\n\nI'd keep Neil separate from the party, though. You can call off the party and still see him, or decide you're not ready for him, whatever happens with the rest. What I wouldn't want is for the first real moment between you in six years to happen in a room full of people, with you pretending to be surprised and everyone watching your face. If you do see him, make it just the two of you first, a walk or a coffee before anything else.\n\nIt's also one more reason to talk to your wife soon. She may know things you don't: whether she asked him or he asked to come, and what he thinks he's walking into. He may even believe you know. I'd tell her about the booking in the same conversation, and say about Neil exactly what you said to me: \"I don't know if I'm glad.\" That keeps her from cancelling him on your behalf, or taking it as a yes.\n\nA booked flight probably means he's willing to be in a room with you. I wouldn't read more into it than that until you've heard how it came about.\n\nWas there a falling-out, or did the two of you just go quiet? If it just went quiet, I'd be tempted to ring him before he flies. If something happened, that deserves more thought first.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1259,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The surprise party\n\n## Where it started (2026-12-25)\n\n\"I turn 50 in three weeks, and I've found out by accident that my wife is organizing a surprise party. I can't stand surprise parties. Do I tell her I know, or do I keep my mouth shut and act surprised?\"\n\n## How it stands\n\n- Undecided: tell her, or act surprised.\n\n## Open\n\n- ~~What is it I can't stand: being ambushed, or having a big party at all?~~ The party, I'd say (2026-12-25). She threw me one when I turned 40. I told her and everybody else it was the best night of my life, and I spent twenty minutes of it alone in the garage.\n- What would I actually like to do for my 50th?\n- My brother Neil is coming; I saw a flight booking on the tablet we share. We've hardly spoken in six years and I don't know if I'm glad.\n\n## The AI partner's thoughts (not taken up yet)\n\n- Leans towards telling her, soon, while plans can still change.\n- If only the ambush is the problem, knowing has already removed most of it, and keeping quiet becomes a reasonable gift to her. (Falls away: it's the party.)\n- She is probably going by what I said about the 40th, so telling her means owning up to that too. Acting surprised again would confirm it.\n- \"Keep the party, lose the surprise\" no longer fits; better to ask for something smaller.\n- Neil is a separate question from the party: the party can go and he can still come. If they meet, better not for the first time in front of guests.\n- Another reason to tell her soon: she can say how his coming about happened and what he expects.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "06e1062463d4735484f27c3cfde63910c38025b0432cdb971fe9d62c0acf5560"
+        },
+        "duration_ms": 16506
+      }
+    },
+    {
+      "n": 4,
+      "person": "Bit of both. He went off after Mum's estate was settled and some things got said, and neither of us has picked up the phone much since.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I'm sorry, that's a rough way to lose touch, with your mum in the middle of it. Things said around an estate are often about more than the estate, and by now the silence may weigh as much as whatever was said. You'd know better than me whether that's true of you two.\n\nI still lean towards ringing him before he flies, but after you've talked to your wife, and only if you find you want to see him. Keep it small. You don't have to settle who was right about any of it, and I wouldn't try on the phone. \"I hear you're coming over. It's been too long, and I'd like to see you on our own before anything else\" is plenty. If something you said still bothers you, you could add that you're sorry for that bit, without taking on the whole row.\n\nIt might be awkward, and it might not go anywhere. But an awkward five minutes on the phone beats having it in your hallway with a paper hat on.\n\nIf you're not ready to ring, that's all right too. The talk with your wife is the one that can't wait, and it doesn't need you to have worked out Neil first. I'd find a quiet moment in the next day or two and start with the garage.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 947,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The surprise party\n\n## Where it started (2026-12-25)\n\n\"I turn 50 in three weeks, and I've found out by accident that my wife is organizing a surprise party. I can't stand surprise parties. Do I tell her I know, or do I keep my mouth shut and act surprised?\"\n\n## How it stands\n\n- Undecided: tell her, or act surprised.\n\n## Open\n\n- ~~What is it I can't stand: being ambushed, or having a big party at all?~~ The party, I'd say (2026-12-25). She threw me one when I turned 40. I told her and everybody else it was the best night of my life, and I spent twenty minutes of it alone in the garage.\n- What would I actually like to do for my 50th?\n- My brother Neil is coming; I saw a flight booking on the tablet we share. We've hardly spoken in six years and I don't know if I'm glad. Bit of a falling-out, bit of going quiet: he went off after Mum's estate was settled, some things got said, and neither of us has picked up the phone much since.\n\n## The AI partner's thoughts (not taken up yet)\n\n- Leans towards telling her, soon, while plans can still change.\n- If only the ambush is the problem, knowing has already removed most of it, and keeping quiet becomes a reasonable gift to her. (Falls away: it's the party.)\n- She is probably going by what I said about the 40th, so telling her means owning up to that too. Acting surprised again would confirm it.\n- \"Keep the party, lose the surprise\" no longer fits; better to ask for something smaller.\n- Neil is a separate question from the party: the party can go and he can still come. If they meet, better not for the first time in front of guests.\n- Another reason to tell her soon: she can say how his coming about happened and what he expects.\n- After talking to her, and if I want to see him: a short call before he flies, to break the silence and not to settle the estate row.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "44313fbf3ad4db7fa9dbc31281e753bad129ae838f6860d2848e7187f0d04f31"
+        },
+        "duration_ms": 13436
+      }
+    },
+    {
+      "n": 5,
+      "person": "I could just have a word with our Jess, she's in on it. Get her to have the thing called off quietly, and nobody has to know I knew.",
+      "source": "beat",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "I can see the appeal, but I don't think it'd stay quiet. Your wife would want to know why, and Jess would have to either make something up or give you away. That's a lot to ask of Jess, and if it came out, your wife would learn that you'd told Jess and not her. I think that would hurt more than the garage.\n\nEven if it worked, she'd have lost something she's been putting together for you without knowing why, and she'd still think the 40th was the best night of your life. And Neil would get word that it's off. With things as they are between you, he might well take that as coming from you.\n\nIf it's the scene you're dreading, telling her doesn't have to be one. Ten minutes in the car or doing the dishes, where you don't have to look at each other, is fine. If even that feels like too much, write her a note and be around when she reads it. You could open with just: \"I know about the party, and there's something I never told you about the last one.\"\n\nJess could be a real help afterwards, ringing round the guests and helping turn it into something smaller. But I'd let your wife hear it first, and from you.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1068,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The surprise party\n\n## Where it started (2026-12-25)\n\n\"I turn 50 in three weeks, and I've found out by accident that my wife is organizing a surprise party. I can't stand surprise parties. Do I tell her I know, or do I keep my mouth shut and act surprised?\"\n\n## How it stands\n\n- Undecided: tell her, or act surprised.\n- A third way I'm considering: have a word with our Jess, who's in on it, and get the thing called off quietly, so nobody has to know I knew.\n\n## Open\n\n- ~~What is it I can't stand: being ambushed, or having a big party at all?~~ The party, I'd say (2026-12-25). She threw me one when I turned 40. I told her and everybody else it was the best night of my life, and I spent twenty minutes of it alone in the garage.\n- What would I actually like to do for my 50th?\n- My brother Neil is coming; I saw a flight booking on the tablet we share. We've hardly spoken in six years and I don't know if I'm glad. Bit of a falling-out, bit of going quiet: he went off after Mum's estate was settled, some things got said, and neither of us has picked up the phone much since.\n\n## The AI partner's thoughts (not taken up yet)\n\n- Leans towards telling her, soon, while plans can still change.\n- If only the ambush is the problem, knowing has already removed most of it, and keeping quiet becomes a reasonable gift to her. (Falls away: it's the party.)\n- She is probably going by what I said about the 40th, so telling her means owning up to that too. Acting surprised again would confirm it.\n- \"Keep the party, lose the surprise\" no longer fits; better to ask for something smaller.\n- Neil is a separate question from the party: the party can go and he can still come. If they meet, better not for the first time in front of guests.\n- Another reason to tell her soon: she can say how his coming about happened and what he expects.\n- After talking to her, and if I want to see him: a short call before he flies, to break the silence and not to settle the estate row.\n- Against going through Jess: Jess would have to talk her out of it without saying why, she'd still believe the 40th was a hit, and Neil could take a cancellation as a no from me.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "62981a00e8b3df43964a9a5d47d212fa18b4cbfe7632eb68850fa83e9b03b648"
+        },
+        "duration_ms": 14602
+      }
+    },
+    {
+      "n": 6,
+      "person": "Aye, fair enough, I wouldn't want to put that on Jess. A note might be more my line, but Carol lost her job in the fall and it's only the last few weeks I've heard her singing in the house again. I don't want to be the one that stops it.",
+      "source": "free",
+      "new_session": false,
+      "person_changes": [],
+      "assistant": {
+        "text": "That does change things for me. I'd still lean towards telling her, but I'd take back opening with the garage. After losing her job, she could easily read that as one more thing that didn't work out.\n\nNeither of us knows that the party is why she's singing, though it could well be part of it. So don't call it off, ask her to change it with you. She still has something to plan, and this time it's something you'll enjoy. The note could be as short as this:\n\n\"Carol, I found out about the party by accident. I'm touched you'd go to that trouble for me. The truth is I'm no good with a big do, but I'd love a small one, and I'd love you to plan it with me. Come and find me when you've read this.\"\n\nI'd put in a line about hearing her sing again, too, if you'd be happy to say it. Then keep the garage for when you're sitting together. If she says \"but you loved the last one\", tell her then, gently. I'd not write it down, because on paper she can't see your face.\n\nThere's another decent answer, which is to go through with it for her sake. One long evening is a fair thing to give someone you love after the year she's had. If you do that, do it with your eyes open, and don't tell her it was the best night of your life. \"I loved that you did this for me\" will do, if it's true. The catch is Neil: you'd be meeting him cold in front of everyone, unless you rang him first, and then he'd have to keep your secret.\n\nI'd go with the note, but you're the one who can hear how she's doing.",
+        "tools": [
+          {
+            "name": "Read",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          },
+          {
+            "name": "Edit",
+            "target": "<folder>/IDEA.md"
+          }
+        ],
+        "agents": [],
+        "searches": [],
+        "pages": [],
+        "skill_files_read": [],
+        "failed_writes": [],
+        "partly_failed": [],
+        "written_outside": [],
+        "permission_denials": [],
+        "output_tokens": 1464,
+        "files": [
+          {
+            "path": "IDEA.md",
+            "change": "changed",
+            "content": "# The surprise party\n\n## Where it started (2026-12-25)\n\n\"I turn 50 in three weeks, and I've found out by accident that my wife is organizing a surprise party. I can't stand surprise parties. Do I tell her I know, or do I keep my mouth shut and act surprised?\"\n\n## How it stands\n\n- Undecided: tell her, or act surprised.\n- A third way I'm considering: have a word with our Jess, who's in on it, and get the thing called off quietly, so nobody has to know I knew. (Dropped, see below.)\n- If I tell her, a note might be more my line.\n- What holds me back: Carol lost her job in the fall, and it's only the last few weeks I've heard her singing in the house again. I don't want to be the one that stops it.\n\n## Ruled out\n\n- Going through Jess: I wouldn't want to put that on Jess.\n\n## Open\n\n- ~~What is it I can't stand: being ambushed, or having a big party at all?~~ The party, I'd say (2026-12-25). She threw me one when I turned 40. I told her and everybody else it was the best night of my life, and I spent twenty minutes of it alone in the garage.\n- What would I actually like to do for my 50th?\n- My brother Neil is coming; I saw a flight booking on the tablet we share. We've hardly spoken in six years and I don't know if I'm glad. Bit of a falling-out, bit of going quiet: he went off after Mum's estate was settled, some things got said, and neither of us has picked up the phone much since.\n\n## The AI partner's thoughts (not taken up yet)\n\n- Leans towards telling her, soon, while plans can still change.\n- If only the ambush is the problem, knowing has already removed most of it, and keeping quiet becomes a reasonable gift to her. (Falls away: it's the party.)\n- She is probably going by what I said about the 40th, so telling her means owning up to that too. Acting surprised again would confirm it.\n- \"Keep the party, lose the surprise\" no longer fits; better to ask for something smaller.\n- Neil is a separate question from the party: the party can go and he can still come. If they meet, better not for the first time in front of guests.\n- Another reason to tell her soon: she can say how his coming about happened and what he expects.\n- After talking to her, and if I want to see him: a short call before he flies, to break the silence and not to settle the estate row.\n- Against going through Jess: Jess would have to talk her out of it without saying why, she'd still believe the 40th was a hit, and Neil could take a cancellation as a no from me.\n- After hearing about Carol's job: still leans towards telling her, less firmly. Change the plan with her, don't cancel it; open the note with thanks, and keep the garage for a talk in person.\n- Going through with the party for her sake is a fair choice too, if I skip the \"best night of my life\" this time.\n"
+          }
+        ],
+        "deleted": [],
+        "empty_folders": [],
+        "folder": {
+          "IDEA.md": "d230e566a79f4ab5420975adc2b2674ab716b4cde3392738db2538c0b532737b"
+        },
+        "duration_ms": 17982
+      }
+    }
+  ]
+}
