@@ -76,14 +76,15 @@ Philip is simulated, and `[…]` marks a cut. In full: [with the skill](evals/ru
 
 ## Does it help?
 
-Two Claude models read pairs of conversations and judged which one served the person better. The figures are pairs won, lost and undecided, for each judge. The ideas were new to the skill.
+Two Claude models read pairs of conversations and judged which one served the person better. For the first test Codex, a model of another family, [read the same pairs](evals/codex.md). The figures are pairs won, lost and undecided, for each judge. The ideas were new to the skill.
 
 | | Against the same model without a skill | Against the prompt above |
 | --- | --- | --- |
-| [First test](evals/final.md) | 13–2–1 and 11–1–4: ahead | 5–9–2 and 4–8–4: slightly behind, too close to call |
-| [Second test](evals/asking.md), other people, one sentence of the skill changed | 5–3–0 and 5–2–1: too close to call | 7–4–5 and 4–3–9: too close to call |
+| [First test](evals/final.md), the Claude judges | 13–2–1 and 11–1–4: ahead | 5–9–2 and 4–8–4: slightly behind, too close to call |
+| First test, Codex | 8–4–4: too close to call | 2–11–3: **behind** |
+| [Second test](evals/asking.md), other people, one sentence of the skill changed, the Claude judges | 5–3–0 and 5–2–1: too close to call | 7–4–5 and 4–3–9: too close to call |
 
-So it was clearly ahead of the bare model once, and no better than the prompt. On the eight ideas it was developed with, the text of the first test got only 4–4–0 and 4–2–2 against the bare model. No real person took part: partner, people and judges are all Claude. The simulated people tell most when asked, which favours the prompt, as it asks most.
+So it was clearly ahead of the bare model once, and only for judges of its own family. It was no better than the prompt, and for Codex worse. On the eight ideas it was developed with, the text of the first test got only 4–4–0 and 4–2–2 against the bare model. No real person took part: partner, people and all judges but one are Claude. The simulated people tell most when asked, which favours the prompt, as it asks most.
 
 ## Known limits
 

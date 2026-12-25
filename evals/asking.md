@@ -13,7 +13,7 @@ Results for issue #34, part 3. Started on 2026-12-25 in Claude Code 2.1.355.
 - **The near miss q07 is real:** it started the skill, or made the partner open its file, in 4 of 5 more sessions. The record does not say which.
 - It cost $35.59 of the $40 allowed.
 
-**How far to trust it.** Conversations were **executed**, with a **simulated** person. Preferences are **model-judged** by two judges of the partner's own family. Codex is **unverified**. The Persian [sounds natural to the owner](#persian-for-the-owner-to-read-18), who read two conversations.
+**How far to trust it.** Conversations were **executed**, with a **simulated** person. Preferences are **model-judged** by two judges of the partner's own family. Codex is **unverified**. *Added later:* Codex began to read these pairs too and was stopped by the owner after 37 of 80 readings, so no verdict follows ([codex.md](codex.md)). The Persian [sounds natural to the owner](#persian-for-the-owner-to-read-18), who read two conversations.
 
 ## Why
 

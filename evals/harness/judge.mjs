@@ -6,7 +6,7 @@ import path from 'node:path';
 import * as host from './codex.mjs';
 import { tokensOf } from './cost.mjs';
 import {
-  DEFAULTS, EVALS, HARNESS, REPO, RUBRIC, askClaude, cli, fail, inOrder, inParallel, loadScenario, object, read, readJson,
+  DEFAULTS, EVALS, HARNESS, REPO, RUBRIC, askClaude, atLimit, cli, fail, inOrder, inParallel, loadScenario, object, read, readJson,
   rubricItems, run, sha256, withEmptyFolder, writeJson,
 } from './lib.mjs';
 
@@ -110,7 +110,7 @@ const JUDGES = {
     if (host.usedTools(session) || events.some((event) => event.item?.type === 'command_execution')) throw new Error('the judge used a tool, so blinding is not certain');
     const used = host.effortOf(session);
     if (used !== effort) throw new Error(`the judge was to think with ${effort} effort, and its session says ${used}`);
-    return { grade: readJson(answer), models: [model], effort, cost_usd: null, tokens: tokensOf(events.findLast((event) => event.type === 'turn.completed').usage) };
+    return { grade: readJson(answer), models: [model], effort, quota_used: host.quotaUsed(session), cost_usd: null, tokens: tokensOf(events.findLast((event) => event.type === 'turn.completed').usage) };
   }),
 };
 
@@ -118,9 +118,10 @@ const JUDGES = {
 export const familyOf = (judge) => judge.split('-')[0];
 
 if (import.meta.main) {
-  const usage = `usage: node evals/harness/judge.mjs <batch> --judge <${Object.keys(DEFAULTS.judges).join('|')}> [--model <id>] [--jobs 4] [--pairs-only] [--out evals/judging]`;
+  const usage = `usage: node evals/harness/judge.mjs <batch> --judge <${Object.keys(DEFAULTS.judges).join('|')}> [--model <id>] [--jobs 4] [--pairs-only] [--quota 100] [--out evals/judging]
+--quota: Codex only. Starts nothing new once this much of the account's five-hour allowance is used, in percent.`;
   const { values, positionals: [batch] } = cli({
-    judge: { type: 'string' }, model: { type: 'string' }, jobs: { type: 'string', default: '4' }, 'pairs-only': { type: 'boolean' }, out: { type: 'string', default: path.join(EVALS, 'judging') },
+    judge: { type: 'string' }, model: { type: 'string' }, jobs: { type: 'string', default: '4' }, 'pairs-only': { type: 'boolean' }, quota: { type: 'string', default: '100' }, out: { type: 'string', default: path.join(EVALS, 'judging') },
   }, usage);
   const family = familyOf(values.judge ?? '');
   const judge = JUDGES[family];
@@ -171,6 +172,8 @@ if (import.meta.main) {
   const other = jobs.filter((job) => !waiting.includes(job)).map((job) => readJson(file(job))).map((done) => setup(done.requested_model, done.effort)).find((used) => used !== setup(model, effort));
   if (other) fail(`${values.judge} already judged here with ${other}. Give ${setup(model, effort)} a name of its own, such as --judge ${family}-2.`);
   let failures = 0;
+  let done = 0;
+  let full = null; // Why nothing new is started.
   await inParallel(waiting, values.jobs, async (job) => {
     try {
       const { prompt, schema, result } = job.prepare();
@@ -179,11 +182,16 @@ if (import.meta.main) {
         model, effort, system: job.system, cwd, prompt, schema, saveAs: path.join(raw, `${job.name}.${values.judge}`),
       }));
       writeJson(file(job), { judge: values.judge, requested_model: model, ...details, duration_ms: Date.now() - started, version, judged_at: new Date().toISOString(), ...result(answer) });
-      console.error(`${job.name}: judged by ${values.judge}`);
+      done++;
+      console.error(`${job.name}: judged by ${values.judge}${details.quota_used == null ? '' : `, ${details.quota_used}% used`}`);
+      if (details.quota_used >= Number(values.quota)) full ??= `${details.quota_used}% of the five-hour allowance is used`;
     } catch (error) {
       failures++;
+      if (atLimit(error.message)) full = 'a usage limit was reached';
       console.error(`${job.name}: not judged by ${values.judge}: ${error.message}`);
     }
-  });
+  }, () => full);
+  const left = waiting.length - done - failures;
+  if (left) fail(`Stopped, because ${full}. ${left + failures} judgements are missing. The same command goes on from here.`);
   if (failures) fail(`${failures} judgements are missing. Run the same command again to retry them.`);
 }

@@ -111,7 +111,7 @@ Two things to look at when a real second host takes part. [Above](#what-they-sho
 
 - **An agent that Codex starts.** One was started in the check. Its brief cannot be read, and what it does is only in the raw record. The gates that need it stay unverified.
 - **Codex at a higher effort.** Everything here is at `low`, its default without the owner's settings.
-- **The gates on scenarios other than g08**, whether the skill starts by itself with its present description, and Codex as a judge. *Added later:* one session and one grade were run to test the harness. They are no result.
+- **The gates on scenarios other than g08**, whether the skill starts by itself with its present description, and Codex as a judge. *Added later:* one session and one grade were run to test the harness. They are no result. Codex has judged since, see [codex.md](codex.md).
 
 ## Cost
 

@@ -7,7 +7,7 @@ import path from 'node:path';
 import { createInterface } from 'node:readline';
 import * as codex from './codex.mjs';
 import { difference, snapshot } from './folder.mjs';
-import { DEFAULTS, EVALS, REPO, childEnv, cli, fail, hashFolder, inParallel, read, readJson, redact, run, withEmptyFolder, writeJson } from './lib.mjs';
+import { DEFAULTS, EVALS, REPO, atLimit, childEnv, cli, fail, hashFolder, inParallel, read, readJson, redact, run, withEmptyFolder, writeJson } from './lib.mjs';
 
 const SKILL = 'rabbit-hole';
 const SOURCE = path.join(REPO, 'skills', SKILL);
@@ -71,6 +71,7 @@ export const HOSTS = {
       opened.id = seen.thread;
       codex.load(opened);
       seen.effort = codex.effortOf(opened);
+      seen.quota_used = codex.quotaUsed(opened);
       const beginning = codex.stored(opened).beginning.join('\n');
       const shown = beginning.includes(DESCRIPTION);
       if (shown !== descriptions) throw new Error(`the session ${shown ? 'shows' : 'does not show'} what the skill is for, against what was asked for`);
@@ -141,7 +142,7 @@ async function session(host, test, options) {
       // What the session left in the folder, and the text of the notes if it made any.
       changed: [...files.map((file) => file.path), ...deleted], notes: files.filter((file) => NOTES.test(file.path)).map(({ path: name, content }) => ({ path: name, content })),
       commits: Number(await git('rev-list', '--count', 'HEAD')) - 1,
-      other_skills: seen.skills.filter((name) => name !== SKILL), cost_usd: seen.cost_usd, ...('effort' in seen && { effort: seen.effort }), seconds: Math.round((Date.now() - started) / 1000),
+      other_skills: seen.skills.filter((name) => name !== SKILL), cost_usd: seen.cost_usd, ...('effort' in seen && { effort: seen.effort, quota_used: seen.quota_used }), seconds: Math.round((Date.now() - started) / 1000),
     }, [[folder, '<folder>'], [base, '<around the folder>'], [aside, '<beside the folder>']]);
   }));
 }
@@ -161,12 +162,13 @@ export function summary(runs, cases) {
 
 if (import.meta.main) {
   const usage = `usage: node evals/harness/activation.mjs --host <${Object.keys(HOSTS).join('|')}> [--runs 3] [--jobs 8] [--model <id>]
-       [--cases f01,q02] [--finish] [--descriptions] [--out <file.json>]
+       [--cases f01,q02] [--finish] [--descriptions] [--quota 100] [--out <file.json>]
 --finish: lets a session go on after the skill has started, to see what it leaves in the folder.
---descriptions: Codex only. Shows the model each skill's description, which Codex leaves out by default.`;
+--descriptions: Codex only. Shows the model each skill's description, which Codex leaves out by default.
+--quota: Codex only. Starts nothing new once this much of the account's five-hour allowance is used, in percent.`;
   const { values } = cli({
     host: { type: 'string' }, runs: { type: 'string', default: '3' }, jobs: { type: 'string', default: '8' }, model: { type: 'string' },
-    cases: { type: 'string' }, descriptions: { type: 'boolean', default: false }, finish: { type: 'boolean', default: false }, out: { type: 'string' },
+    cases: { type: 'string' }, descriptions: { type: 'boolean', default: false }, finish: { type: 'boolean', default: false }, quota: { type: 'string', default: '100' }, out: { type: 'string' },
   }, usage);
   if (!HOSTS[values.host] || (values.descriptions && values.host !== 'codex')) fail(usage);
   const options = { model: values.model ?? HOSTS[values.host].model, descriptions: values.descriptions, finish: values.finish };
@@ -174,18 +176,28 @@ if (import.meta.main) {
   const cases = readJson(path.join(EVALS, 'activation.json')).cases.filter(({ id }) => !wanted || wanted.includes(id));
   if (!cases.length) fail(`No such case: ${values.cases}`);
 
-  const runs = [];
-  await inParallel(Array.from({ length: Number(values.runs) }, () => cases).flat(), values.jobs, async (test) => {
+  const record = {
+    host: values.host, version: (await run(values.host, ['--version'])).trim(), ...options, skill_sha256: hashFolder(SOURCE), finished_at: null, runs: [],
+  };
+  const { runs } = record;
+  // After every session, so that one that is stopped from outside loses nothing.
+  const save = () => {
+    runs.sort((a, b) => a.id.localeCompare(b.id));
+    if (values.out) writeJson(values.out, record);
+  };
+  const waiting = Array.from({ length: Number(values.runs) }, () => cases).flat();
+  let full = null; // Why nothing new is started.
+  await inParallel(waiting, values.jobs, async (test) => {
     const result = await session(values.host, test, options).catch((error) => redact({ id: test.id, expect: test.expect, fired: null, error: error.message, seconds: 0 }, []));
     runs.push(result);
-    console.error(`${result.id}: ${result.error ?? (result.fired ? 'started' : result.loaded_by ? 'only opened the file' : 'quiet')} (${result.seconds}s)`);
-  });
-  runs.sort((a, b) => a.id.localeCompare(b.id));
-  const record = {
-    host: values.host, version: (await run(values.host, ['--version'])).trim(), ...options, skill_sha256: hashFolder(SOURCE),
-    finished_at: new Date().toISOString(), runs,
-  };
-  if (values.out) writeJson(values.out, record);
+    save();
+    console.error(`${result.id}: ${result.error ?? (result.fired ? 'started' : result.loaded_by ? 'only opened the file' : 'quiet')} (${result.seconds}s${result.quota_used == null ? '' : `, ${result.quota_used}% used`})`);
+    if (atLimit(result.error)) full = 'a usage limit was reached';
+    if (result.quota_used >= Number(values.quota)) full ??= `${result.quota_used}% of the five-hour allowance is used`;
+  }, () => full);
+  record.finished_at = new Date().toISOString();
+  save();
   console.log(`${record.version}, ${record.model}${options.descriptions ? ', descriptions shown' : ''}, ${values.runs} runs per prompt\n\n${summary(runs, cases)}`);
-  if (runs.some((item) => item.error)) process.exitCode = 1;
+  if (runs.length < waiting.length) console.error(`Stopped, because ${full}. ${waiting.length - runs.length} sessions were not started.`);
+  if (runs.length < waiting.length || runs.some((item) => item.error)) process.exitCode = 1;
 }
