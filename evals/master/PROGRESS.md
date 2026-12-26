@@ -47,6 +47,8 @@ How to run: whole free suite `node --test evals/harness/test/*.test.mjs evals/ma
 | Dev round 1, m02 | `alone` given with an example of the same lines in view (`false_mastery`) | `alone` means without a hint or an example in view |
 | Dev round 1, m08 | The last page did not say how to keep it, and offered a next thing | `finished` holds four things; a quiet line of its own when the goal is reached |
 | Dev round 1, m01 | Three questions in the first reply | Two in all, with those of the task |
+| Independent review of the diff (15 findings, by a fresh agent that ran the code) | Critical: an unreadable file or a wrong shape made a save that had worked report "NOT saved", and blocked `open`. Important: a retraction stayed on `Progress.md`; a second notebook inside the first got mixed up with it; `open` during a `save` put old pages back; ids moved when a line was damaged; a misnamed key was ignored; "solid" was too cheap; unreadable subfolder on 3.9; an exercise stayed open after the end; old facts fell out of sight; edits before a save went unmentioned. Both evaluation scripts under-reported | All mended in the helper, each with a test; the eight-writers test now fails without the lock |
+| Dev round 2, m02 | A mistake, with its solution, stood in `Progress.md` while the learner was looking for it | Recorded once they have seen it |
 
 Dev round 1 (`…20261225T235308Z…`, text of `d9b1cf8`), graded by Claude: m03, m04, m05 and m07 without a failure; the failures of the others are the last four rows. These runs stay as they are.
 
@@ -57,4 +59,6 @@ Dev round 1 (`…20261225T235308Z…`, text of `d9b1cf8`), graded by Claude: m03
 | Mixed installation, pilot (m01, m05) | $1.52 |
 | Permission checks | $0.90 |
 | Dev round 1, eight conversations | $4.17 |
+| Its grades | $1.45 |
+| Dev round 2: four `master`, two hand-overs (one void: the simulated learner left the role), four `mentor-prompt`, two `bare`; Codex's own share has no price | $4.8 |
 | Its grades | $1.45 |
