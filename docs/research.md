@@ -1,6 +1,6 @@
-# Research and design decisions
+# Research and design decisions: Explore
 
-This document is for maintainers. It records what was studied before Rabbit Hole was written, what was taken, what was refused, and why. The skill never loads it.
+This document is for maintainers. [Master has one of its own](research-master.md). It records what was studied before Rabbit Hole, now called Explore, was written, what was taken, what was refused, and why. The skill never loads it.
 
 Some decisions below were reversed after the first version was written. They stay as they were, marked *superseded*, and two sections say what replaced them and why: [2026-12-24](#what-changed-on-2026-12-24) and [2026-12-25](#what-changed-on-2026-12-25).
 

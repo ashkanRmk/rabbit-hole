@@ -54,6 +54,6 @@ Not checked, and therefore not claimed: when worked examples stop helping people
 
 **Two skills in one package, and neither knows the other.** Exploring an unsettled idea and learning something want opposite things from a partner: one keeps the end open, the other has a finish line. Each works when installed alone.
 
-**One line of JSON as an argument.** On standard input Claude Code asks for permission at every save. Found in a test, not foreseen.
+**One line of JSON as an argument, to a program with a name of its own.** On standard input Claude Code asks for permission at every save. With `python3` in front, "don't ask again" keeps that one command with all its JSON, and by its own name it keeps "every save". Both found in tests, not foreseen.
 
 **One list of skills in the manifest.** With `"skills": ["."]` Codex installs the plugin and then knows none of its skills. Named one by one, both hosts list them. Also found in a test.

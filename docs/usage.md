@@ -1,27 +1,74 @@
-# Using Rabbit Hole
+# Using Explore and Master
 
-How to install it, what it does when you use it, and what it writes. The short version is in the [README](../README.md).
+How to install them, what they do when you use them, and what they write. The short version is in the [README](../README.md).
 
 ## Install
 
-The skill is one file, so one line installs it. For Claude Code, in all your projects:
+Two ways. The plugin brings both skills and updates them together. A skill on its own is a folder you copy. Choose one way: with both, the same skill stands in the list twice.
+
+### As a plugin
+
+| | Claude Code, inside a session | Codex, in the terminal |
+| --- | --- | --- |
+| Install | `/plugin marketplace add ashkanRmk/rabbit-hole`, then `/plugin install rabbit-hole@rabbit-hole` | `codex plugin marketplace add ashkanRmk/rabbit-hole`, then `codex plugin add rabbit-hole@rabbit-hole` |
+| Start | `/rabbit-hole:explore`, `/rabbit-hole:master` | `$rabbit-hole:explore`, `$rabbit-hole:master` |
+| Update | `/plugin marketplace update rabbit-hole`, then `/plugin update rabbit-hole@rabbit-hole` | `codex plugin marketplace upgrade rabbit-hole`, then add it again |
+| Remove | `/plugin uninstall rabbit-hole@rabbit-hole` | `codex plugin remove rabbit-hole@rabbit-hole` |
+
+Begin a new session afterwards. In the terminal, `claude plugin …` takes the same words as `/plugin …`.
+
+### One skill on its own
+
+It then has its short name: `/explore` and `/master`, in Codex `$explore` and `$master`. For both, on macOS or Linux:
 
 ```bash
-mkdir -p ~/.claude/skills/rabbit-hole && curl -fsSL https://raw.githubusercontent.com/ashkanRmk/rabbit-hole/main/skills/rabbit-hole/SKILL.md -o ~/.claude/skills/rabbit-hole/SKILL.md
+git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/ashkanRmk/rabbit-hole rabbit-hole-skills
+git -C rabbit-hole-skills sparse-checkout set skills
+mkdir -p ~/.claude/skills
+cp -R rabbit-hole-skills/skills/explore rabbit-hole-skills/skills/master ~/.claude/skills/
 ```
 
-We ran this line on macOS on 2026-12-25, and the file it left is the one in this repository.
+- **For Codex** use `~/.agents/skills` in the last two lines.
+- **For one project** use the project's own `.claude/skills` or `.agents/skills`.
+- **To update**, delete the folder of the skill and copy it again. **To remove it**, delete the folder. Your notes and notebooks are elsewhere and stay.
 
-- **For a single project**, use that project's own `.claude/skills/rabbit-hole/` as the folder.
-- **For Codex**, use `~/.agents/skills/rabbit-hole/`, by its [documentation](https://developers.openai.com/codex/skills). The present text is [not tested there](evidence.md#where-it-works).
-- **To update**, run the line again.
-- **To remove it**, delete the `rabbit-hole` folder.
+### Coming from the old `/rabbit-hole`
 
-You can also clone the repository and copy `skills/rabbit-hole` yourself. The clone takes about 60 MB, nearly all of it test records.
+The old skill is Explore now. Only its name and its title changed, and it reads the `IDEA.md` and `.rabbit-hole/` you have. Nothing has to be converted.
 
-## Use
+1. Install in one of the two ways above.
+2. Look into the old folder, `~/.claude/skills/rabbit-hole` (Codex: `~/.agents/skills/rabbit-hole`). If you changed the text there, keep a copy.
+3. Delete that folder. If you leave it, `/rabbit-hole` goes on working beside the new names, never updates, and may start instead of Explore.
 
-- **Start:** type `/rabbit-hole` and what is on your mind. It can also start by itself, for example at "help me think this through".
+If you had set `"rabbit-hole"` under `skillOverrides`, that entry has no effect on the new names. See below.
+
+### Start only by name
+
+In Claude Code both can start by themselves, Explore at "help me think this through", Master at "I want to learn…". For skills installed on their own, this entry in `~/.claude/settings.json` stops that. If you already have the file, merge the entry in and keep the rest:
+
+```json
+{ "skillOverrides": { "explore": "user-invocable-only", "master": "user-invocable-only" } }
+```
+
+For the plugin, switch it off when you don't want it: `/plugin disable rabbit-hole@rabbit-hole`. Codex shows the model only the names of skills by default, so there start them by name.
+
+### What Claude Code asks at the start of Master
+
+In its default mode it asks three things in a new notebook. Each time choose the answer that says not to ask again:
+
+| It asks | Because | Your yes holds |
+| --- | --- | --- |
+| whether the skill may be used | Master brings a program of its own. Not asked if you start it by name | in this folder |
+| whether it may write a page | pages are files like any other | for this session, if you allow all edits |
+| whether `notebook.py` may `save` | what a skill may do by itself ends with your next message | in this folder |
+
+The last question shows the whole command, and in it may stand what the mentor notes for itself, such as the answer to your exercise. Look away if you want to solve it.
+
+To be asked the first and the last in no folder at all, copy the two lines that your yes left under `allow` in the folder's `.claude/settings.local.json` into `~/.claude/settings.json`. After an update of the plugin its path is a new one, and the last question comes once more.
+
+## Explore
+
+- **Start:** type its name and what is on your mind. It can also start by itself.
 - **Continue:** start it again in the same folder. Give each idea a folder of its own.
 - **Stop:** say so, and it adds what the notes still miss. If you just close the window, only the last additions can be lost, because it saves as you talk.
 - **See what already exists:** ask for it, and it makes a survey with several agents. That takes time and money: 6, 7 and 18 minutes in the three we have seen, and $9 to $10 for the whole conversation in the two whose price we know.
@@ -29,13 +76,7 @@ You can also clone the repository and copy `skills/rabbit-hole` yourself. The cl
 
 Ask for an outside view, and it puts one question to a separate agent: a second AI session that has not followed your talk. It is told to do that only when asked, because [our test](../evals/delegation-worth.md) could not show that it helps.
 
-To start it only by name, add this entry to `~/.claude/settings.json`. If you already have that file, merge the entry in and keep the rest:
-
-```json
-{ "skillOverrides": { "rabbit-hole": "user-invocable-only" } }
-```
-
-## What it writes, and where
+### What Explore writes
 
 - **`IDEA.md`**, in the working folder. It appears without asking you first, also when the skill starts by itself inside a code repository, and it is not added to `.gitignore`. It holds where the idea started, in your words, how it stands, what was ruled out and why, and what is open. The partner's own thoughts stand apart from yours. [An example](examples.md#the-notes).
 - **`.rabbit-hole/`**, beside it, only if long findings or a page to look at need a place.
@@ -49,4 +90,44 @@ rm IDEA.md
 rm -r .rabbit-hole   # if there is one
 ```
 
-**What leaves your machine.** Your words and the notes go to the model behind Claude Code, as always. It may also search the web. It is told to give neither a search nor a separate agent anything that points to you, and to keep passwords out of the notes. The skill has no scripts or tracking of its own. Remember the notes before you run `git add .` or share the folder.
+## Master
+
+- **Start:** say what you want to learn, in any language. No need to know the plan: "I want to learn programming, I know nothing" is enough.
+- **Continue:** open the agent in the same folder, or the one above it, and say "let's go on". It takes up the open task and knows the help you had.
+- **Steer:** "just tell me", "I have ten minutes", "only quiz me", "I'd rather learn something else". It goes with you.
+- **Stop:** at any moment. It saves before it answers, so what can be lost is the reply that was cut off.
+- **Finish:** when you can do what you came for it says what you can do, what is thin and how to keep it. A new goal goes on in the same notebook, and what you reached stays on `Progress.md`.
+
+A quick question gets an answer and no notebook.
+
+### The notebook
+
+It is a folder of Markdown pages. In an empty folder it is that folder, otherwise a new one inside it. You can have several side by side; it asks which one you mean if it cannot tell.
+
+| | |
+| --- | --- |
+| `Overview.md` | Begin here: your goal, the next task, and links to everything else |
+| `Practice/`, `Projects/` | Exercises, without the solution |
+| `Notes/` | What you understood, in your words, with a self-test |
+| `Review.md` | Questions worth answering again, with dates. Appears when there is something to review |
+| `Progress.md` | What you can do, by how you showed it, and mistakes worth remembering |
+| `.master/` | The record behind it. Leave it there; without it the mentor begins again |
+
+- **In Obsidian:** "Open folder as vault", choose the folder, open `Overview.md`. It is not made for Obsidian and needs no plugin.
+- **Write in it.** Your lines stay. If you write inside the part of a page that is made anew each time, they are moved below it.
+- **Move or rename the folder**, or carry it to another machine: everything is inside it.
+- **Back it up** like any folder: copy it whole, with the hidden `.master`. With git, `git init` in it is enough; the mentor commits nothing itself.
+- **Two sessions at once** in one notebook: the second to save is told that it was late and has to look again. Nothing is overwritten.
+
+**If you want nothing kept**, say so at the start. It then writes no file, and the next session does not know you. To delete a notebook, delete its folder.
+
+### When something goes wrong
+
+- **It says that something was not saved.** Then it was not. It should name the last step that was, and offer you the rest as text. Common reasons are a full disk or a folder that may only be read.
+- **A page looks old or is gone.** Say "let's go on". `Overview.md`, `Review.md` and `Progress.md` are made again from the record.
+- **A line of the record is damaged.** The rest is read, the line stays in the file, and it tells you what is missing.
+- **An older copy of the skill** meets a notebook from a newer one: it reads what it can and saves nothing until you update.
+
+## What leaves your machine
+
+Your words and the notes go to the model behind your agent, as always. Both skills may search the web. They are told to keep passwords out of the notes, and Explore to give neither a search nor a separate agent anything that points to you. Neither has any tracking. Master's program works only in the notebook's folder and uses no network. It refuses to save what looks like a key, but that is a net with holes, not a guarantee. Remember the notes before you run `git add .` or share the folder.

@@ -27,8 +27,9 @@ For whoever continues this work after an interruption. Not part of either skill.
 - [x] Development runs m01 to m08, fixes, repeats (three rounds)
 - [x] Baselines, hand-over to Codex and back, starting by itself, first page, long history
 - [x] Independent review of the diff, twice
-- [ ] Last pass on the final text
-- [ ] Docs, sample notebook, report, handoff
+- [x] Last pass on the final text, commit `0d44f5a`: 13 conversations, no critical point and none of the six faults failed
+- [x] Docs, sample notebook, [report](report.md): READY WITH KNOWN LIMITATIONS
+- [ ] The owner's own test. Then what it shows comes first, and anything changed in `skills/master` needs a new last pass
 
 How to run: whole free suite `node --test evals/harness/test/*.test.mjs evals/master/test/*.test.mjs`; one conversation `node evals/harness/converse.mjs --arm master --scenario evals/master/scenarios/<id>.json --out evals/master/runs`; then `look.mjs` and `judge.mjs grade`. Runs stay on this machine (`.gitignore`).
 
@@ -73,3 +74,11 @@ Dev round 1 (`…20261225T235308Z…`, text of `d9b1cf8`), graded by Claude: m03
 | Starting by itself, Claude Code: 44 sessions for Master, 16 for Explore | $4.09 |
 | First-page readers | $0.23 |
 | `teach` and `socratic-tutor`, one conversation each | $1.80 |
+| Last pass begun and dropped, unread | $6.10 |
+| Last pass | $6.64 |
+| Its grades | $2.21 |
+| Side by side, Claude's part | $1.28 |
+| Permission questions, moved folder, long history in real sessions | $3.8 |
+| Explore's g08, both ways | $0.42 |
+| First-page readers again | $0.5 |
+| **All together, about** | **$45** |

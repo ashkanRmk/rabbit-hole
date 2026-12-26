@@ -119,29 +119,33 @@
       <h2>How to use it</h2>
       <ol class="how">
         <li>
-          <h3>Install it with one line</h3>
+          <h3>Install it</h3>
           <div class="tabs">
             <div role="tablist" aria-label="Your agent">
               <button type="button" role="tab" id="tab-cc" aria-controls="cc" aria-selected="true"><svg aria-hidden="true"><use href="#claude"/></svg>Claude Code</button>
               <button type="button" role="tab" id="tab-cx" aria-controls="cx" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#codex"/></svg>Codex</button>
             </div>
             <div class="code" role="tabpanel" id="cc" aria-labelledby="tab-cc">
-              <pre tabindex="0"><code>mkdir -p ~/.claude/skills/rabbit-hole &amp;&amp; curl -fsSL https://raw.githubusercontent.com/ashkanRmk/rabbit-hole/main/skills/rabbit-hole/SKILL.md -o ~/.claude/skills/rabbit-hole/SKILL.md</code></pre>
+              <pre tabindex="0"><code>claude plugin marketplace add ashkanRmk/rabbit-hole &amp;&amp; claude plugin install rabbit-hole@rabbit-hole</code></pre>
               <button type="button" class="copy">Copy</button>
             </div>
             <div class="code" role="tabpanel" id="cx" aria-labelledby="tab-cx" hidden>
-              <pre tabindex="0"><code>mkdir -p ~/.agents/skills/rabbit-hole &amp;&amp; curl -fsSL https://raw.githubusercontent.com/ashkanRmk/rabbit-hole/main/skills/rabbit-hole/SKILL.md -o ~/.agents/skills/rabbit-hole/SKILL.md</code></pre>
+              <pre tabindex="0"><code>codex plugin marketplace add ashkanRmk/rabbit-hole &amp;&amp; codex plugin add rabbit-hole@rabbit-hole</code></pre>
               <button type="button" class="copy">Copy</button>
             </div>
           </div>
         </li>
         <li>
           <h3>Say what is on your mind</h3>
-          <p>Open your agent in an empty folder and type <code>/rabbit-hole</code> and your idea. In Codex, type <code>$rabbit-hole</code>.</p>
+          <p>Open your agent in an empty folder and type <code>/rabbit-hole:explore</code> and your idea. In Codex, type <code>$rabbit-hole:explore</code>.</p>
         </li>
         <li>
           <h3>Come back any time</h3>
           <p>Start it again in the same folder. It reads its notes and carries on.</p>
+        </li>
+        <li>
+          <h3>Want to learn something instead?</h3>
+          <p>The same install brings a mentor: type <code>/rabbit-hole:master</code> and what you want to be able to do. <a href="https://github.com/ashkanRmk/rabbit-hole#what-master-does">What it does</a></p>
         </li>
       </ol>
     </div>

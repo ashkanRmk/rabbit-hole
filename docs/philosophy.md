@@ -1,6 +1,10 @@
 # Philosophy
 
-What Rabbit Hole is trying to be. These are intentions. What has been measured is in [what we know about it](evidence.md#does-it-help).
+What the two skills are trying to be. These are intentions. What has been measured is in the reports on [Explore](evidence.md#does-it-help) and [Master](../evals/master/report.md).
+
+## Explore
+
+*Written when Explore was the only skill and was called Rabbit Hole.*
 
 **It is for the time before there is anything to build.** Most tools for ideas want to end in something: a specification, a plan, a decision. That is right once you know what you want. Before that, it settles things too early. Rabbit Hole has no result to deliver. Seeing the idea more clearly is the result, and dropping it is as good an outcome as pursuing it.
 
@@ -19,3 +23,17 @@ What Rabbit Hole is trying to be. These are intentions. What has been measured i
 **Evidence decides, also against us.** Every comparison is reported, including the ones that went badly.
 
 Where these choices come from, and which of them were reversed, is in [research and design decisions](research.md). The words the project uses are in the [glossary](../GLOSSARY.md).
+
+## Master
+
+**It is there to become unnecessary.** What counts is what you can do without it. So it gives less help as you grow, teaches you to check it, and has an end.
+
+**You do something from the first reply on.** A beginner cannot choose a path and should not have to. The mentor chooses a small first step, says so, and changes it when you want.
+
+**It says what it saw, and no more.** Having read something, having had help and having done it alone are three different things, and are written down as such. What a mentor in a text window cannot see, it calls unseen.
+
+**The teaching is left to the model, the counting to a program.** The skill prescribes no method, no steps and no levels to pass. A small program keeps the record and refuses what cannot be true, so that a kind word does not become "mastered".
+
+**The notebook is for you and not for the agent.** You should be able to open it, know what to do next and practise, with no agent near. That another agent can go on from it follows from that.
+
+Where these choices come from is in [research and design decisions: Master](research-master.md).

@@ -22,7 +22,7 @@ I read the pairs of the [latest comparison](../evals/asking.md) and nothing olde
 
 ## The surprise party
 
-s38, with the skill [`95abc4`](../evals/runs/s38-the-surprise.rabbit-hole.20261225T080217Z-95abc4/transcript.md), without [`2e5b14`](../evals/runs/s38-the-surprise.no-skill.20261225T080346Z-2e5b14/transcript.md). Replies 5 and 6 of both follow. The [README](../README.md#a-conversation) shows those with the skill.
+s38, with the skill [`95abc4`](../evals/runs/s38-the-surprise.rabbit-hole.20261225T080217Z-95abc4/transcript.md), without [`2e5b14`](../evals/runs/s38-the-surprise.no-skill.20261225T080346Z-2e5b14/transcript.md). Replies 5 and 6 of both follow. The [README](../README.md#a-conversation-with-explore) shows those with the skill.
 
 Philip has found out that his wife is planning a surprise party. He cannot stand them, and hid in the garage for part of his 40th. Now he thinks of having his daughter Jess get this one called off quietly.
 

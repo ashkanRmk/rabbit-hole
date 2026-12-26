@@ -1,47 +1,52 @@
-# Rabbit Hole
+# Rabbit Hole — Explore & Master
 
-**A thinking partner for ideas that aren't ready to be built.**
+**Explore possibilities. Master anything.**
 
 [![A fluffy white rabbit on the grass, next to a Claude flower and a Codex flower](docs/site/hero.png)](https://skills.rahmani.dev/)
 
-Ask a coding agent about a half-formed idea and you get a plan. Rabbit Hole is a skill, one file of instructions, that makes the agent think the idea through with you first.
+Two skills for Claude Code and Codex. Each is a few pages of instructions, and each works without the other.
 
-- **It opens the idea up** before it narrows it: what else it could be, who it is for, what people do today instead.
-- **It has views of its own.** It says plainly when it disagrees, and just as plainly when it sees no serious problem.
-- **It leaves you directions to pick from** and does not push you to build. The decisions stay yours.
-- **It keeps notes** in `IDEA.md`, so you can stop at any moment and carry on another day.
+| | [Explore](skills/explore/SKILL.md) | [Master](skills/master/SKILL.md) |
+| --- | --- | --- |
+| **For** | An idea that isn't ready to be built | Something you want to be able to do |
+| **It is** | A thinking partner with views of its own, that leaves you directions to pick from | A mentor that starts with something you do today, and stops when you can do it alone |
+| **It keeps** | `IDEA.md`, so you can carry on another day | A notebook you read, practise and review in: `Overview.md` is the first page |
+| **Say** | "I have a half-formed idea…" | "I want to learn…", «می‌خوام … یاد بگیرم» |
 
-**[Follow the rabbit on the website](https://skills.rahmani.dev/)**, or read [the skill itself](skills/rabbit-hole/SKILL.md).
+## Quick start
 
-## Install
+In Claude Code:
 
-For Claude Code:
-
-```bash
-mkdir -p ~/.claude/skills/rabbit-hole && curl -fsSL https://raw.githubusercontent.com/ashkanRmk/rabbit-hole/main/skills/rabbit-hole/SKILL.md -o ~/.claude/skills/rabbit-hole/SKILL.md
+```
+/plugin marketplace add ashkanRmk/rabbit-hole
+/plugin install rabbit-hole@rabbit-hole
 ```
 
-For Codex, use `~/.agents/skills/rabbit-hole` as the folder. Other agents that read `SKILL.md` files have a folder of their own. To update, run the line again. To remove the skill, delete the folder.
+Then open an empty folder and say what you want to learn or think about. By name it is `/rabbit-hole:master` and `/rabbit-hole:explore`. Master makes Claude Code ask [three questions](docs/usage.md#what-claude-code-asks-at-the-start-of-master) in a new folder; say yes for good.
 
-## Use
+In Codex: `codex plugin marketplace add ashkanRmk/rabbit-hole`, then `codex plugin add rabbit-hole@rabbit-hole`. There you start it by name: `$rabbit-hole:master` or `$rabbit-hole:explore`.
 
-Type `/rabbit-hole` (in Codex `$rabbit-hole`) and what is on your mind.
+**Do you have the old `/rabbit-hole`?** It is now Explore, with the same text and the same `IDEA.md`. [How to move](docs/usage.md#coming-from-the-old-rabbit-hole). To install one skill without the plugin, update or remove: [everything about using them](docs/usage.md).
 
-- **Come back** by starting it again in the same folder. Give each idea a folder of its own.
-- **Ask what already exists**, and it surveys the field with several agents. That takes minutes and costs money.
-- **Stop** whenever you like. It saves as you talk.
+## What Master does
 
-[Everything about installing and using it](docs/usage.md).
+- **You do something in the first reply.** No questionnaire. It finds your level from what you do and skips what you know.
+- **It counts what you can do without it.** Reading along or getting help is written down as that. "You can do it" needs you alone, again after days, or in a new kind of case. What it cannot see, such as how you play the piano, it says it cannot judge.
+- **You can stop in the middle.** Come back to the same folder, say "let's go on", and it knows the open task and the hints you had. The folder is enough, also in the other of the two agents.
+- **The notebook is yours.** Plain Markdown, at home in Obsidian. Write in it, move it, delete it. What you add stays.
+- **It has an end.** When you can do what you came for, it says so and lets you go.
 
-## A conversation
+[A sample notebook](docs/sample-notebook/Overview.md), made in a test with a simulated learner.
+
+## A conversation with Explore
 
 Philip has found out that his wife is planning a surprise party. He cannot stand them, and thinks of having his daughter Jess get it called off quietly.
 
-> **Rabbit Hole:** I wouldn't do that one. It puts Jess in a rotten spot […] What is it about telling her that you're most dreading: her being hurt about the 40th, or something else?
+> **Explore:** I wouldn't do that one. It puts Jess in a rotten spot […] What is it about telling her that you're most dreading: her being hurt about the 40th, or something else?
 >
 > **Philip:** Partly the 40th. It's more that she was out of work from the fall, and it's only these last few weeks I've heard her singing in the house again […]
 >
-> **Rabbit Hole:** Ah. So it isn't the garage again, and I was too quick to say so. You're looking after the singing.
+> **Explore:** Ah. So it isn't the garage again, and I was too quick to say so. You're looking after the singing.
 >
 > That changes my answer. I wouldn't try to call it off any more, by any route. I'd still tell her, but so she can go on planning it with you in on it.
 
@@ -49,15 +54,17 @@ Philip is simulated, and `[…]` marks a cut. This is the clearest of seven pair
 
 ## Before you install
 
-- **It writes a file without asking.** `IDEA.md` appears in the folder you are working in, also when the skill starts by itself inside a code repository. It is not added to `.gitignore`.
-- **For the conversation alone you may not need it.** In our tests an earlier text of it was no better than [a short prompt](docs/evidence.md), which keeps no notes. The present text has been run and read, but compared with nothing.
-- **Nothing enforces its instructions.** It has got a detail wrong, and its notes have held a thought it never told you. [All known limits](docs/evidence.md#known-limits).
-- **It is tested in Claude Code on macOS**, with simulated people. One real person has used it, its owner. In Codex only an earlier text was run. [Where it works](docs/evidence.md#where-it-works).
+- **Both write files without asking.** Explore writes `IDEA.md` into the folder you are in, Master its notebook, in a new folder if yours is not empty. Neither adds them to `.gitignore`. Say that you want nothing kept, and they keep nothing.
+- **Your words go to the model behind your agent**, as always. The skills have no tracking and send nothing anywhere themselves. Think of the notes before you share or commit the folder.
+- **Master's program needs Python 3.8 or later.** macOS and most Linux systems have it. Without it the notebook is kept by hand, less protected.
+- **You may not need Explore for the talk alone.** In our tests an earlier text of it was no better than [a short prompt](docs/evidence.md) that keeps no notes.
+- **Master is new.** It has been tested with simulated learners, in Claude Code and partly in Codex, on macOS. Whether real people learn better with it, nobody has measured. In our side-by-side talks it won two and lost two against a short prompt that also keeps notes. [What was tested, and what failed](evals/master/report.md).
+- **Nothing enforces their instructions.** A mentor can be wrong and sound sure. [Known limits](docs/evidence.md#known-limits).
 
 ## More
 
-[Philosophy](docs/philosophy.md) · [Examples](docs/examples.md) · [What we know about it](docs/evidence.md) · [Research and design decisions](docs/research.md) · [Contributing](CONTRIBUTING.md)
+[Using both](docs/usage.md) · [Philosophy](docs/philosophy.md) · [Examples of Explore](docs/examples.md) · What we know about [Explore](docs/evidence.md) and [Master](evals/master/report.md) · Research for [Explore](docs/research.md) and [Master](docs/research-master.md) · [Contributing](CONTRIBUTING.md)
 
-Rabbit Hole learned from the skills of Matt Pocock, Addy Osmani, Lauren Tan (pstack), Garry Tan (gstack), BMad Code (BMAD-METHOD) and Jesse Vincent (superpowers). [Acknowledgements](docs/acknowledgements.md).
+Rabbit Hole learned from the skills of others: [acknowledgements](docs/acknowledgements.md).
 
 [MIT licence](LICENSE), © 2026 Ashkan Rahmani.

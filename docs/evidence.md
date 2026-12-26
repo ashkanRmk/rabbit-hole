@@ -1,6 +1,8 @@
-# What we know about it
+# What we know about Explore
 
-What was measured, what goes wrong, and where it was tested. The short version is in the [README](../README.md#before-you-install).
+What was measured, what goes wrong, and where it was tested. The short version is in the [README](../README.md#before-you-install). For Master there is [a report of its own](../evals/master/report.md).
+
+All of this was measured when the skill was called Rabbit Hole and started with `/rabbit-hole`. Since then only its name and title have changed, [which a test proves](../evals/master/test/packaging.test.mjs), and what was run again with the new name is in [the report on Master](../evals/master/report.md#explore-before-and-after). "Rabbit Hole" below means Explore.
 
 **For the conversation alone you may not need the skill.** In our tests an earlier text of it was no better than this prompt:
 

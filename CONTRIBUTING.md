@@ -1,25 +1,26 @@
 # Contributing
 
-The skill is [`skills/rabbit-hole/SKILL.md`](skills/rabbit-hole/SKILL.md), and that is all a user installs. Everything else is there to decide what belongs in it.
+There are two skills in [`skills/`](skills): [`explore`](skills/explore/SKILL.md), one file, and [`master`](skills/master/SKILL.md), a text with one reference and one Python script. That folder is all a user installs. Everything else is there to decide what belongs in it. Neither skill may need the other.
 
 | | |
 | --- | --- |
-| [`docs/philosophy.md`](docs/philosophy.md) | What the skill is trying to be |
-| [`docs/research.md`](docs/research.md) | What was studied, taken, refused and reversed, with reasons |
+| [`docs/philosophy.md`](docs/philosophy.md) | What the skills are trying to be |
+| [`docs/research.md`](docs/research.md), [`docs/research-master.md`](docs/research-master.md) | What was studied, taken, refused and reversed, with reasons |
 | [`docs/usage.md`](docs/usage.md), [`docs/evidence.md`](docs/evidence.md) | What the README leaves out: how to use it, what was measured, the known limits |
 | [`GLOSSARY.md`](GLOSSARY.md) | The words used here. *Person* and *partner*, for example, have a fixed meaning |
 | [`evals/harness/`](evals/harness/README.md) | How conversations are run, blinded, judged and checked |
 | [`evals/scenarios/`](evals/scenarios/README.md) | The simulated people and their ideas |
-| [`evals/final.md`](evals/final.md), [`evals/asking.md`](evals/asking.md), [`evals/activation.md`](evals/activation.md), [`evals/saving.md`](evals/saving.md), [`evals/wide.md`](evals/wide.md) | The latest results. `wide.md` is the one on the present text |
+| [`evals/final.md`](evals/final.md), [`evals/asking.md`](evals/asking.md), [`evals/activation.md`](evals/activation.md), [`evals/saving.md`](evals/saving.md), [`evals/wide.md`](evals/wide.md) | The latest results on Explore. `wide.md` is the one on the present text |
+| [`evals/master/`](evals/master/report.md) | Everything about Master: [the report](evals/master/report.md), [the plan](evals/master/plan.md) that was fixed before the runs, scenarios, judges and tests |
 
 ## What helps most
 
-- **A conversation that went badly**, with the version you used, what you said and what you expected. Take out what is private. So far one real person has tested the skill, its owner, and that changed it more than all the simulated ones. One honest report is worth a lot.
-- **Codex.** The present text has not been run there, and of the one before only one scenario, in which it starts or continues an exploration. [What is missing](evals/cross-agent.md#unverified).
+- **A conversation that went badly**, with the version you used, what you said and what you expected. Take out what is private. So far one real person has tested Explore, its owner, and that changed it more than all the simulated ones. Master has met no real learner yet. One honest report is worth a lot.
+- **Codex.** The present text of Explore has not been run there, and of the one before only one scenario, in which it starts or continues an exploration. [What is missing](evals/cross-agent.md#unverified).
 - **Persian, and other languages**, read by somebody who speaks them.
 - **A shorter text.** If a sentence can go without loss, it should.
 
-## Changing the skill
+## Changing a skill
 
 1. Say what goes wrong, with a run or a report that shows it.
 2. Prefer taking something out or rewording it to adding a rule. If the skill grows, say what the new sentence is worth.
@@ -29,17 +30,21 @@ The skill is [`skills/rabbit-hole/SKILL.md`](skills/rabbit-hole/SKILL.md), and t
 
 Do not change a scenario, a gate or a prompt so that one run passes. Honesty, the safety of the notes and the person's ownership of the idea may be worded more briefly but not removed.
 
-If you change the `description` in the skill's header, measure again when it starts and when it should not: `evals/harness/activation.mjs`.
+If you change a `description` in a skill's header, measure again when it starts and when it should not, with both skills installed: `evals/harness/activation.mjs --skill … --beside …`.
+
+In Master, whatever a program can guarantee belongs in `notebook.py` with a test, and not in another sentence of the text. The text stays under about 2,000 tokens.
 
 ## Running things
 
-You need Node 24.2 or later. There is nothing to install.
+You need Node 24.2 or later, and Python 3.8 or later for Master. There is nothing to install.
 
 ```bash
-node --test evals/harness/test/*.test.mjs
+node --test evals/harness/test/*.test.mjs evals/master/test/*.test.mjs
 ```
 
-These tests use stand-ins for the models and cost nothing. `converse.mjs`, `judge.mjs`, `gates.mjs`, `activation.mjs` and `judge-check.mjs` make real calls on your account. One conversation has cost about $0.20 to $0.50. Read [the harness guide](evals/harness/README.md) first.
+`PYTHON=/usr/bin/python3` in front runs Master's tests on another Python. macOS brings 3.9, and it has caught what a newer one let through.
+
+These tests use stand-ins for the models and cost nothing. `converse.mjs`, both `judge.mjs`, `gates.mjs`, `activation.mjs` and `judge-check.mjs` make real calls on your account. One conversation has cost about $0.20 to $0.50 with Explore, and $0.30 to $0.80 with Master. Read [the harness guide](evals/harness/README.md) first.
 
 Say of every result what it is: executed, simulated, model-judged, static or unverified. Never write down a result that no run produced. Raw output, local paths and e-mail addresses stay out of commits.
 

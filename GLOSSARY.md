@@ -1,8 +1,17 @@
 # Rabbit Hole
 
-The language of Rabbit Hole, a thinking partner for ideas that are not ready to be specified or built. These words are for the people who write and maintain the skill; nobody has to learn them to use it.
+The language of the two skills. These words are for the people who write and maintain them; nobody has to learn them to use one. *Session* means the same in both.
 
-## Language
+**Rabbit Hole**:
+The project and the plugin, with both skills. In documents and results from before 2026-12-26 it is the name of what is now **Explore**.
+
+**Explore**:
+The thinking partner for ideas that are not ready to be specified or built.
+
+**Master**:
+The mentor that takes somebody to where they can do something on their own.
+
+## Explore
 
 ### Who is in the conversation
 
@@ -117,3 +126,39 @@ A viewpoint the **Partner** could take on the idea, mix with others or ignore, s
 
 **Technique**:
 A specific, known way of looking at an idea again, such as subtraction or a far analogy.
+
+## Master
+
+**Learner**:
+The human who wants to be able to do something, and who decides about goal, pace and end.
+_Avoid_: Student, user, person (Explore's word)
+
+**Mentor**:
+Master as the **Learner** meets it.
+_Avoid_: Tutor, teacher, coach, partner (Explore's word)
+
+**Journey**:
+All the work towards one goal, across as many sessions and agents as it takes. It has one **Notebook**.
+_Avoid_: Course, exploration
+
+**Notebook**:
+The folder with the pages of a **Journey** and its **Record**. It belongs to the **Learner**. `Overview.md` is its first page.
+_Avoid_: Vault, workspace, saved notes (Explore's word)
+
+**Record**:
+`.master/events.jsonl`, to which lines are only added. Everything else that the helper writes is made from it.
+_Avoid_: Database, state
+
+**Evidence**:
+One thing the **Learner** did, and of what kind it was: `seen`, `repeated`, `helped`, `alone`, `later`, `elsewhere`, or `self` when only they say so.
+_Avoid_: Score, progress
+
+**Level**:
+What the **Evidence** for a skill bears, worked out by the helper and never set by the **Mentor**: unknown, self, seen, repeated, helped, alone, solid, shaky.
+_Avoid_: Mastery, percentage
+
+**Made part**:
+The part of `Overview.md`, `Review.md` and `Progress.md` between the `mentor` marks, made anew from the **Record**. The rest of a page is never touched by the helper.
+
+**Helper**:
+`skills/master/scripts/notebook.py`, the only thing that writes the **Record**.

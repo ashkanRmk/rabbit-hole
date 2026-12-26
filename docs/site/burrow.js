@@ -980,7 +980,7 @@ function start() {
     const hit = stoneAt(w);
     if (hit >= 0) { say(WAYS[hit]); stones[hit].pop = 1; return; }
     const g = gemAt(w);
-    if (g >= 0) { gems[g].pop = 1; celebrate(gems[g].face.position.x, gems[g].face.position.y, 8); say(g ? 'In Codex, type $rabbit-hole.' : 'In Claude Code, type /rabbit-hole.'); return; }
+    if (g >= 0) { gems[g].pop = 1; celebrate(gems[g].face.position.x, gems[g].face.position.y, 8); say(g ? 'In Codex, type $rabbit-hole:explore.' : 'In Claude Code, type /rabbit-hole:explore.'); return; }
     if (note.visible && Math.hypot(w.x - note.position.x, w.y - note.position.y) < 0.5 * note.scale.x) { say('Your notes. Still here tomorrow.'); return; }
     const d = -w.y;
     if (d < dig && Math.abs(w.x - pathX(d)) < RADIUS) { leap({ high: 0.35, time: 0.45 }); return; }
