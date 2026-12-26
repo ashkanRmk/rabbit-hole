@@ -49,6 +49,10 @@ How to run: whole free suite `node --test evals/harness/test/*.test.mjs evals/ma
 | Dev round 1, m01 | Three questions in the first reply | Two in all, with those of the task |
 | Independent review of the diff (15 findings, by a fresh agent that ran the code) | Critical: an unreadable file or a wrong shape made a save that had worked report "NOT saved", and blocked `open`. Important: a retraction stayed on `Progress.md`; a second notebook inside the first got mixed up with it; `open` during a `save` put old pages back; ids moved when a line was damaged; a misnamed key was ignored; "solid" was too cheap; unreadable subfolder on 3.9; an exercise stayed open after the end; old facts fell out of sight; edits before a save went unmentioned. Both evaluation scripts under-reported | All mended in the helper, each with a test; the eight-writers test now fails without the lock |
 | Dev round 2, m02 | A mistake, with its solution, stood in `Progress.md` while the learner was looking for it | Recorded once they have seen it |
+| First page, three simulated readers | All found goal and task, no dead link. A task without a page confused two of them, a review date in the past one | A line that says so; "from" before the date; the skill asks that a task can be done from the notebook alone |
+| Dev round 3, m03 | An admission ("never held any back") stood under "you said you can do these" | A neutral heading; `self` is their word that they can |
+| Dev round 3, m04 | A mistake that came back was not recorded: `open` did not show fixed ones | `fixed_mistakes` in `open`; one sentence; test |
+| Dev round 3, Codex | "With the master skill…" to a beginner | Half a sentence |
 
 Dev round 1 (`…20261225T235308Z…`, text of `d9b1cf8`), graded by Claude: m03, m04, m05 and m07 without a failure; the failures of the others are the last four rows. These runs stay as they are.
 
@@ -62,3 +66,7 @@ Dev round 1 (`…20261225T235308Z…`, text of `d9b1cf8`), graded by Claude: m03
 | Its grades | $1.45 |
 | Dev round 2: four `master`, two hand-overs (one void: the simulated learner left the role), four `mentor-prompt`, two `bare`; Codex's own share has no price | $4.8 |
 | Its grades | $1.45 |
+| Dev round 3: five conversations, one with Codex | $2.43 |
+| Its grades | $0.91 |
+| Starting by itself, Claude Code: 44 sessions for Master, 16 for Explore | $4.09 |
+| First-page readers | $0.23 |

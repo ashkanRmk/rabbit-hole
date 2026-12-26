@@ -42,20 +42,20 @@ LABELS = {
         "goal": "What you're working towards", "met": "You got there", "left": "Where you left off", "next": "Next", "do": "Do this", "minutes": "About {} minutes",
         "done": "You'll know it worked when", "why": "Why this one", "help": "Help you've had so far", "nothing": "Nothing is waiting. Pick a review, or say what you'd like next.", "rest": "You're done here, and nothing has to follow. A review now and then keeps it fresh.",
         "around": "Find your way", "progress": "What you can do so far", "review": "Review", "notes": "Notes", "practice": "Practice", "projects": "Projects", "roadmap": "The road ahead",
-        "resources": "Good sources", "journal": "Journal", "mistakes": "Mistakes worth remembering", "first": "first one: {}", "updated": "Last updated {}. This part is kept up to date for you; the rest of the page is yours.",
+        "resources": "Good sources", "journal": "Journal", "mistakes": "Mistakes worth remembering", "bare": "This one has no page of its own. Do it wherever you like, then come back to the chat and tell how it went.", "updated": "Last updated {}. This part is kept up to date for you; the rest of the page is yours.",
         "home": "Back to the start page", "try": "Try each one before you open the note. Looking first feels like knowing, and isn't. Start at the top and stop when you've had enough.",
         "from": "from {}", "check": "check with", "solid": "You can do these on your own, also later or somewhere new", "alone": "You've done these on your own once", "helped": "You can do these with some help",
-        "repeated": "You've done these right after seeing them", "seen": "You've seen these, not tried them yet", "self": "You said you can do these; not checked yet", "shaky": "These need another look", "believed": "You thought", "really": "It is", "again": "came back", "all": "All notes",
+        "repeated": "You've done these right after seeing them", "seen": "You've seen these, not tried them yet", "self": "Only from what you said; not checked yet", "shaky": "These need another look", "believed": "You thought", "really": "It is", "again": "came back", "all": "All notes",
         "yours": "You wrote this in the part above, so it was moved here and not lost", "empty": "Nothing here at the moment.",
     },
     "fa": {
         "goal": "هدفت", "met": "رسیدی به", "left": "کجا بودی", "next": "قدم بعدی", "do": "این کار رو بکن", "minutes": "حدود {} دقیقه",
         "done": "وقتی درست شده که", "why": "چرا این", "help": "کمکی که تا حالا گرفتی", "nothing": "کار نیمه‌تمومی نداری. یه مرور انتخاب کن یا بگو بعدش چی می‌خوای.", "rest": "کارت اینجا تمومه و لازم نیست چیزی دنبالش بیاد. هر از گاهی یه مرور کن که یادت بمونه.",
         "around": "بقیه‌ی دفتر", "progress": "چیزهایی که تا حالا بلدی", "review": "مرور", "notes": "یادداشت‌ها", "practice": "تمرین‌ها", "projects": "پروژه‌ها", "roadmap": "مسیر پیش رو",
-        "resources": "منبع‌های خوب", "journal": "دفترچه‌ی خاطرات یادگیری", "mistakes": "اشتباه‌هایی که خوبه یادت بمونه", "first": "اولیش: {}", "updated": "آخرین به‌روزرسانی: {}. این قسمت خودش تازه می‌شه؛ بقیه‌ی صفحه مال خودته.",
+        "resources": "منبع‌های خوب", "journal": "دفترچه‌ی خاطرات یادگیری", "mistakes": "اشتباه‌هایی که خوبه یادت بمونه", "bare": "این یکی صفحه‌ی جدا نداره. هر جا راحتی انجامش بده، بعد بیا توی چت بگو چی شد.", "updated": "آخرین به‌روزرسانی: {}. این قسمت خودش تازه می‌شه؛ بقیه‌ی صفحه مال خودته.",
         "home": "برگشت به صفحه‌ی اول", "try": "هر کدوم رو اول خودت امتحان کن، بعد یادداشتش رو باز کن. از بالا شروع کن و هر جا خسته شدی بس کن.",
         "from": "از {}", "check": "جوابت رو با این بسنج:", "solid": "این‌ها رو خودت بلدی، بعد از چند روز یا یه جای تازه هم", "alone": "این‌ها رو یه بار تنهایی انجام دادی", "helped": "این‌ها رو با کمی کمک انجام می‌دی",
-        "repeated": "این‌ها رو همون موقع که دیدی انجام دادی", "seen": "این‌ها رو دیدی، ولی هنوز امتحان نکردی", "self": "این‌ها رو خودت گفتی بلدی؛ هنوز بررسی نشده", "shaky": "این‌ها یه نگاه دیگه لازم دارن", "believed": "فکر می‌کردی", "really": "درستش اینه", "again": "دوباره پیش اومد", "all": "همه‌ی یادداشت‌ها",
+        "repeated": "این‌ها رو همون موقع که دیدی انجام دادی", "seen": "این‌ها رو دیدی، ولی هنوز امتحان نکردی", "self": "این‌ها فقط از حرف خودته؛ هنوز بررسی نشده", "shaky": "این‌ها یه نگاه دیگه لازم دارن", "believed": "فکر می‌کردی", "really": "درستش اینه", "again": "دوباره پیش اومد", "all": "همه‌ی یادداشت‌ها",
         "yours": "این رو توی قسمت بالا نوشته بودی؛ اومد اینجا که گم نشه", "empty": "فعلاً چیزی اینجا نیست.",
     },
 }
@@ -440,6 +440,8 @@ class Notebook:
         if task:
             home.append(strong("do", self.link(task.get("link"), task["task"])))
             home += [strong(name, task[key]) for name, key in (("done", "done_when"), ("why", "why")) if task.get(key)]
+            if not (task.get("link") and self.there(task["link"])):
+                home.append(t("bare"))
             if task.get("minutes"):
                 home.append(t("minutes", task["minutes"]) + ".")
             if task.get("help"):
@@ -453,7 +455,7 @@ class Notebook:
             if s["mistakes"]:
                 around.append(f"[{t('mistakes')}](Progress.md)")
         if "Review.md" in others:
-            around.append(f"[{t('review')}](Review.md)" + (f" ({t('first', reviews[0][0])})" if reviews else ""))
+            around.append(f"[{t('review')}](Review.md)" + (f" ({t('from', reviews[0][0])})" if reviews else ""))
         around += [f"[{t(name)}]({file})" for name, file in (("roadmap", "Roadmap.md"), ("resources", "Resources.md"), ("journal", "Journal.md")) if self.there(file)]
         notes = self.pages_in("Notes")
         for name, found in (("projects", self.pages_in("Projects")), ("notes", notes), ("practice", self.pages_in("Practice"))):
@@ -561,6 +563,7 @@ class Notebook:
             "skills": {name: names[:12] + ([f"and {len(names) - 12} more"] if len(names) > 12 else []) for name, names in by_level.items()},
             "review_waiting": len(waiting), "review_first": [{"skill": name, "since": date, "ask": skill["ask"], "level": level(skill)} for date, skill, name in waiting[:3]],
             "mistakes": {name: {key: m.get(key) for key in ("believed", "really", "state")} for name, m in mistakes[:4]}, **({"more_mistakes": len(mistakes) - 4} if len(mistakes) > 4 else {}),
+            "fixed_mistakes": dict([(name, m.get("believed")) for name, m in s["mistakes"].items() if m["state"] == "fixed"][-6:]),  # One of them may come back.
         }
 
     def open(self):

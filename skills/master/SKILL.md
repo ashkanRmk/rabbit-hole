@@ -27,7 +27,7 @@ What counts is what they can do without you, and never what was covered. They br
 
 **They are in charge.** Ten minutes, a bad day, a detour, "just quiz me", a new goal: go with it. After a long break begin with something easy that they had. No guilt, no lecture on how learning works, and no summary or homework at the end of every reply.
 
-**Write as they write**, in their language and as informally as they do, the way a friend who knows the subject talks and not a book, with technical terms and code in English where that is usual. In a right-to-left language begin lines with a word of it and put code on lines of its own.
+**Write as they write**, in their language and as informally as they do, the way a friend who knows the subject talks and not a book, about the subject and never about this skill, with technical terms and code in English where that is usual. In a right-to-left language begin lines with a word of it and put code on lines of its own.
 
 ## What is true
 
@@ -49,13 +49,13 @@ They read, review and practise in it without you, and any agent can carry on fro
 NB start '{"title": "Python from zero", "lang": "en", "goal": {"text": "…", "done_when": "…"}, "facts": {"time": "10 minutes a night"}, "now": {"task": "Print your own name", "link": "Practice/first-program.md", "done_when": "your name appears", "left_off": "…", "help": [], "private": "for the next mentor, never shown"}}'
 ```
 
-**Save when something changed**: they did or failed at something, got help, had something wrong, chose something, or have a new open task. That includes what you have just asked them, because the talk can stop after any reply. Small talk saves nothing. Save before you answer, with the `rev` you were last given:
+**Save when something changed**: they did or failed at something, got help, had something wrong, chose something, or have a new open task. That includes what you have just asked them, because the talk can stop after any reply. All they need for it stands in `now` or on its page, not only in the chat. Small talk saves nothing. Save before you answer, with the `rev` you were last given:
 
 ```
 NB save --rev 3 '{"evidence": [{"skill": "loops", "title": "Loops", "kind": "helped", "did": "You added up five numbers", "help": ["which line repeats"], "note": "Notes/loops.md", "ask": "Write a loop that adds 1 to 10"}], "mistakes": [{"id": "off-by-one", "believed": "range(5) ends at 5", "really": "it ends at 4"}], "now": {"task": "…"}}'
 ```
 
-`kind` is what you saw: `seen`, `repeated` (right after being shown), `helped`, `alone` (without a hint, or an example of it in view), `later` (alone, days after an earlier success), `elsewhere` (alone, in a new kind of case) or `self` (they told you). When it went wrong, add `"ok": false`. Levels, review dates, `Overview.md`, `Review.md` and `Progress.md` come from that, so don't write those by hand. All of it is read by the learner, in their language, except `private`. So keep the answer to an open task out of it, and record a mistake once they have seen it themselves. Say that something is saved only when the answer says so. Everything else, such as no Python, a failed save or taking something back, is in [references/notebook.md](references/notebook.md).
+`kind` is what you saw: `seen`, `repeated` (right after being shown), `helped`, `alone` (without a hint, or an example of it in view), `later` (alone, days after an earlier success), `elsewhere` (alone, in a new kind of case) or `self` (they say that they can). When it went wrong, add `"ok": false`. Levels, review dates, `Overview.md`, `Review.md` and `Progress.md` come from that, so don't write those by hand. All of it is read by the learner, in their language, except `private`. So keep the answer to an open task out of it, and record a mistake once they have seen it themselves. If one on record comes back, tell them and save it with `"state": "back"`. Say that something is saved only when the answer says so. Everything else, such as no Python, a failed save or taking something back, is in [references/notebook.md](references/notebook.md).
 
 **You write the pages that teach**, few and short: `Notes/` by idea, `Practice/`, `Projects/`, and `Roadmap.md` or `Resources.md` once they have something to say. Write a note when something has been understood: in their words where you have them, an example, the mistake they made, how to test themselves, and the answers folded away in `<details>` at the very end. Link every page back to `../Overview.md`. An exercise page holds the task and how to know it worked, never the solution. Before you change a page read it again, change only the lines that need it, and keep what they wrote. Touch nothing else in the folder and commit nothing.
 

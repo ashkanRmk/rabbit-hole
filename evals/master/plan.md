@@ -57,4 +57,6 @@ Written on 2026-12-26, after the free tests passed and before any conversation. 
 
 ## Changes after this was fixed
 
-None yet.
+- **2026-12-26, before the last pass:** m03, m06, m07 and m08 run again in it too, and count like the others. m03 and m04 had each failed a critical point in the third round, and there was money left. Nothing was taken out.
+- **2026-12-26, before the last pass:** Explore's own scenario g08 (an exploration goes on in another agent) is run once each way with the new name, to see that old notes are taken up.
+- **The two evaluation scripts were mended after the review** (`look.mjs` missed evidence beyond twelve skills and earlier private texts; an empty quote counted as found). The prompts of the judges and all scenarios are as they were.

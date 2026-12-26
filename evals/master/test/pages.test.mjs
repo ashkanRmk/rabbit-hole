@@ -59,6 +59,13 @@ test('in Persian every line of the made parts begins with Persian, so that it re
   }
 });
 
+test('a task without a page says so, and one with a page does not', (t) => {
+  const { read, save } = filled(t);
+  assert.doesNotMatch(read('Overview.md'), /no page of its own/);
+  save(2, { now: { task: 'Try it at the piano' } });
+  assert.match(read('Overview.md'), /Try it at the piano\n\nThis one has no page of its own/);
+});
+
 test('a language without words of its own can bring them', (t) => {
   const { start, read } = box(t);
   start({ lang: 'de', labels: { goal: 'Dein Ziel', next: 'Als Nächstes', updated: 'Stand {}' } });

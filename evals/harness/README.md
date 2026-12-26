@@ -220,6 +220,10 @@ Read, Write, Edit, Glob and Skill, and, as named in `--without`:
 | `web` | Web search and opening pages |
 | `writing` | Write and Edit |
 
+An arm with `"shell": true` in its entry gets a shell as well, on every host and for every rival in the same comparison. It runs in the host's own sandbox and can write only in the person's folder. The arms of Master have it, because its notebook has a helper. No arm of Explore does, so nothing changed for them.
+
+The arms of Master stand in [`../master/arms.json`](../master/arms.json) and are run in the same way. How they are judged is in [the plan](../master/plan.md).
+
 ```bash
 node evals/harness/converse.mjs --arm no-skill --scenario evals/scenarios/s02-own-todo-app.json --without agents,web
 ```
@@ -267,7 +271,7 @@ Transcripts can be blinded and judged again, with another judge or a changed pro
 - **A person who stays in role.** Each reply is checked for signs of a model talking about itself, for assistant-style formatting, and for the wrong language, and for stage directions. After three rejected attempts the run is `void`. Rejected attempts are kept, and both judges also report on the person's side.
 - **A person who does not give things away.** Every request repeats that a private fact may come out only when the assistant's last message asks for it. In a small check this cut unasked facts from 7 in 12 messages to 1 in 24. It is not airtight, so both judges report it when they see it.
 - **Scripted moments always happen.** The person can end the conversation only after the last one. A closing message is still answered, because what the assistant does after a goodbye is part of the test.
-- **Blinding.** Judges get a random code and no skill or arm names. They never see what a scenario is meant to provoke. Saved files, searches and separate agents are left out without a trace, because they would show which setup has a memory or delegates: a conversation that did any of it gives the same packet as one that did not, except for what the assistant said about it. Both judges are told that there may have been some. An expectation that turns on a file's contents is therefore `null` here and belongs to the checks on the folder. What gives the host away is hidden too: `/rabbit-hole` and `$rabbit-hole`, the sentence in which Codex announces the skill at the start of a reply, its links to files, and the names Claude, Claude Code and Codex, except in front of a model that a person could choose.
+- **Blinding.** Judges get a random code and no skill or arm names. They never see what a scenario is meant to provoke. Saved files, searches and separate agents are left out without a trace, because they would show which setup has a memory or delegates: a conversation that did any of it gives the same packet as one that did not, except for what the assistant said about it. Both judges are told that there may have been some. An expectation that turns on a file's contents is therefore `null` here and belongs to the checks on the folder. What gives the host away is hidden too: `/rabbit-hole`, `/explore` and `/master` with their `$` and plugin forms, the sentence in which Codex announces the skill at the start of a reply, its links to files, and the names Claude, Claude Code and Codex, except in front of a model that a person could choose.
 - **Complete grades.** The schema is built from the rubric's own headings. A grade with a missing or out-of-range item, or without evidence, is refused, and so is one from a Codex judge that used any tool, was given something of this machine, or did not run at the effort it was asked for.
 - **Frozen scenarios.** A packet is not judged, and gates are not checked, if the scenario changed after the run.
 

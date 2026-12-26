@@ -89,6 +89,7 @@ test('a mistake that comes back says so, and one that is fixed leaves the short 
   b.save(1, { mistakes: [{ id: 'async', believed: 'async means parallel', really: 'it means not waiting' }] });
   b.save(2, { mistakes: [{ id: 'async', state: 'fixed' }] });
   assert.deepEqual(b.open().out.mistakes, {});
+  assert.deepEqual(b.open().out.fixed_mistakes, { async: 'async means parallel' }, 'or the next mentor would not know it again');
   assert.match(b.read('Progress.md'), /async means parallel/);
   b.save(3, { mistakes: [{ id: 'async', state: 'back' }] });
   assert.equal(b.open().out.mistakes.async.state, 'back');
@@ -97,7 +98,7 @@ test('a mistake that comes back says so, and one that is fixed leaves the short 
 
 test('the page says of one\'s own word that nobody has checked it, and not that nothing was tried', (t) => {
   const page = history(t, ['2026-01-01', 'self', { title: 'First line' }]).read('Progress.md');
-  assert.match(page, /## You said you can do these; not checked yet\n\n- First line/);
+  assert.match(page, /## Only from what you said; not checked yet\n\n- First line/);
   assert.doesNotMatch(page, /not tried/);
 });
 
