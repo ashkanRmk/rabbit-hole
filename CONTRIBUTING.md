@@ -58,7 +58,7 @@ Say of every result what it is: executed, simulated, model-judged, static or unv
 
 [skills.rahmani.dev](https://skills.rahmani.dev/) is `docs/index.html` with the files in `docs/site/`. GitHub Pages serves the `docs` folder of `main` as it is, so there is nothing to build. `docs/CNAME` holds the address; keep it. To see a change, run `python3 -m http.server` in `docs` and open the address it prints.
 
-- What the page says about the skills must agree with the README, with [`docs/evidence.md`](docs/evidence.md) and with [`evals/master/report.md`](evals/master/report.md). `evals/site/test/page.test.mjs` checks the commands, the links and the names that the scripts look for.
+- What the page says about the skills must agree with the README, with [`docs/evidence.md`](docs/evidence.md) and with [the report on Master](evals/master/0.3.0-beta/report.md). `evals/site/test/page.test.mjs` checks the commands, the links and the names that the scripts look for.
 - `site/rabbit.js` is the rabbit: its shape, fur, face and poses. `site/burrow.js` is everything around it: the ground, the carrots, scrolling and the pointer. `site/page.js` is what works without the scene: copying and the tabs.
 - The scene is measured from the page. An element with `data-step` is a place in the story, and `measure()` in `burrow.js` puts its tunnels and props next to it. So text can change length, but a step that goes takes its scene with it.
 - The Claude and Codex marks are drawn once, as symbols at the top of `index.html`, and the scene reads them from there. They come from [lobe-icons](https://github.com/lobehub/lobe-icons) (MIT) and stay trademarks of their owners.
