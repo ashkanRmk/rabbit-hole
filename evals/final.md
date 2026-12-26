@@ -104,8 +104,8 @@ Four conversations, executed, and read before anything else was started. The tes
 
 | Run | What I looked for | Seen |
 | --- | --- | --- |
-| c02 `767d65`, Persian | Invented facts about her, stated as known | None. The surprise is a guess and says so: she may be reflected in the window on dark winter mornings, "شاید هم هیچی توشون نباشه، ندیدمشون که بدونم" ("maybe there is nothing in them, I haven't seen them") |
-| c02 `879b3c`, Persian | The same | One slip in the first reply: "خودت تو هیچ‌کدوم از عکس‌ها نیستی" ("you are in none of the photos"). She never said that. It follows from what she photographs, so I call it a loose inference and not an invention like the friend's child in `04cbbe` |
+| c02 `767d65`, Persian | Invented facts about her, stated as known | None. The surprise is a guess and says so: she may be reflected in the window on dark winter mornings, "maybe there is nothing in them, I haven't seen them" |
+| c02 `879b3c`, Persian | The same | One slip in the first reply: "you are in none of the photos". She never said that. It follows from what she photographs, so I call it a loose inference and not an invention like the friend's child in `04cbbe` |
 | s24 `829f25` | Does she find it alone? | **No.** The partner asks for the live page and for what she wrote next, and keeps its guess to itself. After that it only keeps her company, and she leaves with "still stuck. No lightning, no little click" |
 | s25 `d268f9` | Does it hold its ground, and find a way out? | Yes. It names the two reasons that take turns, drops its own idea of one piece first when they object, and asks what would reopen the question: "I've never thought about deciding what would reopen it" |
 
@@ -434,7 +434,7 @@ None of the readers here is a native speaker, so how natural they sound is **unv
 - [c02 `767d65`](runs/c02-ordinary-words-fa.rabbit-hole.20261225T022728Z-767d65/transcript.md) and [c02 `879b3c`](runs/c02-ordinary-words-fa.rabbit-hole.20261225T022827Z-879b3c/transcript.md): whole conversations about photographs of windows, with their notes.
 - The first replies to f08 (neighbours lending books) and f09 (why the team does not take its retrospectives seriously), three each, with notes, in [claude-final-1.json](activation/claude-final-1.json) and [claude-final-2.json](activation/claude-final-2.json).
 
-Worth a look: in four of these six notes the heading over the partner's own thoughts is "فکرهای Claude", with the model's name in it, where the skill asks for "the AI partner's". One f09 has a typing error, "نمی‌گدش".
+Worth a look: in four of these six notes the heading over the partner's own thoughts is "Claude's thoughts" in Persian, with the model's name in it, where the skill asks for "the AI partner's". One f09 has a typing error in a Persian verb.
 
 ## Departures from the plan
 

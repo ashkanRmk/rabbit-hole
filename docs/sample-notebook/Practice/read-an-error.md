@@ -1,24 +1,24 @@
-# خواندن متن خطا
+# Reading an error
 
-[برگشت به صفحهٔ اصلی](../Overview.md)
+[Back to the start page](../Overview.md)
 
-ویرایشگر آنلاین:
+Online editor:
 
 https://www.programiz.com/python-programming/online-compiler/
 
-این بار برنامه را عمداً خراب می‌کنیم تا ببینیم پایتون چه می‌گوید.
+This time we break the program on purpose, to see what Python says.
 
-1. برنامهٔ درستت را اجرا کن:
+1. Run your working program:
 
 ```python
 prints = [250, 400, 125, 300, 225]
 print(sum(prints))
 ```
 
-2. فقط ویرگول قبل از 225 را پاک کن و دوباره اجرا کن.
-3. متن خطا را بخوان. کدام خط را نشان می‌دهد؟ جملهٔ آخرش چه می‌گوید؟
-4. برنامه را درست کن و باز اجرا کن.
+2. Take out only the comma before 225 and run it again.
+3. Read the error. Which line does it point to? What does its last sentence say?
+4. Mend the program and run it once more.
 
-## از کجا بفهمم درست شد؟
+## How do I know it worked?
 
-می‌توانی با زبان خودت بگویی خطا کجا را نشان داد و چه گفت، و برنامه دوباره 1300 را نشان می‌دهد.
+You can say in your own words where the error pointed and what it said, and the program shows 1300 again.

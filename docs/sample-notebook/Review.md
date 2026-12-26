@@ -1,13 +1,13 @@
-# مرور
+# Review
 
-<!-- mentor:67bd70dc -->
-[برگشت به صفحه‌ی اول](Overview.md)
+<!-- mentor:903182a2 -->
+[Back to the start page](Overview.md)
 
-هر کدوم رو اول خودت امتحان کن، بعد یادداشتش رو باز کن. از بالا شروع کن و هر جا خسته شدی بس کن.
+Try each one before you open the note. Looking first feels like knowing, and isn't. Start at the top and stop when you've had enough.
 
-- **از 2026-12-27:** اضافه کردن عدد به ستون
-- **از 2026-12-27:** یک ستون با سه عدد دلخواه بساز و جمعش را نشان بده
-- **از 2026-12-27:** برنامه‌ای بنویس که سه خط متن نشان بدهد
-- **از 2026-12-27:** خطی بنویس که جمع 15 و 40 و 5 را حساب کند و نشان بدهد (جوابت رو با این بسنج: [متن و عدد](Notes/text-and-numbers.md))
-- **از 2026-12-27:** چه وقت دور چیزی که در print می‌نویسی علامت نقل‌قول می‌گذاری و چه وقت نه؟ (جوابت رو با این بسنج: [متن و عدد](Notes/text-and-numbers.md))
+- **from 2026-12-27:** Adding a number to a column
+- **from 2026-12-27:** Make a column of any three numbers and show its sum
+- **from 2026-12-27:** Write a program that shows three lines of text
+- **from 2026-12-27:** Write a line that works out and shows the sum of 15, 40 and 5 (check with [Text and numbers](Notes/text-and-numbers.md))
+- **from 2026-12-27:** When do you put quotation marks around what you write in print, and when not? (check with [Text and numbers](Notes/text-and-numbers.md))
 <!-- /mentor -->

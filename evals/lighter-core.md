@@ -98,7 +98,7 @@ The changes were made after reading round one and before opening its scores.
 | --- | --- | --- |
 | "A few short paragraphs" became "usually about 150 words" | Most replies between 200 and 370 words, with several thoughts in each | The owner settled on about 150 words when accepting the voice |
 | The boundary says why, and that asking for a plan does not end the exploring | s06 wrote an hour-by-hour outline and c02 a dated plan at the first request | "They want to get to work" can be read into any request for a plan |
-| One sentence on what the map is | c02 answered نقشه رو نشونم بده with steps to carry out | The Persian word means both map and plan |
+| One sentence on what the map is | c02 answered "show me the map", asked in Persian, with steps to carry out | The Persian word means both map and plan |
 | The line for a bare skill name was cut | Nothing. It looked like something the model does anyway | g01 confirms it: "What's on your mind?" |
 
 ## The length test

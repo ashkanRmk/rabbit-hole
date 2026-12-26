@@ -11,7 +11,7 @@ Two skills for Claude Code and Codex. Each is a few pages of instructions, and e
 | **For** | An idea that isn't ready to be built | Something you want to be able to do |
 | **It is** | A thinking partner with views of its own, that leaves you directions to pick from | A mentor that starts with something you do today, and stops when you can do it alone |
 | **It keeps** | `IDEA.md`, so you can carry on another day | A notebook you read, practise and review in: `Overview.md` is the first page |
-| **Say** | "I have a half-formed idea…" | "I want to learn…", «می‌خوام … یاد بگیرم» |
+| **Say** | "I have a half-formed idea…" | "I want to learn…" |
 
 ## Quick start
 
@@ -36,7 +36,7 @@ In Codex: `codex plugin marketplace add ashkanRmk/rabbit-hole`, then `codex plug
 - **The notebook is yours.** Plain Markdown, at home in Obsidian. Write in it, move it, delete it. What you add stays.
 - **It has an end.** When you can do what you came for, it says so and lets you go.
 
-[A sample notebook](docs/sample-notebook/Overview.md), made in a test with a simulated learner.
+[A sample notebook](docs/sample-notebook/Overview.md), made in a test with a simulated learner and translated from Persian.
 
 ## A conversation with Explore
 

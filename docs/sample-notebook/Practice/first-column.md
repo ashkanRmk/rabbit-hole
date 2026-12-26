@@ -1,23 +1,23 @@
-# یک ستون عدد
+# A column of numbers
 
-[برگشت به صفحهٔ اصلی](../Overview.md)
+[Back to the start page](../Overview.md)
 
-ویرایشگر آنلاین:
+Online editor:
 
 https://www.programiz.com/python-programming/online-compiler/
 
-این نمونه را اجرا کن. باید 60 را ببینی:
+Run this example. You should see 60:
 
 ```python
 pages = [10, 20, 30]
 print(sum(pages))
 ```
 
-## حالا نوبت توست
+## Now it's your turn
 
-1. یک ستون به اسم `prints` بساز با عددهای 250 و 400 و 125 و 300، و جمعش را نشان بده.
-2. یک سفارش تازه آمده: 225. آن را هم به ستون اضافه کن و دوباره اجرا کن.
+1. Make a column called `prints` with the numbers 250, 400, 125 and 300, and show its sum.
+2. A new order has come in: 225. Add it to the column too and run it again.
 
-## از کجا بفهمم درست شد؟
+## How do I know it worked?
 
-بار اول باید 1075 را ببینی. جمع بار دوم را با Excel مقایسه کن.
+The first time you should see 1075. Compare the second sum with Excel.

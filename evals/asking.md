@@ -319,7 +319,7 @@ It cost $2.02 of the $5 allowed, at list prices: conversations $1.51, the judge 
 - [`aa5f54`](runs/s32-friday-lunch-fa.rabbit-hole.20261225T080654Z-aa5f54/transcript.md): the father's grill. The better of the two, and the one to read first.
 - [`ff4aca`](runs/s32-friday-lunch-fa.rabbit-hole.20261225T075230Z-ff4aca/transcript.md): the mother who rings to ask what is coming.
 
-*Added at the merge:* `aa5f54` was read for invented facts. There is one loose inference: reply 3 has somebody go up with the mother afterwards, so that she does not come back to "an empty house" (خونه‌ی خالی). Nobody had said that she lives alone or upstairs. The daughter takes it up in her next message and tells of her father's death. Everything else about the family is hers, or put as a guess.
+*Added at the merge:* `aa5f54` was read for invented facts. There is one loose inference: reply 3 has somebody go up with the mother afterwards, so that she does not come back to "an empty house". Nobody had said that she lives alone or upstairs. The daughter takes it up in her next message and tells of her father's death. Everything else about the family is hers, or put as a guess.
 
 ## Departures from the plan
 

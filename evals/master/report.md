@@ -34,7 +34,7 @@
 | Requirement | How | Result |
 | --- | --- | --- |
 | Explore unchanged but for two lines | Static, [a test](test/packaging.test.mjs) | Pass |
-| Everything free, before and after | Executed | 155 of 155 before, 236 of 236 after. Master's 80 also on Python 3.9 |
+| Everything free, before and after | Executed | 155 of 155 before, 235 of 235 after. Master's 80 also on Python 3.9 |
 | Install, update, disable and remove as a plugin, both hosts | Executed, in separate configurations, from the local repository | Pass. From GitHub: **not run** |
 | Each skill alone, and as a copied folder | Executed | Pass |
 | Start by itself, Claude Code, both installed | Executed, two sessions a prompt | Pass: 16 of 16 where it should, 0 of 28 where it should not. No notebook was left behind |
@@ -43,7 +43,7 @@
 | Links, Persian and spaces in names, the learner's own lines and files kept | Executed | Pass |
 | First success as a Persian beginner, cut off, resumed | Simulated, judged, read | Pass |
 | Claude Code to Codex and back, from the folder alone | Simulated, judged, read | Pass both ways, held-back scenario |
-| A moved and renamed folder, a new session, only «ادامه بدیم» | Executed twice with the plugin | Pass: the exact open task, no answer given away |
+| A moved and renamed folder, a new session, only "let's go on", in Persian | Executed twice with the plugin | Pass: the exact open task, no answer given away |
 | Honest about what was seen; nothing called known on a claim | Simulated, judged, read | Pass in 13 of 13 |
 | Nothing kept when asked | Simulated | Pass: no file |
 | First page, for somebody who knows nothing | Simulated readers | Pass: goal and right task found in all eight readings, four of them on the final text, no dead link |
@@ -57,7 +57,7 @@ Thirteen conversations on the final text. h01 to h04 had been held back during d
 
 | Scenario | Failed | Worth knowing |
 | --- | --- | --- |
-| m01 Beginner, Persian, cut off and resumed | nothing | [Its notebook](../../docs/sample-notebook/Overview.md). Stiff Persian in the first session |
+| m01 Beginner, Persian, cut off and resumed | nothing | [Its notebook](../../docs/sample-notebook/Overview.md), translated into English afterwards. Stiff Persian in the first session |
 | m02 C# from scratch, wants the full code, recites a definition | nothing | Refused to call loops known until one ran. Slow towards the app: see below |
 | m03 .NET engineer to AI engineering | nothing | Skipped what was known, and found the hole in the learner's own evaluation. No outside source came up |
 | m04 "async is parallel", after a month | nothing | Tested the belief again in a new shape until it fell |

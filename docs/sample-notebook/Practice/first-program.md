@@ -1,29 +1,29 @@
-# اولین برنامه
+# The first program
 
-[برگشت به صفحهٔ اصلی](../Overview.md)
+[Back to the start page](../Overview.md)
 
-لازم نیست چیزی نصب کنی. این صفحه را در مرورگر باز کن:
+You don't need to install anything. Open this page in the browser:
 
 https://www.programiz.com/python-programming/online-compiler/
 
-هر چیزی در قسمت کد هست پاک کن، این یک خط را بنویس و اجرا کن:
+Delete whatever is in the code part, write this one line and run it:
 
 ```python
 print("Hello")
 ```
 
-باید در قسمت خروجی این را ببینی:
+You should see this in the output part:
 
 ```
 Hello
 ```
 
-## حالا نوبت توست
+## Now it's your turn
 
-برنامه را طوری تغییر بده که دو خط چاپ کند: در خط اول به خودت با اسم سلام کند، و در خط دوم یک چیزی که دوست داری را بگوید.
+Change the program so that it prints two lines: in the first it greets you by name, and in the second it says one thing you like.
 
-## از کجا بفهمم درست شد؟
+## How do I know it worked?
 
-در خروجی دو خط جدا می‌بینی و اسم خودت در خط اول است.
+You see two separate lines in the output, and your own name is in the first.
 
-اگر به‌جایش یک پیام خطا دیدی، اشکالی ندارد. متن خطا و کدت را همان‌طور که هست بفرست.
+If you see an error instead, that's fine. Send the error and your code just as they are.

@@ -1,33 +1,33 @@
-# اولین جمع
+# The first sum
 
-[برگشت به صفحهٔ اصلی](../Overview.md)
+[Back to the start page](../Overview.md)
 
-ویرایشگر آنلاین:
+Online editor:
 
 https://www.programiz.com/python-programming/online-compiler/
 
-## اول حدس بزن
+## Guess first
 
-قبل از اجرا بنویس فکر می‌کنی هر خط چه نشان می‌دهد:
+Before you run it, write down what you think each line shows:
 
 ```python
 print("120 + 80")
 print(120 + 80)
 ```
 
-بعد اجرا کن و با حدست مقایسه کن.
+Then run it and compare it with your guess.
 
-## بعد خودت بنویس
+## Then write one yourself
 
-یک خط اضافه کن که جمع این ستون را نشان بدهد:
+Add a line that shows the sum of this column:
 
-| تعداد چاپ |
+| Number of prints |
 |---|
 | 250 |
 | 400 |
 | 125 |
 | 300 |
 
-## از کجا بفهمم درست شد؟
+## How do I know it worked?
 
-همین چهار عدد را با ماشین‌حساب یا Excel جمع بزن. باید با عددی که برنامه نشان می‌دهد یکی باشد.
+Add up the same four numbers with a calculator or Excel. It should be the same as the number the program shows.

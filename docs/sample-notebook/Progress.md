@@ -1,22 +1,22 @@
-# چیزهایی که تا حالا بلدی
+# What you can do so far
 
-<!-- mentor:abdd3a41 -->
-[برگشت به صفحه‌ی اول](Overview.md)
+<!-- mentor:0fa8ec42 -->
+[Back to the start page](Overview.md)
 
-## این‌ها رو با کمی کمک انجام می‌دی
+## You can do these with some help
 
-- [جمع زدن عددها](Notes/text-and-numbers.md): بعد از مقایسه با دو خط نمونه، علامت‌ها را برداشتی و جمع درست شد: 1075 (2026-12-26)
-- [فرق متن و عدد](Notes/text-and-numbers.md): با زبان خودت توضیح دادی که علامت نقل‌قول یعنی این متن است و نباید حساب شود (2026-12-26)
-- اضافه کردن عدد به ستون: 225 را داخل کروشه و بعد از یک ویرگول گذاشتی؛ جمع 1300 شد و گفتی با Excel یکی بود (2026-12-26)
+- [Adding numbers up](Notes/text-and-numbers.md): After comparing it with the two example lines you took the quotation marks away and the sum came out right: 1075 (2026-12-26)
+- [Text or number](Notes/text-and-numbers.md): You explained in your own words that quotation marks mean this is text and is not to be worked out (2026-12-26)
+- Adding a number to a column: You put 225 inside the brackets, after a comma; the sum became 1300 and you said it was the same as in Excel (2026-12-26)
 
-## این‌ها رو همون موقع که دیدی انجام دادی
+## You've done these right after seeing them
 
-- نشان دادن متن با print: از روی یک نمونهٔ یک‌خطی، برنامه‌ای نوشتی که دو خط نشان می‌دهد؛ خودت فهمیدی برای خط دوم یک print دیگر لازم است (2026-12-26)
-- ستون عدد (list): از روی نمونه، ستون prints را با چهار عدد خودت ساختی و جمعش 1075 شد (2026-12-26)
+- Showing text with print: From a one-line example you wrote a program that shows two lines; you worked out yourself that the second line needs another print (2026-12-26)
+- A column of numbers (list): From the example you made the column prints with your own four numbers, and its sum was 1075 (2026-12-26)
 
-## اشتباه‌هایی که خوبه یادت بمونه
+## Mistakes worth remembering
 
-- **فکر می‌کردی:** print(Hello Mina) بدون علامت نقل‌قول کار می‌کند **درستش اینه:** متن باید بین دو علامت نقل‌قول باشد، وگرنه SyntaxError می‌گیری
-- **فکر می‌کردی:** جمعی که بین دو علامت نقل‌قول باشد هم حساب می‌شود **درستش اینه:** هر چه بین دو علامت باشد متن است و همان‌طور نشان داده می‌شود [متن و عدد](Notes/text-and-numbers.md)
-- **فکر می‌کردی:** عدد تازه را می‌شود بعد از کروشهٔ بسته نوشت **درستش اینه:** عدد تازه باید داخل کروشه باشد و با ویرگول از قبلی جدا شود
+- **You thought:** print(Hello Mina) works without quotation marks **It is:** Text has to stand between two quotation marks, or you get a SyntaxError
+- **You thought:** A sum between two quotation marks is worked out too **It is:** Whatever stands between two quotation marks is text and is shown as it is [Text and numbers](Notes/text-and-numbers.md)
+- **You thought:** A new number can be written after the closing bracket **It is:** A new number has to be inside the brackets, with a comma between it and the one before
 <!-- /mentor -->

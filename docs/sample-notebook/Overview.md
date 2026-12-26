@@ -1,23 +1,23 @@
-# برنامه‌نویسی از صفر
+# Programming from scratch
 
-<!-- mentor:b4775cef -->
-**هدفت:** با پایتون، جمع زدن ماهانهٔ ستون‌ها و کپی کردن عددها بین فایل‌های Excel را خودکار کنی
+<!-- mentor:413afd92 -->
+**What you're working towards:** Use Python to automate the monthly adding up of columns and copying of numbers between Excel files
 
-**کجا بودی:** ستون پنج‌تایی درست جمع زده شد. حالا نوبت خواندن متن خطاست.
+**Where you left off:** The column of five was added up correctly. Now it is time to read an error.
 
-## قدم بعدی
+## Next
 
-**این کار رو بکن:** [ویرگول قبل از 225 را عمداً پاک کن، متن خطا را بخوان و بعد برنامه را درست کن](Practice/read-an-error.md)
+**Do this:** [Take the comma before 225 out on purpose, read the error, and then mend the program](Practice/read-an-error.md)
 
-**وقتی درست شده که:** با زبان خودت می‌گویی خطا کدام خط را نشان داد و چه گفت، و برنامه دوباره 1300 می‌دهد
+**You'll know it worked when:** You can say in your own words which line the error pointed to and what it said, and the program gives 1300 again
 
-## بقیه‌ی دفتر
+## Find your way
 
-- [چیزهایی که تا حالا بلدی](Progress.md)
-- [اشتباه‌هایی که خوبه یادت بمونه](Progress.md)
-- [مرور](Review.md) (از 2026-12-27)
-- **یادداشت‌ها:** [متن و عدد](Notes/text-and-numbers.md)
-- **تمرین‌ها:** [خواندن متن خطا](Practice/read-an-error.md) · [یک ستون عدد](Practice/first-column.md) · [اولین جمع](Practice/first-sum.md) · [اولین برنامه](Practice/first-program.md)
+- [What you can do so far](Progress.md)
+- [Mistakes worth remembering](Progress.md)
+- [Review](Review.md) (from 2026-12-27)
+- **Notes:** [Text and numbers](Notes/text-and-numbers.md)
+- **Practice:** [Reading an error](Practice/read-an-error.md) · [A column of numbers](Practice/first-column.md) · [The first sum](Practice/first-sum.md) · [The first program](Practice/first-program.md)
 
-*آخرین به‌روزرسانی: 2026-12-26. این قسمت خودش تازه می‌شه؛ بقیه‌ی صفحه مال خودته.*
+*Last updated 2026-12-26. This part is kept up to date for you; the rest of the page is yours.*
 <!-- /mentor -->

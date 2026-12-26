@@ -1,40 +1,40 @@
-# متن و عدد
+# Text and numbers
 
-[برگشت به صفحهٔ اصلی](../Overview.md)
+[Back to the start page](../Overview.md)
 
-به زبان خود مینا:
+In Mina's own words:
 
-> علامت `"` به Python می‌گوید این متن است، حسابش نکن، همین‌جوری نشانش بده.
+> The mark `"` tells Python: this is text, don't work it out, just show it as it is.
 
-## مثال
+## Example
 
 ```python
 print("120 + 80")
 print(120 + 80)
 ```
 
-در خروجی:
+In the output:
 
 ```
 120 + 80
 200
 ```
 
-## جایی که اشتباه شد
+## Where it went wrong
 
-این خط جمع نزد و خود نوشته را نشان داد، چون همه‌اش بین `"` بود:
+This line did not add up. It showed the text itself, because all of it stood between `"`:
 
 ```python
 print("250 + 400 + 125 + 300")
 ```
 
-بدون `"` جواب شد 1075.
+Without `"` the answer was 1075.
 
-برعکسش هم هست: اگر `"` را از دور یک متن مثل Hello Mina برداری، SyntaxError می‌گیری.
+It goes the other way too: if you take the `"` away from around a text such as Hello Mina, you get a SyntaxError.
 
-## خودت را امتحان کن
+## Test yourself
 
-بدون اجرا بگو هر خط چه نشان می‌دهد:
+Without running it, say what each line shows:
 
 ```python
 print("7 + 3")
@@ -43,8 +43,8 @@ print("Total: 10")
 ```
 
 <details>
-<summary>جواب</summary>
+<summary>Answer</summary>
 
-خط اول خود `7 + 3` را نشان می‌دهد، خط دوم `10` و خط سوم `Total: 10`.
+The first line shows `7 + 3` itself, the second `10` and the third `Total: 10`.
 
 </details>
