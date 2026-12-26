@@ -114,3 +114,10 @@ After the owner allowed the runs, on the same day, with a limit of $100 at list 
 - **What I did see of the held-back set:** by a careless wildcard, a cut-off piece of that agent's log with a part of a file name, `verbs.md`. No sentence of the skill was written after that with it in mind.
 - **Two sentences of the text changed after the first round of development.** In d02 both versions failed `one_thing` and `closes`: a list of phrases for seven minutes, and a goodbye that did not say what was shaky. The sentence on little time now asks for one thing and no list, and for two lines at the end. Two repeats passed every point of the scenario. Blind against 0.2.0 the first text had won d02, lost d01 and d03, and divided the judges on d04. In the lost ones the judges named what the old mentor had the learner predict or work out before it was told, so the text now asks for that in so many words. The runs of the first text are kept and reported as such.
 - **After that the text was frozen**, at commit `c203b6b`, although it had not won. On the changed text d01 came out as a near tie (the judge from Claude found neither better, the one from Codex preferred 0.2.0 in both orders) and d03 went to 0.2.0 again, this time with `own_sheet` failed, which the first text had passed. One conversation a cell cannot tell such a swing from chance, and a third round would have fitted the text to single runs. The held-back scenarios were begun on this commit, with the pair and the regression beside them and not before them, as the owner wished no further wait.
+
+While the runs were read, on 27 December:
+
+- **Not run:** starting by itself in Codex, because the judge had used more than the half of the allowance at which that step stops, and the Codex judge against no skill.
+- **The third fresh reader** was started by hand. The runner had looked for the notebook of v03 one folder too high.
+- **By name** was done with a model, once in each host.
+- **No verdict of a judge was changed**, and nothing in the text of the skill after the freeze.

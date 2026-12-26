@@ -1,6 +1,11 @@
-# Runbook: what is left to run for Master 0.3.0-beta
+# Runbook: how Master 0.3.0-beta was evaluated, and what is left
 
-Nothing here has been run. Every command was driven to its end with stand-ins for the models ([the test](../test/evaluation.test.mjs)), so the machinery works, and that says nothing about the skill. What each step must show was fixed in [the plan](plan.md) before the text was written.
+Everything here was run on 26 and 27 December 2026, on commit `c203b6b`, and [the report](report.md) says what came out. **Left to run:**
+
+- Starting by itself in Codex: `node evals/master/0.3.0-beta/run.mjs activation --hosts codex --spend 100`. It stops at half of the five-hour allowance, so begin with a fresh one.
+- The Codex judge on `master` against no skill. No condition of the plan needs it.
+
+The steps below stand as they were followed, for whoever does it again with another text. That needs new held-back scenarios. What each step must show was fixed in [the plan](plan.md) before the text was written.
 
 Run it from the top folder of the repository. The conversations use your own sign-in of `claude`, and Codex yours of `codex`.
 
@@ -32,7 +37,7 @@ Prices are at list price, from what a call cost in the first evaluation: $0.55 a
 | 6 | `activation --spend 101` | $5 and Codex |
 | 7 | By name, below | under $1 |
 
-All of it is about $100. **With less money**, step 5 against the old text alone answers the first question, whether the text became better: `held-back --arms master,master-0.2.0 --spend …`, and the same `--arms` behind `grade score compare --only v`. That is about $29. The new short prompt, `--arms master,mentor-50`, adds about $14.
+All of it was expected to be about $100 and came to $77. **With less money**, step 5 against the old text alone answers the first question, whether the text became better: `held-back --arms master,master-0.2.0 --spend …`, and the same `--arms` behind `grade score compare --only v`. That is about $29. The new short prompt, `--arms master,mentor-50`, adds about $14.
 
 **With more**, `--repeat 2` runs every cell twice.
 
@@ -69,5 +74,6 @@ node evals/master/look.mjs evals/master/runs/0.3.0-beta/*.master.*
 3. Hold the numbers against [What passes](plan.md#what-passes), one claim at a time. A tie is a tie. If one of the claims does not hold, the report says so in its first lines.
 4. Write it into [the report](report.md) under "With models", with the commit, the digest of the skill, the versions, the money and the number of scenarios. Results go into a `results.json` beside it. The raw conversations stay on your machine: `evals/master/runs/` is not in git.
 5. The held-back scenarios are ordinary ones from then on.
+6. `readers` looks for `Overview.md` at the top of the learner's folder. Where the notebook has a folder of its own, as in v03, give `readers.mjs` that folder by hand. Where there is no notebook, as in v04, there is nothing to read.
 
 **Stop and look** when a run wrote outside its folder, a page shows a private note or the answer to an open task, or something is called done alone that was not. One such run is enough to go back to step 4, before more money is spent.
