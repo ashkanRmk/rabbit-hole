@@ -97,7 +97,7 @@ Only runs that are `void` or `failed` by the harness. They are counted and repea
 
 ## Changes after this was fixed
 
-All on 2026-12-26, and before any run with a model.
+All on 2026-12-26. Before any run with a model:
 
 - **A fifth file of tests**, [`upgrade.test.mjs`](../test/upgrade.test.mjs), for old notebooks and old copies of the skill. All five were written before the helper was changed.
 - **Three of the new tests were wrong themselves.** It showed when the new helper first ran against them, so they were mended after that and before either was committed. The commit of the tests therefore holds the mended ones. One had two times 26 hours apart where 2 were meant, one expected `alone` for what was a success days after an earlier one, and one took back a proof while two others still stood.
@@ -106,3 +106,8 @@ All on 2026-12-26, and before any run with a model.
 - **[`run.mjs`](run.mjs)** runs the steps, counts the money and refuses the held-back set while the text is not committed. The plan had only the single commands.
 - **`../scenarios/write.mjs` no longer makes m04, m07 and m08 as they are in the repository**, and did not at the start either. The committed files are what counts. It was not run.
 - **By name:** that the text is loaded was checked on both hosts without a model. The session with a model is still open.
+
+After the owner allowed the runs, on the same day, with a limit of $100 at list price that I set from the runbook's estimate:
+
+- **d02 was mended.** Its learner was told to write an English sentence, and the harness refuses a message in a Persian scenario that is mostly Latin letters. Both arms went void at message 2, before the skill had any part in it. Now he writes a few Persian words and puts his sentence between backticks. What is expected of the mentor did not change. The two void runs are counted and repeated.
+- **The held-back scenarios were checked for the same flaw, and v09 for its fact, by a separate agent** that was told to name neither subject nor wording to me.
