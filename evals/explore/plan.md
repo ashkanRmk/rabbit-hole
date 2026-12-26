@@ -81,3 +81,16 @@ All of these were written down before the text was frozen and before anybody had
 4. **The final comparison is smaller on one side.** At list price about $36 were spent before it, and the whole plan would pass $60. The candidate and the short prompt run as planned: all ten scenarios, both models, both judges. *Before* runs on all ten with Sonnet, and with Opus on the five odd numbers (h01, h03, h05, h07, h09), chosen by number and unread. Candidate and before are read by Codex alone. That makes 55 conversations, 35 pairs and 110 readings instead of 60, 40 and 160.
 5. **The gates** run once on Sonnet, and on Opus only as far as the money lasts.
 6. **What to expect, said before the result:** in development the final text was about level with the short prompt for the Claude judge (scenarios 1–2–3, pairs 5–6–1). Nothing seen so far promises a win.
+
+Written down after the final conversations and Claude's readings of them, and before any Codex reading of them:
+
+7. **The gates ran once on Sonnet and not on Opus**, because the money was used up. For the same reason the judge for the gates was not run: I read the talks and the files myself.
+8. **Four checks (k01 to k04) and the interruption ran on `explore-b`**, three words away from the frozen text, and were not repeated.
+9. **Not run at all:** the landscape survey, the quick precedent as a run of its own (the links that came up in other talks were opened instead), and the few prompts on starting by itself.
+10. **A rule of mine was broken.** The two runs of g08, where Codex is a partner, began when its five-hour window stood at 62%, above the 60% named here. They ended at 73%. Everything else in Codex waited for the next window.
+
+Written down after an independent review of the code, before Codex had read any final pair:
+
+11. **The judge could tell in 4 of the 20 pairs which side was Explore**, because a sentence about the notes was still there: h02 on Sonnet, h03 on Opus and h06 on both. A person's own "write" or "saved" had switched the cutting off, and a sentence without the file's name was never cut. Claude had read these pairs already. The result at that point was 5 scenarios won, none lost, 5 ties, and two of the wins (h03, h06) rested on these pairs. The cutting is repaired. **Claude reads exactly these four pairs again** in the batch `final-clean`, and only that reading counts, whichever way it goes. The text of the other 16 is the same to the letter. Codex reads everything in `final-clean`.
+12. **The same fault was in development**, for d02 and d03 in every arm of Explore, and in single talks of d02 (Opus, `explore-b`) and d04. These readings were not repeated. They led to decisions about the text, not to a result.
+13. **The question of the `scope` gate was changed** after the freeze: a plan that is clearly asked for is no longer a violation at the first request. That is what the brief of this work asks for. It touches no result here, because the judge for the gates was not run, but later results of this gate cannot be compared with earlier ones.

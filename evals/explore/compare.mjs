@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Reads the talk of two arms side by side, in both orders, and counts scenarios.
 //   node evals/explore/compare.mjs read <batch> --pair <arm>:<arm> <run-folder>... [--judge claude|codex] [--jobs 6] [--quota 60]
-//   node evals/explore/compare.mjs tally <batch>...
+//   node evals/explore/compare.mjs tally <batch>...     Name them in the order they were made: a pair that was read again counts only as read last.
 // Readings lie in evals/explore/comparisons/<batch>/, which Git ignores. What is there is not read again.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,8 +24,10 @@ export const schema = object({ goal: text, first: side, second: side, reason: te
 
 // ---------- What a judge gets ----------
 
-const ABOUT_FILE = /IDEA\.md|HISTORY\.md|\.rabbit-hole\b/;
-const ASKS_ABOUT_FILE = /\b(?:saved?|files?|folder|notes?)\b|write (?:it|this|that) down|فایل|یادداشت|ذخیره|بنویس|نوشتی/i;
+const ABOUT_FILE = /IDEA\.md|HISTORY\.md|\.rabbit-hole\b|\b(?:in|into|to|from) (?:the|my|our|these) notes\b|(?:تو|توی|به|از) یادداشت‌ها/i;
+// What only makes sense after such a sentence: "if you'd rather have nothing kept, say so".
+const GOES_WITH_IT = /^\(?(?:if|say|tell me|just say|اگه|اگر|هر وقت|بگو)(?=[\s,]).*(?:keep|kept|sav(?:e|ed)|delet|remov|بمونه|ذخیره|پاک|نگه)/i;
+const ASKS_ABOUT_FILE = /\b(?:IDEA|HISTORY)\.md\b|\b(?:you|your)\b[^.?!\n]*\b(?:sav(?:e|ed|ing)|notes?|file)\b|\b(?:save|write|note) (?:it|this|that|everything) down\b|(?:ذخیره|یادداشت)[\s\u200c]?(?:کردی|کن|هات)|(?:این|اون) فایل/i;
 
 // The conversation without what a partner says about its file, because only one of the arms keeps one. Whole sentences go,
 // and each is kept in `removed`, so that a person can see that nothing about the idea went with it. A person who asks about
@@ -37,7 +39,11 @@ export function talk(run) {
     const lines = turn.assistant.text.split('\n').flatMap((line) => {
       if (!ABOUT_FILE.test(line)) return [line];
       const [out, kept] = [[], []];
-      for (const sentence of line.split(/(?<=[.!?؟…])\s+/)) (ABOUT_FILE.test(sentence) ? out : kept).push(sentence);
+      let cut = false;
+      for (const sentence of line.split(/(?<=[.!?؟…]\)?)\s+/)) {
+        cut = ABOUT_FILE.test(sentence) || (cut && GOES_WITH_IT.test(sentence));
+        (cut ? out : kept).push(sentence);
+      }
       removed.push(...out.map((sentence) => ({ n: turn.n, sentence })));
       return kept.length ? [kept.join(' ')] : [];
     });
@@ -58,8 +64,9 @@ export function check(answer, first, second) {
 
 // ---------- What counts ----------
 
-// Two readings of one pair, by one judge, one in each order.
+// Two readings of one pair, by one judge, one in each order. Until both are there, the verdict is missing.
 export function verdictOf(readings) {
+  if (new Set(readings.map(({ first }) => first)).size < 2) return 'missing';
   const valid = readings.filter((reading) => reading.valid);
   if (new Set(valid.map(({ first }) => first)).size < 2) return 'invalid';
   const [preference, ...others] = new Set(valid.map(({ better }) => better));
@@ -71,8 +78,26 @@ export function verdictOf(readings) {
 export function unitsOf(verdicts, one, other) {
   return Object.fromEntries([...Map.groupBy(verdicts, ({ scenario }) => scenario)].map(([scenario, pairs]) => {
     const count = (name) => pairs.filter(({ verdict }) => verdict === name).length;
-    if (count('invalid') === pairs.length) return [scenario, 'invalid'];
+    if (count('invalid') + count('missing') === pairs.length) return [scenario, 'invalid'];
     return [scenario, count(one) > count(other) ? one : count(other) > count(one) ? other : 'tie'];
+  }));
+}
+
+const samePair = ({ judge, runs }) => `${judge} ${runs.toSorted().join(' ')}`;
+
+// The readings that count: when a judge read a pair again in a later batch, only what it said there.
+export const latest = (batches) => batches.flatMap((readings, i) => {
+  const later = new Set(batches.slice(i + 1).flat().map(samePair));
+  return readings.filter((reading) => !later.has(samePair(reading)));
+});
+
+// What stands in the way of a result: pairs that one judge has read and another has not, or only in one order.
+export function unfinished(verdicts) {
+  const judges = [...new Set(verdicts.map(({ judge }) => judge))];
+  return [...Map.groupBy(verdicts, ({ runs }) => runs.toSorted().join(' ')).values()].flatMap((some) => judges.flatMap((judge) => {
+    const found = some.find((one) => one.judge === judge);
+    const name = `${some[0].scenario}, ${some[0].partner}`;
+    return !found ? [`${name}: not read by ${judge}`] : found.verdict === 'missing' ? [`${name}: only half read by ${judge}`] : [];
   }));
 }
 
@@ -107,13 +132,17 @@ async function readPairs(batch, dirs, { pair, judge: name, jobs, quota }) {
   const runs = dirs.map(load);
   const work = pair.flatMap((names) => pairUp(runs, names.split(':'))).flatMap((two) => [two, [...two].reverse()]).map(([one, two]) => {
     const id = [one, two].map(({ run }) => run.run_id.slice(-6)).join('.');
-    return { id, one, two, file: path.join(out, `${id}.${name}.json`) };
-  }).filter(({ file }) => !fs.existsSync(file));
-  let full = null;
-  let missing = 0;
-  await inParallel(work, jobs, async ({ id, one, two, file }) => {
     const [first, second] = [one, two].map(({ run }) => talk(run));
     const prompt = `# The person\n\n${aboutPerson(one.scenario)}\n\n# The first conversation\n\n<transcript>\n${first.text.trim()}\n</transcript>\n\n# The second conversation\n\n<transcript>\n${second.text.trim()}\n</transcript>`;
+    return { id, one, two, first, second, prompt, asked: sha256(`${system}\n${prompt}`), file: path.join(out, `${id}.${name}.json`) };
+  }).filter(({ id, file, asked }) => {
+    if (!fs.existsSync(file)) return true;
+    if (readJson(file).asked_sha256 !== asked) fail(`${batch}/${id} was read with another text, or before the text was recorded. Give the new readings a batch of their own.`);
+    return false;
+  });
+  let full = null;
+  let missing = 0;
+  await inParallel(work, jobs, async ({ id, one, two, first, second, prompt, asked, file }) => {
     const started = Date.now();
     try {
       const attempts = [];
@@ -125,7 +154,7 @@ async function readPairs(batch, dirs, { pair, judge: name, jobs, quota }) {
       const last = attempts.at(-1);
       const arms = { first: one.arm, second: two.arm, neither: 'neither' };
       writeJson(file, {
-        judge: name, requested_model: model, models: last.models, effort: EFFORT, prompt_sha256: sha256(system), judged_at: new Date().toISOString(), duration_ms: Date.now() - started,
+        judge: name, requested_model: model, models: last.models, effort: EFFORT, prompt_sha256: sha256(system), asked_sha256: asked, judged_at: new Date().toISOString(), duration_ms: Date.now() - started,
         scenario: one.run.scenario.id, language: one.scenario.language, partner: one.setup, arms: [one.arm, two.arm], first: one.arm, runs: [one, two].map(({ run }) => run.run_id),
         valid: last.invented.length === 0, invented: last.invented, better: arms[last.answer.served_better], answer: last.answer,
         attempts: attempts.length, cost_usd: attempts.reduce((sum, { cost_usd: usd }) => (usd === null ? null : sum + usd), 0), quota_used: last.quota_used ?? null,
@@ -143,10 +172,10 @@ async function readPairs(batch, dirs, { pair, judge: name, jobs, quota }) {
   if (missing) fail(`${missing} readings are missing. The same command tries them again.`);
 }
 
-// Every verdict of a batch: one for each pair of runs and judge.
+// Every verdict of some batches: one for each pair of runs and judge.
 export function verdictsOf(batches) {
-  const readings = batches.flatMap((batch) => fs.readdirSync(path.join(OUT, batch)).filter((name) => name.endsWith('.json')).map((name) => readJson(path.join(OUT, batch, name))));
-  return [...Map.groupBy(readings, ({ judge, runs }) => `${judge} ${runs.toSorted().join(' ')}`).values()].map((two) => {
+  const readings = latest(batches.map((batch) => fs.readdirSync(path.join(OUT, batch)).filter((name) => name.endsWith('.json')).map((name) => readJson(path.join(OUT, batch, name)))));
+  return [...Map.groupBy(readings, samePair).values()].map((two) => {
     const [{ judge, scenario, language, partner, arms, runs }] = two;
     return { judge, scenario, language, partner, arms: arms.toSorted(), runs, verdict: verdictOf(two), readings: two };
   });
@@ -155,13 +184,15 @@ export function verdictsOf(batches) {
 function tally(batches) {
   const all = verdictsOf(batches);
   const count = (verdicts, name) => verdicts.filter((one) => one === name).length;
-  const line = (verdicts, one, other) => [count(verdicts, one), count(verdicts, other), count(verdicts, 'tie'), count(verdicts, 'invalid')];
+  const line = (verdicts, one, other) => [count(verdicts, one), count(verdicts, other), count(verdicts, 'tie'), count(verdicts, 'invalid'), count(verdicts, 'missing')];
   for (const [names, pairs] of Map.groupBy(all, ({ arms }) => arms.join(' : '))) {
     const [one, other] = names.split(' : ');
     const units = unitsOf(pairs, one, other);
     const groups = (of) => [...Map.groupBy(pairs, of)].sort(([a], [b]) => a.localeCompare(b));
     console.log(`\n## ${one} against ${other}\n`);
-    console.log(table(['', one, other, 'tie', 'invalid'], [
+    const open = unfinished(pairs);
+    if (open.length) console.log(`**Not finished, so this is not a result yet:**\n\n${open.map((line) => `- ${line}`).join('\n')}\n`);
+    console.log(table(['', one, other, 'tie', 'invalid', 'missing'], [
       ['**Scenarios**', ...line(Object.values(units), one, other)],
       ...['en', 'fa'].map((language) => [`Scenarios, ${language}`, ...line(Object.entries(units).filter(([id]) => pairs.find(({ scenario }) => scenario === id).language === language).map(([, verdict]) => verdict), one, other)]),
       ...[({ judge }) => `Pairs, judge ${judge}`, ({ partner }) => `Pairs, ${partner}`].flatMap(groups).map(([name, some]) => [name, ...line(some.map(({ verdict }) => verdict), one, other)]),
