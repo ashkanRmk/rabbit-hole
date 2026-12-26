@@ -108,7 +108,7 @@ Each line is a behaviour that a reader of a transcript could mark as present or 
 | 13 | Combining picks one direction as the base and adds the one or two best parts of others, saying where each came from | pstack | Averaging ideas gives an incoherent hybrid |
 | 14 | Comparing starts from the person's criteria. Before it, the partner raises what could be removed and what else the effort could buy | pstack, evidence review | Criteria written after the options justify a favourite. Reminders of opportunity cost have a small but replicated effect ([Maguire 2023][maguire]) |
 | 15 | When talk stops paying, the partner says what kind of question is left: one evidence could settle, one of taste, one for someone else, or one that only trying will answer | Pocock, pstack | More useful than a turn limit, and the best answer found to endless exploration |
-| 16 | Every ending is complete: abandoned, clearer or still open. There is no closing pitch, and no next skill is named unless asked. Since [wide first](#wide-first) most replies, though not a goodbye, end with directions to pick from | BMAD `forge-idea`, `interview-me` | The brief's measure of success |
+| 16 | Every ending is complete: abandoned, clearer or still open. There is no closing pitch, and no next skill is named unless asked. From [wide first](#wide-first) until [2026-12-26](#what-changed-on-2026-12-26) most replies ended with directions to pick from | BMAD `forge-idea`, `interview-me` | The brief's measure of success |
 | 17 | Summaries use the person's words, and the partner's proposals stay marked as proposals until taken up | Superpowers, BMAD | Keeps the person the author |
 | 18 | Saved notes ([superseded](#what-changed-on-2026-12-24)) and handoffs are written only on request. They carry a date, how well each claim is known, rejected directions with reasons, and what was left open on purpose | Pocock, Osmani, Superpowers | Receiving skills treat anything unmarked as decided |
 
@@ -238,6 +238,21 @@ Later the same day the owner tried the skill on an idea of their own, the first 
 | "When you mention it, name what you saved and never say that everything is there" | "Mention only where it is, never that it's all there; if asked, read it first" | The second wording of [saying what is saved](../evals/saving.md). It had failed by one sentence that can be read either way. It made no false claim about anything it named, and the old one had made three |
 
 The skill grew from about 1,100 words to about 1,800, against the aim of saying little. Every comparison with the bare model or the short prompt was made with the text before this. What was run on the new one is in [wide first](../evals/wide.md).
+
+## What changed on 2026-12-26
+
+The owner's next direction: Explore has to give more than the short prompt gives, seen from the talk alone, and be useful without the strongest model. The runs, the plan that was fixed before them and what came out are in [the report](../evals/explore/report.md).
+
+| Before | Now | Why |
+| --- | --- | --- |
+| Nothing on how to get past the first thought | One paragraph, *the second look*: what does the first thought take for granted, what else would explain the same things, what do their own words say side by side. If the first thought holds, say it and leave it there | This is where a skill could give more than a prompt. It names no methods |
+| *Tried and dropped:* six ways to look again (means and ends, a case with the same structure, a second explanation, taking something away, joining what was said, who else is touched) | Gone | They were in the first version. The same text without them won 4 of 6 development scenarios against it, so by the rule fixed beforehand they went. With them it took over more often: the judges named that 11 times, against 3 without them. It is the second time that a list of moves was taken out |
+| Two to four numbered directions at the end | End where the thought ends. Real choices only when they are stuck or ask where to go | The judges called the old talks repetitive 19 times, and the new ones once. The owner had asked for choices because one open question is hard to answer while an idea is vague. Choices still come when they help. The opening is told to stay wide, but in the final comparison the first replies were shorter than before and had fewer lists: [the numbers](../evals/explore/report.md#the-opening) |
+| Asked for a plan, it says first what is open, and gives it when asked again | It gives it at the first clear request, with what is open named in a line or two and carried along as open | The owner's decision. Having to ask twice was friction, and the person had already decided |
+| Notes hold everything that was thought in a turn | What the person said, and what deserves keeping from replies they have had. The coming reply goes in as one last line, *said last, perhaps unread* | The notes held thoughts that the person had never been told. After a reply that was cut off, the next session took them for things both had talked about |
+| Old detail stays in `IDEA.md` | It moves word for word to `.rabbit-hole/HISTORY.md`, is read back there, and then the short page points to it | After a year of notes nobody could find the idea in them |
+| How to make a survey stood in the core, for every talk | Two or three opened sources for a precedent. The survey is in a reference of its own, read when they ask what exists, and it stops when the next find would hardly change the answer | Most talks never need it |
+| *Tried and taken back:* stay with a gap once it is named, ask for the fact that could change the view, go a step further from what they find | Gone | The second tuning pass. The judge had found the lost talks wanting in exactly this, but with the sentences they were not preferred more often |
 
 ## Techniques
 

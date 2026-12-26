@@ -46,7 +46,7 @@ cp -R rabbit-hole-skills/skills/explore rabbit-hole-skills/skills/master ~/.clau
 
 ### Coming from the old `/rabbit-hole`
 
-The old skill is Explore now. Only its name and its title changed, and it reads the `IDEA.md` and `.rabbit-hole/` you have. Nothing has to be converted.
+The old skill is Explore now. It has a new name and a [rewritten text](research.md#what-changed-on-2026-12-26), and it reads the `IDEA.md` and `.rabbit-hole/` you have. Nothing has to be converted.
 
 1. Install in one of the two ways above.
 2. Look into the old folder, `~/.claude/skills/rabbit-hole` (Codex: `~/.agents/skills/rabbit-hole`). If you changed the text there, keep a copy.
@@ -82,18 +82,21 @@ To be asked the first and the last in no folder at all, copy the two lines that 
 
 - **Start:** type its name and what is on your mind. It can also start by itself.
 - **Continue:** start it again in the same folder. Give each idea a folder of its own.
-- **Stop:** say so, and it adds what the notes still miss. If you just close the window, only the last additions can be lost, because it saves as you talk.
-- **See what already exists:** ask for it, and it makes a survey with several agents. That takes time and money: 6, 7 and 18 minutes in the three we have seen, and $9 to $10 for the whole conversation in the two whose price we know.
-- **Move on:** ask for a summary to take elsewhere. Asked for code or a plan, it first says what is still open. Ask again and you get it.
+- **Stop:** say so, and it adds what the notes still miss.
+- **Closed in the middle?** Nothing special to do: start it again in the same folder. It saves before it answers, and the last line of the notes says what it was about to tell you, marked as perhaps unread. What can be lost is the message you had just sent, if the reply was cut off before the save, and anything the reply added beyond that line.
+- **Look something up:** it may open two or three pages when the answer could turn the idea. That is quick.
+- **See what already exists:** ask for it, and it makes a survey with several agents. That takes time and money: 6, 7 and 18 minutes in the three we have seen with an earlier text, and $9 to $10 for the whole conversation in the two whose price we know.
+- **Move on:** ask for a plan, a specification or code, and you get it at once, with a line or two on what is still open. Or ask for a summary to take elsewhere. Until you ask, it leaves first versions, features and schedules alone.
+- **Set the tone:** "just tell me what you think", "I want to find it myself", "enough questions". It goes with you.
 
 Ask for an outside view, and it puts one question to a separate agent: a second AI session that has not followed your talk. It is told to do that only when asked, because [our test](../evals/delegation-worth.md) could not show that it helps.
 
 ### What Explore writes
 
 - **`IDEA.md`**, in the working folder. It appears without asking you first, also when the skill starts by itself inside a code repository, and it is not added to `.gitignore`. It holds where the idea started, in your words, how it stands, what was ruled out and why, and what is open. The partner's own thoughts stand apart from yours. [An example](examples.md#the-notes).
-- **`.rabbit-hole/`**, beside it, only if long findings or a page to look at need a place.
+- **`.rabbit-hole/`**, beside it, only if something needs a place: a page to look at, long findings, or `HISTORY.md`. When the notes have grown too long to read, the old detail moves there word for word and `IDEA.md` points to it.
 
-It is told to write nothing else, to commit nothing, to keep your edits, and to leave an `IDEA.md` about something else alone. If it cannot save, it should say so.
+It is told to write nothing else, to commit nothing, to keep your edits, and to leave an `IDEA.md` about something else alone. If it cannot save, it should say so. These are instructions and not locks: a Markdown file cannot stop two sessions from overwriting each other, and nothing can save after the window is gone. The skill installs no hook, so nothing outside the model makes sure that a save happens. A hook could at most copy the raw conversation when a session ends, and your agent keeps that anyway. It cannot tell what was worth keeping.
 
 **If you want no notes**, say so in the talk. In the one test where somebody did not want the file found, it emptied it and saved nothing more. No setting turns the notes off for good, so say it each time. To delete them yourself:
 

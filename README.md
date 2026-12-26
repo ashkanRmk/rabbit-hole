@@ -9,7 +9,7 @@ Two skills for Claude Code and Codex. Each is a few pages of instructions, and e
 | | [Explore](skills/explore/SKILL.md) | [Master](skills/master/SKILL.md) |
 | --- | --- | --- |
 | **For** | An idea that isn't ready to be built | Something you want to be able to do |
-| **It is** | A thinking partner with views of its own, that leaves you directions to pick from | A mentor that starts with something you do today, and stops when you can do it alone |
+| **It is** | A thinking partner with views of its own, that looks a second time before it answers | A mentor that starts with something you do today, and stops when you can do it alone |
 | **It keeps** | `IDEA.md`, so you can carry on another day | A notebook you read, practise and review in: `Overview.md` is the first page |
 | **Say** | "I have a half-formed idea…" | "I want to learn…" |
 
@@ -27,7 +27,7 @@ Then open an empty folder and say what you want to learn or think about. By name
 
 In Codex you start it by name: `$rabbit-hole:master` or `$rabbit-hole:explore`.
 
-**Do you have the old `/rabbit-hole`?** It is now Explore, with the same text and the same `IDEA.md`. [How to move](docs/usage.md#coming-from-the-old-rabbit-hole). To install one skill without the plugin, update or remove: [everything about using them](docs/usage.md).
+**Do you have the old `/rabbit-hole`?** It is now Explore. It has been rewritten since, and goes on from the `IDEA.md` you have. [How to move](docs/usage.md#coming-from-the-old-rabbit-hole). To install one skill without the plugin, update or remove: [everything about using them](docs/usage.md).
 
 ## What Master does
 
@@ -58,7 +58,7 @@ Philip is simulated, and `[…]` marks a cut. This is the clearest of seven pair
 - **Both write files without asking.** Explore writes `IDEA.md` into the folder you are in, Master its notebook, in a new folder if yours is not empty. Neither adds them to `.gitignore`. Say that you want nothing kept, and they keep nothing.
 - **Your words go to the model behind your agent**, as always. The skills have no tracking and send nothing anywhere themselves. Think of the notes before you share or commit the folder.
 - **Master's program needs Python 3.8 or later.** macOS and most Linux systems have it. Without it the notebook is kept by hand, less protected.
-- **You may not need Explore for the talk alone.** In our tests an earlier text of it was no better than [a short prompt](docs/evidence.md) that keeps no notes.
+- **You may not need Explore for the talk alone.** In blind side-by-side talks with simulated people it came out ahead of [a short prompt](docs/evidence.md#the-present-text) with Claude Opus and no better with Claude Sonnet, and only one of the two judges saw a clear difference. It is slower than the prompt, which keeps no notes.
 - **Master is new.** It has been tested with simulated learners, in Claude Code and partly in Codex, on macOS. Whether real people learn better with it, nobody has measured. In our side-by-side talks it won two and lost two against a short prompt that also keeps notes. [What was tested, and what failed](evals/master/report.md).
 - **Nothing enforces their instructions.** A mentor can be wrong and sound sure. [Known limits](docs/evidence.md#known-limits).
 

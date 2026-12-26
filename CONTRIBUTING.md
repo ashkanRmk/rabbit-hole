@@ -1,6 +1,6 @@
 # Contributing
 
-There are two skills in [`skills/`](skills): [`explore`](skills/explore/SKILL.md), one file, and [`master`](skills/master/SKILL.md), a text with one reference and one Python script. That folder is all a user installs. Everything else is there to decide what belongs in it. Neither skill may need the other.
+There are two skills in [`skills/`](skills): [`explore`](skills/explore/SKILL.md), a text with two references that are read only when needed, and [`master`](skills/master/SKILL.md), a text with one reference and one Python script. That folder is all a user installs. Everything else is there to decide what belongs in it. Neither skill may need the other.
 
 | | |
 | --- | --- |
@@ -10,7 +10,8 @@ There are two skills in [`skills/`](skills): [`explore`](skills/explore/SKILL.md
 | [`GLOSSARY.md`](GLOSSARY.md) | The words used here. *Person* and *partner*, for example, have a fixed meaning |
 | [`evals/harness/`](evals/harness/README.md) | How conversations are run, blinded, judged and checked |
 | [`evals/scenarios/`](evals/scenarios/README.md) | The simulated people and their ideas |
-| [`evals/final.md`](evals/final.md), [`evals/asking.md`](evals/asking.md), [`evals/activation.md`](evals/activation.md), [`evals/saving.md`](evals/saving.md), [`evals/wide.md`](evals/wide.md) | The latest results on Explore. `wide.md` is the one on the present text |
+| [`evals/explore/`](evals/explore/report.md) | The present text of Explore: [the report](evals/explore/report.md), [the plan](evals/explore/plan.md) that was fixed before the runs, scenarios and tests |
+| [`evals/final.md`](evals/final.md), [`evals/asking.md`](evals/asking.md), [`evals/activation.md`](evals/activation.md), [`evals/saving.md`](evals/saving.md), [`evals/wide.md`](evals/wide.md) | Results on earlier texts of Explore |
 | [`evals/master/`](evals/master/report.md) | Everything about Master: [the report](evals/master/report.md), [the plan](evals/master/plan.md) that was fixed before the runs, scenarios, judges and tests |
 
 ## What helps most
@@ -39,7 +40,7 @@ In Master, whatever a program can guarantee belongs in `notebook.py` with a test
 You need Node 24.2 or later, and Python 3.8 or later for Master. There is nothing to install.
 
 ```bash
-node --test evals/harness/test/*.test.mjs evals/master/test/*.test.mjs
+node --test evals/harness/test/*.test.mjs evals/master/test/*.test.mjs evals/explore/test/*.test.mjs
 ```
 
 `PYTHON=/usr/bin/python3` in front runs Master's tests on another Python. macOS brings 3.9, and it has caught what a newer one let through.
