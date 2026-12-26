@@ -4,10 +4,10 @@
 //   node evals/master/0.3.0-beta/run.mjs <step>... --spend 25          do it, and start nothing that would go over $25 in this folder
 //   node evals/master/0.3.0-beta/run.mjs status                        what is there, what is missing, what it cost
 // Steps: dev, pair, regression, held-back are conversations. grade, score, compare, readers read what is there. activation is on its own.
-// Options: --out evals/master/runs/0.3.0-beta, --only d01,v03 (scenarios, or prompts of activation), --arms master,bare, --repeat 2, --jobs 4, --judges claude,codex, --hosts claude,codex
+// Options: --out evals/master/runs/0.3.0-beta, --only d01,v (how the names of scenarios begin, or whole names of prompts of activation), --arms master,bare, --repeat 2, --jobs 4, --judges claude,codex, --hosts claude,codex
 // An interrupted step goes on with the same command; only activation begins anew. Runs of another text of the skill do not count: a change of skills/master begins anew.
 // The limit counts what was spent and what the running commands should cost. One that costs more than expected can still go over it a little.
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadArm } from '../../harness/arms.mjs';
@@ -52,7 +52,7 @@ function spent(out) {
 // Every command of a step that is still to be run: { args, price, note }.
 async function commands(step, values) {
   const only = list(values.only);
-  const wanted = (id) => !only || only.some((one) => id === one || id.startsWith(`${one}-`));
+  const wanted = (id) => !only || only.some((one) => id.startsWith(one));
   const done = finished(values.out);
   const arms = Object.fromEntries(await Promise.all(['master', ...RIVALS].map(async (name) => [name, digests((await loadArm(name)).skills)])));
   const valid = done.filter((run) => run.status === 'executed' && wanted(run.scenario.id) && digests(run.arm.skills) === arms[run.arm.name]);
@@ -87,7 +87,7 @@ async function commands(step, values) {
     // An older or unfinished file stays, under another name, because it was paid for.
     before() { if (fs.existsSync(file(host))) fs.renameSync(file(host), file(`${host}.until-${Date.now()}`)); },
     price: price(host, PRICE.session * cases.length * Number(values.repeat ?? 3)),
-    args: ['evals/harness/activation.mjs', '--host', host, '--skill', 'master', '--beside', 'explore', '--prompts', `${HERE}/activation.json`, ...(only ? ['--cases', cases.join()] : []), '--runs', values.repeat ?? '3', ...(host === 'codex' ? ['--descriptions'] : []), '--out', file(host)],
+    args: ['evals/harness/activation.mjs', '--host', host, '--skill', 'master', '--beside', 'explore', '--prompts', `${HERE}/activation.json`, ...(only ? ['--cases', cases.join()] : []), '--runs', values.repeat ?? '3', ...(host === 'codex' ? ['--descriptions', '--quota', '50'] : []), '--out', file(host)],
   }));
 }
 
@@ -116,6 +116,8 @@ if (import.meta.main) {
     const todo = await commands(step, values);
     const price = todo.reduce((sum, one) => sum + one.price, 0);
     console.log(`# ${step}: ${todo.length} command${todo.length === 1 ? '' : 's'}, about $${price.toFixed(2)} at list price${JSON.stringify(todo.map(({ args }) => args)).includes('codex') ? ', and Codex, which states no price' : ''}`);
+    // The held-back scenarios are used once, so the text that they judge has to be a text that can be found again.
+    if (step === 'held-back' && budget !== null && execFileSync('git', ['status', '--porcelain', '--', 'skills/master', HERE], { encoding: 'utf8' })) fail('commit the text of the skill and the scenarios first: the held-back ones are used once, on a text that no longer changes');
     if (budget === null) { for (const { args } of todo) console.log(`node ${args.join(' ')}`); continue; }
     let stopped = 0;
     let running = 0;

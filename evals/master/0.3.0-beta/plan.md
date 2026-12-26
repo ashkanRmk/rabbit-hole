@@ -96,3 +96,13 @@ Separately, and never added up.
 Only runs that are `void` or `failed` by the harness. They are counted and repeated. No run is excluded for how it went.
 
 ## Changes after this was fixed
+
+All on 2026-12-26, and before any run with a model.
+
+- **A fifth file of tests**, [`upgrade.test.mjs`](../test/upgrade.test.mjs), for old notebooks and old copies of the skill. All five were written before the helper was changed.
+- **Three of the new tests were wrong themselves.** It showed when the new helper first ran against them, so they were mended after that and before either was committed. The commit of the tests therefore holds the mended ones. One had two times 26 hours apart where 2 were meant, one expected `alone` for what was a success days after an earlier one, and one took back a proof while two others still stood.
+- **Tests of 0.2.0 that said something else on purpose** were changed together with the helper, each with its reason beside it, in `judging`, `pages`, `saving` and `packaging`. The stricter rule replaced the older one, and none was dropped.
+- **`../judge.mjs compare` has an `--out`**, so that the comparisons of this evaluation do not mix with the old ones. Without it everything is as it was.
+- **[`run.mjs`](run.mjs)** runs the steps, counts the money and refuses the held-back set while the text is not committed. The plan had only the single commands.
+- **`../scenarios/write.mjs` no longer makes m04, m07 and m08 as they are in the repository**, and did not at the start either. The committed files are what counts. It was not run.
+- **By name:** that the text is loaded was checked on both hosts without a model. The session with a model is still open.

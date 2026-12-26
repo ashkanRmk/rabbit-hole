@@ -109,6 +109,7 @@ test('the runner says what it would do and spends nothing, until somebody names 
   assert.deepEqual([...plan.matchAll(/^# ([\w-]+): (\d+) commands/gm)].map(([, step, count]) => [step, Number(count)]), [['dev', 8], ['pair', 6], ['regression', 12], ['held-back', 60]]);
   for (const [, script, scenario] of plan.matchAll(/^node (\S+) .*--scenario (\S+)/gm)) assert.ok(fs.existsSync(path.join(REPO, script)) && fs.existsSync(path.join(REPO, scenario)), scenario);
   assert.ok(!fs.existsSync(out) && box.calls('partner').length === 0, 'nothing ran');
+  assert.match(go('held-back', '--only', 'v', '--arms', 'master,master-0.2.0').stdout, /^# held-back: 24 commands/m);
   for (const amount of ['0', 'all', '-3']) assert.equal(go('dev', '--spend', amount).status, 1, amount);
   assert.ok(!fs.existsSync(out));
 
