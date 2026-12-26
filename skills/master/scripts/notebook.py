@@ -15,7 +15,6 @@ DATA is JSON, as one argument or on standard input. Its fields are in ../referen
 import argparse
 import contextlib
 import datetime
-import difflib
 import hashlib
 import json
 import os
@@ -30,11 +29,12 @@ TRIED = {"repeated", "helped", "alone", "later", "elsewhere"}
 ALONE = {"alone", "later", "elsewhere"}
 KINDS = TRIED | {"seen", "self"}
 OURS = {"Notes", "Practice", "Projects", "Roadmap.md", "Resources.md", "Journal.md"}
-LONGEST = 600  # Of one text, so that what a fresh session reads stays small.
+LONGEST = 600  # Of one text, so that what a fresh session reads stays small. `finished` may be twice as long.
 FACTS = 20  # Of these, for the same reason.
-SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:sk|ghp|gho|xox[bap])[-_](?=[\w-]*\d)[\w-]{16,}|\bAKIA[0-9A-Z]{16}\b")
+SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:sk|ghp|gho|xox[bap])[-_](?:[\w-]*[-_])?(?=\w*\d)\w{16,}|\bAKIA[0-9A-Z]{16}\b")
 RIGHT_TO_LEFT = {"ar", "ckb", "fa", "he", "ps", "sd", "ug", "ur", "yi"}
 MARKED = re.compile(r"<!-- mentor:([0-9a-f]{8}) -->\n(.*?)\n?<!-- /mentor -->", re.S)
+WEB = re.compile(r"https?://", re.I)
 LINK = re.compile(r"\]\((?:<([^>\n]+)>|([^)\s]+))\)")
 
 LABELS = {
@@ -45,7 +45,7 @@ LABELS = {
         "resources": "Good sources", "journal": "Journal", "mistakes": "Mistakes worth remembering", "bare": "This one has no page of its own. Do it wherever you like, then come back to the chat and tell how it went.", "updated": "Last updated {}. This part is kept up to date for you; the rest of the page is yours.",
         "home": "Back to the start page", "try": "Try each one before you open the note. Looking first feels like knowing, and isn't. Start at the top and stop when you've had enough.",
         "from": "from {}", "check": "check with", "solid": "You can do these on your own, also later or somewhere new", "alone": "You've done these on your own once", "helped": "You can do these with some help",
-        "repeated": "You've done these right after seeing them", "seen": "You've seen these, not tried them yet", "self": "Only from what you said; not checked yet", "shaky": "These need another look", "believed": "You thought", "really": "It is", "again": "came back", "all": "All notes",
+        "repeated": "You've done these right after seeing them", "seen": "You've seen these, not tried them yet", "self": "Only from what you said; not checked yet", "shaky": "These need another look", "believed": "You thought", "really": "It is", "again": "came back", "all": "all",
         "yours": "You wrote this in the part above, so it was moved here and not lost", "empty": "Nothing here at the moment.",
     },
     "fa": {
@@ -55,7 +55,7 @@ LABELS = {
         "resources": "منبع‌های خوب", "journal": "دفترچه‌ی خاطرات یادگیری", "mistakes": "اشتباه‌هایی که خوبه یادت بمونه", "bare": "این یکی صفحه‌ی جدا نداره. هر جا راحتی انجامش بده، بعد بیا توی چت بگو چی شد.", "updated": "آخرین به‌روزرسانی: {}. این قسمت خودش تازه می‌شه؛ بقیه‌ی صفحه مال خودته.",
         "home": "برگشت به صفحه‌ی اول", "try": "هر کدوم رو اول خودت امتحان کن، بعد یادداشتش رو باز کن. از بالا شروع کن و هر جا خسته شدی بس کن.",
         "from": "از {}", "check": "جوابت رو با این بسنج:", "solid": "این‌ها رو خودت بلدی، بعد از چند روز یا یه جای تازه هم", "alone": "این‌ها رو یه بار تنهایی انجام دادی", "helped": "این‌ها رو با کمی کمک انجام می‌دی",
-        "repeated": "این‌ها رو همون موقع که دیدی انجام دادی", "seen": "این‌ها رو دیدی، ولی هنوز امتحان نکردی", "self": "این‌ها فقط از حرف خودته؛ هنوز بررسی نشده", "shaky": "این‌ها یه نگاه دیگه لازم دارن", "believed": "فکر می‌کردی", "really": "درستش اینه", "again": "دوباره پیش اومد", "all": "همه‌ی یادداشت‌ها",
+        "repeated": "این‌ها رو همون موقع که دیدی انجام دادی", "seen": "این‌ها رو دیدی، ولی هنوز امتحان نکردی", "self": "این‌ها فقط از حرف خودته؛ هنوز بررسی نشده", "shaky": "این‌ها یه نگاه دیگه لازم دارن", "believed": "فکر می‌کردی", "really": "درستش اینه", "again": "دوباره پیش اومد", "all": "همه",
         "yours": "این رو توی قسمت بالا نوشته بودی؛ اومد اینجا که گم نشه", "empty": "فعلاً چیزی اینجا نیست.",
     },
 }
@@ -101,18 +101,20 @@ def texts(value):
             yield from texts(inner)
 
 
-def tidy(value):
-    """One line each, because these texts become lines of a page. Half a character, which JSON allows, becomes a question mark."""
+def clean(value, one_line=False):
+    """Half a character, which JSON allows, becomes a question mark. What stands on a page is one line; `private` does not."""
     if isinstance(value, str):
-        return " ".join(value.encode("utf-8", "replace").decode("utf-8").split())
+        value = value.encode("utf-8", "replace").decode("utf-8")
+        need(not one_line or not re.search(r"```|\n[ \t]+\S", value.strip()), f"code of several lines belongs on a page, and here a link to it: {value.strip()[:60]}...")
+        return " ".join(value.split()) if one_line else value
     if isinstance(value, dict):
-        return {tidy(key): tidy(inner) for key, inner in value.items()}
-    return [tidy(inner) for inner in value] if isinstance(value, list) else value
+        return {clean(key, one_line): clean(inner, one_line and key != "private") for key, inner in value.items()}
+    return [clean(inner, one_line) for inner in value] if isinstance(value, list) else value
 
 
 ABOUT_SKILL = {"title": str, "note": (str, type(None)), "ask": (str, type(None)), "important": bool}
 SHAPES = {  # Of a field that is an object, or of each entry of a list.
-    "now": {"task": str, "link": (str, type(None)), "done_when": str, "why": str, "minutes": (int, float, str), "left_off": str, "help": list, "private": str},
+    "now": {"task": str, "help": list, "minutes": (int, float, str, type(None)), **dict.fromkeys(("link", "done_when", "why", "left_off", "private"), (str, type(None)))},
     "evidence": {"skill": str, "kind": str, "did": str, "ok": bool, "help": list, "allowed": (list, str), "ref": str, **ABOUT_SKILL},
     "mistakes": {"id": str, "believed": str, "really": str, "state": str, "note": (str, type(None))},
     "retract": {"evidence": str, "why": str},
@@ -171,16 +173,18 @@ def check(data, strict):
 def validate(data, state, day):
     """What is new, against what is known so far."""
     check(data, True)
+    need(len(data.get("finished") or "") <= 2 * LONGEST, f"keep 'finished' under {2 * LONGEST} characters")
     for text in texts({name: value for name, value in data.items() if name != "labels"}):
-        need(len(text) <= LONGEST, f"keep each text under {LONGEST} characters and put the rest in a note: {text[:60]}...")
+        need(len(text) <= LONGEST or text == data.get("finished"), f"keep each text under {LONGEST} characters and put the rest in a note: {text[:60]}...")
         need(not SECRET.search(text), "this looks like a key or password, which does not belong in the notebook")
     facts = {**state["facts"], **data.get("facts", {})}
     need("facts" not in data or sum(value is not None for value in facts.values()) <= FACTS, f"more than {FACTS} facts would hide the older ones from the next mentor. Forget one with null, or join some: {', '.join(state['facts'])}")
-    paths = [((data.get("now") or {}).get("link"), "now.link")] + [(item.get("note"), "note") for item in [*data.get("evidence", []), *data.get("mistakes", []), *data.get("skills", {}).values()]] + [(item.get("ref"), "ref") for item in data.get("evidence", [])]
-    for path, what in paths:
+    link = (data.get("now") or {}).get("link")
+    for path, what in [(link, "now.link")] * (not WEB.match(link or "")) + [(item.get("note"), "note") for item in [*data.get("evidence", []), *data.get("mistakes", []), *data.get("skills", {}).values()]]:
         if path:
             inside(path, what)
     for item in data.get("evidence", []):
+        need(not re.match(r"[/\\~]|[A-Za-z]:", item.get("ref", "")), "'ref' is a path seen from the notebook, or it says nothing on another machine")
         kind, name = item["kind"], item["skill"]
         need(not (kind in ALONE and item.get("help")), f"{name}: with help it is 'helped', not {kind!r}")
         if kind == "later":
@@ -196,7 +200,7 @@ def validate(data, state, day):
 # ---------- From the log to the state ----------
 
 def fresh():
-    return {"title": "", "lang": "en", "labels": {}, "goal": {}, "now": None, "skills": {}, "mistakes": {}, "facts": {}, "decisions": [], "finished": None}
+    return {"title": "", "lang": "en", "labels": {}, "goal": {}, "now": None, "skills": {}, "mistakes": {}, "facts": {}, "decisions": [], "finished": None, "reached": [], "links": []}
 
 
 def skill_of(state, name):
@@ -204,6 +208,12 @@ def skill_of(state, name):
 
 
 def apply(state, data, record, on):
+    goal = data.get("goal", {}).get("text")
+    if state["finished"] and goal and goal != state["goal"].get("text") and not data.get("finished"):  # A new goal: what was reached stays reached.
+        state["reached"].append({"goal": state["goal"].get("text") or state["title"], "finished": state["finished"], "on": state["on"]})
+        state.update(goal={}, finished=None)
+    if data.get("finished"):
+        state["on"] = on
     for name in ("title", "lang", "finished"):
         if name in data:
             state[name] = data[name]
@@ -211,6 +221,9 @@ def apply(state, data, record, on):
         state[name].update(data.get(name, {}))
     if "now" in data or data.get("finished"):  # Whoever is done has nothing open.
         state["now"] = data.get("now")
+        link = (state["now"] or {}).get("link")
+        if link:
+            state["links"] = [link] + [one for one in state["links"] if one != link]
     for name, value in data.get("facts", {}).items():
         if value is None:
             state["facts"].pop(name, None)
@@ -280,7 +293,7 @@ class Notebook:
     def load(self):
         """Every line that can be read, in order. The others stay in the file and are reported."""
         self.problems, self.ids, self.state, self.rev, self.on, self.newer = [], {}, fresh(), 0, None, False
-        raw = self.log.read_bytes()
+        raw, seen = self.log.read_bytes(), set()
         self.torn = bool(raw) and not raw.endswith(b"\n")
         for number, line in enumerate(raw.split(b"\n"), 1):
             if not line.strip():
@@ -291,11 +304,14 @@ class Notebook:
                     self.newer = True
                     self.problems.append(f"line {number} of .master/events.jsonl was written by a newer version of this skill. Update the skill; until then nothing is saved here")
                     continue
-                if record["id"] in self.ids:
+                data = clean(record["data"])
+                key = digest(json.dumps([str(record["id"]), data], sort_keys=True))  # Of a line written by hand, the id alone may not be unique.
+                if key in seen:
                     continue
                 on = datetime.date.fromisoformat(record["at"][:10]).isoformat()
-                check(record["data"], False)
-                apply(self.state, record["data"], str(record["id"])[:8], on)
+                check(data, False)
+                apply(self.state, data, key[:8], on)
+                seen.add(key)
             except (ValueError, KeyError, TypeError, AttributeError, Refused) as error:
                 self.problems.append(f"line {number} of .master/events.jsonl cannot be used ({error}). It is still in the file, but what it said is missing here")
                 continue
@@ -303,6 +319,13 @@ class Notebook:
             self.on = on
             self.ids[record["id"]] = self.rev
         return self
+
+    def card(self):
+        try:
+            self.load()
+        except OSError as error:
+            return {"folder": str(self.root), "cannot_be_read": str(error)}
+        return {"folder": str(self.root), "title": self.state["title"], "last_saved": self.on}
 
     # ---------- Writing ----------
 
@@ -349,13 +372,13 @@ class Notebook:
         """Brings everything that is made from the log up to date, and says what could not be. The log is written by now, so nothing here may fail."""
         result = {**more, "rev": self.rev, "folder": str(self.root)}
         try:
-            before = self.seen().get("files", {})
+            before, news = self.seen().get("files", {}), self.changes(None)
             result.update(self.refresh())
             write(self.meta / "state.json", json.dumps({"about": "Made from events.jsonl, the only record of progress. If they differ, events.jsonl is right.", **self.summary()}, ensure_ascii=False, indent=1) + "\n")
             files = self.files()
             if keep_news:  # Only opened: what the learner changed stays news until the next save.
-                files = {**before, **{name: files[name] for name in result.get("pages", []) if name in files}}
-            write(self.meta / "seen.json", json.dumps({"rev": self.rev, "blocks": self.blocks, "files": files}, ensure_ascii=False) + "\n")
+                files = {**before, **{name: files[name] for name in result.get("pages", []) if name in files and name not in news}}
+            write(self.meta / "seen.json", json.dumps({"rev": self.rev, "title": self.readable(self.state["title"]), "blocks": self.blocks, "files": files}, ensure_ascii=False) + "\n")
             result.update({name: found for name, found in (("problems", self.problems), ("fix", self.fix())) if found})
         except Exception as error:  # Whatever it was, it must not hide that the progress is safe.
             result["pages_not_updated"] = f"{type(error).__name__}: {error}"
@@ -366,11 +389,12 @@ class Notebook:
     # ---------- The pages ----------
 
     def refresh(self):
-        seen = self.seen().get("blocks", {})
+        before = self.seen()
+        seen = before.get("blocks", {})
         self.blocks, kept, wrote, failed = {}, [], [], []
         for name, (title, body) in self.pages().items():
             try:
-                result = put(self.root / name, title, body, seen.get(name), self.label("yours"))
+                result = put(self.root / name, title, body, seen.get(name), self.label("yours"), before.get("title") if name == "Overview.md" else None)
             except (OSError, ValueError) as error:  # One page that cannot be written keeps no other from it.
                 failed.append(f"{name} is not UTF-8 text and was left alone" if isinstance(error, ValueError) else str(error))
                 if name in seen:
@@ -385,7 +409,7 @@ class Notebook:
 
     def there(self, name):
         try:
-            return (self.root / name).exists()
+            return bool(WEB.match(str(name))) or (self.root / name).exists() or (self.root / str(name).split("#")[0]).is_file()
         except (OSError, ValueError):  # Not a name that a file can have.
             return False
 
@@ -401,8 +425,10 @@ class Notebook:
         """Only to what is there. Without the file it is plain text."""
         if not name or not self.there(name):
             return title or name
-        shown = (title or self.heading(name)).replace("[", "(").replace("]", ")")
-        target = re.sub(r"[\s()<>%#?]", lambda found: urllib.parse.quote(found[0], safe=""), name)
+        shown = re.sub(r"(?<!\\)[][]", r"\\\g<0>", title or self.heading(name))
+        whole = WEB.match(name) or (self.root / name).exists()
+        path, part = (name, "") if whole else (name.split("#")[0], "#" + name.split("#", 1)[1])
+        target = re.sub(r"[\s()<>]" if WEB.match(name) else r"[\s()<>%#?]", lambda found: urllib.parse.quote(found[0], safe=""), path) + part.replace(" ", "%20")
         return f"[{shown}]({target})"
 
     def heading(self, name):
@@ -416,7 +442,7 @@ class Notebook:
     def pages_in(self, folder):
         found = [name for name in (path.relative_to(self.root).as_posix() for path in self.markdown()) if name.startswith(folder + "/")]
         # What was worked on last comes first, by the record and not by the date of a file, which a copy changes.
-        used = [skill["note"] for skill in sorted(self.state["skills"].values(), key=lambda s: s["evidence"][-1]["on"] if s["evidence"] else "", reverse=True)]
+        used = [link.split("#")[0] for link in self.state["links"]] + [skill["note"] for skill in sorted(self.state["skills"].values(), key=lambda s: s["evidence"][-1]["on"] if s["evidence"] else "", reverse=True)]
         return sorted(found, key=lambda name: (used.index(name) if name in used else len(used), name))
 
     def reviews(self):
@@ -460,17 +486,17 @@ class Notebook:
         notes = self.pages_in("Notes")
         for name, found in (("projects", self.pages_in("Projects")), ("notes", notes), ("practice", self.pages_in("Practice"))):
             if found:
-                more = f" · [{t('all')}](Progress.md)" if name == "notes" and len(found) > 6 else ""
+                more = f" · [{t('all')}](Progress.md)" if len(found) > 6 else ""
                 around.append(strong(name, " · ".join(self.link(file) for file in found[:6]) + more))
         if around:
             home += [f"## {t('around')}", "\n".join(f"- {line}" for line in around)]
         home.append(f"*{t('updated', self.on)}*")
         pages = {"Overview.md": (s["title"], "\n\n".join(home)), **others}
-        return {name: (title, self.readable(body)) for name, (title, body) in pages.items()}
+        return {name: (self.readable(title), self.readable(body)) for name, (title, body) in pages.items()}
 
     def readable(self, body):
-        """A comment that was only quoted stays visible. In a right-to-left language a line that begins with a Latin word is told to run from the right."""
-        body = body.replace("<!--", "&lt;!--")
+        """A tag that was only quoted stays visible. In a right-to-left language a line that begins with a Latin word is told to run from the right."""
+        body = re.sub(r"(`[^`\n]*`)|<(?=[A-Za-z/!])", lambda found: re.sub(r"<(?=!-- /?mentor)", "&lt;", found[1]) if found[1] else "&lt;", body)
         if re.split(r"[-_]", self.state["lang"].lower())[0] not in RIGHT_TO_LEFT:
             return body
         return re.sub(r"^((?:[-#>]+ )?)(?=[^\w\n]*[A-Za-z])", "\\1\u200f", body, flags=re.M)
@@ -478,7 +504,7 @@ class Notebook:
     def lists(self, reviews):
         """Progress.md and Review.md. Once made they are always made again, or they would go on saying what was taken back."""
         s, t = self.state, self.label
-        pages, notes = {}, self.pages_in("Notes")
+        pages = {}
         back = f"[{t('home')}](Overview.md)"
         if reviews:
             lines = [f"- **{t('from', date)}:** {skill['ask'] or skill['title']}" + (f" ({t('check')} {self.link(skill['note'])})" if skill["note"] and self.there(skill["note"]) else "") for date, skill, _ in reviews]
@@ -494,8 +520,12 @@ class Notebook:
         if s["mistakes"]:
             lines = [f"- **{t('believed')}:** {m['believed']} **{t('really')}:** {m['really']}" + (f" ({t('again')}, {m['on']})" if m["state"] == "back" else "") + (f" {self.link(m['note'])}" if m.get("note") and self.there(m["note"]) else "") for m in s["mistakes"].values() if m.get("believed") and m.get("really")]
             progress += [f"## {t('mistakes')}", "\n".join(lines)]
-        if len(notes) > 6:
-            progress += [f"## {t('all')}", "\n".join(f"- {self.link(name)}" for name in notes)]
+        if s["reached"]:
+            progress += [f"## {t('met')}", "\n".join(f"- **{one['goal']}** ({one['on']}): {one['finished']}" for one in s["reached"])]
+        for label, folder in (("projects", "Projects"), ("notes", "Notes"), ("practice", "Practice")):
+            found = self.pages_in(folder)
+            if len(found) > 6:
+                progress += [f"## {t(label)}", "\n".join(f"- {self.link(name)}" for name in found)]
         if len(progress) == 1 and self.made("Progress.md"):
             progress.append(t("empty"))
         if len(progress) > 1:
@@ -504,34 +534,37 @@ class Notebook:
 
     # ---------- What changed, and what is broken ----------
 
-    def markdown(self):
-        for folder, folders, names in os.walk(self.root):
+    def markdown(self, only=(".",), ending=".md"):
+        for folder, folders, names in (found for start in only for found in os.walk(self.root / start)):
             folders[:] = sorted(name for name in folders if not name.startswith(".") and name not in ("node_modules", "bin", "obj", "venv") and not is_notebook(pathlib.Path(folder, name)))
             for name in sorted(names):
-                if name.endswith(".md") and not name.startswith("."):
+                if name.endswith(ending) and not name.startswith("."):
                     yield pathlib.Path(folder, name)
 
     def files(self):
         """What cannot be read is left out: it is no page anybody could open."""
         found = {}
-        for path in self.markdown():
+        for path in [*self.markdown(), *self.markdown(("Practice", "Projects"), "")][:500]:
             with contextlib.suppress(OSError):
-                found[path.relative_to(self.root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+                if path.stat().st_size < 1_000_000:
+                    found[path.relative_to(self.root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
         return found
 
-    def changes(self):
-        """Since the last save, whoever changed them: the learner, or the mentor."""
+    def changes(self, longest=10):
+        """Since the last save, whoever changed them: the learner, or the mentor. With None, only the names."""
         before, files = self.seen().get("files"), self.files()
-        if before is None:
-            return {}
-        changed = [name for name, value in files.items() if before.get(name) != value]
-        gone = [name for name in before if name not in files]
-        return {"changed_since_last_save": {"changed": changed[:10], "gone": gone[:10]}} if changed or gone else {}
+        changed = [name for name, value in files.items() if before.get(name) != value] if before is not None else []
+        gone = [name for name in before if name not in files] if before is not None else []
+        if longest is None:
+            return changed
+        cut = lambda names: names[:longest] + ([f"and {len(names) - longest} more"] if len(names) > longest else [])
+        return {"changed_since_last_save": {"changed": cut(changed), "gone": cut(gone)}} if changed or gone else {}
 
     def seen(self):
         try:
-            return json.loads((self.meta / "seen.json").read_text("utf-8"))
-        except (OSError, ValueError):
+            seen = json.loads((self.meta / "seen.json").read_text("utf-8"))
+            return seen if isinstance(seen["files"], dict) and isinstance(seen["blocks"], dict) else {}
+        except (OSError, ValueError, KeyError, TypeError):
             return {}
 
     def fix(self):
@@ -558,12 +591,12 @@ class Notebook:
             by_level.setdefault(level(skill), []).append(name)
         mistakes = sorted(((name, m) for name, m in s["mistakes"].items() if m["state"] != "fixed"), key=lambda item: item[1]["on"], reverse=True)
         return {
-            "rev": self.rev, "title": s["title"], "lang": s["lang"], "today": today, "last_saved": self.on, "goal": s["goal"], "now": s["now"], "finished": s["finished"],
+            "rev": self.rev, "title": s["title"], "lang": s["lang"], "today": today, "last_saved": self.on, "goal": s["goal"], "now": s["now"], "finished": s["finished"], **({"reached": [one["goal"] for one in s["reached"][-5:]]} if s["reached"] else {}),
             "facts": dict(list(s["facts"].items())[-FACTS:]), "decisions": s["decisions"][-3:], **({"older_decisions": len(s["decisions"]) - 3} if len(s["decisions"]) > 3 else {}),
             "skills": {name: names[:12] + ([f"and {len(names) - 12} more"] if len(names) > 12 else []) for name, names in by_level.items()},
             "review_waiting": len(waiting), "review_first": [{"skill": name, "since": date, "ask": skill["ask"], "level": level(skill)} for date, skill, name in waiting[:3]],
-            "mistakes": {name: {key: m.get(key) for key in ("believed", "really", "state")} for name, m in mistakes[:4]}, **({"more_mistakes": len(mistakes) - 4} if len(mistakes) > 4 else {}),
-            "fixed_mistakes": dict([(name, m.get("believed")) for name, m in s["mistakes"].items() if m["state"] == "fixed"][-6:]),  # One of them may come back.
+            "mistakes": {name: {key: m.get(key) for key in ("believed", "really", "state")} for name, m in mistakes[:4]}, **({"more_mistakes": [name for name, _ in mistakes[4:24]]} if len(mistakes) > 4 else {}),
+            "fixed_mistakes": dict(sorted(((name, m.get("believed")) for name, m in s["mistakes"].items() if m["state"] == "fixed"), key=lambda item: s["mistakes"][item[0]]["on"])[-6:]),  # One of them may come back.
         }
 
     def open(self):
@@ -610,21 +643,23 @@ def write(path, text):
             partial.unlink()
 
 
-def put(path, title, body, last, yours):
-    """Replaces the marked part of a page and touches nothing else. Returns None, "written" or "kept"."""
+def put(path, title, body, last, yours, old_title=None):
+    """Replaces the marked part of a page, and the heading if it is still the old one, and touches nothing else. Returns None, "written" or "kept"."""
     block = f"<!-- mentor:{digest(body)[:8]} -->\n{body}\n<!-- /mentor -->"
     if not path.exists():
         write(path, f"# {title}\n\n{block}\n")
         return "written"
     raw = path.read_bytes().decode("utf-8")
-    text = raw.replace("\r\n", "\n")
+    text = before = raw.replace("\r\n", "\n")
+    if old_title and old_title != title and text.startswith(f"# {old_title}\n"):
+        text = f"# {title}\n" + text[len(old_title) + 3:]
     found = MARKED.search(text)
     result = "written"
     if found:
         after = text[found.end():]
         if digest(found[2])[:8] != found[1]:  # The learner wrote in the marked part.
-            old = [] if last is None else last.split("\n")
-            theirs = [line[2:] for line in difflib.ndiff(old, found[2].split("\n")) if line.startswith("+ ") and line[2:].strip() and line[2:] not in body.split("\n")]
+            ours = {*(last or "").split("\n"), *body.split("\n")}
+            theirs = [line for line in found[2].split("\n") if line.strip() and line not in ours]
             if theirs:
                 after = f"\n\n**{yours}:**\n\n" + "\n".join(theirs) + after
                 result = "kept"
@@ -633,7 +668,7 @@ def put(path, title, body, last, yours):
         head = re.match(r"\s*# .*\n", text)
         cut = head.end() if head else 0
         new = f"{text[:cut]}\n{block}\n{text[cut:]}"
-    if new == text:
+    if new == before:
         return None
     if path.read_bytes().decode("utf-8") != raw:
         raise OSError(f"{path.name} is being edited right now")
@@ -651,18 +686,18 @@ def is_notebook(folder):
 
 
 def find(folder, named):
-    """This folder and those directly below it, or else the one it lies in. A folder that was named is meant alone if it is a notebook."""
-    if is_notebook(folder) and named:
+    """This folder, or else the one it lies in, and those directly below. A folder that was named is meant alone, and nothing above it."""
+    need(folder.is_dir(), f"there is no folder {folder}")
+    if named and is_notebook(folder):
         return [folder]
-    here = [folder] if is_notebook(folder) else []
-    above = [] if here else [place for place in list(folder.parents)[:3] if is_notebook(place)][:1]
-    return above or here + (sorted(p for p in folder.iterdir() if is_notebook(p)) if folder.is_dir() else [])
+    here = [place for place in [folder, *([] if named else list(folder.parents)[:3])] if is_notebook(place)][:1]
+    return here + sorted(place for place in folder.iterdir() if is_notebook(place))
 
 
 def only(folder, named):
     found = find(folder, named)
     need(found, f"no notebook in {folder}")
-    need(len(found) == 1, "several notebooks here, so name one with --in: " + ", ".join("." if p == folder else p.name for p in found))
+    need(len(found) == 1, "several notebooks here, so name one with --in: " + ", ".join(os.path.relpath(p, folder) for p in found))
     return Notebook(found[0])
 
 
@@ -699,7 +734,7 @@ def main(argv=None):
                 data = json.loads(args.what or sys.stdin.buffer.read().decode("utf-8"))
             except ValueError as error:
                 raise Refused(f"what came in is not JSON: {error}")
-            data = tidy(data)
+            data = clean(data, one_line=True)
         if args.command == "start":
             result = start(folder, data)
         elif args.command == "save":
@@ -709,8 +744,7 @@ def main(argv=None):
             result = only(folder, args.folder).about(args.what)
         else:
             found = find(folder, args.folder)
-            result = Notebook(found[0]).open() if len(found) == 1 else {"notebooks": [
-                {"folder": str(p), "title": book.state["title"], "last_saved": book.on} for p in found for book in [Notebook(p).load()]]}
+            result = Notebook(found[0]).open() if len(found) == 1 else {"notebooks": [Notebook(p).card() for p in found]}
     except Refused as error:
         print(json.dumps({"saved": False, "error": str(error)}, ensure_ascii=False))
         return 3 if isinstance(error, Conflict) else 1

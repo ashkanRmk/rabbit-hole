@@ -197,3 +197,35 @@ test('a comment that is quoted is seen on the page, and kept as it was in the re
   save(3, { now: { task: 'Next' } });
   assert.doesNotMatch(read('Overview.md'), /Hide a line/);
 });
+
+test('code and tags in a text are shown as they are', (t) => {
+  const { save, read, write } = filled(t);
+  write('Practice/a.md', `# A\n\n${home}\n`);
+  save(2, { now: { task: 'Say what nums[-1] gives', link: 'Practice/a.md#two', done_when: 'a <h1> shows, and `<b>` too, if a < b' } });
+  const page = read('Overview.md');
+  assert.match(page, /\[Say what nums\\\[-1\\\] gives\]\(Practice\/a\.md#two\)/);
+  assert.match(page, /a &lt;h1> shows, and `<b>` too, if a < b/);
+});
+
+test('a task may lie on the web', (t) => {
+  const { save, read } = filled(t);
+  const { out } = save(2, { now: { task: 'Play', link: 'https://example.org/a?b=1#c' } });
+  assert.equal(out.fix, undefined);
+  assert.match(read('Overview.md'), /\[Play\]\(https:\/\/example\.org\/a\?b=1#c\)/);
+});
+
+test('with many exercises each is still reached, the last one first', (t) => {
+  const b = filled(t);
+  for (let i = 0; i < 9; i++) b.write(`Practice/p${i}.md`, `# P${i}\n\n${home}\n`);
+  b.save(2, { now: { task: 'Go on', link: 'Practice/p8.md' } });
+  const steps = reach(b);
+  for (let i = 0; i < 9; i++) assert.ok(steps.get(`Practice/p${i}.md`) <= 2, `p${i}`);
+  assert.match(b.read('Overview.md'), /\*\*Practice:\*\* \[P8\]/);
+});
+
+test('news of an edit survives opening, also of a page that is made anew, and code of theirs is news too', (t) => {
+  const { read, write, open } = filled(t);
+  write('Overview.md', read('Overview.md').replace('it prints 45', 'it prints 45\n\nMy line'));
+  write('Practice/loop.py', 'print(1)');
+  for (let i = 0; i < 2; i++) assert.deepEqual(open().out.changed_since_last_save.changed.sort(), ['Overview.md', 'Practice/loop.py']);
+});

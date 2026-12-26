@@ -79,7 +79,8 @@ test('what is not allowed is refused before anything is written', (t) => {
   start();
   const wrong = [
     [{}, /nothing to save/], [{ points: 5 }, /unknown field/], [did('loops', 'mastered'), /'kind' must be/], [{ evidence: [{ skill: 'loops', kind: 'alone' }] }, /what the learner 'did'/],
-    [did('loops', 'alone', { result: 'failed' }), /no 'result'/], [did('loops', 'seen', { note: '../x.md' }), /inside the notebook/], [did('loops', 'seen', { ref: '/Users/me/a.py' }), /inside the notebook/],
+    [did('loops', 'alone', { result: 'failed' }), /no 'result'/], [did('loops', 'seen', { note: '../x.md' }), /inside the notebook/], [did('loops', 'seen', { ref: '/Users/me/a.py' }), /seen from the notebook/],
+    [{ now: { task: 'What does it print?\n```\nfor i in x:\n    print(i)\n```' } }, /belongs on a page/], [{ finished: 'x'.repeat(1201) }, /under 1200/],
     [did('loops', 'seen', { note: 'A sentence. '.repeat(40) }), /inside the notebook/], [{ now: { task: 'x', help: [{ hint: 'y' }] } }, /list of texts/], [{ now: 'x' }, /now must be an object or null/], [{ labels: { updated: null } }, /labels are texts/],
     [{ finished: { can: 'x' } }, /finished must be text or null/], [{ skills: { loops: { due: '2026-13-01' } } }, /'due' is a date/], [{ facts: Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`f${i}`, 'x'])) }, /Forget one/],
     [did('loops', 'alone', { help: ['a hint'] }), /with help it is 'helped'/], [did('loops', 'later'), /real delay/], [{ now: { link: 'a.md' } }, /needs a 'task'/],
@@ -334,4 +335,62 @@ test('a fact can be forgotten, and whoever is done has nothing open', (t) => {
   assert.deepEqual(open().out.facts, { time: 'evenings' });
   save(2, { finished: 'You can do it.' });
   assert.equal(open().out.now, null);
+});
+
+test('from a folder deep in one notebook, a new one is neither lost nor mixed up with it', (t) => {
+  const { dir, start, write, open } = box(t);
+  start();
+  write('Projects/app/main.py', '');
+  const inner = at(path.join(dir, 'Projects/app'));
+  assert.equal(path.basename(inner.start({ title: 'Learn SQL' }).out.folder), 'Learn-SQL');
+  assert.match(inner.save(1, did('select', 'helped')).out.error, /name one with --in/);
+  assert.deepEqual(inner.open().out.notebooks.map((one) => one.title), ['Learn loops', 'Learn SQL']);
+  assert.match(inner.run(['save', '--rev', '1', '--in', 'Learn-SLQ'], did('select', 'helped')).out.error, /there is no folder/);
+  assert.equal(inner.run(['save', '--rev', '1', '--in', 'Learn-SQL'], did('select', 'helped')).out.rev, 2);
+  assert.equal(open().out.rev, 1);
+});
+
+test('two different lines with one id, as somebody might write them by hand, both count', (t) => {
+  const { start, open, read, write, skill } = box(t);
+  start();
+  const line = (name) => JSON.stringify({ v: 1, id: '2026-12-02-1', at: '2026-12-02T10:00:00+00:00', data: did(name, 'alone', { did: `did ${name} \ud83d` }) });
+  write('.master/events.jsonl', `${read('.master/events.jsonl')}${line('a')}\n${line('b')}\n${line('b')}\n`);
+  assert.deepEqual(open().out.skills, { alone: ['a', 'b'] });
+  assert.notEqual(skill('a').evidence[0].id, skill('b').evidence[0].id);
+});
+
+test('a broken memory of the files, or one notebook that cannot be read, stops nothing', (t) => {
+  const { dir, start, save, open, run, write, file } = box(t);
+  write('todo.txt', 'x');
+  start();
+  start({ title: 'Piano' });
+  for (const [i, broken] of ['[]', 'null', '{"files": []}'].entries()) {
+    write('Piano/.master/seen.json', broken);
+    assert.equal(run(['save', '--rev', String(i + 1), '--in', 'Piano'], did('scale', 'helped')).out.saved, true, broken);
+  }
+  fs.chmodSync(file('Learn-loops/.master/events.jsonl'), 0);
+  const { status, out } = open();
+  assert.equal(status, 0);
+  assert.match(out.notebooks[0].cannot_be_read, /Permission/);
+  assert.equal(out.notebooks[1].title, 'Piano');
+});
+
+test('a new goal after the end begins anew, and what was reached stays', (t) => {
+  const { start, save, open, read } = box(t);
+  start({ goal: { text: 'Add up a list', done_when: 'the sum is right' } });
+  save(1, { finished: 'You can add up a list, seen twice. '.repeat(20) });
+  save(2, { title: 'Web servers', goal: { text: 'Write a web server' }, now: { task: 'Say hello from a server' } });
+  const { out } = open();
+  assert.deepEqual([out.finished, out.goal, out.reached], [null, { text: 'Write a web server' }, ['Add up a list']]);
+  assert.match(read('Overview.md'), /^# Web servers\n[\s\S]*working towards:\*\* Write a web server/);
+  assert.doesNotMatch(read('Overview.md'), /You got there/);
+  assert.match(read('Progress.md'), /## You got there\n\n- \*\*Add up a list\*\* \(2026-12-26\): You can add up a list/);
+});
+
+test('every open mistake can be named by the next mentor', (t) => {
+  const { start, save, open } = box(t);
+  start();
+  save(1, { mistakes: Array.from({ length: 9 }, (_, i) => ({ id: `m${i}`, believed: 'a', really: 'b' })) });
+  const { mistakes, more_mistakes: more } = open().out;
+  assert.equal(new Set([...Object.keys(mistakes), ...more]).size, 9);
 });

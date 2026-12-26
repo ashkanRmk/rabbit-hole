@@ -6,7 +6,7 @@ Read this when you need something the skill does not say. `NB` is the command gi
 
 | | |
 | --- | --- |
-| `NB open [--in FOLDER]` | Where things stand. Several notebooks, here and directly below: it lists them, and you name one with `--in`, also when you save |
+| `NB open [--in FOLDER]` | Where things stand. Several notebooks, around here and directly below: it lists them, and you name one with `--in`, also when you save |
 | `NB start [--in FOLDER] 'JSON'` | A new notebook, in the folder if nothing but the page of its first task is there, otherwise in a new folder inside it. The answer says where |
 | `NB save --rev N [--in FOLDER] 'JSON'` | Adds one step |
 | `NB skill NAME [--in FOLDER]` | Everything known about one skill, with the ids of the evidence |
@@ -15,19 +15,21 @@ The JSON may also come on standard input, for a shell that breaks the quotes. Cl
 
 ## Fields, all optional but `title` at the start
 
+Each text is one line of at most 600 characters, `finished` 1,200. Code of several lines and long explanations belong on a page.
+
 | Field | Holds |
 | --- | --- |
 | `title`, `lang` | In the learner's language; `fa`, `en`, … |
 | `labels` | Words of the made pages, for a language other than English and Persian. The names are under `LABELS` in `scripts/notebook.py` |
 | `goal` | `text`, `done_when`, and what else matters. Only the parts you send change |
-| `now` | The one open task: `task`, `link`, `done_when`, `why`, `minutes`, `left_off`, `help` (a list), `private`. It replaces the last one whole. `null` when nothing is open, which `finished` does by itself |
-| `evidence` | A list: `skill` (a short name that stays the same), `kind`, `did`, `ok`, `help` (a list), `allowed` (what they could use: documentation, AI), `ref` (their file), and `title`, `note`, `ask`, `important` for the skill itself |
+| `now` | The one open task: `task`, `link` (a page here, or a web address), `done_when`, `why`, `minutes`, `left_off`, `help` (a list), `private`. It replaces the last one whole. `null` when nothing is open, which `finished` does by itself |
+| `evidence` | A list: `skill` (a short name that stays the same), `kind`, `did`, `ok`, `help` (a list), `allowed` (what they could use: documentation, AI), `ref` (their file, as seen from the notebook), and `title`, `note`, `ask`, `important` for the skill itself |
 | `skills` | The same last four by skill name, and `due` (a date) when they want a review later |
 | `mistakes` | A list: `id`, `believed`, `really`, `state` (`open`, `fixed`, `back`), `note` |
 | `facts` | What to remember about them, by name: time, equipment, wishes. At most 20; `null` forgets one |
 | `decisions` | A list of what was decided and why |
 | `retract` | A list of `evidence` (its id) and `why`. It stays on record and no longer counts |
-| `finished` | One text: what they can do now, what you saw of it, what is thin, and how to keep it. This is the first page from then on. `null` if they take the goal up again |
+| `finished` | One text: what they can do now, what you saw of it, what is thin, and how to keep it. This is the first page from then on. A new `goal` begins a new stretch by itself, and what was reached stays on `Progress.md`. `null` only if they take the same goal up again |
 
 `help` written in `now` is what this task has already had: keep adding to it, so that the next mentor does not begin again. Put into `private` what the next mentor must know and the learner should not read yet, such as where the error is.
 

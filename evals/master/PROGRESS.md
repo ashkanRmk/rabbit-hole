@@ -24,9 +24,9 @@ For whoever continues this work after an interruption. Not part of either skill.
 - [x] `skills/master/SKILL.md`, first version
 - [x] Frozen evaluation plan: [`plan.md`](plan.md)
 - [x] Pilot: m01 and m05, read whole
-- [ ] Development runs m01 to m08, fixes, repeats
-- [ ] Baselines, hand-over to Codex and back, starting by itself, first page, long history
-- [ ] Independent review of the diff
+- [x] Development runs m01 to m08, fixes, repeats (three rounds)
+- [x] Baselines, hand-over to Codex and back, starting by itself, first page, long history
+- [x] Independent review of the diff, twice
 - [ ] Last pass on the final text
 - [ ] Docs, sample notebook, report, handoff
 
@@ -53,6 +53,7 @@ How to run: whole free suite `node --test evals/harness/test/*.test.mjs evals/ma
 | Dev round 3, m03 | An admission ("never held any back") stood under "you said you can do these" | A neutral heading; `self` is their word that they can |
 | Dev round 3, m04 | A mistake that came back was not recorded: `open` did not show fixed ones | `fixed_mistakes` in `open`; one sentence; test |
 | Dev round 3, Codex | "With the master skill…" to a beginner | Half a sentence |
+| Second independent review, of the text after the first (15 earlier points checked, 10 new ones, none critical) | From a folder inside one notebook a new one was mixed up with it; a mistyped `--in` was ignored; a new goal after the end left the old ending on the first page; two handwritten lines with one id counted as one; brackets, tags and code in a text broke the page; an honest ending did not fit in 600 characters; news of a learner's edit was gone after one `open`; the seventh exercise page was linked nowhere; a broken `seen.json` stopped a save | All mended in the helper, nine new tests, on both Pythons |
 
 Dev round 1 (`…20261225T235308Z…`, text of `d9b1cf8`), graded by Claude: m03, m04, m05 and m07 without a failure; the failures of the others are the last four rows. These runs stay as they are.
 
@@ -70,3 +71,4 @@ Dev round 1 (`…20261225T235308Z…`, text of `d9b1cf8`), graded by Claude: m03
 | Its grades | $0.91 |
 | Starting by itself, Claude Code: 44 sessions for Master, 16 for Explore | $4.09 |
 | First-page readers | $0.23 |
+| `teach` and `socratic-tutor`, one conversation each | $1.80 |
