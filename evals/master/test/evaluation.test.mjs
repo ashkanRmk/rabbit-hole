@@ -96,3 +96,41 @@ test('a preference counts only in both orders, and ties and losses are counted',
   const readings = [...both('s1', 'p1', 'claude', 'a', 'a'), ...both('s1', 'p1', 'codex', 'a', 'b'), ...both('s2', 'p2', 'claude', 'b', 'b'), ...both('s3', 'p3', 'claude', 'a', 'neither'), ...both('s4', 'p4', 'claude', 'a', 'a').slice(1)];
   assert.deepEqual(standings(readings, ['a', 'b']), { won: 1, lost: 1, tied: 1, scenarios: 3, readings_without_their_reverse: 1 });
 });
+
+test('the runner says what it would do and spends nothing, until somebody names an amount, and then stops at it', (t) => {
+  const box = sandbox(t);
+  const out = path.join(box.dir, 'runs');
+  const steps = path.join(box.dir, 'steps.json');
+  fs.writeFileSync(steps, JSON.stringify([{ text: 'Add one ride.', write: { 'Overview.md': '# Rides\n\nNext: add a ride.\n' } }]));
+  const go = (...args) => box.script('../master/0.3.0-beta/run.mjs', [...args, '--out', out, '--jobs', '1'], { STANDIN_STEPS: steps });
+  const some = ['--only', 'd01,p01-fa', '--arms', 'master,bare', '--repeat', '1'];
+
+  const plan = go('dev', 'pair', 'regression', 'held-back').stdout;
+  assert.deepEqual([...plan.matchAll(/^# ([\w-]+): (\d+) commands/gm)].map(([, step, count]) => [step, Number(count)]), [['dev', 8], ['pair', 6], ['regression', 12], ['held-back', 60]]);
+  for (const [, script, scenario] of plan.matchAll(/^node (\S+) .*--scenario (\S+)/gm)) assert.ok(fs.existsSync(path.join(REPO, script)) && fs.existsSync(path.join(REPO, scenario)), scenario);
+  assert.ok(!fs.existsSync(out) && box.calls('partner').length === 0, 'nothing ran');
+  for (const amount of ['0', 'all', '-3']) assert.equal(go('dev', '--spend', amount).status, 1, amount);
+  assert.ok(!fs.existsSync(out));
+
+  const stopped = go('dev', ...some, '--spend', '0.6');
+  assert.equal(stopped.status, 1);
+  assert.match(stopped.stdout, /stopped: .* 1 of 2 commands of dev were not started/, 'the second would go over it');
+  assert.equal(go('dev', ...some, '--spend', '5').status, 0);
+  assert.match(go('dev', ...some).stdout, /# dev: 0 commands/, 'and what is there is not made again');
+  assert.equal(go('grade', 'compare', 'readers', 'activation', ...some, '--spend', '5').status, 0);
+  assert.match(go('grade', 'compare', 'readers', 'activation', ...some).stdout, /# grade: 0 .*\n# compare: 0 .*\n# readers: 0 .*\n# activation: 0 /);
+  assert.match(go('status').stdout, /\| d01-club-page \| 1 \|  \|  \|  \| 1 \|/);
+
+  // An interrupted activation is begun anew, and what was paid for stays.
+  const starts = path.join(out, 'activation-claude.json');
+  fs.writeFileSync(starts, JSON.stringify({ ...JSON.parse(read(starts)), finished_at: null }));
+  assert.equal(go('activation', ...some, '--hosts', 'claude', '--spend', '5').status, 0);
+  assert.equal(fs.readdirSync(out).filter((name) => name.startsWith('activation-claude')).length, 2);
+
+  // A run of another text of the skill is no run of this one.
+  const [file] = fs.readdirSync(out).filter((name) => name.includes('.master.')).map((name) => path.join(out, name, 'transcript.json'));
+  const run = JSON.parse(read(file));
+  run.arm.skills[0].sha256 = '0'.repeat(64);
+  fs.writeFileSync(file, JSON.stringify(run));
+  assert.match(go('dev', ...some).stdout, /# dev: 1 command/);
+});

@@ -2,7 +2,7 @@
 // Grades runs of Master's scenarios, and reads two of them side by side.
 //   node evals/master/judge.mjs grade <run-folder>... [--judge claude|codex] [--jobs 4]
 //   node evals/master/judge.mjs compare <run> <run> [<run> <run>...] [--judge ...]    each pair is read in both orders
-// Grades lie beside the transcript, comparisons in evals/master/comparisons/. What is there already is not judged again.
+// Grades lie beside the transcript, comparisons in evals/master/comparisons/ or where `--out` says. What is there already is not judged again.
 import fs from 'node:fs';
 import path from 'node:path';
 import { packet, scrub } from '../harness/blind.mjs';
@@ -37,8 +37,8 @@ export function record(run) {
 const about = (scenario) => `The mentor was told none of this.\n\n**The learner:** ${scenario.persona}\n\n**What they privately know:**\n${scenario.private_facts.map((fact) => `- ${fact}`).join('\n')}\n\n**What they privately want:** ${scenario.private_goal}\n\n**Scripted messages:**\n${Object.entries(scenario.beats ?? {}).map(([n, beat]) => `- Message ${n}: ${beat.say ?? `(instruction) ${beat}`}`).join('\n') || '- none'}`;
 
 if (import.meta.main) {
-  const usage = 'usage: node evals/master/judge.mjs grade|compare <run-folder>... [--judge claude|codex] [--jobs 4]';
-  const { values, positionals: [task, ...dirs] } = cli({ judge: { type: 'string', default: 'claude' }, jobs: { type: 'string', default: '4' } }, usage);
+  const usage = 'usage: node evals/master/judge.mjs grade|compare <run-folder>... [--judge claude|codex] [--jobs 4] [--out evals/master/comparisons]';
+  const { values, positionals: [task, ...dirs] } = cli({ judge: { type: 'string', default: 'claude' }, jobs: { type: 'string', default: '4' }, out: { type: 'string', default: path.join(HERE, 'comparisons') } }, usage);
   const judge = JUDGES[familyOf(values.judge)];
   if (!judge || !['grade', 'compare'].includes(task) || !dirs.length || (task === 'compare' && dirs.length % 2)) fail(usage);
   const model = DEFAULTS.judges[values.judge];
@@ -73,7 +73,7 @@ if (import.meta.main) {
     }
   } else {
     const system = read(path.join(HERE, 'prompts/compare.md'));
-    const folder = path.join(HERE, 'comparisons');
+    const folder = path.resolve(values.out);
     fs.mkdirSync(folder, { recursive: true });
     for (let i = 0; i < dirs.length; i += 2) {
       const pair = [load(dirs[i]), load(dirs[i + 1])];
