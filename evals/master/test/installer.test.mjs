@@ -8,14 +8,17 @@ import { test } from 'node:test';
 import { PYTHON } from './box.mjs';
 
 const SCRIPT = path.resolve(import.meta.dirname, '../../../docs/install.sh');
-const RABBIT = '( . .)';
+const RABBIT = '( ^ ^)'; // Where the tunnel forks, and only when all went well.
 // Runs "cat install.sh | sh" the way the one line does, with a terminal of its own, and types one line for each question.
+// It can press Ctrl+C when the rabbit has dug for a second.
 const TERMINAL = `
-import os, pty, sys
-script, *typed = sys.argv[1:]
+import fcntl, os, pty, struct, sys, termios
+script, columns, interrupt, *typed = sys.argv[1:]
 pid, fd = pty.fork()
 if pid == 0:
-    os.execvp("sh", ["sh", "-c", 'cat "$0" | sh', script])
+    if columns != "0": fcntl.ioctl(0, termios.TIOCSWINSZ, struct.pack("HHHH", 40, int(columns), 0, 0))
+    # The shell that people type in outlives Ctrl+C, so this one does too.
+    os.execvp("sh", ["sh", "-c", 'trap : INT; cat "$0" | sh', script])
 out, seen = b"", 0
 while True:
     try: got = os.read(fd, 4096)
@@ -25,11 +28,37 @@ while True:
     while typed and out[seen:].rstrip().endswith(b"]:"):
         seen = len(out)
         os.write(fd, typed.pop(0).encode() + b"\\n")
+    if interrupt == "yes" and b"Claude Code .." in out:
+        interrupt = "done"
+        os.write(fd, b"\\x03")
 sys.stdout.buffer.write(out)
-sys.exit(os.WEXITSTATUS(os.waitpid(pid, 0)[1]))
+status = os.waitpid(pid, 0)[1]
+sys.exit(128 + os.WTERMSIG(status) if os.WIFSIGNALED(status) else os.WEXITSTATUS(status))
 `;
 
-function machine(t, agents, { known = false, broken = [], says = {} } = {}) {
+// What is on the screen after all of that was drawn: as much of a terminal as the installer uses.
+function screen(raw) {
+  const rows = [''];
+  let x = 0;
+  let y = 0;
+  for (const [, count, command, control, text] of raw.matchAll(/\x1b\[([?\d;]*)([A-Za-z])|([\r\n])|([^\x1b\r\n]+)/g)) {
+    const n = Number(count || 1);
+    if (text) {
+      rows[y] = rows[y].padEnd(x).slice(0, x) + text + rows[y].slice(x + text.length);
+      x += text.length;
+    } else if (control === '\r') x = 0;
+    else if (control === '\n') { y += 1; rows[y] ??= ''; }
+    else if (command === 'A') y = Math.max(0, y - n);
+    else if (command === 'B') y = Math.min(rows.length - 1, y + n);
+    else if (command === 'C') x += n;
+    else if (command === 'K' || command === 'J') { rows[y] = rows[y].slice(0, x); if (command === 'J') rows.length = y + 1; }
+    else assert.ok(command === 'm' || (command === 'h' || command === 'l') && count === '?25', `the terminal here does not know ${count}${command}`);
+  }
+  return rows.map((row) => row.trimEnd());
+}
+const count = (rows, part) => rows.join('\n').split(part).length - 1;
+
+function machine(t, agents, { known = false, broken = [], slow = [], says = {} } = {}) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'installer-test-'));
   t.after(() => fs.rmSync(home, { recursive: true, force: true }));
   const bin = path.join(home, 'bin');
@@ -37,18 +66,20 @@ function machine(t, agents, { known = false, broken = [], says = {} } = {}) {
   const calls = path.join(home, 'calls');
   for (const name of ['git', ...agents]) {
     // A marketplace that is not there cannot be refreshed.
-    const body = broken.includes(name) ? 'echo "no network"; exit 1' : `case "$*" in *"marketplace up"*) exit ${known ? 0 : 1} ;; ${(says[name] ?? []).map(([words, answer]) => `*"${words}"*) cat <<'END'\n${answer}\nEND\n;;`).join(' ')} esac`;
+    const body = broken.includes(name) ? 'echo "no network"; exit 1' : `case "$*" in *"marketplace up"*) exit ${known ? 0 : 1} ;; ${slow.includes(name) ? '*"plugin install"* | *"plugin add"*) sleep 2 ;;' : ''} ${(says[name] ?? []).map(([words, answer]) => `*"${words}"*) cat <<'END'\n${answer}\nEND\n;;`).join(' ')} esac`;
     fs.writeFileSync(path.join(bin, name), `#!/bin/sh\necho "${name} $*" >> "${calls}"\n${body}\n`, { mode: 0o755 });
   }
   const env = { HOME: home, PATH: `${bin}:/usr/bin:/bin`, TMPDIR: home, TERM: 'xterm' };
   const result = ({ status, stdout, stderr }) => ({ status, text: stdout + stderr, calls: fs.existsSync(calls) ? fs.readFileSync(calls, 'utf8').trim().split('\n') : [] });
   const python = spawnSync(PYTHON, ['-c', 'import sys; print(sys.executable)'], { encoding: 'utf8' }).stdout.trim();
+  const terminal = ({ columns = 0, interrupt = false, plain = false }, lines) => result(spawnSync(python, ['-c', TERMINAL, SCRIPT, String(columns), interrupt ? 'yes' : 'no', ...lines], { env: plain ? { ...env, NO_COLOR: '1' } : env, encoding: 'utf8', timeout: 20000 }));
   return {
     home,
     env,
     // "detached" takes the terminal away, as in a build job.
     run: (...args) => result(spawnSync('sh', ['-s', '--', ...args], { input: fs.readFileSync(SCRIPT), env, encoding: 'utf8', detached: true })),
-    type: (...lines) => result(spawnSync(python, ['-c', TERMINAL, SCRIPT, ...lines], { env, encoding: 'utf8', timeout: 20000 })),
+    type: (...lines) => terminal({}, lines),
+    terminal,
   };
 }
 const agentsIn = (calls) => [...new Set(calls.map((line) => line.split(' ')[0]))];
@@ -185,4 +216,60 @@ test('without colours the text is plain, and the lines of the sketch have no loo
   const { text } = machine(t, ['codex']).run('--codex');
   assert.doesNotMatch(text, /\x1b/);
   assert.doesNotMatch(text, / +$/m);
+  for (const line of text.split('\n')) assert.ok(line.length <= 80, line);
+});
+
+test('in a terminal the rabbit digs while it waits, and there is only one of it in the end', (t) => {
+  for (const plain of [false, true]) {
+    const { status, text } = machine(t, ['claude', 'codex'], { slow: ['claude', 'codex'] }).terminal({ columns: 80, plain }, ['3']);
+    assert.equal(status, 0, text);
+    assert.ok(text.includes('.(")(")') && text.includes('( . .)'), 'it moved');
+    assert.equal(/\x1b\[[\d;]*m/.test(text), !plain);
+    const rows = screen(text);
+    const drawn = rows.join('\n');
+    assert.deepEqual([count(rows, '(\\ (\\'), count(rows, RABBIT), count(rows, '(")(")')], [1, 1, 1], drawn);
+    assert.equal(count(rows, 'Claude Code ...'), 1, drawn);
+    assert.match(drawn, /Claude Code \.\.\. done$/m);
+    assert.match(drawn, /Codex \.\.\. done$/m);
+    const grass = rows.findIndex((row) => row.startsWith(',..,;'));
+    const tunnel = rows.slice(grass + 1, rows.findLastIndex((row) => row.startsWith(':')) + 1);
+    assert.ok(tunnel.length > 20 && tunnel.every((row) => /^:.*:/.test(row)), drawn);
+    for (const row of rows) assert.ok(row.length <= 80, row);
+    assert.ok(text.lastIndexOf('\x1b[?25h') > text.lastIndexOf('\x1b[?25l'), 'the cursor is back');
+  }
+});
+
+test('Ctrl+C stops the rabbit too, gives the cursor back and leaves nothing behind', (t) => {
+  const { home, terminal } = machine(t, ['claude', 'codex'], { slow: ['claude', 'codex'] });
+  const { status, text, calls } = terminal({ columns: 80, interrupt: true }, ['3']);
+  assert.equal(status, 130, text);
+  assert.deepEqual(agentsIn(calls), ['claude']);
+  assert.ok(text.trimEnd().endsWith('\x1b[?25h'), JSON.stringify(text.slice(-200)));
+  assert.deepEqual(fs.readdirSync(home).filter((name) => name.startsWith('rabbit-hole.')), []);
+});
+
+test('a failure in a terminal ends the tunnel, and what the agent said is below it', (t) => {
+  const { status, text } = machine(t, ['claude', 'codex'], { broken: ['codex'] }).terminal({ columns: 80 }, ['3']);
+  assert.equal(status, 1);
+  const drawn = screen(text).join('\n');
+  assert.match(drawn, /Codex \.\.\. failed\n::::'-+'::::\n\nCodex said:\n  no network/);
+  assert.ok(!drawn.includes('( . .)') && !drawn.includes(RABBIT), drawn);
+});
+
+test('a narrow terminal gets the words without the tunnel', (t) => {
+  const { status, text } = machine(t, ['claude', 'codex']).terminal({ columns: 60 }, ['3']);
+  assert.equal(status, 0, text);
+  assert.doesNotMatch(text, /::::|\x1b\[\d*A/);
+  for (const row of screen(text)) assert.ok(row.length <= 60, row);
+  for (const command of ['/rabbit-hole:explore', '$rabbit-hole:explore', '/rabbit-hole:master', '$rabbit-hole:master']) assert.ok(text.includes(command), command);
+});
+
+test('the rooms at the end hold the commands of the agents that were installed, and no others', (t) => {
+  for (const [option, there, not] of [['--claude', ['/'], ['$']], ['--codex', ['$'], ['/']], ['--both', ['/', '$'], []]]) {
+    const { text } = machine(t, ['claude', 'codex']).run(option);
+    for (const skill of ['explore', 'master']) {
+      for (const sign of there) assert.ok(text.includes(`${sign}rabbit-hole:${skill}`), text);
+      for (const sign of not) assert.ok(!text.includes(`${sign}rabbit-hole:${skill}`), text);
+    }
+  }
 });

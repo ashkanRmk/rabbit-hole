@@ -66,11 +66,11 @@ Say of every result what it is: executed, simulated, model-judged, static or unv
 
 ## The installer and releases
 
-`docs/install.sh` is what the one line in the README runs. It is served from the website, so a push to `main` publishes it at once. It is plain `sh`, and `evals/master/test/installer.test.mjs` runs it with stand-ins for both agents.
+`docs/install.sh` is what the one line in the README runs. It is served from the website, so a push to `main` publishes it at once. It is plain `sh`, and `evals/master/test/installer.test.mjs` runs it with stand-ins for both agents. The tunnel is its left margin: `beside` prints the next row of it with a text to the right. The rabbit is drawn again only in a terminal of 80 columns or more. A narrower one gets the words alone, and a file or a build log gets the same picture standing still.
 
 That line is the same on every system. It gives Git an alias for one command, and Git runs an alias that begins with `!` in its own shell, which it also brings to Windows. The space after the `!` keeps bash and zsh from reading it as history. Whoever writes about installing uses this line. The website is the one place that shows something shorter: `site/page.js` puts in the usual line of the visitor's system, from the `data-` attributes of `#quick`, and leaves the line for everybody on a phone, on a system it does not know, and without JavaScript.
 
-The short line for Windows runs `docs/install.ps1`, which does the same in PowerShell. What changes in one script changes in the other. `installer-windows.test.mjs` runs it where there is PowerShell (`PWSH=/path/to/pwsh`) and skips otherwise. To try them for real without touching your own setup, point `CLAUDE_CONFIG_DIR` and `CODEX_HOME` at empty folders.
+The short line for Windows runs `docs/install.ps1`, which does the same in PowerShell. What one script installs, the other does too. Only the tunnel is not there yet: `install.ps1` still draws the small rabbit at the end. `installer-windows.test.mjs` runs it where there is PowerShell (`PWSH=/path/to/pwsh`) and skips otherwise. To try them for real without touching your own setup, point `CLAUDE_CONFIG_DIR` and `CODEX_HOME` at empty folders.
 
 People get the plugin from `main`, and the agents see an update by its version. So a change to a skill needs a new `version` in `skills/.claude-plugin/plugin.json`, and a tag and a GitHub release with that same number, such as `v0.1.0-beta`.
 
