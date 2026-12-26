@@ -1,4 +1,4 @@
-// What is shipped, and that Explore is the skill it was.
+// What is shipped, and that Explore was the same skill when it was renamed.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -27,16 +27,53 @@ function restored(text) {
   return createHash('sha256').update(lines.join('\n')).digest('hex');
 }
 
-test('Explore differs from the original skill by two lines and nothing else', () => {
-  const text = read(SKILLS, 'explore/SKILL.md');
+// The rename is history: Explore has been rewritten since. So it is proved on the text that shipped then, and not on today's.
+const RENAMED = path.join(REPO, 'evals/explore/history/explore-0.1.0-beta.md');
+
+test('when it got its new name, Explore differed from the original skill by two lines and nothing else', () => {
+  const text = read(RENAMED);
   assert.equal(restored(text), ORIGINAL);
   assert.notEqual(restored(text.replace('IDEA.md', 'idea.md')), ORIGINAL, 'the check notices one letter');
-  assert.deepEqual(fs.readdirSync(path.join(SKILLS, 'explore')), ['SKILL.md']);
 });
 
+// What a person installs, name by name. A new file is a decision and belongs in this list.
+const SHIPPED = {
+  '.claude-plugin': ['plugin.json'],
+  explore: ['SKILL.md', 'references/notes.md', 'references/survey.md'],
+  master: ['SKILL.md', 'references/notebook.md', 'scripts/notebook.py'],
+};
+const filesIn = (dir) => fs.readdirSync(dir, { recursive: true }).filter((name) => fs.statSync(path.join(dir, name)).isFile() && !name.includes('__pycache__')).sort();
+
 test('only what runs is shipped', () => {
-  const files = fs.readdirSync(SKILLS, { recursive: true }).filter((name) => fs.statSync(path.join(SKILLS, name)).isFile() && !name.includes('__pycache__')).sort();
-  assert.deepEqual(files, ['.claude-plugin/plugin.json', 'explore/SKILL.md', 'master/SKILL.md', 'master/references/notebook.md', 'master/scripts/notebook.py']);
+  assert.deepEqual(filesIn(SKILLS), Object.entries(SHIPPED).flatMap(([dir, names]) => names.map((name) => `${dir}/${name}`)).sort());
+});
+
+test('a skill on its own finds every file that it points to, and points to every file that it brings', (t) => {
+  const { dir } = box(t);
+  for (const name of ['explore', 'master']) {
+    const alone = path.join(dir, 'skills', name);
+    fs.cpSync(path.join(SKILLS, name), alone, { recursive: true, filter: (from) => !from.includes('__pycache__') });
+    const seen = new Set(['SKILL.md']);
+    for (const file of seen) {
+      if (!file.endsWith('.md')) continue;
+      for (const [, target] of read(alone, file).matchAll(/\]\((?!https?:)([^)#]+)\)/g)) {
+        const found = path.normalize(path.join(path.dirname(file), target));
+        assert.ok(!found.startsWith('..'), `${name}/${file} points out of its folder: ${target}`);
+        assert.ok(fs.existsSync(path.join(alone, found)), `${name}/${file}: ${target}`);
+        seen.add(found);
+      }
+      for (const script of SHIPPED[name].filter((one) => one.startsWith('scripts/'))) if (read(alone, file).includes(script)) seen.add(script);
+    }
+    assert.deepEqual([...seen].sort(), SHIPPED[name]);
+  }
+});
+
+test('nothing of the workshop is in what a person installs', () => {
+  for (const [dir, names] of Object.entries(SHIPPED)) for (const name of names.filter((one) => one.endsWith('.md'))) {
+    // Everyday words such as "judge" are left out of this list, because the skills use them.
+    const leaked = read(SKILLS, dir, name).match(/evals\/|\/Users\/|TODO|FIXME|harness|transcript|short[- ]prompt|held[- ]back|claude-(?:opus|sonnet)|gpt-/i);
+    assert.equal(leaked?.[0], undefined, `${dir}/${name}`);
+  }
 });
 
 test('each skill is named like its folder, and says when it is for and when not', () => {
@@ -50,7 +87,7 @@ test('each skill is named like its folder, and says when it is for and when not'
 
 test('neither skill needs the other', () => {
   for (const name of ['SKILL.md', 'references/notebook.md', 'scripts/notebook.py']) assert.doesNotMatch(read(SKILLS, 'master', name), /IDEA\.md|\.rabbit-hole|skills\/explore|\/explore\b/, name);
-  assert.doesNotMatch(read(SKILLS, 'explore/SKILL.md'), /Overview\.md|\.master\b/);
+  for (const name of SHIPPED.explore) assert.doesNotMatch(read(SKILLS, 'explore', name), /Overview\.md|\.master\b|notebook\.py|skills\/master|\/master\b/, name);
 });
 
 test('the plugin and the marketplace agree', () => {
