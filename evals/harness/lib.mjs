@@ -178,6 +178,7 @@ function scenarioProblems(scenario) {
   const wrong = (condition, text) => condition && problems.push(text);
   const fresh = freshSessions(scenario);
   wrong(fresh.some((n, i) => !beats[n]?.say || n <= (fresh[i - 1] ?? 1)), '"fresh_session_at" must point at { "say": ... } beats, in order');
+  wrong('forthcoming' in scenario && typeof scenario.forthcoming !== 'boolean', '"forthcoming" must be true or false');
   wrong('turns' in scenario && !(scenario.turns >= lastBeat(scenario)), `"turns" must reach the last beat, ${lastBeat(scenario)}`);
   wrong(Object.keys(changes).some((n) => !(n > 1 && n <= turnLimit(scenario))), '"folder_changes" must be keyed by a message after the first');
   wrong(withheld.some((name) => !CAPABILITIES.includes(name)), `"withheld" may hold ${CAPABILITIES.join(', ')}`);

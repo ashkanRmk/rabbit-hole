@@ -17,8 +17,9 @@ import { nextMessage } from './person.mjs';
 const HOSTS = { claude, codex };
 
 const USAGE = `usage: node evals/harness/converse.mjs --arm <${armNames.join('|')}> --scenario <file>
-       [--host <${Object.keys(HOSTS).join('|')}>] [--model <id>] [--without <${CAPABILITIES.join(',')}>] [--turns <the scenario's, or ${DEFAULTS.turns}>] [--person-model ${DEFAULTS.person}] [--out evals/runs]
---host and --model take one value for every session, or one for each, in order: --host claude,codex`;
+       [--host <${Object.keys(HOSTS).join('|')}>] [--model <id>] [--effort <low|medium|high|xhigh|max>] [--without <${CAPABILITIES.join(',')}>] [--turns <the scenario's, or ${DEFAULTS.turns}>] [--person-model ${DEFAULTS.person}] [--out evals/runs]
+--host and --model take one value for every session, or one for each, in order: --host claude,codex
+Without --effort the host uses its own. What the session states is kept either way, and a run at another effort than the named one is void.`;
 const { values: args } = cli({
   arm: { type: 'string' },
   scenario: { type: 'string' },
@@ -26,6 +27,7 @@ const { values: args } = cli({
   turns: { type: 'string' },
   host: { type: 'string', default: 'claude' },
   model: { type: 'string' },
+  effort: { type: 'string' },
   'person-model': { type: 'string', default: DEFAULTS.person },
   out: { type: 'string', default: path.join(EVALS, 'runs') },
 }, USAGE);
@@ -112,7 +114,7 @@ const record = {
     repository: (await run('git', ['rev-parse', 'HEAD'], { cwd: REPO })).trim(),
     uncommitted_changes: (await run('git', ['status', '--porcelain', '--', 'skills', 'evals/harness', 'evals/scenarios'], { cwd: REPO })).trim() !== '',
   },
-  assistant: { requested_model: [...new Set(models)].join(', '), models: [], flags: [], tools_offered: [], skills_listed: [], sessions: [], references_opened: [], cost_usd: 0 },
+  assistant: { requested_model: [...new Set(models)].join(', '), requested_effort: args.effort ?? null, models: [], flags: [], tools_offered: [], skills_listed: [], sessions: [], references_opened: [], cost_usd: 0 },
   person: { requested_model: args['person-model'], models: [], rejections: [], cost_usd: 0 },
   starting_files: [],
   turns: [],
@@ -148,7 +150,7 @@ async function converse(folder, aside) {
       const i = record.assistant.sessions.length;
       noted = { id: null, host: hosts[i], requested_model: models[i], from_message: n, received: null, skills_loaded: [], other_skills: [], cost_usd: 0 };
       record.assistant.sessions.push(noted);
-      session = { host: HOSTS[hosts[i]], ...await HOSTS[hosts[i]].open({ capabilities: CAPABLE, model: models[i], folder, aside }) };
+      session = { host: HOSTS[hosts[i]], ...await HOSTS[hosts[i]].open({ capabilities: CAPABLE, model: models[i], effort: args.effort, folder, aside }) };
       if (i === 0) record.assistant.flags = session.flags;
       noted.flags = session.flags;
       if (session.sandbox) noted.sandbox = session.sandbox;
@@ -159,7 +161,8 @@ async function converse(folder, aside) {
     if (out.from_machine) return ['void', out.from_machine];
     const offered = session.host.offered(out.tools);
     noted.offer_confirmed = offered !== null;
-    if ('effort' in out) noted.effort = out.effort;
+    noted.effort = 'effort' in out ? out.effort : session.host.stored(session).effort;
+    if (args.effort && noted.effort !== args.effort) return ['void', `this run asked for ${args.effort} effort, and the session says ${noted.effort}`];
     const wrong = offered && CAPABILITIES.find((name) => offered[name] !== CAPABLE[name]);
     if (wrong) return ['void', `the host ${offered[wrong] ? 'offers' : 'does not offer'} ${wrong}, against what this run asked for`];
     noted.id = session.id;

@@ -19,12 +19,12 @@ const PAGE_READER = 'web-fetch';
 // A shell that may write in the person's folder and nowhere else, and reach no network. Only the arms of Master have one.
 const SANDBOX = JSON.stringify({ sandbox: { enabled: true, failIfUnavailable: true, autoAllowBashIfSandboxed: true, allowUnsandboxedCommands: false } });
 
-export function flags(capabilities, model) {
+export function flags(capabilities, model, effort) {
   const offered = Object.keys(TOOLS).filter((name) => capabilities[name]).flatMap((name) => TOOLS[name]);
   // Nobody is there to say yes, so what would ask first is allowed here. Writing inside the folder is covered by the mode.
   const allowed = [...offered.filter((name) => !TOOLS.writing.includes(name)), ...(capabilities.shell ? ['Bash'] : [])];
   return [
-    '-p', '--model', model,
+    '-p', '--model', model, ...(effort ? ['--effort', effort] : []),
     '--setting-sources', 'project', '--strict-mcp-config',
     '--tools', ['Read', 'Glob', 'Skill', ...offered, ...(capabilities.shell ? ['Bash'] : [])].join(','),
     ...(capabilities.shell ? ['--settings', SANDBOX] : []),
@@ -34,7 +34,7 @@ export function flags(capabilities, model) {
   ];
 }
 
-export const open = async ({ capabilities, model }) => ({ id: null, flags: flags(capabilities, model) });
+export const open = async ({ capabilities, model, effort }) => ({ id: null, flags: flags(capabilities, model, effort) });
 
 export async function send(session, message, { folder, saveAs }) {
   const events = jsonLines(await run('claude', session.id ? [...session.flags, '--resume', session.id] : session.flags, { input: message, cwd: folder, saveAs }));
@@ -44,8 +44,8 @@ export async function send(session, message, { folder, saveAs }) {
 
 const strings = (value) => (typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []);
 
-// The session as Claude Code stored it: the skills whose text was loaded, and everything in front of the partner's
-// first word. A skill started with a slash command leaves no tool call in the event stream, so this is the only
+// The session as Claude Code stored it: the skills whose text was loaded, the effort the partner thought with, and
+// everything in front of its first word. A skill started with a slash command leaves no tool call in the event stream, so this is the only
 // place that shows it.
 export function stored({ id }) {
   const projects = path.join(process.env.CLAUDE_CONFIG_DIR ?? path.join(os.homedir(), '.claude'), 'projects');
@@ -57,6 +57,8 @@ export function stored({ id }) {
   return {
     skills: [...new Set([...text.matchAll(/Base directory for this skill: [^"\\\n]*\/skills\/([\w-]+)/g)].map((match) => match[1]))],
     beginning: strings(answered < 0 ? entries : entries.slice(0, answered)),
+    // Only here, too: the event stream does not say it. An agent of its own, such as the page reader, has its own effort.
+    effort: [...new Set(entries.filter((entry) => entry.type === 'assistant' && entry.effort && !entry.isSidechain).map((entry) => entry.effort))].join(', ') || null,
   };
 }
 

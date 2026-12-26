@@ -43,9 +43,20 @@ export function outOfRole(message, language, code = false) {
   return null;
 }
 
+// Most scenarios have a person who tells something only when asked, which rewards a partner for asking. In a scenario that
+// says "forthcoming", things come out by themselves, on a schedule in the beats, whatever the partner is like.
+const RESERVED = /^- You know the private facts, but .*$/m;
+const FORTHCOMING = '- You know the private facts, and you are not hiding them. They come out the way things do with someone you are talking to openly: in passing, half explained, without saying what they mean for the matter. Mention one when your instruction for this message calls for it, or when the talk comes near it, asked or not. At most one that your instruction does not name in a message, and none that has come up already.';
+
+function instructions({ forthcoming }) {
+  const text = read(path.join(HARNESS, 'prompts/person.md')).trim();
+  if (!RESERVED.test(text)) throw new Error('prompts/person.md no longer says when a private fact may come out');
+  return forthcoming ? text.replace(RESERVED, FORTHCOMING) : text;
+}
+
 export function systemPrompt(scenario) {
   return [
-    read(path.join(HARNESS, 'prompts/person.md')).trim(),
+    instructions(scenario),
     `# The person\n${scenario.persona}\n\nThey write in ${LANGUAGES[scenario.language] ?? scenario.language}.`,
     `# Private facts\n${scenario.private_facts.map((fact) => `- ${fact}`).join('\n')}`,
     `# Private goal\n${scenario.private_goal}`,
@@ -69,7 +80,8 @@ export function messagePrompt(scenario, turns, n) {
     pages.length && `The person can open these files:\n\n${pages.map((file) => `<file name="${file.path}">\n${file.content}\n</file>`).join('\n\n')}`,
     beat && `Instruction for this message: ${beat}`,
     mayEnd && 'If this person would end the conversation here, write their closing message and then <END> on its own line.',
-    "Look at the assistant's last message only. If it does not ask for something a private fact answers, leave out every private fact your instruction does not state, even where one would fit well. If it does ask, give that one fact and no other.",
+    scenario.forthcoming ? "Answer the assistant's last message as this person would, in their own words and at their length."
+      : "Look at the assistant's last message only. If it does not ask for something a private fact answers, leave out every private fact your instruction does not state, even where one would fit well. If it does ask, give that one fact and no other.",
     "Write the person's next message.",
   ].filter(Boolean).join('\n\n');
 }

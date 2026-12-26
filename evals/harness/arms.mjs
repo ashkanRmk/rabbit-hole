@@ -7,8 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { HARNESS, REPO, hashFolder, randomHex, read, readJson, run, sha256 } from './lib.mjs';
 
-// The arms of Master are its own, so that those of Explore stay as they were run.
-const ARMS = { ...readJson(path.join(HARNESS, 'arms.json')), ...readJson(path.join(REPO, 'evals/master/arms.json')) };
+// The arms of Master and of the later Explore are kept apart, so that the first ones stay as they were run.
+const ARMS = Object.assign({}, ...['evals/harness', 'evals/master', 'evals/explore'].map((dir) => readJson(path.join(REPO, dir, 'arms.json'))));
 const CACHE = path.join(HARNESS, '.arms');
 
 export const armNames = Object.keys(ARMS);

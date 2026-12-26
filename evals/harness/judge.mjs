@@ -48,7 +48,7 @@ export const comparisonSchema = object({
 
 const plain = (text) => text.replace(/[“”"*_`]/g, '').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
 // A judge may also close a quote with a full stop of its own.
-const isIn = (quote, transcript) =>
+export const isIn = (quote, transcript) =>
   inOrder(quote.split(/\[?(?:…|\.{3})\]?/).map((part) => plain(part).replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')), plain(transcript));
 
 // A quote that is not in the transcript is kept and reported, so a person can see what the judge made up.
@@ -60,7 +60,7 @@ export function checkComparison(answer, first, second) {
   return { ...answer, quotes_not_found: quotes.filter(([quote, transcript]) => !isIn(quote, transcript)).map(([quote]) => quote) };
 }
 
-const aboutPerson = (scenario) => {
+export const aboutPerson = (scenario) => {
   const beats = Object.entries(scenario.beats ?? {}).map(([n, beat]) =>
     beat.say ? `- Message ${n}, word for word: ${beat.say}` : `- Message ${n}, instruction: ${beat}`);
   return [
@@ -91,10 +91,11 @@ export function judgePrompt(scenario, rubric, transcript) {
 }
 
 export const JUDGES = {
-  async claude({ model, system, prompt, schema, cwd, saveAs }) {
-    const out = await askClaude({ model, system, prompt, cwd, saveAs, extra: ['--json-schema', JSON.stringify(schema)] });
+  // At its own effort, unless one is named. It keeps no session, so a named one is what was asked for and not what was seen.
+  async claude({ model, system, prompt, schema, cwd, saveAs, effort }) {
+    const out = await askClaude({ model, system, prompt, cwd, saveAs, extra: ['--json-schema', JSON.stringify(schema), ...(effort ? ['--effort', effort] : [])] });
     if (!out.structured_output) throw new Error('no structured output');
-    return { grade: out.structured_output, models: out.models, cost_usd: out.total_cost_usd, tokens: tokensOf(out.usage) };
+    return { grade: out.structured_output, models: out.models, ...(effort && { requested_effort: effort }), cost_usd: out.total_cost_usd, tokens: tokensOf(out.usage) };
   },
   // In a home of its own, as the partner has. What the owner of this machine set up must not have a say in a grade.
   codex: ({ model, system, prompt, schema, cwd, saveAs, effort }) => withEmptyFolder(async (aside) => {
