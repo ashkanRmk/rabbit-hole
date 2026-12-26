@@ -66,7 +66,7 @@ Say of every result what it is: executed, simulated, model-judged, static or unv
 
 ## The installer and releases
 
-`docs/install.sh` is what the one line in the README runs. It is served from the website, so a push to `main` publishes it at once. It is plain `sh`, and `evals/master/test/installer.test.mjs` runs it with stand-ins for both agents. To try it for real without touching your own setup, point `CLAUDE_CONFIG_DIR` and `CODEX_HOME` at empty folders.
+`docs/install.sh` is what the one line in the README runs. It is served from the website, so a push to `main` publishes it at once. It is plain `sh`, and `evals/master/test/installer.test.mjs` runs it with stand-ins for both agents. `docs/install.ps1` does the same on Windows. What changes in one changes in the other. `installer-windows.test.mjs` runs it where there is PowerShell (`PWSH=/path/to/pwsh`) and skips otherwise. To try them for real without touching your own setup, point `CLAUDE_CONFIG_DIR` and `CODEX_HOME` at empty folders.
 
 People get the plugin from `main`, and the agents see an update by its version. So a change to a skill needs a new `version` in `skills/.claude-plugin/plugin.json`, and a tag and a GitHub release with that same number, such as `v0.1.0-beta`.
 

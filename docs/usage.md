@@ -14,7 +14,13 @@ On macOS or Linux, in a terminal:
 curl -fsSL https://skills.rahmani.dev/install.sh | sh
 ```
 
-It finds out whether you have Claude Code, Codex or both, asks where to install, and runs the commands in the table below for you. You need Git. Run it again to update. To skip the question, or where there is no terminal to ask in, end the line with `sh -s -- --claude`, `--codex` or `--both`. [The script](install.sh) changes nothing else, and leaves an old `/rabbit-hole` where it is.
+On Windows, in PowerShell or the Command Prompt:
+
+```powershell
+powershell -c "irm https://skills.rahmani.dev/install.ps1 | iex"
+```
+
+It finds out whether you have Claude Code, Codex or both, asks where to install, and runs the commands in the table below for you. You need Git. Run it again to update. To skip the question, or where there is no terminal to ask in, end the line with `sh -s -- --claude`, `--codex` or `--both`. On Windows that is `powershell -c "& ([scriptblock]::Create((irm https://skills.rahmani.dev/install.ps1))) --both"`. The script, [for macOS and Linux](install.sh) or [for Windows](install.ps1), changes nothing else, and leaves an old `/rabbit-hole` where it is.
 
 ### As a plugin
 

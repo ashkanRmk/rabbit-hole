@@ -21,7 +21,13 @@ In a terminal, on macOS or Linux:
 curl -fsSL https://skills.rahmani.dev/install.sh | sh
 ```
 
-It looks for Claude Code and Codex and asks where you want it. This is a beta, 0.3.0. You can [read the script](docs/install.sh) first, or [install by hand](docs/usage.md#as-a-plugin), also on Windows.
+On Windows, in PowerShell or the Command Prompt:
+
+```powershell
+powershell -c "irm https://skills.rahmani.dev/install.ps1 | iex"
+```
+
+It looks for Claude Code and Codex and asks where you want it. This is a beta, 0.3.0. You can read the script first ([macOS and Linux](docs/install.sh), [Windows](docs/install.ps1)), or [install by hand](docs/usage.md#as-a-plugin). The skills themselves have not been tested on Windows.
 
 Then open an empty folder and say what you want to learn or think about. By name it is `/rabbit-hole:master` and `/rabbit-hole:explore`. Master makes Claude Code ask [three questions](docs/usage.md#what-claude-code-asks-at-the-start-of-master) in a new folder; say yes for good.
 

@@ -22,6 +22,7 @@ test('every command on the page is the documented one', () => {
   assert.deepEqual([command('cc-explore'), command('cc-master')], claude);
   assert.deepEqual([command('cx-explore'), command('cx-master')], codex);
   assert.ok(usage.split('\n').includes(command('quick')) && read('README.md').split('\n').includes(command('quick')));
+  assert.ok(usage.split('\n').includes(command('quick-windows')) && read('README.md').split('\n').includes(command('quick-windows')));
   // By hand: the documented two steps, in one line for a terminal.
   const [, , byClaude, byCodex] = row('Install');
   assert.equal(command('cc-hand'), byClaude.map((step) => step.replace('/', 'claude ')).join(' && '));
@@ -31,7 +32,7 @@ test('every command on the page is the documented one', () => {
 test('each Copy button names one command, and each command has one button', () => {
   const buttons = all(page, /data-copy="([^"]+)"/g), commands = all(page, /<code id="([^"]+)"/g);
   assert.deepEqual([...buttons].sort(), [...commands].sort());
-  assert.equal(new Set(buttons).size, 7);
+  assert.equal(new Set(buttons).size, 8);
 });
 
 test('every link on the page leads somewhere', () => {
