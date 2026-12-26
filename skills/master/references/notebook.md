@@ -47,7 +47,7 @@ Each text is one line of at most 600 characters, `finished` 1,200. Code of sever
 
 ## Without Python 3
 
-Try `python3`, `python` and `py -3`. If there is none, or no shell, keep the notebook by hand and say that it is less protected that way:
+If the program will not run by its own name, as on Windows, put `python3`, `python` or `py -3` before it. If there is none, or no shell, keep the notebook by hand and say that it is less protected that way:
 
 - Read `.master/state.json`, or the last lines of `.master/events.jsonl` if they are newer.
 - Add one line at the end of `.master/events.jsonl`, and never change an earlier one: `{"v": 1, "id": "<random>", "at": "2026-12-26T20:00:00+03:30", "data": { the fields above }}`. A session with Python understands it.

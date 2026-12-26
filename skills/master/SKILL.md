@@ -2,7 +2,7 @@
 name: master
 description: "Personal mentor who takes someone from where they are to doing it on their own, over as many sessions as it takes, with a notebook they keep. Use when someone wants to learn, study, practise or get good at a subject or skill, to be taught, coached or quizzed on it, or to carry on with something they were learning, in any language. Not for a one-off question or explanation, writing, fixing or reviewing code, thinking through an unsettled idea, or a request that merely says 'master' or 'continue'."
 license: MIT
-allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/notebook.py" *)
+allowed-tools: Bash("${CLAUDE_SKILL_DIR}/scripts/notebook.py" *)
 ---
 
 # Rabbit Hole: Master
@@ -39,7 +39,7 @@ What counts is what they can do without you, and never what was covered. They br
 
 ## The notebook
 
-They read, review and practise in it without you, and any agent can carry on from it. Below, NB is `python3 "${CLAUDE_SKILL_DIR}/scripts/notebook.py"`. If that shows a variable and not a path, put this skill's own folder there. Run it by itself and on one line, as below, or the host may stop to ask permission. In the JSON write an apostrophe as `\u0027`.
+They read, review and practise in it without you, and any agent can carry on from it. Below, NB is `"${CLAUDE_SKILL_DIR}/scripts/notebook.py"`. If that shows a variable and not a path, put this skill's own folder there. Run it like that, alone and on one line, and write pages with your file tool, not the shell: otherwise the host asks them for permission every time. In the JSON write an apostrophe as `\u0027`.
 
 **First look:** `NB open`. It finds the notebook here and says where they stand. If it is about something else, leave it alone. If they come back, carry on from the open task and the help they had, in a sentence or two, without asking again what is in it.
 

@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
-import { PYTHON, box } from './box.mjs';
+import { box } from './box.mjs';
 
 const REPO = path.resolve(import.meta.dirname, '../../..');
 const SKILLS = path.join(REPO, 'skills');
@@ -76,11 +76,18 @@ test('the reference names every field the helper takes', () => {
 
 test('the examples in the skill work as they stand, in a shell, on one line each', (t) => {
   const { dir, read: page } = box(t);
-  // On more lines, or on standard input, Claude Code asks for permission at every save.
-  const examples = [...read(SKILLS, 'master/SKILL.md').matchAll(/^NB (start|save --rev 3) (.*)$/gm)];
+  // On more lines, or on standard input, Claude Code asks for permission at every save. With "python3" before it, "don't ask again" holds for that one
+  // command, and by its own name for every later save. So the file must be one that can be run.
+  const helper = path.join(SKILLS, 'master/scripts/notebook.py');
+  const text = read(SKILLS, 'master/SKILL.md');
+  const own = '"${CLAUDE_SKILL_DIR}/scripts/notebook.py"';
+  assert.ok(fs.statSync(helper).mode & 0o111, 'it can be run');
+  assert.equal(header(text)['allowed-tools'], `Bash(${own} *)`);
+  assert.ok(text.includes(`NB is \`${own}\``));
+  const examples = [...text.matchAll(/^NB (start|save --rev 3) (.*)$/gm)];
   assert.equal(examples.length, 2);
   examples.forEach(([, args, data], i) => {
-    const { stdout } = spawnSync('sh', ['-c', `"$0" "$1" ${args.replace('--rev 3', `--rev ${i}`)} ${data.replace('Print your', 'Print it\\u0027s your')}`, PYTHON, path.join(SKILLS, 'master/scripts/notebook.py')], { cwd: dir, encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+    const { stdout } = spawnSync('sh', ['-c', `"$0" ${args.replace('--rev 3', `--rev ${i}`)} ${data.replace('Print your', 'Print it\\u0027s your')}`, helper], { cwd: dir, encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
     assert.equal(JSON.parse(stdout).saved, true, stdout);
     if (i === 0) assert.match(page('Overview.md'), /it's your/);
   });
