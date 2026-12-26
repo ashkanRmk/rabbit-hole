@@ -45,7 +45,7 @@ The scenarios that were [held back](evals/master/0.3.0-beta/held-back) for 0.3.0
 You need Node 24.2 or later, and Python 3.8 or later for Master. There is nothing to install.
 
 ```bash
-node --test evals/harness/test/*.test.mjs evals/master/test/*.test.mjs evals/explore/test/*.test.mjs
+node --test evals/harness/test/*.test.mjs evals/master/test/*.test.mjs evals/explore/test/*.test.mjs evals/site/test/*.test.mjs
 ```
 
 `PYTHON=/usr/bin/python3` in front runs Master's tests on another Python. macOS brings 3.9, and it has caught what a newer one let through.
@@ -58,8 +58,9 @@ Say of every result what it is: executed, simulated, model-judged, static or unv
 
 [skills.rahmani.dev](https://skills.rahmani.dev/) is `docs/index.html` with the files in `docs/site/`. GitHub Pages serves the `docs` folder of `main` as it is, so there is nothing to build. `docs/CNAME` holds the address; keep it. To see a change, run `python3 -m http.server` in `docs` and open the address it prints.
 
-- What the page says about the skill must agree with the README and with [`docs/evidence.md`](docs/evidence.md).
-- `site/rabbit.js` is the rabbit: its shape, fur, face and poses. `site/burrow.js` is everything around it: the ground, the carrots, scrolling and the pointer.
+- What the page says about the skills must agree with the README, with [`docs/evidence.md`](docs/evidence.md) and with [`evals/master/report.md`](evals/master/report.md). `evals/site/test/page.test.mjs` checks the commands, the links and the names that the scripts look for.
+- `site/rabbit.js` is the rabbit: its shape, fur, face and poses. `site/burrow.js` is everything around it: the ground, the carrots, scrolling and the pointer. `site/page.js` is what works without the scene: copying and the tabs.
+- The scene is measured from the page. An element with `data-step` is a place in the story, and `measure()` in `burrow.js` puts its tunnels and props next to it. So text can change length, but a step that goes takes its scene with it.
 - The Claude and Codex marks are drawn once, as symbols at the top of `index.html`, and the scene reads them from there. They come from [lobe-icons](https://github.com/lobehub/lobe-icons) (MIT) and stay trademarks of their owners.
 - `site/vendor/three.min.js` is [three.js](https://threejs.org) 0.188.0, cut down to the parts named in `site/vendor/entry.js`. To make it again: `npm install three@0.188.0`, then `npx esbuild entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=three.min.js`.
 

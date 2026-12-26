@@ -6,39 +6,6 @@
 import * as T from './vendor/three.min.js';
 import { makeRabbit, REST, FOOT } from './rabbit.js';
 
-// ---------------------------------------------------------------- page ----
-
-for (const button of document.querySelectorAll('.copy')) {
-  button.addEventListener('click', async () => {
-    const text = button.parentElement.querySelector('code').textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-      button.textContent = 'Copied';
-    } catch {
-      button.textContent = 'Select the line and copy it';
-    }
-    setTimeout(() => { button.textContent = 'Copy'; }, 2400);
-  });
-}
-
-// Claude Code or Codex: one of the two install lines shows at a time.
-const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
-const choose = (tab) => {
-  for (const t of tabs) {
-    t.setAttribute('aria-selected', String(t === tab));
-    t.tabIndex = t === tab ? 0 : -1;
-    document.getElementById(t.getAttribute('aria-controls')).hidden = t !== tab;
-  }
-};
-tabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => choose(tab));
-  tab.addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    const next = tabs[(i + 1) % tabs.length];
-    choose(next); next.focus();
-  });
-});
-
 // --------------------------------------------------------------- maths ----
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -47,21 +14,25 @@ const mix = (a, b, t) => a + (b - a) * t;
 const TAU = Math.PI * 2;
 
 const RADIUS = 0.73;      // of the tunnel
-const BRANCHES = 14;
+const BRANCHES = 14;      // side tunnels drawn at once: those near the window, however many there are
 const POCKETS = 8;        // holes the visitor has dug
 
 const canvas = document.getElementById('burrow');
 const stillOnly = matchMedia('(prefers-reduced-motion: reduce)');
+const fingers = matchMedia('(hover: none)');
 
 const L = {               // layout, filled by measure()
   W: 1, H: 1, ppu: 130, wide: true, tunnelPx: 0, groundPx: 0,
   den: 40, total: 42, amp: 0.6, textX: -1e4, line: 0.5,
   end: 0, extra: 0, lastScroll: 0,
+  bend: 0, deepA: 1e3, deepB: 1e3,       // where the tunnel begins to wander, and where Master is
 };
 
 // Where the tunnel is at depth d. The shader has the same function.
+// It wanders through Explore and goes straight down through Master.
 function pathX(d) {
-  const k = smooth(0, 3, d) * (1 - smooth(L.den - 3, L.den, d));
+  const deep = smooth(L.deepA - 2, L.deepA + 2, d) * (1 - smooth(L.deepB - 2, L.deepB + 2, d));
+  const k = smooth(L.bend, L.bend + 3, d) * (1 - smooth(L.den - 3, L.den, d)) * (1 - 0.88 * deep);
   return k * L.amp * (0.62 * Math.sin(d * 0.55) + 0.38 * Math.sin(d * 0.23 + 1.3))
     + L.end * smooth(L.den - 5.5, L.den - 1, d);
 }
@@ -79,8 +50,9 @@ uniform vec3 uPerch;        // the ledge it sits on: place, and how much of it t
 uniform vec3 uMouse;        // where the pointer is, and how much it counts
 uniform vec3 uPk[NP];       // a pocket's place and radius
 uniform vec3 uDen;          // rx, ry, how far dug
+uniform vec3 uWay;          // where the tunnel begins to wander, and from where to where Master goes
 uniform vec4 uBrA[NB];      // a branch runs from xy to zw
-uniform vec3 uBrP[NB];      // its radius, its end chamber, how far dug
+uniform vec3 uBrP[NB];      // its radius (below zero: it bends the other way), its end chamber, how far dug
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -113,7 +85,8 @@ vec3 cells(vec2 p, out vec2 to) {
 }
 
 float pathX(float d) {
-  float k = smoothstep(0., 3., d) * (1. - smoothstep(uDenD - 3., uDenD, d));
+  float deep = smoothstep(uWay.y - 2., uWay.y + 2., d) * (1. - smoothstep(uWay.z - 2., uWay.z + 2., d));
+  float k = smoothstep(uWay.x, uWay.x + 3., d) * (1. - smoothstep(uDenD - 3., uDenD, d)) * (1. - .88 * deep);
   return k * uAmp * (.62 * sin(d * .55) + .38 * sin(d * .23 + 1.3))
     + uEnd * smoothstep(uDenD - 5.5, uDenD - 1., d);
 }
@@ -123,12 +96,12 @@ float merge(float a, float b, float k) {
   return min(a, b) - h * h * k * .25;
 }
 // A side tunnel: wide where it leaves, bent on its way, and it opens into a room
-// with a low arched roof and an even floor.
+// with a low arched roof and an even floor. With a room below zero it is a plain shaft.
 float sideTunnel(vec2 p, vec2 a, vec2 b, float r, float room, float turn) {
   vec2 pa = p - a, ba = b - a;
   float l = max(length(ba), 1e-3), h = clamp(dot(pa, ba) / (l * l), 0., 1.);
   vec2 bow = vec2(-ba.y, ba.x) / l * turn * min(.34, l * .13) * sin(h * 3.1416);
-  float way = length(pa - ba * h - bow) - r * (1. + .7 * exp(-h * l * 1.1) - .12 * sin(h * 3.1416));
+  float way = length(pa - ba * h - bow) - r * (1. + (room < 0. ? 0. : .7 * exp(-h * l * 1.1) - .12 * sin(h * 3.1416)));
   vec2 q = p - b;
   float hall = length(q * vec2(.80, 1.02)) - room * 1.06;
   float ground = -q.y - room * .74;
@@ -150,9 +123,9 @@ float dug(vec2 p) {
   }
   for (int i = 0; i < NB; i++) {
     vec3 pr = uBrP[i];
-    if (pr.z <= 0.) continue;
+    if (pr.z <= 0.) break;                       // the rest of the places are empty
     vec2 a = uBrA[i].xy, b = mix(a, uBrA[i].zw, pr.z);
-    t = merge(t, sideTunnel(p, a, b, pr.x, pr.y * smoothstep(.45, 1., pr.z), i % 2 == 0 ? 1. : -1.), .42);
+    t = merge(t, sideTunnel(p, a, b, abs(pr.x), pr.y * smoothstep(.45, 1., pr.z), sign(pr.x)), .42);
   }
   for (int i = 0; i < NP; i++) {
     if (uPk[i].z > 0.) t = min(t, length(p - uPk[i].xy) - uPk[i].z);
@@ -170,6 +143,11 @@ float dug(vec2 p) {
   return t;
 }
 
+// Honey and amber, as far as Master goes.
+float honey(float d) {
+  return smoothstep(uWay.y - 1., uWay.y + 5., d) * (1. - smoothstep(uWay.z - 1., uWay.z + 6., d));
+}
+
 vec3 layers(float d, vec2 p) {
   float t = clamp(d / uTotal + (fbm(p * vec2(.16, .5)) - .5) * .09, 0., 1.);
   vec3 c = vec3(.200, .141, .110);
@@ -178,6 +156,7 @@ vec3 layers(float d, vec2 p) {
   c = mix(c, vec3(.300, .225, .222), smoothstep(.40, .52, t));
   c = mix(c, vec3(.190, .166, .230), smoothstep(.60, .74, t));
   c = mix(c, vec3(.094, .080, .168), smoothstep(.84, 1., t));
+  c = mix(c, vec3(.405, .252, .126), honey(d) * .66);
   return c;
 }
 
@@ -274,17 +253,18 @@ void main() {
     stone *= 1. + .48 * dot(to, vec2(.7, -.7)) / stoneR;
     soil = mix(soil, stone, edge);
   }
-  // Far down the grains catch a little light.
+  // Far down the grains catch a little light, and so do the minerals in Master.
   vec3 sp = cells(p * 5.3, to);
-  float deep = smoothstep(.55, .9, d / uTotal);
+  float amber = honey(d);
+  float deep = max(smoothstep(.66, .92, d / uTotal), amber * .85);
   float twinkle = .6 + .4 * sin(uTime * 1.7 + sp.z * 40.);
-  soil += deep * step(.93, sp.y) * smoothstep(.07, .0, sp.x) * twinkle * vec3(.75, .8, 1.);
+  soil += deep * step(.93, sp.y) * smoothstep(.07, .0, sp.x) * twinkle * mix(vec3(.75, .8, 1.), vec3(1., .72, .32), amber);
 
   vec2 pw = p + .16 * (vec2(noise(p * 2.7), noise(p * 2.7 + 9.3)) - .5);
   float sd = dug(pw) + .082 * (crumb - .5) + .14 * (clod - .5);
   vec2 dr = p - uRabbit;
   float glow = uGlow * exp(-dot(dr, dr) / 4.5);
-  vec3 warm = vec3(1., .82, .58);
+  vec3 warm = mix(vec3(1., .82, .58), vec3(1., .74, .40), amber);
   vec2 dm = p - uMouse.xy;
   float torch = uMouse.z * exp(-dot(dm, dm) / 1.3) * smoothstep(.0, .6, d);
 
@@ -300,6 +280,9 @@ void main() {
   vec3 hollow = soil * .38 + vec3(.80, .92, .90) * .32 * exp(-max(d, 0.) * .55);
   hollow *= .39 + .61 * (1. - smoothstep(-.46, .0, sd));
   hollow += warm * (glow * .36 + torch * .2);
+  // A shaft of light stands in the straight part of the tunnel.
+  float beam = (p.x - pathX(d)) / .42;
+  hollow += vec3(1., .70, .34) * amber * (.045 + .13 * exp(-beam * beam));
 
   col = mix(hollow, wall, smoothstep(-.045 - px, .038 + px, sd));
 
@@ -321,7 +304,7 @@ let renderer;
 try {
   renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 } catch {
-  renderer = null;        // the CSS background stays
+  renderer = null;        // the CSS background stays, and the page reads without the scene
 }
 
 if (renderer) start();
@@ -337,6 +320,7 @@ function start() {
     uDenD: { value: 40 }, uTextX: { value: -1e4 }, uGlow: { value: 0 },
     uRabbit: { value: new T.Vector2() }, uDen: { value: new T.Vector3(2.1, 1.3, 0) },
     uEnd: { value: 0 }, uMouse: { value: new T.Vector3() }, uPerch: { value: new T.Vector3() },
+    uWay: { value: new T.Vector3() },
     uPk: { value: Array.from({ length: POCKETS }, () => new T.Vector3()) },
     uBrA: { value: Array.from({ length: BRANCHES }, () => new T.Vector4()) },
     uBrP: { value: Array.from({ length: BRANCHES }, () => new T.Vector3()) },
@@ -410,7 +394,8 @@ function start() {
     let i = 1;
     while (i < LAYERS.length - 1 && LAYERS[i][0] < t) i++;
     const [t0, a] = LAYERS[i - 1], [t1, b] = LAYERS[i], k = clamp((t - t0) / (t1 - t0), 0, 1);
-    return [0, 1, 2].map((j) => mix(a[j], b[j], k) * 1.57);
+    const honey = 0.66 * smooth(L.deepA - 1, L.deepA + 5, d) * (1 - smooth(L.deepB - 1, L.deepB + 6, d));
+    return [0, 1, 2].map((j) => mix(mix(a[j], b[j], k), [0.405, 0.252, 0.126][j], honey) * 1.57);
   }
   function toss(x, y, vx, vy, z, colour, size = 1, fall = 9) {
     const c = clods[nextClod];
@@ -610,23 +595,134 @@ function start() {
   const gems = marks.map((tex, i) => ({
     glow: at(new T.Mesh(flat, glowOf(i ? IRIS : CLAY, 0.5)), scene, 0, 0, -0.8),
     face: at(new T.Mesh(flat, picture(tex)), scene, 0, 0, -0.7),
-    pop: 0, size: 1,
+    pop: 0, size: 1, on: i ? 0 : 1,
   }));
 
   // Contact shadow under the rabbit.
   const shadow = at(new T.Mesh(flat, glowOf(0x1d2a14, 0.4)), scene, 0, 0, -1);
 
-  // The page of notes, and the three numbered stones at the fork.
-  const noteTex = drawn(256, 330, (g, w, h) => {
-    g.fillStyle = '#f5efe4'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#2b1d17'; g.font = '800 40px Figtree, system-ui, sans-serif';
-    g.fillText('IDEA.md', 24, 62);
-    g.fillStyle = '#e9557f'; g.fillRect(24, 82, 120, 8);
-    g.fillStyle = 'rgba(43,29,23,.42)';
-    [124, 152, 180, 228, 256, 284].forEach((y, i) => g.fillRect(24, y, [196, 170, 120, 190, 150, 100][i], 9));
+  // The two kinds of notes: a loose page from Explore and a bound notebook from
+  // Master. They stand on a shelf, and the rabbit keeps them in its den.
+  const label = (g, text, x, y, size, colour) => { g.fillStyle = colour; g.font = `800 ${size}px Figtree, system-ui, sans-serif`; g.fillText(text, x, y); };
+  const paintPage = (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#cdbfa6'; g.beginPath(); g.roundRect(9, 9, w - 14, h - 14, 10); g.fill();
+    const paper = g.createLinearGradient(0, 0, w, h);
+    paper.addColorStop(0, '#fffaf0'); paper.addColorStop(1, '#eadfca');
+    g.fillStyle = paper; g.beginPath(); g.roundRect(5, 5, w - 16, h - 16, 10); g.fill();
+    label(g, 'IDEA.md', 24, 62, 47, '#2b1d17');
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    const line = (colour, width, ...pts) => { g.strokeStyle = colour; g.lineWidth = width; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
+    line('#e9557f', 7, [26, 82], [90, 79], [150, 83]);
+    // An idea, and the ways it could go. One of them is crossed out.
+    for (const [x, y] of [[176, 128], [200, 180], [168, 230]]) { line('#8a6b58', 5, [74, 176], [116, (176 + y) / 2 - 4], [x - 17, y]); }
+    g.fillStyle = '#ffd98a'; g.beginPath(); g.arc(60, 176, 22, 0, TAU); g.fill(); g.strokeStyle = '#8a6b58'; g.lineWidth = 5; g.stroke();
+    for (const [x, y, c] of [[190, 128, '#bfe0a4'], [214, 180, '#ffb7c6'], [182, 230, '#e4dac6']]) { g.fillStyle = c; g.beginPath(); g.arc(x, y, 16, 0, TAU); g.fill(); g.strokeStyle = '#8a6b58'; g.lineWidth = 5; g.stroke(); }
+    line('#e9557f', 6, [168, 216], [196, 244]); line('#e9557f', 6, [196, 216], [168, 244]);
+    line('#2b1d1766', 7, [28, 276], [150, 276]); line('#2b1d1766', 7, [28, 298], [104, 298]);
+  };
+  const paintBook = (cover, dark, title) => (g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = dark; g.beginPath(); g.roundRect(6, 8, w - 14, h - 14, 16); g.fill();
+    g.fillStyle = '#e9dcc3'; g.beginPath(); g.roundRect(14, 14, w - 26, h - 26, 8); g.fill();       // the pages
+    g.fillStyle = '#b9a98c'; for (let i = 0; i < 4; i++) g.fillRect(24, h - 25 + i * 4, w - 44, 1.6);
+    const skin = g.createLinearGradient(0, 0, w, h);
+    skin.addColorStop(0, cover[0]); skin.addColorStop(1, cover[1]);
+    g.fillStyle = skin; g.beginPath(); g.roundRect(5, 5, w - 18, h - 32, [14, 12, 8, 14]); g.fill();
+    const spine = g.createLinearGradient(5, 0, 46, 0);
+    spine.addColorStop(0, '#0004'); spine.addColorStop(0.35, '#fff3'); spine.addColorStop(0.8, '#0003'); spine.addColorStop(1, '#0000');
+    g.fillStyle = spine; g.fillRect(6, 12, 42, h - 46);
+    if (!title) {
+      g.strokeStyle = '#f3d9a4aa'; g.lineWidth = 5; g.beginPath(); g.roundRect(64, 40, w - 100, h - 104, 10); g.stroke();
+      g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000';     // one end is still in the soil
+      for (let x = 0; x <= w; x += 22) { g.beginPath(); g.arc(x, h - 34 - x * 0.16 + 13 * Math.sin(x * 0.11), 30, 0, TAU); g.fill(); g.fillRect(x - 14, h - 34 - x * 0.16, 40, 90); }
+      g.globalCompositeOperation = 'source-over';
+      return;
+    }
+    g.fillStyle = '#e9557f'; g.beginPath(); g.moveTo(w - 62, 0); g.lineTo(w - 38, 0); g.lineTo(w - 38, 84); g.lineTo(w - 50, 70); g.lineTo(w - 62, 84); g.fill();
+    g.fillStyle = '#fff6e4'; g.beginPath(); g.roundRect(54, 104, w - 78, 74, 9); g.fill();
+    label(g, 'Overview', 65, 139, 35, '#2b1d17'); label(g, '.md', 65, 167, 27, '#8a6b58');
+    // Steps, each a little higher: what somebody can do so far.
+    g.fillStyle = '#ffe2a0'; [18, 34, 52].forEach((tall, i) => { g.beginPath(); g.roundRect(84 + i * 34, 262 - tall, 25, tall, 5); g.fill(); });
+  };
+  const pageTex = drawn(256, 330, paintPage);
+  const paintOverview = paintBook(['#7fae86', '#416f56'], '#2c4d3c', true);
+  const bookTex = drawn(256, 330, paintOverview);
+  const oldBooks = [drawn(256, 330, paintBook(['#b5654a', '#793a2c'], '#4f241b')), drawn(256, 330, paintBook(['#5f7f9c', '#3a5470'], '#263a50'))];
+  const plankTex = drawn(512, 84, (g, w, h) => {
+    const wood = g.createLinearGradient(0, 0, 0, h);
+    wood.addColorStop(0, '#e2ae76'); wood.addColorStop(0.34, '#bd8450'); wood.addColorStop(1, '#7d4d2d');
+    g.fillStyle = '#46291a'; g.beginPath(); g.roundRect(4, 5, w - 8, h - 24, 14); g.fill();
+    for (const x of [70, w - 106]) { g.beginPath(); g.moveTo(x, h - 26); g.lineTo(x + 36, h - 26); g.lineTo(x + 25, h - 3); g.lineTo(x + 11, h - 3); g.fill(); }
+    g.fillStyle = wood; g.beginPath(); g.roundRect(4, 3, w - 8, h - 28, 13); g.fill();
+    g.strokeStyle = '#6d41236b'; g.lineWidth = 2.4; g.lineCap = 'round';
+    [17, 27, 38, 47].forEach((y, i) => { g.beginPath(); g.moveTo(18 + i * 14, y); g.bezierCurveTo(w * 0.3, y + (i % 2 ? 5 : -5), w * 0.6, y + (i % 2 ? -4 : 5), w - 24 - i * 18, y); g.stroke(); });
+    g.strokeStyle = '#ffe3b48c'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(16, 6.5); g.lineTo(w - 16, 6.5); g.stroke();
   });
-  const note = at(new T.Mesh(new T.PlaneGeometry(0.62, 0.8), new T.MeshBasicMaterial({ map: noteTex })), scene);
-  note.rotation.z = 0.12;
+  const sheet = new T.PlaneGeometry(0.74, 0.95), board = new T.PlaneGeometry(2.3, 0.38);
+  // Under things that stand in the soil it is a little darker.
+  const thing = (geometry, tex) => ({ mesh: at(new T.Mesh(geometry, picture(tex)), scene, 0, 0, -0.55), shade: at(new T.Mesh(flat, glowOf(0x140b08, 0.6)), scene, 0, 0, -1.15), x: 0, y: 0, size: 1, turn: 0, from: null, pop: 0 });
+  const page = thing(sheet, pageTex), book = thing(sheet, bookTex), plank = thing(board, plankTex);
+  const denPage = thing(sheet, pageTex), denBook = thing(sheet, bookTex);
+  const buriedBooks = oldBooks.map((tex) => thing(sheet, tex));
+  const things = [plank, page, book, denPage, denBook, ...buriedBooks];
+  plank.mesh.position.z = -0.6; denPage.mesh.position.z = -0.8;
+
+  // Crystals, for what somebody has done by themselves. The faces are flat, so
+  // that each catches the light on its own. They shine once they are dug free.
+  const crystalShape = (() => {
+    const pos = [], nor = [], side = new T.Vector3(), up = new T.Vector3(), n = new T.Vector3();
+    const face = (...three) => {
+      n.crossVectors(side.subVectors(three[1], three[0]), up.subVectors(three[2], three[0])).normalize();
+      for (const p of three) { pos.push(p.x, p.y, p.z); nor.push(n.x, n.y, n.z); }
+    };
+    for (const [x, z, lean, turn, tall, wide] of [[0, 0, 0.04, 0.3, 1, 0.19], [-0.2, 0.05, 0.42, 0.9, 0.68, 0.125], [0.2, 0.04, -0.38, 0.1, 0.74, 0.135], [-0.06, 0.17, 0.2, 0.6, 0.42, 0.1], [0.12, 0.18, -0.16, 1.2, 0.36, 0.09]]) {
+      dummy.position.set(x, -0.44, z); dummy.rotation.set(0.12, 0, lean); dummy.scale.setScalar(1); dummy.updateMatrix();
+      const ring = (y, r) => Array.from({ length: 6 }, (_, i) => new T.Vector3(Math.cos(turn + i * TAU / 6) * r, y, Math.sin(turn + i * TAU / 6) * r * 0.9).applyMatrix4(dummy.matrix));
+      const low = ring(0, wide * 0.8), high = ring(tall * 0.74, wide), tip = new T.Vector3(wide * 0.18, tall, wide * 0.1).applyMatrix4(dummy.matrix);
+      for (let i = 0; i < 6; i++) {
+        const j = (i + 1) % 6;
+        face(low[i], high[i], high[j]); face(low[i], high[j], low[j]); face(high[i], tip, high[j]);
+      }
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3));
+    g.setAttribute('normal', new T.BufferAttribute(new Float32Array(nor), 3));
+    return g;
+  })();
+  // Clear at the tips and deep at the root, with a bright edge where a face turns away.
+  const crystalVertex = /* glsl */ `
+varying vec3 vN, vP;
+void main() {
+  vN = normalize(mat3(modelMatrix) * normal);
+  vP = position;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+}`;
+  const crystalFragment = /* glsl */ `
+precision highp float;
+uniform float uLit;
+varying vec3 vN, vP;
+void main() {
+  vec3 n = normalize(vN);
+  float up = smoothstep(-.44, .5, vP.y);
+  float side = clamp(dot(n, normalize(vec3(-.55, .5, .67))), 0., 1.);
+  float cloud = .5 + .5 * sin(vP.y * 17. + vP.x * 23. + sin(vP.x * 31. - vP.y * 9.) * 1.4);
+  vec3 clear = mix(vec3(.62, .27, .10), vec3(1., .80, .46), up * .62 + side * .38);
+  clear *= .70 + .46 * side + .07 * cloud;
+  clear += vec3(1., .90, .66) * (.50 * pow(side, 9.) + .16 * pow(1. - clamp(n.z, 0., 1.), 2.));
+  vec3 dull = mix(vec3(.145, .092, .066), vec3(.36, .245, .165), side * .7 + up * .3);
+  gl_FragColor = vec4(clamp(mix(dull, clear, uLit), 0., 1.), 1.);
+}`;
+  const AMBER = 0xffa83c;
+  const makeCrystal = () => {
+    const stone = new T.ShaderMaterial({ uniforms: { uLit: { value: 0 } }, vertexShader: crystalVertex, fragmentShader: crystalFragment });
+    return { mesh: at(new T.Mesh(crystalShape, stone), scene, 0, 0, -0.9), glow: at(new T.Mesh(flat, glowOf(AMBER, 0.5)), scene, 0, 0, -1.1), shade: at(new T.Mesh(flat, glowOf(0x140b08, 0.7)), scene, 0, 0, -1.2),
+      x: 0, y: 0, size: 1, turn: 0, from: 0, full: 1, lit: 0, pop: 0 };
+  };
+  // The first small one, three for reading, hints and alone, the one the visitor digs out, and one in the den.
+  const crystals = Array.from({ length: 6 }, makeCrystal);
+  const [first, seen1, seen2, seen3, prize, keepsake] = crystals;
+  seen1.full = 0.3; seen2.full = 0.62;
 
   const paintStone = (g, n) => {
     g.clearRect(0, 0, 128, 128);
@@ -639,28 +735,31 @@ function start() {
     const tex = drawn(128, 128, (g) => paintStone(g, n));
     return { mesh: at(new T.Mesh(new T.PlaneGeometry(0.52, 0.52), picture(tex)), scene), tex, n, size: 1, pop: 0 };
   });
-  // The numbers are drawn again once their typeface has arrived.
+  // What is written on things is drawn again once its typeface has arrived.
   document.fonts?.ready.then(() => {
     for (const s of stones) { paintStone(s.tex.image.getContext('2d'), s.n); s.tex.needsUpdate = true; }
+    for (const [tex, paint] of [[pageTex, paintPage], [bookTex, paintOverview]]) { paint(tex.image.getContext('2d'), 256, 330); tex.needsUpdate = true; }
     dirty = true;
   });
 
   // -------------------------------------------------------------- layout ----
 
   // Side tunnels. `from` is the depth at which the rabbit begins one, or null
-  // for a burrow that was there before it came.
-  let branches = [];
+  // for a burrow that was there before it came. The ones that mean something
+  // have a name in `slot`, the same on wide and on narrow windows.
+  let branches = [], slot = {}, holds = [], chapters = [], busy = [], yours = null, known = [0, 0], marksAt = null;
   const stepEl = (name) => document.querySelector(`[data-step="${name}"]`);
   const pageY = (el) => el.getBoundingClientRect().top + scrollY;
   const depthAt = (y) => (y - L.groundPx) / L.ppu;
 
   function measure() {
+    const was = { W: L.W, H: L.H, ppu: L.ppu };
     L.W = innerWidth;
     L.H = canvas.clientHeight || innerHeight;
     L.wide = L.W >= 900;
     // On a narrow window the tunnel keeps to a lane at the right edge, beside
-    // the text. The lane's width is --lane in style.css.
-    L.ppu = L.wide ? clamp(L.W / 11, 104, 138) : clamp(L.W / 8.9, 36, 88);
+    // the text. The lane's width is --lane in style.css, and ppu is --unit.
+    L.ppu = L.wide ? clamp(L.W / 11, 104, 138) : clamp(Math.min(L.W / 8.9, L.H * 0.14), 36, 88);
     const wrap = document.querySelector('.hero .wrap').getBoundingClientRect();
     L.tunnelPx = L.wide ? wrap.left + wrap.width * 0.77 : L.W - 1.05 * L.ppu;
     L.groundPx = pageY(document.getElementById('ground'));
@@ -674,89 +773,208 @@ function start() {
     uniforms.uDen.value.y = L.wide ? 1.45 : 2.0;
     L.total = L.den + 2.5;
 
-    const room = L.W - L.tunnelPx;            // to the right of the tunnel
+    // Where every piece of text stands, in the scene's units.
+    const box = (el) => {
+      const r = el.getBoundingClientRect(), top = depthAt(r.top + scrollY), bottom = depthAt(r.bottom + scrollY);
+      return { el, top, bottom, mid: (top + bottom) / 2, left: (r.left - L.tunnelPx) / L.ppu, right: (r.right - L.tunnelPx) / L.ppu };
+    };
+    const boxes = [...document.querySelectorAll('.panel, .sign')].map(box).sort((a, b) => a.top - b.top);
+    const signs = [...document.querySelectorAll('.sign')].map(box);
+    const step = (name) => box(stepEl(name)), mid = (name) => step(name).mid;
+    // The open room below a step, up to the next words: 0 is its top and 1 its bottom.
+    const below = (name) => {
+      const i = boxes.findIndex((b) => b.el === stepEl(name));
+      const top = boxes[i].bottom, size = Math.max(1, (boxes[i + 1]?.top ?? L.den) - top);
+      return Object.assign((part) => top + size * part, { top, size });
+    };
+
+    const room = (L.W - L.tunnelPx) / L.ppu;  // to the right of the tunnel
+    const right = clamp(room - 0.6, 0.8, 3.2);
     let left = 1.6;                           // how far a branch may reach to the left
     if (L.wide) {
-      const col = document.querySelector('#why .col').getBoundingClientRect();
-      const gap = (L.tunnelPx - col.right) / L.ppu;
+      const gap = -box(document.querySelector('[data-column]')).right;
       L.amp = clamp(gap - RADIUS - 0.5, 0.12, 0.9);
-      L.textX = (col.right - L.tunnelPx) / L.ppu;
+      L.textX = -gap;
       left = clamp(gap - 0.9, 0.8, 2.6);
     } else {
       L.amp = 0.12;
       L.textX = -1.25;
     }
-    const right = clamp(room / L.ppu - 0.6, 0.8, 3.2);
+    const cross = L.wide ? (signs[0].mid + signs[1].mid) / 2 - 0.2 : signs[0].mid + 0.2;
+    L.bend = cross + 1.4;
+    L.deepA = step('master').top - 0.6;
+    L.deepB = step('close').bottom + 1;
+    uniforms.uWay.value.set(L.bend, L.deepA, L.deepB);
 
-    const mid = (name) => { const el = stepEl(name); return depthAt(pageY(el) + el.offsetHeight / 2); };
-    const fan = mid('fan'), old = mid('old'), fork = mid('fork'), nook = mid('nook'), meet = mid('meet');
-    const spot = (d) => [pathX(d), -d];
+    branches = []; slot = {}; busy = [];
     const run = (d, dx, dy, r, end, from = d) => {
-      const [x, y] = spot(d);
-      return { ax: x, ay: y, bx: x + dx, by: y - dy, r, end, from };
+      const x = pathX(d);
+      const b = { ax: x, ay: -d, bx: x + dx, by: -d - dy, r, end, from, turn: branches.length % 2 ? -1 : 1 };
+      branches.push(b);
+      return b;
     };
-    branches = [
+    const place = (o, x, y, size, turn = 0, from = null) => { Object.assign(o, { x, y, size, turn, from }); busy.push([x, y, 0.6 * size]); };
+
+    // To the two signs. A sign beside the tunnel stands in a niche; one that
+    // stands below the text hides the end of its tunnel.
+    signs.forEach((q) => {
+      const beside = q.left > 0.5 || (L.wide && q.right < -0.5 && q.right > L.textX + 0.6);
+      if (beside) run(q.mid - 0.75, (q.left + q.right) / 2, 0.5, 0.3, 0.92, cross - 1.5);
+      else run(q.mid - 0.3, q.right - 0.35, 0.3, L.wide ? 0.24 : 0.3, 0.3, q.mid - 1.6);
+      busy.push([(q.left + q.right) / 2, -q.mid, (q.right - q.left) / 2]);
+    });
+
+    // Moments at which the rabbit waits while the page goes on: it stops at
+    // `a`, sets off again at `out` and has caught up at `c`. Where it goes
+    // `to` the side meanwhile, it is there at `in`.
+    const u = L.wide ? 1 : clamp(L.H / L.ppu / 8, 0.8, 2.2);
+    const wait = (kind, a, stay, more = {}) => { const h = { kind, a, rest: a, in: a + stay * 0.45 * u, out: a + stay * u, c: a + stay * u + 1.1 * u, to: null, ...more }; holds.push(h); return h; };
+    holds = [];
+    wait('cross', cross, 0.7);
+
+    if (L.wide) {
+      const fan = mid('fan'), old = mid('old'), fork = mid('fork'), nook = mid('nook'), meet = step('meet').top + 1.7;
       // Opening the idea up: five ways it could go.
-      run(fan - 1.6, right * 0.7, 0.4, 0.2, 0.34),
-      run(fan - 0.8, -left, 0.7, 0.2, 0.32),
-      run(fan + 0.1, right, 0.9, 0.22, 0.38),
-      run(fan + 0.9, -left * 0.8, 1.2, 0.2, 0.3),
-      run(fan + 1.6, right * 0.6, 1.5, 0.2, 0.3),
+      run(fan - 1.6, right * 0.7, 0.4, 0.2, 0.34);
+      run(fan - 0.8, -left, 0.7, 0.2, 0.32);
+      run(fan + 0.1, right, 0.9, 0.22, 0.38);
+      run(fan + 0.9, -left * 0.8, 1.2, 0.2, 0.3);
+      run(fan + 1.6, right * 0.6, 1.5, 0.2, 0.3);
+      wait('say', mid('say') - 0.3, 0.9);
       // What already exists: an old burrow that the tunnel runs into.
-      run(old - 0.2, right * 1.2, -0.35, 0.21, 0.5, null),
-      run(old - 0.2, -left * 1.05, 0.3, 0.21, 0.38, null),
-      { ...run(old - 0.2, 0, 0, 0.19, 0.3, null), ax: pathX(old - 0.2) + right * 0.6, ay: -(old - 0.38), bx: pathX(old - 0.2) + right * 0.75, by: -(old + 1.0) },
-      // Three directions to pick from.
-      run(fork, right * 0.62, 1.9, 0.26, 0.46),
-      run(fork, right, 0.5, 0.26, 0.46),
-      run(fork, -left, 1.3, 0.26, 0.46),
+      run(old - 0.2, right * 1.2, -0.35, 0.21, 0.5, null);
+      run(old - 0.2, -left * 1.05, 0.3, 0.21, 0.38, null);
+      Object.assign(run(old - 0.2, 0, 0, 0.19, 0.3, null), { ax: pathX(old - 0.2) + right * 0.6, ay: -(old - 0.38), bx: pathX(old - 0.2) + right * 0.75, by: -(old + 1.0) });
+      // Three directions to pick from, open by the time the rabbit stops there.
+      slot.stones = [run(fork, right * 0.62, 1.9, 0.26, 0.46, fork - 1), run(fork, right, 0.5, 0.3, 0.46, fork - 1), run(fork, -left, 1.3, 0.26, 0.46, fork - 1)];
+      wait('fork', fork + 0.35, 0.8, { to: { x: 0.62, floor: 0.5 } });
+      // Master. A first small crystal, in a pocket beside the tunnel.
+      const start = mid('start'), skip = step('skip'), practise = mid('practise'), turn = mid('yours');
+      const far = Math.min(right * 0.86, 1.75);
+      const pocket = run(start - 0.3, far, 0.5, 0.24, 0.5, start - 0.9);
+      place(first, pocket.bx, pocket.by, 0.62, -0.1, start - 0.2);
+      wait('start', start + 0.2, 0.7);
+      known = [skip.mid - 1.5, skip.mid + 1.3];
+      place(buriedBooks[0], -Math.min(left, 1.75), -(step('master').bottom + 0.5), 0.72, 0.5);
+      place(buriedBooks[1], far, -(known[1] + 0.2), 0.66, -0.42);
+      wait('effort', practise, 0.9);
+      [seen1, seen2, seen3].forEach((q, i) => place(q, Math.min(room - 0.55, 1.32 + i * 0.2), -(practise - 0.75 + i * 1.02), 0.44 + i * 0.17, 0.12 - i * 0.1, practise - 0.6 + i * 1.02));
+      // Your turn: how far it can go is what keeps the rabbit in the window.
+      const lead = 0.9, span = clamp(Math.min(mid('close') - turn, L.H / 2 / L.ppu - 1.45 + lead), 1.4, 2.4);
+      const side = clamp(room - 1.4, 1.05, 1.5);
+      yours = { a: turn, b: turn + span, lead, side, ledge: 1, crystal: [-0.62, 0.95], small: 1, size: 1.42 };
       // Where the notes are kept.
-      run(nook, right * 0.82, 0.12, 0.3, 0.74),
+      const shelf = clamp((room - 0.72) / 2.15, 0.56, 1);
+      const nookAt = run(nook - 0.1, 0.62 + 1.0 * shelf, 0.12, 0.3, 1.16 * shelf);
+      slot.nook = { b: nookAt, k: shelf };
       // Two agents, one burrow.
-      run(meet - 0.5, -Math.min(left, 2.0), -1.1, 0.26, 0.66, meet - 2.7),
-      run(meet - 0.5, Math.min(right * 0.8, 2.2), -1.1, 0.26, 0.66, meet - 2.7),
-    ];
-    if (!L.wide) {
+      slot.gems = [run(meet - 0.5, -Math.min(left, 1.6), -1.1, 0.26, 0.6, meet - 2.7), run(meet - 0.5, Math.min(right * 0.8, 2.0), -1.1, 0.26, 0.6, meet - 2.7)];
+    } else {
       // Beside the text there is no room, so the side tunnels run to the left
       // in the gap below each step.
-      const below = (name, part) => {
-        const el = stepEl(name);
-        return depthAt(pageY(el) + el.offsetHeight + L.H * 0.44 * part);
-      };
       const reach = L.tunnelPx / L.ppu;
-      const f = (part) => below('fan', part), o = below('old', 0.45), k = (part) => below('fork', part);
-      const door = depthAt(pageY(stepEl('meet')) - L.H * 0.24);
-      branches = [
-        run(f(0.14), -reach * 0.42, 0.3, 0.26, 0.42),
-        run(f(0.28), -reach * 0.74, 0.5, 0.28, 0.5),
-        run(f(0.46), -reach * 0.36, 0.6, 0.26, 0.42),
-        run(f(0.6), -reach * 0.66, 0.6, 0.28, 0.5),
-        run(f(0.76), -reach * 0.3, 0.6, 0.24, 0.4),
-        run(o, 1.6, -0.2, 0.28, 0.4, null),
-        run(o, -reach * 0.8, 0.3, 0.28, 0.62, null),
-        { ...run(o, 0, 0, 0.24, 0.45, null), ax: -reach * 0.42, ay: -(o + 0.15), bx: -reach * 0.5, by: -(o + 1.9) },
-        run(k(0.2), -reach * 0.72, 0.3, 0.3, 0.74),
-        run(k(0.36), -reach * 0.46, 0.9, 0.3, 0.74),
-        run(k(0.62), -reach * 0.7, 0.7, 0.3, 0.74),
-        run(below('nook', 0.4), -reach * 0.48, 0.2, 0.36, 1.05),
-        run(door, -reach * 0.74, 0.1, 0.32, 1.0, door - 0.5),
-        run(door, -reach * 0.34, 0.1, 0.32, 1.0, door - 0.5),
-      ];
+      const f = below('fan'), o = below('old')(0.45), k = below('fork');
+      run(f(0.14), -reach * 0.42, 0.3, 0.26, 0.42);
+      run(f(0.28), -reach * 0.74, 0.5, 0.28, 0.5);
+      run(f(0.46), -reach * 0.36, 0.6, 0.26, 0.42);
+      run(f(0.6), -reach * 0.66, 0.6, 0.28, 0.5);
+      run(f(0.76), -reach * 0.3, 0.6, 0.24, 0.4);
+      wait('say', mid('say'), 0.9);
+      run(o, 1.6, -0.2, 0.28, 0.4, null);
+      run(o, -reach * 0.8, 0.3, 0.28, 0.62, null);
+      Object.assign(run(o, 0, 0, 0.24, 0.45, null), { ax: -reach * 0.42, ay: -(o + 0.15), bx: -reach * 0.5, by: -(o + 1.9) });
+      slot.stones = [run(k(0.2), -reach * 0.72, 0.3, 0.3, 0.74, k(0.2) - 1), run(k(0.36), -reach * 0.46, 0.9, 0.36, 0.74, k(0.36) - 1), run(k(0.36) + 1.5, -reach * 0.7, 0.9, 0.3, 0.74, k(0.36) - 0.7)];
+      wait('fork', k(0.36) + 0.6, 0.8, { to: { x: -0.95, floor: 0.5 } });
+      const s = below('start'), w = below('practise'), y = below('yours'), m = below('master'), n = below('skip');
+      const pocket = run(s(0.42), -reach * 0.42, 0.15, 0.3, 0.85, s(0.42) - 1.4);
+      place(first, pocket.bx, pocket.by, 1.05, -0.1, s(0.42) - 0.3);
+      wait('start', s(0.42), 0.6);
+      known = [step('skip').top - 0.4, n(0.55)];
+      place(buriedBooks[0], -reach * 0.62, -m(0.5), 1.25, 0.5);
+      place(buriedBooks[1], -reach * 0.3, -n(0.5), 1.1, -0.42);
+      wait('effort', w(0.3), 0.7);
+      [seen1, seen2, seen3].forEach((q, i) => place(q, -reach * [0.84, 0.59, 0.31][i], -w(0.5), 0.95 + i * 0.28, 0.12 - i * 0.1, w(0.12 + i * 0.22)));
+      // Your turn, in the open room below the words: the rabbit on a ledge to
+      // the left, the crystal at the foot of the shaft.
+      const lead = 0.6, top = y.top + 2.1 - lead, span = clamp(Math.min(y.size - 3.6, L.H / 2 / L.ppu - 1.2) + lead, 1.7, 4.5);
+      const big = L.H / L.ppu > 7 ? 2.0 : 1.5;
+      yours = { a: top, b: top + span, lead, side: -3.05, ledge: big * 0.71, crystal: [-0.95, 1.2], small: 1.4, size: big };
+      const nook = below('nook');
+      slot.nook = { b: run(nook(0.29), -reach * 0.52, 0.1, 0.36, 1.75), k: 1.72 };
+      const door = depthAt(pageY(document.querySelector('#use .panel')) - Math.max(L.H * 0.2, 2 * L.ppu));
+      slot.gems = [run(door, -reach * 0.74, 0.1, 0.32, 1.0, door - 0.5), run(door, -reach * 0.34, 0.1, 0.32, 1.0, door - 0.5)];
     }
-    for (let i = 0; i < BRANCHES; i++) {
-      const b = branches[i];
-      if (b) uniforms.uBrA.value[i].set(b.ax, b.ay, b.bx, b.by);
-      uniforms.uBrP.value[i].set(b ? b.r : 0, b ? b.end : 0, 0);
+    // Earth that was dug before: here the rabbit only has to run.
+    Object.assign(run(known[0], 0, 0, RADIUS, -1, null), { bx: pathX(known[1]), by: -known[1] });
+
+    // Your turn. At `a` the rabbit stops and steps aside, from `in` to `b` the
+    // page digs, until `out` it looks on, and at `c` it is back in the tunnel.
+    {
+      const q = yours, wide = L.wide ? 1 : 1.5, rest = q.a + q.lead, x = pathX(rest);
+      q.ledgeAt = run(rest - 0.05, q.side, 0.1, 0.42, q.ledge, rest - 1.5);
+      q.room = run(q.b - 0.35, q.crystal[0], 0.5, 0.5, q.crystal[1], q.b - 1.15);
+      Object.assign(q, wait('yours', q.a, 0, { rest, in: mix(q.a, q.b, 0.24), out: q.b + 0.4 * wide, c: q.b + 0.4 * wide + 1.5 * wide }));
+      q.to = { x: q.ledgeAt.bx - x, floor: -q.ledgeAt.by - rest + q.ledge * 0.74 };
+      holds[holds.length - 1] = q;
+      place(prize, q.room.bx - (L.wide ? 0.12 : 0.1), q.room.by - q.crystal[1] * 0.74 + 0.42 * q.small, q.small, 0.06, q.b - 0.5);
     }
+    holds.sort((p, q) => p.a - q.a);
+
+    // The shelf, and what the rabbit has brought into its den.
+    {
+      const { b, k } = slot.nook, floor = b.by - 0.3 * k;
+      place(plank, b.bx, floor - 0.1 * k, k, 0.012, b.from + 0.2);
+      place(page, b.bx - 0.5 * k, floor + 0.49 * k, k, 0.055, b.from + 0.2);
+      place(book, b.bx + 0.47 * k, floor + 0.5 * k, k, -0.05, b.from + 0.2);
+      const rx = uniforms.uDen.value.x, ry = uniforms.uDen.value.y, foot = (x) => -L.den - ry * 0.35 - ry * 0.98 * Math.sqrt(1 - (x / rx) ** 2);
+      const w = L.wide ? 1 : 1.4, x = L.wide ? 1.22 : 1.75;
+      place(denPage, L.end - x - 0.2 * w, foot(x + 0.2 * w) + 0.44 * w, 0.68 * w, 0.24, L.den - 0.8);
+      place(denBook, L.end - x + 0.06 * w, foot(x) + 0.32 * w, 0.68 * w, 0.06, L.den - 0.8);
+      place(keepsake, L.end + x + 0.24 * w, foot(x + 0.24 * w) + 0.27 * w, 0.6 * w, -0.12, L.den - 0.8);
+    }
+    for (const b of branches) { const wide = Math.max(b.end, 0) * 1.1 + b.r * 1.7; b.top = Math.max(b.ay, b.by) + wide; b.low = Math.min(b.ay, b.by) - wide; }
+
+    // Chapters, for what the rabbit has to say.
+    const from = (id) => depthAt(pageY(document.getElementById(id)));
+    chapters = [['meadow', -9], ['paths', 0.6], ['explore', from('explore')], ['master', from('master')], ['notes', from('notes')], ['use', from('use')], ['den', L.den - 0.4]];
+
+    // A new width moves everything. What has been dug stays dug, in step with the text.
+    const landmarks = [0, cross, mid('fan'), mid('fork'), L.deepA, yours.a, yours.b, mid('nook'), from('use'), L.den];
+    if (marksAt && ready) {
+      let i = 1;
+      while (i < marksAt.length - 1 && marksAt[i] < dig) i++;
+      dig = mix(landmarks[i - 1], landmarks[i], clamp((dig - marksAt[i - 1]) / Math.max(0.01, marksAt[i] - marksAt[i - 1]), 0, 1));
+      if (was.ppu !== L.ppu) { depth = where = target(); }
+    }
+    marksAt = landmarks;
+
     uniforms.uTotal.value = L.total;
     uniforms.uAmp.value = L.amp;
     uniforms.uDenD.value = L.den;
     uniforms.uTextX.value = L.textX;
 
-    resize();
-    meadow(room / L.ppu, right, left);
-    grassX = null;
+    if (was.W !== L.W || was.H !== L.H || was.ppu !== L.ppu) resize();
+    meadow(room, right, left, boxes);
+    if (was.W !== L.W) grassX = null;
     dirty = true;
+  }
+
+  // What the page asks of the rabbit and of the tunnel at depth t: how deep the
+  // rabbit is, how far the tunnel is dug, and how far the rabbit has stepped
+  // aside. It follows from the place on the page alone, so it holds after a
+  // jump, a fling and on the way back.
+  function stage(t) {
+    const h = holds.find((o) => t > o.a && t < o.c) || null;
+    if (!h) {
+      const at = t < yours.a ? t + yours.lead * smooth(yours.a - 2 * yours.lead, yours.a, t) : t;
+      return { at, front: at, side: 0, h };
+    }
+    const off = h.to ? mix(h.out, h.c, 0.3) : h.out;
+    const at = t < off ? h.rest : mix(h.rest, t, smooth(off, h.c, t));
+    const side = h.to ? smooth(h.a, h.in, t) * (1 - smooth(h.out, mix(h.out, h.c, 0.55), t)) : 0;
+    let front = at;
+    if (h === yours) front = t < h.in ? h.rest : t < h.b ? mix(h.rest, h.b, (t - h.in) / (h.b - h.in)) : Math.max(h.b, at);
+    return { at, front, side, h };
   }
 
   function resize() {
@@ -770,7 +988,7 @@ function start() {
 
   // Where things grow: three carrots and two flowers in the grass, and more
   // carrots down in the soil, clear of the text and of the side tunnels.
-  function meadow(room, right, left) {
+  function meadow(room, right, left, boxes) {
     const big = L.wide ? 1 : 1.75;
     const spots = L.wide ? [Math.min(2.35, room - 0.45), -2.55, -4.6] : [-4.7, -3.3, 99];
     spots.forEach((x, i) => plant(carrots[i], x, groundY(x) - 0.03, [-0.12, 0.10, 0.05][i], big * [1, 0.86, 0.9][i], 9, false));
@@ -781,7 +999,7 @@ function start() {
       const vx = b.bx - b.ax, vy = b.by - b.ay, l = vx * vx + vy * vy || 1;
       const t = clamp(((x - b.ax) * vx + (y - b.ay) * vy) / l, 0, 1);
       return Math.hypot(x - b.ax - vx * t, y - b.ay - vy * t) > b.r + 0.5 && Math.hypot(x - b.bx, y - b.by) > b.end + 0.55 * big;
-    });
+    }) && busy.every(([a, b, r]) => Math.hypot(x - a, y - b) > r + 0.5 * big);
     const spotsBelow = [];
     if (L.wide) {
       const step = Math.max(1.7, (L.den - 5) / 13);
@@ -792,11 +1010,10 @@ function start() {
         }
       }
     } else {
-      const panels = [...document.querySelectorAll('.panel')].map((p) => [pageY(p), pageY(p) + p.offsetHeight]).sort((a, b) => a[0] - b[0]);
-      for (let i = 0; i + 1 < panels.length && spotsBelow.length < BURIED; i++) {
-        const gap = panels[i + 1][0] - panels[i][1];
-        if (gap < 2.2 * L.ppu) continue;
-        const y = -depthAt(panels[i][1] + gap * 0.5) + 0.5;
+      for (let i = 0; i + 1 < boxes.length && spotsBelow.length < BURIED; i++) {
+        const gap = boxes[i + 1].top - boxes[i].bottom;
+        if (gap < 2.2 || busy.some(([, b]) => -b > boxes[i].bottom && -b < boxes[i + 1].top)) continue;
+        const y = -(boxes[i].bottom + gap * 0.5) + 0.5;
         for (const x of [-3.2, -5.4, -2.4, -6.4]) if (clear(x, y)) { spotsBelow.push([x, y, x > -4 ? -0.5 : 0.5]); break; }
       }
     }
@@ -813,9 +1030,12 @@ function start() {
   // answers a click by where it was clicked. Carrots can be pulled up and fed
   // to it: with a mouse by carrying one over, by touch with a tap.
 
-  let depth = 0;          // of the rabbit; below zero it is still on the grass
-  let dig = 0;            // the deepest it has been
-  let speed = 0, dug = 0;
+  let depth = 0;          // where the page is, a little late; below zero it is still on the grass
+  let where = 0;         // where the rabbit is: the same, unless it waits somewhere
+  let dig = 0;            // how far the tunnel is dug, by the rabbit or by the visitor
+  let speed = 0, pace = 0, dug = 0, engaged = 1, aside = 0, crumbs = 0;
+  let thanked = false, greeting = false, glance = -1, scrolledAt = 0, spoken = 0;
+  const said = new Set();
   const pose = { dig: 0, down: 0, up: 0 };
   let clock = 0, last = performance.now(), dirty = true, idleSkip = false, ready = false;
   let sharp = 1, slow = 0, frames = 0;
@@ -865,6 +1085,7 @@ function start() {
     if (sleeping) { sleeping = false; act = null; begin('shake', 0.8); leap({ high: 0.35, time: 0.4 }); }
   }
   function say(text) {
+    greeting = false;
     bubble.textContent = text;
     bubble.classList.add('on');
     bubbleW = bubble.offsetWidth;
@@ -872,8 +1093,16 @@ function start() {
     dirty = true;
   }
 
-  const LINES = ['What else could it be?', 'Who is it for?', 'What do people do today?', 'I would say so if I disagreed.', 'It is your idea. I only dig.', 'Dropping it is fine too.'];
-  const WAYS = ['1. Go deeper on one thread.', '2. Look something up.', '3. Test the weak spot.'];
+  // What it says when it is clicked, by the chapter it is in, and what it says
+  // once by itself when somebody stays there for a moment.
+  const LINES = {
+    meadow: ['Curious, are we?', 'Shall we dig?', 'An idea, or something to learn?', 'You pick the hole. I bring the paws.'],
+    explore: ['What else could it be?', 'Who is it for?', 'What do people do today?', 'I would say so if I disagreed.', 'It is your idea. I only dig.', 'Dropping it is fine too.'],
+    master: ['What would you try first?', 'Have a go. I can wait.', 'A hint, or one more minute?', 'You did that bit yourself.', 'Again next week, without looking?'],
+  };
+  LINES.paths = LINES.meadow; LINES.notes = LINES.use = LINES.den = LINES.explore;
+  const HELLO = { meadow: 'Curious, are we?', explore: 'What if we’re asking the wrong question?', master: 'Try it without me this time.', notes: 'I saved your spot.', den: 'Still curious? Good.' };
+  const WAYS = ['1. Who else could it be for?', '2. What would settle it?', '3. Or let it go. That counts too.'];
   const YUM = ['Crunch. Thank you.', 'That one was sweet.', 'I think better with carrots.', 'One more? I have room.', 'You dig, I eat. Good team.'];
 
   // A click on the rabbit: what happens depends on where.
@@ -887,11 +1116,32 @@ function start() {
     clicks++;
     if (e.detail !== 0 && w.y > brow.y + 0.26 * size) { begin('shake', 0.7); say('That tickles.'); return; }
     if (e.detail !== 0 && Math.hypot(w.x - mouth.x, w.y - mouth.y) < 0.2 * size) { begin('sneeze', 0.9); say('Achoo!'); return; }
-    say(LINES[(clicks - 1) % LINES.length]);
+    const lines = LINES[chapter()];
+    say(lines[(clicks - 1) % lines.length]);
     glad = 1;
     if (e.detail !== 0 && Math.hypot(w.x - rump.x, w.y - rump.y) < 0.28 * size) leap({ spin: 1, high: 0.75, time: 0.65 });
     else leap(clicks % 3 === 0 ? { flip: 1, high: 0.95, time: 0.75 } : { high: 0.5, time: 0.5 });
   });
+
+  const chapter = () => chapters.findLast(([, from]) => where >= from)?.[0] ?? 'meadow';
+  // By itself it speaks once a chapter, when the page has come to rest, and
+  // never over an answer or over the text.
+  function greet(now) {
+    const name = chapter(), text = HELLO[name];
+    if (!text || said.has(name) || spoken === scrolledAt || meal || held || sleeping) return;
+    // In Master that is the moment at which it has stepped aside.
+    const stepped = name === 'master' && aside > 0.9;
+    if (name === 'master' && L.wide && !stepped && where < yours.c) return;
+    if (now - scrolledAt < (name === 'meadow' ? 3500 : stepped ? 120 : 650) || now < quietAt + 1200) return;
+    if (!onScreen(where < 0 ? 0.5 : -where)) return;
+    spoken = scrolledAt;                                                     // one try for each stop
+    const size = s.size * L.ppu, x = L.tunnelPx + brow.x * L.ppu, y = L.groundPx - scrollY - brow.y * L.ppu - size * 0.92;
+    const half = Math.min(124, text.length * 4.4 + 20), mid = clamp(x, half + 12, L.W - half - 12);
+    if (y < 110 || [...document.querySelectorAll('.panel, .sign, .hero .col')].some((el) => { const r = el.getBoundingClientRect(); return r.right > mid - half && r.left < mid + half && r.bottom > y - 66 && r.top < y + 8; })) return;
+    said.add(name);
+    say(text);
+    greeting = true;
+  }
 
   const onScreen = (y) => { const py = L.groundPx - scrollY - y * L.ppu; return py > 0 && py < L.H; };
   const reachOf = (c) => {                            // the middle of a planted carrot, and how near counts
@@ -906,6 +1156,9 @@ function start() {
   });
   const flowerAt = (w) => flowers.findIndex((f) => f.grown > 0.9 && Math.hypot(w.x - f.x, w.y - groundY(f.x) - f.tall * f.size) < 0.36 * f.size);
   const stoneAt = (w) => stones.findIndex((q) => q.mesh.visible && Math.hypot(w.x - q.mesh.position.x, w.y - q.mesh.position.y) < 0.42 * q.size);
+  const over = (o, w, r) => o.mesh.visible && Math.hypot(w.x - o.x, w.y - o.y) < r * o.size;
+  const crystalAt = (w) => crystals.find((q) => over(q, w, 0.42));
+  const noteAt = (w) => [page, book, denPage, denBook].find((q) => over(q, w, 0.46));
   const gemAt = (w) => gems.findIndex((q) => q.face.visible && Math.hypot(w.x - q.face.position.x, w.y - q.face.position.y) < 0.5 * q.size);
 
   function pull(c) {                                  // out of the ground, with a tug
@@ -936,7 +1189,7 @@ function start() {
     c.state = 'gone'; c.wait = c.again; c.eaten(0);
     if (!happy) return;
     eaten++; plump = Math.min(1, plump + 0.16); glad = 1.6;
-    say(eaten % 5 === 0 ? `That makes ${eaten} carrots.` : YUM[(eaten - 1) % YUM.length]);
+    say(eaten === 7 ? 'You’ve mastered feeding rabbits.' : eaten % 5 === 0 ? `That makes ${eaten} carrots.` : YUM[(eaten - 1) % YUM.length]);
     celebrate(brow.x, brow.y + 0.3, 12);
     leap(eaten % 2 ? { spin: 1, high: 0.8, time: 0.7 } : { flip: 1, high: 0.95, time: 0.75 });
   }
@@ -947,6 +1200,13 @@ function start() {
     f.from = { x: f.x, y: groundY(f.x) + f.tall * f.size };
     wake();
     dirty = true;
+  }
+
+  function glint(q, n) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * TAU;
+      sparkles.add(q.x + Math.cos(a) * 0.34 * q.size, q.y + Math.sin(a) * 0.4 * q.size, (0.1 + Math.random() * 0.1) * Math.sqrt(q.size), 0xffdc96, Math.cos(a) * 0.25, 0.3, 0.9 + Math.random() * 0.4);
+    }
   }
 
   function digPocket(w, look = true) {
@@ -968,7 +1228,8 @@ function start() {
     dirty = true;
   }
 
-  const plain = (e) => !e.target.closest?.('a, button, p, h1, h2, h3, dl, .code, .tabs');
+  const plain = (e) => !e.target.closest?.('a, button, p, h1, h2, h3, h4, dl, li, figure, summary, details, pre, .code, .tabs');
+  const agents = [...document.querySelectorAll('.tabs [role="tab"]')], chosen = () => agents.findIndex((t) => t.getAttribute('aria-selected') === 'true');
   function pressed(e) {
     if (!plain(e) || String(getSelection())) return;
     const w = toWorld(e.clientX, e.clientY);
@@ -980,8 +1241,16 @@ function start() {
     const hit = stoneAt(w);
     if (hit >= 0) { say(WAYS[hit]); stones[hit].pop = 1; return; }
     const g = gemAt(w);
-    if (g >= 0) { gems[g].pop = 1; celebrate(gems[g].face.position.x, gems[g].face.position.y, 8); say(g ? 'In Codex, type $rabbit-hole:explore.' : 'In Claude Code, type /rabbit-hole:explore.'); return; }
-    if (note.visible && Math.hypot(w.x - note.position.x, w.y - note.position.y) < 0.5 * note.scale.x) { say('Your notes. Still here tomorrow.'); return; }
+    if (g >= 0) {                                     // the gem of an agent chooses its commands
+      gems[g].pop = 1; celebrate(gems[g].face.position.x, gems[g].face.position.y, 8);
+      agents[g].click();
+      say(g ? 'Codex. Your two commands are ready.' : 'Claude Code. Your two commands are ready.');
+      return;
+    }
+    const q = noteAt(w);
+    if (q) { q.pop = 1; say(q === page || q === denPage ? 'Your notes. Still here tomorrow.' : 'Your notebook. It knows the next step.'); return; }
+    const stone = crystalAt(w);
+    if (stone) { stone.pop = 1; glint(stone, 4); return; }
     const d = -w.y;
     if (d < dig && Math.abs(w.x - pathX(d)) < RADIUS) { leap({ high: 0.35, time: 0.45 }); return; }
     digPocket(w);
@@ -1033,7 +1302,7 @@ function start() {
       hover = plain(e) ? carrotAt(w) || null : null;
       const fl = plain(e) ? flowerAt(w) : -1;
       if (fl >= 0) flowers[fl].nudge = 1;
-      document.body.style.cursor = hover ? 'grab' : fl >= 0 || (plain(e) && (stoneAt(w) >= 0 || gemAt(w) >= 0)) ? 'pointer' : '';
+      document.body.style.cursor = hover ? 'grab' : fl >= 0 || (plain(e) && (stoneAt(w) >= 0 || gemAt(w) >= 0 || noteAt(w) || crystalAt(w))) ? 'pointer' : '';
     }
     if (!stillOnly.matches) dirty = true;
   }
@@ -1059,17 +1328,34 @@ function start() {
     }
 
     const want = target();
-    if (!ready) { depth = want; dig = Math.max(depth, 0); ready = true; }
-    const before = depth;
+    if (!ready) { depth = want; ready = true; where = stage(depth).at; }
+    const was = depth, before = where;
     if (still) depth = want;
     else depth += (want - depth) * (1 - Math.exp(-dt * 5.5));
-    const vel = dt > 0 ? (depth - before) / dt : 0;
+    // Somebody in a hurry is not kept: the rabbit waits only for a page that
+    // moves at a walk, or that has come to rest.
+    const hurry = Math.abs(want - depth) * L.ppu > L.H * 0.5;
+    engaged = still ? 1 : engaged + ((hurry ? 0 : 1) - engaged) * (1 - Math.exp(-dt * 9));
+    const asked = stage(depth), h = asked.h;
+    where = mix(depth, asked.at, engaged);
+    aside = asked.side * engaged;
+    // With reduced motion the last patch is open as soon as it can be seen.
+    const front = still && depth > yours.a - L.H / L.ppu * 0.6 ? Math.max(asked.front, yours.b) : mix(depth, asked.front, engaged);
+    const vel = dt > 0 ? (where - before) / dt : 0;
     speed += (vel - speed) * (1 - Math.exp(-dt * 12));
-    const atTip = depth > dig - 0.12 && depth > -0.2 && depth < L.den - 0.05;
-    if (depth > dig) { dug += depth - dig; dig = depth; }
-
-    const moving = Math.abs(speed) > 0.02 || Math.abs(want - depth) > 0.002 || leapt.t < 1 || gait.t < 1
+    pace += ((dt > 0 ? (depth - was) / dt : 0) - pace) * (1 - Math.exp(-dt * 12));
+    const run = where > known[0] && where < known[1] - 0.3;        // earth that is already dug
+    const atTip = where > dig - 0.12 && where > -0.2 && where < L.den - 0.05 && !run && aside < 0.05;
+    const yourTurn = h === yours && depth < h.out;
+    if (front > dig) {
+      if (yourTurn) crumbs += front - dig;                           // this part the visitor digs
+      else dug += front - dig;
+      dig = Math.max(front, 0);
+    }
+    const moving = Math.abs(speed) > 0.02 || Math.abs(want - depth) > 0.002 || Math.abs(pace) > 0.02 || leapt.t < 1 || gait.t < 1
       || pet > 0.02 || act || meal || held || now - mouse.at < 900 || carrots.some((c) => c.state === 'fly');
+    greet(now);
+    if (greeting && Math.abs(pace) * L.ppu > 260) quietAt = Math.min(quietAt, now);
     if (bubble.classList.contains('on') && now > quietAt) bubble.classList.remove('on');
     if (still && !moving && !dirty) return;
     // Throttle drawing only. Springs, breath and blink timers need every dt.
@@ -1080,21 +1366,24 @@ function start() {
 
     // --- how it moves down the hole ---
     const go = smooth(0.12, 1.1, Math.abs(speed));
-    pose.dig += ((speed > 0 && atTip ? go : 0) - pose.dig) * near(9);
-    pose.down += ((speed > 0 && !atTip && depth > 0 ? go : 0) - pose.down) * near(9);
-    pose.up += ((speed < 0 && depth > 0 ? go : 0) - pose.up) * near(9);
+    // Practice is a short effort: it digs on the spot, and then it is through.
+    const effort = h?.kind === 'effort' && depth < h.out && pace > 0 ? smooth(0.12, 0.9, pace) * engaged : 0;
+    pose.dig += (Math.max(speed > 0 && atTip ? go : 0, effort) - pose.dig) * near(9);
+    pose.down += ((speed > 0 && !atTip && where > 0 ? go : 0) * (1 - aside) - pose.down) * near(9);
+    pose.up += ((speed < 0 && where > 0 ? go : 0) * (1 - aside) - pose.up) * near(9);
     if (still) { pose.dig = pose.down = pose.up = 0; }
     const sit = clamp(1 - pose.dig - pose.down - pose.up, 0, 1);
     if (Math.abs(speed) > 0.3) wake(true);
+    else if (Math.abs(pace) > 0.3) awake = now;
 
-    const d = Math.max(depth, 0);
-    const above = clamp(-depth, 0, 1);
+    const d = Math.max(where, 0);
+    const above = clamp(-where, 0, 1);
     const onGrass = smooth(0, 1, above);
     const denIn = smooth(L.den - 1.2, L.den, dig);
     const inDen = smooth(L.den - 1.2, L.den, d);
     // The rabbit is bigger where there is room: on the grass and in the chamber
     // at the bottom.
-    const size = s.size = L.wide ? mix(1.42, 1.8, Math.max(onGrass, inDen)) : mix(1.45, 2.15, Math.max(onGrass, inDen));
+    const size = s.size = mix(L.wide ? mix(1.42, 1.8, Math.max(onGrass, inDen)) : mix(1.45, 2.15, Math.max(onGrass, inDen)), yours.size, h === yours ? aside : 0);
 
     // --- the pointer, or the carrot, or whatever it is looking at ---
     const m = toWorld(mouse.cx, mouse.cy);
@@ -1103,7 +1392,20 @@ function start() {
     const treat = held || carrots.find((c) => c.state === 'fly') || null;
     if (!sleeping && clock > wander.until) wander = { x: Math.random() * 5 - 2.5, y: Math.random() * 1.2 - 0.2, until: clock + 1.5 + Math.random() * 3 };
     const rx = rabbit.root.position.x, ry = rabbit.root.position.y;
-    const eye = treat ? { x: treat.x, y: treat.y } : heeds && !sleeping && now - mouse.at < 6000 ? m : { x: rx + wander.x, y: ry + 0.4 * size + wander.y };
+    // At the crossroads it looks at one sign, at the other, and then at the visitor.
+    if (h?.kind === 'cross' && !still && engaged > 0.8) { if (sit > 0.8 && glance < 3.4) glance = Math.max(glance, 0) + dt; }
+    else if (Math.abs(depth - holds[0].a) * L.ppu > L.H) glance = -1;
+    let look = null, tilt = 0, prick = 0;
+    if (h && !still && !treat) {
+      const face = { x: rx, y: ry + 0.45 * size };
+      if (h.kind === 'cross' && glance >= 0 && glance < 3.4) {
+        look = glance < 1.1 ? { x: rx - 3, y: ry - 0.1 } : glance < 2.2 ? { x: rx + 3, y: ry - 0.3 } : face;
+        prick = Math.max(0, Math.sin(glance * 9)) * smooth(3, 2, glance);
+      } else if (h.kind === 'say') { look = { x: rx - 3.2, y: ry + 1.1 }; tilt = 0.4; }
+      else if (h.kind === 'start') look = { x: first.x, y: first.y };
+      else if (h === yours && aside > 0.3) look = glad > 0 ? face : { x: mix(pathX(dig), prize.x, smooth(h.b - 0.8, h.b, dig)), y: Math.max(-dig - 0.5, prize.y) };
+    }
+    const eye = treat ? { x: treat.x, y: treat.y } : look ? look : heeds && !sleeping && now - mouse.at < 6000 ? m : { x: rx + wander.x, y: ry + 0.4 * size + wander.y };
 
     // --- on the grass it hops after the pointer, on its side of the hole ---
     const edgeL = -L.tunnelPx / L.ppu, edgeR = (L.W - L.tunnelPx) / L.ppu;
@@ -1153,15 +1455,16 @@ function start() {
     const slope = Math.atan((pathX(d + 0.05) - pathX(d - 0.05)) / 0.1);
     // Resting at the end of the hole it sits on the bottom. Further up it kicks
     // a little ledge together to sit on.
-    floor += ((atTip && depth > 0 ? sit : 0) - floor) * near(7);
-    const wantsLedge = sit > 0.75 && !atTip && depth > 0.35 && depth < L.den - 0.3;
+    floor += ((atTip && where > 0 ? sit : 0) - floor) * near(7);
+    const wantsLedge = sit > 0.75 && !atTip && where > 0.35 && where < L.den - 0.3 && aside < 0.02;
     perch += ((wantsLedge ? 1 : 0) - perch) * near(wantsLedge ? 5 : 12);
-    if (still) { floor = atTip && depth > 0 ? 1 : 0; perch = wantsLedge ? 1 : 0; }
-    const x = pathX(d) + (grassX - pathX(0)) * onGrass;
+    if (still) { floor = atTip && where > 0 ? 1 : 0; perch = wantsLedge ? 1 : 0; }
+    const x = pathX(d) + (grassX - pathX(0)) * onGrass + (h?.to ? h.to.x * aside : 0);
     const bottom = -d - RADIUS + 0.04 + FOOT * size;
     let y = mix(-d, bottom, floor * (1 - inDen) * smooth(0, 0.8, d));
     y = mix(y, -L.den - uniforms.uDen.value.y * 1.35 + 0.05 + FOOT * size, inDen);
     y = mix(y, groundY(x) + FOOT * size, onGrass) + 0.5 * Math.sin(Math.PI * above) * (above < 1 ? 1 : 0);
+    if (h?.to) y = mix(y, -h.rest - h.to.floor + FOOT * size + 0.03, aside) + (still ? 0 : 0.2 * size * Math.sin(Math.PI * aside));
     y += air * leapt.high * size * 0.75 + lift * 0.24 * size;
     y += (pose.down + pose.up) * Math.abs(Math.sin(clock * 13)) * 0.07 + pose.dig * Math.sin(clock * 44) * 0.016;
     rabbit.root.position.set(x, y, 0);
@@ -1181,7 +1484,7 @@ function start() {
     if (act) { actT += dt / actTime; if (actT >= 1) { act = null; nextAct = clock + 2.5 + Math.random() * 4; } }
     const calm = sit > 0.95 && Math.abs(speed) < .3 && !still && !meal && !treat && gait.t >= 1 && leapt.t >= 1 && pet < 0.1;
     if (calm && dug > 2.5) { dug = 0; begin('shake', 0.8); }         // the dirt out of its fur
-    if (act === 'shake' && actT < 0.8 && Math.random() < dt * 50 && depth > 0) {
+    if (act === 'shake' && actT < 0.8 && Math.random() < dt * 50 && where > 0) {
       toss(x + (Math.random() - 0.5) * size * 0.7, y + 0.3 * size, (Math.random() - 0.5) * 5, 1 + Math.random() * 2, 0.9, soilColour(d), 0.7);
     }
     if (calm && !act && goal === null && now - awake > 8000) sleeping = true;
@@ -1200,6 +1503,7 @@ function start() {
     const wide = clamp(dx / 2.6, -1, 1);
     let wantFace = -Math.PI / 2 + wide * 1.12;
     if (gait.t < 1 || Math.abs(away) > 0.5 && mayHop) wantFace = away > 0 || (gait.t < 1 && gait.to > gait.from) ? -0.3 : -2.84;
+    else if (look && !meal) wantFace = -Math.PI / 2 + wide * 1.12;
     else if (meal) wantFace = faceGoal > -Math.PI / 2 ? -0.72 : -2.42;
     else if (Math.abs(wantFace - faceGoal) < 0.5) wantFace = faceGoal;    // small things are for the head alone
     if (Math.abs(wantFace - faceGoal) > 0.5 && sit > 0.9 && gait.t >= 1) press = Math.max(press, 0.07);
@@ -1208,8 +1512,8 @@ function start() {
     s.yaw = meal ? 0 : clamp(-Math.PI / 2 + clamp(dx / 1.5, -1, 1) * 1.4 - faceGoal, -0.95, 0.95);
     s.pitch = meal ? 0.08 : clamp(Math.atan2(dy, Math.abs(dx) * 0.7 + 0.75) * 0.75, -0.5, 0.62);
     const close = mouse.k * smooth(2.2, 0.7, Math.hypot(m.x - x, m.y - brow.y));
-    s.roll = treat ? 0.10 * Math.sin(clock * 3) : close * 0.13 * Math.sin(clock * 0.9);
-    s.perk = Math.max(close, treat ? 1 : 0);
+    s.roll = (treat ? 0.10 * Math.sin(clock * 3) : close * 0.13 * Math.sin(clock * 0.9)) + tilt;
+    s.perk = Math.max(close, treat ? 1 : 0, prick, h === yours ? aside * 0.7 : 0);
 
     // --- a carrot in reach, then in the mouth ---
     const off = treat ? Math.hypot(treat.x - mouth.x, treat.y - mouth.y) / size : 9;
@@ -1237,6 +1541,8 @@ function start() {
     plump = Math.max(0, plump - dt * 0.004);
 
     // --- the carrots ---
+    // Without a pointer nothing shows that they can be had, so one of them stirs.
+    const stirs = !still && fingers.matches && !eaten && onGrass > 0.98 && clock % 5 > 3.9 ? carrots[1] : null;
     for (const c of carrots) {
       const g = c.group, h = c.home;
       g.visible = c.state !== 'none' && c.state !== 'gone';
@@ -1245,7 +1551,7 @@ function start() {
       if (c.state === 'soil') {
         if (c.grown < 1) { c.grown = Math.min(1, c.grown + dt / 0.7); dirty = true; }
         const k = c.grown * (1 + 0.35 * Math.sin(Math.PI * c.grown) * (1 - c.grown));
-        c.wobble += ((c === hover ? 1 : 0) - c.wobble) * near(10);
+        c.wobble += ((c === hover || c === stirs ? 1 : 0) - c.wobble) * near(10);
         const breeze = c.buried || still ? 0 : 0.03 * Math.sin(clock * 1.7 + h.x);
         g.position.set(h.x, h.y + c.wobble * 0.07 * h.size + (c.buried ? 0 : (k - 1) * 0.3), c.buried ? -1 : 0.6);
         g.rotation.set(0, 0, h.turn + breeze + c.wobble * 0.14 * Math.sin(clock * 19));
@@ -1321,13 +1627,13 @@ function start() {
     // --- dirt, hearts and sparkles ---
     // Each alternating backstroke releases one fan of grit at the paw.
     const scoop = Math.floor(clock * 22 / Math.PI);
-    if (!still && pose.dig > .25 && speed > .1 && scoop !== lastScoop) {
+    if (!still && pose.dig > .25 && (speed > .1 || effort > .1) && scoop !== lastScoop) {
       lastScoop = scoop;
       const side = scoop % 2 ? -1 : 1;
       rabbit.paws[scoop % 2](v);
       const colour = soilColour(d);
       dust.add(v.x, v.y, .9, 0xcf9e74, side * .55, 1.25, .6);
-      const grains = Math.ceil(5 + 9 * pose.dig * clamp(speed / 3, 0, 1));
+      const grains = Math.ceil(5 + 9 * pose.dig * clamp(Math.max(speed, effort) / 3, 0, 1));
       for (let i = 0; i < grains; i++) {
         const vx = side * (.7 + Math.random() * 1.95) + Math.sin(slope);
         const vy = 1.35 + Math.random() * 2.85;
@@ -1335,6 +1641,19 @@ function start() {
           Math.random() < .72 ? -1.6 : 1.6, colour, i < 3 ? 1 : .48, 10.5);
         c.tunnel = true;
       }
+    }
+    // The visitor's own digging throws its earth up at the foot of the shaft,
+    // where no paw is.
+    if (still || !yourTurn || aside < 0.5) crumbs = 0;
+    for (; crumbs > 0.045; crumbs -= 0.045) {
+      const px = pathX(dig) + (Math.random() - 0.5) * 0.9, colour = soilColour(dig);
+      for (let i = 0; i < 3; i++) toss(px, -dig - 0.42, (Math.random() - 0.5) * 2.2, 1.1 + Math.random() * 2.1, Math.random() < 0.6 ? -0.4 : 1.2, colour, 0.9, 10).tunnel = true;
+      if (Math.random() < 0.3) dust.add(px, -dig - 0.4, 0.9, 0xd9a869, 0, 0.8, 0.7);
+    }
+    // It is through. The rabbit is glad, once, and only for somebody who was there.
+    if (!thanked && dig >= yours.b - 0.03) {
+      thanked = true;
+      if (!still && yourTurn && aside > 0.6 && onScreen(prize.y)) { glad = 1.5; leap({ high: 0.42, time: 0.5 }); glint(prize, 7); }
     }
     flying = 0;
     for (let i = 0; i < DIRT; i++) {
@@ -1371,10 +1690,16 @@ function start() {
     for (const f of [hearts, sparkles, snores, dust]) if (f.move(dt)) flying++;
 
     // --- what has been dug so far ---
-    branches.forEach((b, i) => {
+    // Only the side tunnels near the window go to the shader.
+    const lowest = (L.groundPx - scrollY - L.H) / L.ppu - 1.5, highest = (L.groundPx - scrollY) / L.ppu + 1.5;
+    let used = 0;
+    for (const b of branches) {
       b.grown = b.from === null ? 1 : smooth(0, 1, (dig - b.from + 0.2) / 1.7);
-      uniforms.uBrP.value[i].z = b.grown;
-    });
+      if (b.grown <= 0 || used >= BRANCHES || b.top < lowest || b.low > highest) continue;
+      uniforms.uBrA.value[used].set(b.ax, b.ay, b.bx, b.by);
+      uniforms.uBrP.value[used++].set(b.r * b.turn, b.end, b.grown);
+    }
+    for (; used < BRANCHES; used++) uniforms.uBrP.value[used].z = 0;
     uniforms.uDen.value.z = denIn;
     pockets.forEach((q, i) => {
       if (!q.r) return;
@@ -1382,7 +1707,7 @@ function start() {
       uniforms.uPk.value[i].set(q.x, q.y, q.r * q.k * (1 + 0.5 * Math.sin(Math.PI * q.k) * (1 - q.k)));
     });
     stones.forEach((q, i) => {
-      const b = branches[8 + i], k = smooth(0.85, 1, b.grown);
+      const b = slot.stones[i], k = smooth(0.85, 1, b.grown);
       q.size = L.wide ? 1 : 1.7;
       q.pop = Math.max(0, q.pop - dt * 2);
       if (q.pop > 0) dirty = true;
@@ -1390,9 +1715,12 @@ function start() {
       q.mesh.scale.setScalar(k * q.size * (1 + 0.35 * Math.sin(Math.PI * q.pop)));
       q.mesh.visible = k > 0.01;
     });
+    const agent = chosen();
     gems.forEach((q, i) => {
-      const b = branches[12 + i], k = smooth(0.8, 1, b.grown), beat = still ? 0 : Math.sin(clock * 1.8 + i * Math.PI);
-      q.size = L.wide ? 0.82 : 1.25;
+      const b = slot.gems[i], k = smooth(0.8, 1, b.grown), beat = still ? 0 : Math.sin(clock * 1.8 + i * Math.PI);
+      q.on += ((i === agent ? 1 : 0) - q.on) * (still ? 1 : near(8));                // the chosen agent shines
+      q.size = (L.wide ? 0.82 : 1.25) * mix(0.82, 1.06, q.on);
+      q.glow.material.opacity = mix(0.16, 0.66, q.on); q.face.material.opacity = mix(0.62, 1, q.on);
       q.pop = Math.max(0, q.pop - dt * 1.6);
       q.face.visible = q.glow.visible = k > 0.01;
       q.face.position.set(b.bx, b.by + 0.02 * beat, -0.7);
@@ -1405,10 +1733,34 @@ function start() {
         sparkles.add(b.bx + Math.cos(a) * 0.45 * q.size, b.by + Math.sin(a) * 0.45 * q.size, 0.13 * q.size, i ? IRIS : CLAY, 0, 0.25, 1.2);
       }
     });
-    const nb = branches[11], nk = smooth(0.8, 1, nb.grown);
-    note.position.set(nb.bx + 0.05, nb.by - 0.05, -0.5);
-    note.scale.setScalar(Math.max(0.001, nk * (L.wide ? 1 : 1.5)));
-    note.visible = nk > 0.01;
+    for (const q of things) {
+      const k = q.from === null ? 1 : smooth(0, 1, dig - q.from);
+      q.mesh.visible = k > 0.01 && q.y < highest + 1 && q.y > lowest - 1;
+      q.shade.visible = q.mesh.visible && q.from === null;
+      if (!q.mesh.visible) continue;
+      if (q.pop > 0) { q.pop = Math.max(0, q.pop - dt * 2.2); dirty = true; }
+      q.mesh.position.x = q.x; q.mesh.position.y = q.y;
+      q.mesh.rotation.z = q.turn + 0.12 * Math.sin(q.pop * 12) * q.pop;
+      q.mesh.scale.setScalar(q.size * k * (1 + 0.1 * Math.sin(Math.PI * q.pop)));
+      q.shade.position.x = q.x; q.shade.position.y = q.y - 0.04;
+      q.shade.scale.set(1.25 * q.size, 1.5 * q.size, 1);
+    }
+    for (const q of crystals) {
+      q.mesh.visible = q.glow.visible = q.shade.visible = q.y < highest + 1 && q.y > lowest - 1;
+      if (!q.mesh.visible) continue;
+      const free = smooth(q.from, q.from + 0.6, dig), beat = still ? 0 : Math.sin(clock * 1.5 + q.x * 3);
+      if (free > 0.5 && q.lit <= 0.5 && !still && engaged > 0.8 && q !== prize && q !== keepsake) glint(q, 3);
+      q.lit = free;
+      if (q.pop > 0) { q.pop = Math.max(0, q.pop - dt * 2.2); dirty = true; }
+      q.mesh.position.x = q.x; q.mesh.position.y = q.y;
+      q.mesh.rotation.set(0, 0.25 * (still ? 0 : Math.sin(clock * 0.5 + q.y)), q.turn);
+      q.mesh.scale.setScalar(q.size * (0.9 + 0.1 * free + 0.12 * Math.sin(Math.PI * q.pop)));
+      const shine = free * q.full;
+      q.mesh.material.uniforms.uLit.value = shine;
+      q.glow.position.x = q.shade.position.x = q.x; q.glow.position.y = q.shade.position.y = q.y;
+      q.glow.scale.setScalar(q.size * (2.5 + 0.12 * beat)); q.glow.material.opacity = 0.42 * shine;
+      q.shade.scale.setScalar(1.5 * q.size); q.shade.material.opacity = 0.7 * (1 - free);
+    }
     const lifted = air + lift * 0.5;
     shadow.visible = onGrass > 0.6;
     shadow.position.set(x, groundY(x) + 0.01, -1);
@@ -1450,8 +1802,15 @@ function start() {
 
   measure();
   addEventListener('resize', measure);
-  addEventListener('scroll', () => { dirty = true; }, { passive: true });
+  let rested = 0;
+  addEventListener('scroll', () => {
+    dirty = true; scrolledAt = performance.now();
+    if (stillOnly.matches) { clearTimeout(rested); rested = setTimeout(() => { dirty = true; }, 800); }     // no frames in between
+  }, { passive: true });
+  // The tabs change which gem shines, also where nothing else moves.
+  for (const tab of agents) for (const name of ['click', 'keyup']) tab.addEventListener(name, () => { dirty = true; });
   new ResizeObserver(measure).observe(document.body);
   stillOnly.addEventListener('change', () => { dirty = true; });
+  renderer.compile(scene, camera);          // now, and not at the first sight of a crystal
   requestAnimationFrame(frame);
 }
