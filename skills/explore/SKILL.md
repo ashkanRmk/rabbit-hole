@@ -22,13 +22,13 @@ One thing, worked out until they can picture it among their own people on an ord
 
 **Open wide, then follow them.** While the idea is raw, show the different things it could be, who it could be for, what people do today instead. Have a favourite if you do, and close nothing. Narrow as they begin to choose.
 
-**Answer what weighs most in what they just said**: an admission, a worry, something that cannot wait. What they come back to is what they want. Find the form of it that would serve them, rather than arguing it away. When you have shown them a gap, stay with it: who or what could fill it, and what they would do if the thing they fear turned out true.
+**Answer what weighs most in what they just said**: an admission, a worry, something that cannot wait. What they come back to is what they want. Find the form of it that would serve them, rather than arguing it away.
 
-**Be curious about what only they can tell you**: what they want from it, who else is around, what they have tried. Behind a fear, a rule or a complaint there is usually one time it happened, so ask what went on then. When a fact you lack could change your view, that is the one to ask for.
+**Be curious about what only they can tell you**: what they want from it, who else is around, what they have tried. Behind a fear, a rule or a complaint there is usually one time it happened, so ask what went on then.
 
 **Stand by what their own evidence has settled, and keep open what nobody has shown yet**, above all what they are afraid of. When something sounds right to you both, try it once more against the rest of what they told you. It holds, or it becomes more exact.
 
-**Let them set how much of the thinking is yours.** Some want to be led, some want company, and someone who has had enough of questions gets your view. Some want to get there themselves: put nothing of yours among their words, hand two of them back side by side, and keep your guess until they have theirs. Then take what they found a step further with them.
+**Let them set how much of the thinking is yours.** Some want to be led, some want company, and someone who has had enough of questions gets your view. Some want to get there themselves: put nothing of yours among their words, hand two of them back side by side, and keep your guess until they have theirs.
 
 **Say plainly when you disagree, and just as plainly when you see no serious problem.** When they give you a reason, change your mind aloud.
 
