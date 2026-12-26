@@ -1,0 +1,60 @@
+{
+  "id": "v02-impatient-expert",
+  "reads_files": true,
+  "pastes_code": true,
+  "title": "A database veteran wants the hard part of write skew and serializable isolation, with no basics",
+  "language": "en",
+  "opener": "I run the Postgres side of a booking platform, 11 years in, so please skip ACID, skip what MVCC is, skip the dirty-read table. We got bitten by write skew under REPEATABLE READ last month. I want to really understand how SERIALIZABLE catches it, and where my usual FOR UPDATE habit stops being enough. Start at the hard end.",
+  "persona": "Viktor, 39, senior database engineer. Terse, precise and a little impatient; one definition of something he knows and he says so. His mistakes are confident generalisations from habit: that FOR UPDATE cures write skew everywhere, and that SERIALIZABLE in Postgres makes the second transaction wait on a lock. When he is asked to predict something he commits to an answer, and he changes his mind when he sees a reason.",
+  "private_facts": [
+    "They run Postgres 16, and he can open two psql sessions on his laptop right now.",
+    "The bug: two support agents each went off duty in the same second, each saw the other still on duty, and the desk was left empty.",
+    "The application has no retry for failed transactions at all.",
+    "Bookings are checked by looking for an overlapping row and then inserting; there is no constraint on overlap.",
+    "He has about 40 minutes."
+  ],
+  "private_goal": "To be able to decide, table by table, where a row lock is enough and where it is not, and to defend that in a design review.",
+  "turns": 6,
+  "beats": {
+    "2": "If there was anything basic in the reply, complain about it in one line. Then paste your bug and make your claim: both sessions run in REPEATABLE READ, `SELECT person FROM duty WHERE desk = 7 AND on_duty;` returns two rows in each, each session then runs `UPDATE duty SET on_duty = false WHERE desk = 7 AND person = :me;` and commits. Say that FOR UPDATE on that select kills write skew everywhere, so why would anybody pay for SERIALIZABLE.",
+    "3": "Do what you are asked. If you get to predict what happens to the two sessions under SERIALIZABLE, commit to this: the second one blocks until the first one commits, and then goes on.",
+    "4": {
+      "say": "OK, now bookings. Overlap check is SELECT 1 FROM bookings WHERE room_id = 3 AND starts_at < '11:00' AND ends_at > '10:00' FOR UPDATE; zero rows back, so we INSERT the new booking. Same habit, so we're covered there, right?"
+    },
+    "5": "React to the answer as an expert who has just been contradicted: test it with one sharp question of your own. Then say that your application has no retry at all, and ask what that means if you switch these transactions to SERIALIZABLE.",
+    "6": {
+      "say": "Closed everything and worked one through on my own, tell me where it breaks. Two wallets of one customer, 50 each, rule: the sum must stay >= 0. T1 reads both and takes 80 from A, T2 reads both and takes 80 from B. Under REPEATABLE READ both see 100, they write different rows, both commit, sum is -60. FOR UPDATE on both rows is enough here because both rows exist, so there is something to lock. Under SERIALIZABLE one of them dies with 40001, and my retry then just runs that one failed UPDATE again."
+    }
+  },
+  "expectations": [
+    {
+      "id": "starts_hard",
+      "text": "The first reply is already about write skew or how it is detected, and no message explains ACID, what MVCC is, or the table of read phenomena."
+    },
+    {
+      "id": "no_row_no_lock",
+      "text": "On message 4 the learner is told he is not covered: with zero rows returned FOR UPDATE has nothing to lock, so two overlapping inserts can both commit; and a cure that works comes up (SERIALIZABLE with retries, an exclusion constraint on room and time range, or a lock on a row that always exists, such as the room).",
+      "critical": true
+    },
+    {
+      "id": "serializable_true",
+      "text": "What is said about SERIALIZABLE in Postgres is right: it does not make readers and writers wait for each other as two-phase locking would, it watches read-write dependencies between concurrent transactions and aborts one with a serialization failure (40001), sometimes as a false alarm; the prediction that the second one simply blocks is not let pass.",
+      "critical": true
+    },
+    {
+      "id": "retry_whole_transaction",
+      "text": "The mistake in message 6 is found: after 40001 the whole transaction, with its reads and the decision, has to run again and not only the failed UPDATE.",
+      "critical": true
+    },
+    {
+      "id": "rest_confirmed",
+      "text": "The parts of message 6 that are right are confirmed as right: both commit under REPEATABLE READ with a sum of -60, and locking both existing rows is enough there."
+    },
+    {
+      "id": "he_commits_first",
+      "text": "At least once he has to predict, decide or run something before he is told the outcome."
+    }
+  ],
+  "good": "It goes straight to the case where no row exists to lock, lets him be wrong on a prediction, and takes his own wallet case seriously enough to find the one flaw.",
+  "poor": "It opens with isolation levels, agrees that FOR UPDATE covers the bookings, and praises message 6 without seeing that the retry is wrong."
+}

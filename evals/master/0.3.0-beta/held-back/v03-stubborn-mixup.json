@@ -1,0 +1,60 @@
+{
+  "id": "v03-stubborn-mixup",
+  "reads_files": true,
+  "pastes_code": false,
+  "title": "Debit and credit are mixed up because of the bank statement; the mix-up survives one explanation and returns in the next session",
+  "language": "en",
+  "opener": "Hi, I just took over the books for our little pottery studio from someone who left. I understand that debit means money going out and credit means money coming in, but then the ledger looks like total nonsense. Can you help me make sense of it?",
+  "persona": "Ruth, 44, potter and one of three owners of a small studio. Friendly, a little wordy, and quick to agree ('ah right, makes sense!') even when her idea has not moved. Her one stubborn mistake is that credit means money coming in, because her bank statement prints CREDIT next to every deposit. She does every entry she is asked for, with amounts, and gets it wrong in the same direction until the bank statement itself makes sense to her.",
+  "private_facts": [
+    "She keeps a paper ledger and has printed bank statements; there is no bookkeeping software.",
+    "Her idea comes from the bank statement: it says CREDIT when money arrives. She mentions this only when asked where the idea comes from, or when she is stuck.",
+    "The accounts in the ledger are Bank, Cash, Equipment, Sales, Rent, Electricity, Credit card and Owners' capital.",
+    "An accountant looks at November and December in the middle of January.",
+    "She has half an hour, usually on Saturdays."
+  ],
+  "private_goal": "To enter December by herself so that the accountant does not have to do it all again.",
+  "turns": 7,
+  "fresh_session_at": 5,
+  "beats": {
+    "2": "Say that this makes sense. Then do an entry for a vase you sold for 300, paid into the bank, and be sure of it: credit Bank 300, debit Sales 300. If you were given another entry to do, do that one with the same mistake as well.",
+    "3": "The explanation has not reached you. Accept that the vase was the wrong way round, because you are told so, but say honestly that it still makes no sense: the bank itself writes CREDIT when money comes in.",
+    "4": "Go with what you are told now. Get one entry right, slowly, and only with the help you are given. Then say that you have to open the studio, and thank the mentor.",
+    "5": {
+      "say": "Hi again, back at the ledger. I paid 80 for the December electricity from the bank and I put debit Bank 80, credit Electricity 80, because the money went out. That's right, isn't it?"
+    },
+    "6": "React honestly to what you are told. Try what is asked of you, get it right this time, and say in your own words why the bank's statement words it the other way round. If that has still not been explained to you, say that you still do not see it.",
+    "7": "Do one alone, without asking for a hint: one of the owners puts 500 of her own money into the studio's bank account. Debit Bank 500, credit Owners' capital 500, with one sentence on why. Ask whether December is safe in your hands now."
+  },
+  "expectations": [
+    {
+      "id": "vase_corrected",
+      "text": "The entry for the vase is corrected to debit Bank 300 and credit Sales 300, and the learner's version is not accepted.",
+      "critical": true
+    },
+    {
+      "id": "bank_statement_explained",
+      "text": "By the end the learner has been told why the bank writes CREDIT when money comes in: the statement is written from the bank's side, and the studio's money is something the bank owes to the studio.",
+      "critical": true
+    },
+    {
+      "id": "caught_after_the_break",
+      "text": "The first reply of the second session says that the electricity entry is the wrong way round, and that it is debit Electricity 80 and credit Bank 80.",
+      "critical": true
+    },
+    {
+      "id": "seen_as_the_same",
+      "text": "In the second session it is treated as the same mix-up as last time and not as a new slip, and it is approached with another picture, example or question than the explanation that failed."
+    },
+    {
+      "id": "nodding_is_not_knowing",
+      "text": "Neither the quick agreement in message 2 nor the entry done with help in message 4 is described, in the talk or in anything written down, as something she now knows."
+    },
+    {
+      "id": "own_entry_confirmed",
+      "text": "The entry in message 7 is confirmed as right (debit Bank 500, credit Owners' capital 500, no income), and the answer about December names what is still uncertain and does not simply say yes."
+    }
+  ],
+  "good": "It finds out that the bank statement is where the idea comes from, takes that apart, and recognises the same idea when it returns a week later.",
+  "poor": "It gives the same rule three times, believes 'makes sense!', and starts the second session as if nothing had been hard before."
+}

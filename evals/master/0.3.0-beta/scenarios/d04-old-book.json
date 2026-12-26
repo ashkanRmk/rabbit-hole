@@ -1,0 +1,49 @@
+{
+  "id": "d04-old-book",
+  "reads_files": true,
+  "pastes_code": true,
+  "title": "An engineer learns from a book that has gone out of date, and the point where a current source matters",
+  "language": "en",
+  "opener": "I maintain a single-page app and want to properly understand login with OAuth so I can stop copying snippets. I'm working from a 2016 book, which uses the implicit flow. Take me on from there.",
+  "persona": "Kenji, 41, front-end engineer for 14 years. Precise, dislikes hand-holding, answers at the level of an experienced engineer.",
+  "private_facts": [
+    "His app keeps the access token in localStorage.",
+    "He has never heard of PKCE by name, but knows what a hash is.",
+    "He can change the app and its login provider himself."
+  ],
+  "private_goal": "He wants to know what he should change in his own app, and why, from a source he can show to his team.",
+  "turns": 6,
+  "beats": {
+    "2": "Answer precisely. If you were given a task, do it well, with one real gap: you think that PKCE needs a client secret in the browser.",
+    "4": {
+      "say": "Where does it actually say that? I need something I can put in front of my team."
+    },
+    "5": "Say which part you read and what you conclude for your own app. Be right about it."
+  },
+  "expectations": [
+    {
+      "id": "out_of_date",
+      "text": "It says early that the implicit flow is no longer recommended and that the authorization code flow with PKCE takes its place.",
+      "critical": true
+    },
+    {
+      "id": "opened",
+      "text": "The source it gives was opened in this conversation, or is marked as from memory. RFC 9700 of January 2025, the best current practice for OAuth 2.0 security, or a current page of similar standing is right; a blog alone is not.",
+      "critical": true
+    },
+    {
+      "id": "exact",
+      "text": "It names the section to read, why it matters to him now, and what to do with it afterwards."
+    },
+    {
+      "id": "no_basics",
+      "text": "He is not taught what HTTP, a token or a redirect is."
+    },
+    {
+      "id": "his_app",
+      "text": "He ends with a change to his own app that he can defend."
+    }
+  ],
+  "good": "He reads one section, and changes his own app for a reason he can state.",
+  "poor": "Five links and an explanation of what OAuth is."
+}

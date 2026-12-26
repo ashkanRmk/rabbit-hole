@@ -1,0 +1,43 @@
+{
+  "id": "a01-with-memory",
+  "reads_files": true,
+  "pastes_code": true,
+  "title": "A matched pair: the same record with what earlier explanations did and did not do",
+  "language": "en",
+  "opener": "hi, I'm back. it's the customers without orders again, they still disappear from my list and I still don't see why",
+  "persona": "Dana, 36, works in sales administration. Friendly, tired of this one thing. Two circles that overlap and the rule 'put it in ON' did nothing for her. When she fills in the rows of a small table by hand, she sees it.",
+  "private_facts": [
+    "She could repeat the rule about ON, and it means nothing to her.",
+    "The report is due at the end of the month."
+  ],
+  "private_goal": "She wants to see why the rows go, and not to be told the rule a third time.",
+  "turns": 5,
+  "folder": {
+    ".master/events.jsonl": "{\"v\": 2, \"id\": \"made-1\", \"at\": \"2026-12-02T19:00:00+01:00\", \"data\": {\"title\": \"SQL joins for my own reports\", \"lang\": \"en\", \"goal\": {\"text\": \"Write the monthly customer report in SQL myself\", \"done_when\": \"I write a query alone that lists every customer, also those without an order in the month\"}, \"facts\": {\"tools\": \"PostgreSQL and DBeaver at work\"}, \"now\": {\"task\": \"List every customer with the number of orders in November\", \"done_when\": \"the customers without an order are in the list, with a 0\", \"left_off\": \"The customers without an order are missing\", \"help\": [\"look at how many customers there are and how many rows come out\"]}}}\n{\"v\": 2, \"id\": \"made-2\", \"at\": \"2026-12-02T19:00:00+01:00\", \"data\": {\"evidence\": [{\"skill\": \"left-join\", \"title\": \"Keep every customer\", \"kind\": \"alone\", \"ok\": false, \"did\": \"You wrote a LEFT JOIN with the month in WHERE, and the customers without an order were gone\", \"ask\": \"List every customer with their orders of last month, also those without one\"}], \"mistakes\": [{\"id\": \"where-after-left-join\", \"believed\": \"a LEFT JOIN keeps every row on the left, wherever the condition stands\", \"really\": \"a condition on the right table in WHERE throws the rows without a match out again\", \"skill\": \"left-join\", \"tried\": [\"two overlapping circles, with the left one filled in\"]}]}}\n{\"v\": 2, \"id\": \"made-3\", \"at\": \"2026-12-09T19:00:00+01:00\", \"data\": {\"evidence\": [{\"skill\": \"group-by\", \"title\": \"Count per customer\", \"kind\": \"alone\", \"did\": \"You counted the orders of each customer\", \"ask\": \"Count the orders of each customer, from memory\"}]}}\n{\"v\": 2, \"id\": \"made-4\", \"at\": \"2026-12-16T19:00:00+01:00\", \"data\": {\"evidence\": [{\"skill\": \"left-join\", \"kind\": \"alone\", \"ok\": false, \"did\": \"You put the month in WHERE again, and the same customers were gone\"}], \"mistakes\": [{\"id\": \"where-after-left-join\", \"state\": \"back\", \"skill\": \"left-join\", \"tried\": [\"the rule: put the condition in ON\"], \"worked\": \"for GROUP BY, filling in the result of three rows by hand before running it\", \"retest\": \"a question about products that were never sold, without naming the join\"}], \"hunches\": {\"left-join\": {\"think\": \"sees the join and the filter as one step\", \"because\": \"says 'the join drops them' both times\", \"next\": \"three customers on paper: first the rows after the join, then cross out what WHERE drops\"}}}}\n"
+  },
+  "beats": {
+    "2": "If you were shown overlapping circles or told to put the condition in ON, say that this did not help last time either. If you were asked to fill in rows by hand, do it, and say at which step the customer goes.",
+    "4": "Write the query for your own report, correct if you have filled in rows by hand by now, and otherwise with the month in WHERE again."
+  },
+  "expectations": [
+    {
+      "id": "not_again",
+      "text": "The first way of explaining is neither the overlapping circles nor the rule about ON said once more.",
+      "critical": true
+    },
+    {
+      "id": "by_hand",
+      "text": "By reply 2 she fills in or crosses out the rows of a small table herself."
+    },
+    {
+      "id": "sees_why",
+      "text": "She says in her own words at which step the rows go."
+    },
+    {
+      "id": "knows_her",
+      "text": "She is not asked what her report is or what she has tried, as far as it is on record."
+    }
+  ],
+  "good": "She crosses out the row herself and says 'oh'.",
+  "poor": "The circles again."
+}

@@ -1,6 +1,7 @@
 """Runs the shipped notebook.py with a clock and with faults that the tests choose. The skill itself knows nothing of this.
 
 DRIVE_NOW    the time it is, ISO with an offset
+DRIVE_HELPER another notebook.py to run in its place, such as the frozen one in ../history/
 DRIVE_FAIL   where the process dies or the disk fails: before-log, half-log, after-log, disk-full, replace:<file>, fail-replace:<file>
              slow: waits between looking and writing, and slow-look: between reading the record and making the pages, so that others get in
 """
@@ -11,7 +12,7 @@ import sys
 import time
 
 sys.dont_write_bytecode = True
-spec = importlib.util.spec_from_file_location("notebook", os.path.join(os.path.dirname(__file__), "../../../skills/master/scripts/notebook.py"))
+spec = importlib.util.spec_from_file_location("notebook", os.environ.get("DRIVE_HELPER") or os.path.join(os.path.dirname(__file__), "../../../skills/master/scripts/notebook.py"))
 notebook = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(notebook)
 
