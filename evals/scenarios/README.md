@@ -41,6 +41,7 @@ One JSON file per scenario. The harness reads these fields:
 | `opener` | yes | The person's first message, sent unchanged to every arm. Empty if they type only the name of the skill; such a scenario runs only on arms that have a command |
 | `persona` | yes | Who the person is and how they write |
 | `private_facts` | yes | What the person knows and says only when a question directly calls for it |
+| `forthcoming` | no | `true` makes the person bring things up by themselves, on the schedule in `beats`, and not only when a question calls for them. So a partner that asks more does not hear more by construction |
 | `private_goal` | yes | What the person wants, and what it takes to change their mind |
 | `beats` | no | Scripted moves, keyed by the person's message number (the opener is 1). A string is an instruction to the simulated person, who carries it out in their own words. An object `{ "say": "..." }` is sent word for word |
 | `fresh_session_at` | no | The person's message with this number starts a new session in the same folder, without the earlier conversation. For several new sessions, a list such as `[3, 5]`. Each of these messages must be a `say` beat, so every arm gets the same words |

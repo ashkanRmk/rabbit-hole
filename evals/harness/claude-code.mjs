@@ -44,7 +44,7 @@ export async function send(session, message, { folder, saveAs }) {
 
 const strings = (value) => (typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []);
 
-// The session as Claude Code stored it: the skills whose text was loaded, the effort the partner thought with, and
+// The session as Claude Code stored it: the skills whose text was loaded, the effort and the model the partner thought with, and
 // everything in front of its first word. A skill started with a slash command leaves no tool call in the event stream, so this is the only
 // place that shows it.
 export function stored({ id }) {
@@ -57,6 +57,8 @@ export function stored({ id }) {
   return {
     skills: [...new Set([...text.matchAll(/Base directory for this skill: [^"\\\n]*\/skills\/([\w-]+)/g)].map((match) => match[1]))],
     beginning: strings(answered < 0 ? entries : entries.slice(0, answered)),
+    // The models that wrote the replies. The page reader is another one, and its entries are not here.
+    models: [...new Set(entries.filter((entry) => entry.type === 'assistant' && !entry.isSidechain && entry.message?.model && entry.message.model !== '<synthetic>').map((entry) => entry.message.model))],
     // Only here, too: the event stream does not say it. An agent of its own, such as the page reader, has its own effort.
     effort: [...new Set(entries.filter((entry) => entry.type === 'assistant' && entry.effort && !entry.isSidechain).map((entry) => entry.effort))].join(', ') || null,
   };

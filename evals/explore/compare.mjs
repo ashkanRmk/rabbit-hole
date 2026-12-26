@@ -111,9 +111,9 @@ function load(dir) {
   return { run, scenario, arm: run.arm.name, setup: `${run.assistant.requested_model}, ${run.assistant.requested_effort ?? 'own'} effort`, tools: run.assistant.tools_offered.toSorted().join() };
 }
 
-// The first run of one arm with the first of the other, on the same scenario, model, effort and tools.
-function pairUp(runs, [one, other]) {
-  const same = Map.groupBy(runs, ({ run, setup, tools }) => [run.scenario.id, setup, tools].join(' | '));
+// The first run of one arm with the first of the other, on the same scenario, model, effort and tools. A run that was named twice is still one run.
+export function pairUp(runs, [one, other]) {
+  const same = Map.groupBy(new Map(runs.map((entry) => [entry.run.run_id, entry])).values(), ({ run, setup, tools }) => [run.scenario.id, setup, tools].join(' | '));
   const pairs = [...same.values()].flatMap((group) => {
     const [ours, theirs] = [one, other].map((arm) => group.filter((entry) => entry.arm === arm).sort((a, b) => a.run.run_id.localeCompare(b.run.run_id)));
     return ours.slice(0, theirs.length).map((entry, i) => [entry, theirs[i]]);

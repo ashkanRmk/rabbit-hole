@@ -111,7 +111,9 @@ export const JUDGES = {
     if (host.usedTools(session) || events.some((event) => event.item?.type === 'command_execution')) throw new Error('the judge used a tool, so blinding is not certain');
     const used = host.effortOf(session);
     if (used !== effort) throw new Error(`the judge was to think with ${effort} effort, and its session says ${used}`);
-    return { grade: readJson(answer), models: [model], effort, quota_used: host.quotaUsed(session), cost_usd: null, tokens: tokensOf(events.findLast((event) => event.type === 'turn.completed').usage) };
+    const models = host.modelsOf(session);
+    if (models.some((name) => name !== model)) throw new Error(`the judge was to be ${model}, and its session says ${models.join(', ')}`);
+    return { grade: readJson(answer), models, effort, quota_used: host.quotaUsed(session), cost_usd: null, tokens: tokensOf(events.findLast((event) => event.type === 'turn.completed').usage) };
   }),
 };
 

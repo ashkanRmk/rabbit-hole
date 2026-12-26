@@ -176,6 +176,7 @@ function toolsOf({ entries }) {
 }
 
 // How hard the model was told to think, as the session says for each message.
+export const modelsOf = ({ entries }) => [...new Set(entries.filter((entry) => entry.type === 'turn_context').map((entry) => entry.payload.model))];
 export const effortOf = ({ entries }) => entries.findLast(({ payload }) => payload.type === 'configuration_update' && payload.reasoning?.effort)?.payload.reasoning.effort ?? null;
 
 // How much of the account's five-hour allowance is used, in percent. Codex rounds it, and counts whatever else the account does.
@@ -261,7 +262,7 @@ export function readReply(events, { n, folder, files, session }) {
   session.output_tokens = end.usage?.output_tokens ?? earlier;
   return {
     from_machine: fromMachine(session, of('mcp_tool_call').map((item) => item.server)),
-    tools: toolsOf(session), effort: effortOf(session), skills: skillsShown(session.entries), cost_usd: null, models: unique(session.entries.filter((entry) => entry.type === 'turn_context').map((entry) => entry.payload.model)),
+    tools: toolsOf(session), effort: effortOf(session), skills: skillsShown(session.entries), cost_usd: null, models: modelsOf(session),
     // Started without its name, a skill is read like any other file.
     skills_called: unique(commands.flatMap((item) => [...item.command.matchAll(/\.agents\/skills\/([\w-]+)\/SKILL\.md/g)].map(([, name]) => name))),
     reply: {

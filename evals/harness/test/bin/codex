@@ -104,7 +104,7 @@ const folderAccess = { path: { type: 'special', value: { kind: 'project_roots' }
 const everywhere = { path: { type: 'special', value: { kind: 'root' } }, access: 'read' };
 keep('session_meta', { id: thread, cwd: process.cwd(), cli_version: '0.0.0' });
 // STANDIN_POLICY replaces what the session says it ran under. With STANDIN_QUIET a resumed session does not say it.
-if (!(resumed && env.STANDIN_QUIET)) keep('turn_context', { cwd: process.cwd(), model: value('-m'), approval_policy: 'never',
+if (!(resumed && env.STANDIN_QUIET)) keep('turn_context', { cwd: process.cwd(), model: env.STANDIN_MODEL ?? value('-m'), approval_policy: 'never',
   permission_profile: env.STANDIN_POLICY ? JSON.parse(env.STANDIN_POLICY) : { type: 'managed', file_system: { type: 'restricted', entries: [everywhere, ...(mode === 'workspace-write' ? [folderAccess] : [])] }, network: 'restricted' } });
 const skills = listed('.agents/skills');
 // With STANDIN_NO_CATALOG the skills are not listed in the way the harness knows.

@@ -31,3 +31,9 @@ test('Codex as the partner is held to a named effort too', (t) => {
   assert.equal(box.converse(one, [{}], { flags: codex }).record.assistant.sessions[0].effort, 'medium');
   assert.match(box.converse(one, [{}], { flags: codex, env: { STANDIN_EFFORT: 'low' } }).record.reason, /asked for medium effort, and the session says low/);
 });
+
+test('a reply from another model than the one asked for makes the run void, whichever host fell back', (t) => {
+  const box = sandbox(t);
+  assert.match(box.converse(one, [{}], { env: { STANDIN_MODEL: 'some-smaller-model' } }).record.reason, /asked for claude-\S+, and the session says some-smaller-model/);
+  assert.equal(box.converse(one, [{}], { flags: ['--host', 'codex'], env: { STANDIN_MODEL: 'some-smaller-model' } }).record.status, 'void');
+});

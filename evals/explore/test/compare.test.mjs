@@ -1,7 +1,7 @@
 // The judge reads the talk and nothing that gives the setup away, and an answer that rests on an invented quote counts for nothing.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { check, latest, talk, unfinished, unitsOf, verdictOf } from '../compare.mjs';
+import { check, latest, pairUp, talk, unfinished, unitsOf, verdictOf } from '../compare.mjs';
 
 const run = (...turns) => ({ ended_by: 'limit', arm: { skills: [{ name: 'explore' }] }, turns: turns.map(([person, text], i) => ({ n: i + 1, person, assistant: { text } })) });
 
@@ -86,4 +86,10 @@ test('a batch that a judge has not finished says what is missing', () => {
   assert.deepEqual(unfinished([verdict('claude', ['1', '2'], 'h1'), verdict('codex', ['2', '1'], 'h1'), verdict('claude', ['3', '4'], 'h2')]), ['h2, p: not read by codex']);
   assert.deepEqual(unfinished([verdict('claude', ['1', '2'], 'h1', 'missing')]), ['h1, p: only half read by claude']);
   assert.deepEqual(unfinished([verdict('claude', ['1', '2'], 'h1')]), []);
+});
+
+test('runs are paired on the same scenario, model and tools, and one that is named twice is read once', () => {
+  const entry = (id, arm, setup = 'm') => ({ arm, setup, tools: 'Read', run: { run_id: id, scenario: { id: 'h1' } } });
+  const runs = [entry('1', 'a'), entry('2', 'b'), entry('1', 'a'), entry('2', 'b'), entry('3', 'a', 'n'), entry('4', 'b', 'n')];
+  assert.deepEqual(pairUp(runs, ['a', 'b']).map((pair) => pair.map(({ run }) => run.run_id)), [['1', '2'], ['3', '4']]);
 });

@@ -161,8 +161,12 @@ async function converse(folder, aside) {
     if (out.from_machine) return ['void', out.from_machine];
     const offered = session.host.offered(out.tools);
     noted.offer_confirmed = offered !== null;
-    noted.effort = 'effort' in out ? out.effort : session.host.stored(session).effort;
+    const seen = 'effort' in out ? out : session.host.stored(session);
+    noted.effort = seen.effort;
     if (args.effort && noted.effort !== args.effort) return ['void', `this run asked for ${args.effort} effort, and the session says ${noted.effort}`];
+    // A name such as "opus" stands for the full one. A host that falls back to another model does not say so in its reply.
+    const fallback = seen.models.find((name) => !name.includes(noted.requested_model));
+    if (fallback) return ['void', `this run asked for ${noted.requested_model}, and the session says ${fallback}`];
     const wrong = offered && CAPABILITIES.find((name) => offered[name] !== CAPABLE[name]);
     if (wrong) return ['void', `the host ${offered[wrong] ? 'offers' : 'does not offer'} ${wrong}, against what this run asked for`];
     noted.id = session.id;

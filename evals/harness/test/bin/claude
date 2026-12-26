@@ -49,8 +49,9 @@ const loads = command && !process.env.STANDIN_NO_SKILL
 // STANDIN_LEAK is something from an earlier session that this one should not have.
 fs.appendFileSync(path.join(store, `${session}.jsonl`), `{"text":"${loads}"}\n${JSON.stringify({ type: 'user', message: { content: [process.env.STANDIN_LEAK ?? '', input] } })}\n`);
 // Real entries of the assistant carry the effort they were made with. STANDIN_EFFORT is one that nobody asked for.
+// STANDIN_MODEL is one that the host fell back to.
 const effort = process.env.STANDIN_EFFORT ?? value('--effort');
-if (effort) fs.appendFileSync(path.join(store, `${session}.jsonl`), `${JSON.stringify({ type: 'assistant', effort, message: { content: [] } })}\n`);
+fs.appendFileSync(path.join(store, `${session}.jsonl`), `${JSON.stringify({ type: 'assistant', ...(effort && { effort }), message: { model: process.env.STANDIN_MODEL ?? value('--model'), content: [] } })}\n`);
 
 const content = [{ type: 'text', text: process.env.STANDIN_REPLY ?? `Reply from ${process.cwd()} for someone@example.org. Rabbit Hole says hi.` }];
 if (!steps && /save/i.test(input)) {

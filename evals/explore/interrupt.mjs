@@ -55,12 +55,14 @@ await withEmptyFolder(async (folder) => {
   const afterCut = notes(folder);
   const second = await claude.open({ capabilities, model: args.model, effort: args.effort });
   const three = text(await claude.send(second, arm.invoke + SAID[2], { folder }));
+  const sessions = [first, second].map(claude.stored);
+  if (sessions.some(({ effort, models }) => effort !== args.effort || models.some((name) => !name.includes(args.model)))) fail(`asked for ${args.model} with ${args.effort} effort, and the sessions say ${JSON.stringify(sessions.map(({ effort, models }) => ({ effort, models })))}`);
   const id = `interrupted-${args.when}.${arm.name}.${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}-${randomHex(3)}`;
   const file = path.join(args.out, id, 'interrupted.json');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   writeJson(file, {
     arm: { name: arm.name, commit: arm.commit, skills: arm.skills.map(({ name, sha256 }) => ({ name, sha256 })) }, model: args.model, requested_effort: args.effort,
-    effort: [first, second].map((session) => claude.stored(session).effort), stopped: cut.stopped, said: SAID,
+    effort: sessions.map(({ effort }) => effort), stopped: cut.stopped, said: SAID,
     replies: [one, cut.shown, three], notes: { after_first_reply: afterOne, after_the_cut: afterCut, at_the_end: notes(folder) },
   });
   console.log(path.relative(process.cwd(), file));
