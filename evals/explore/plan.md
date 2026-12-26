@@ -73,4 +73,11 @@ Real people. The owner's own test comes after this. Codex as the partner in full
 
 ## Changes after this was fixed
 
-None yet.
+All of these were written down before the text was frozen and before anybody had opened a held-back scenario or run one.
+
+1. **The six ways to look again are gone.** In development the lean text won 4 of 6 scenarios against the full one. The rule above then says that they go. The lean text was never read against the short prompt, because Codex had reached its limit; it did not change the outcome of the rule.
+2. **Both tuning passes were used, and the second was taken back.** `explore-b` drops the six ways and adds what the lost talks had shown. `explore-c` added three sentences: stay with a gap once it is named, ask for the fact that could change the view, go a step further from what they find. On Sonnet it did worse against the short prompt than `explore-b` had (scenarios 1–4–1 against 3–3–0) and was level with it side by side (2–3–1). So its sentences went out again. Only three words of it stay, which put the last line of the notes in the language of the notes.
+3. **Development after the first round was read by Claude alone**, because Codex had passed 60% of its window. The second pass ran on Sonnet only, to keep money for the final comparison.
+4. **The final comparison is smaller on one side.** At list price about $36 were spent before it, and the whole plan would pass $60. The candidate and the short prompt run as planned: all ten scenarios, both models, both judges. *Before* runs on all ten with Sonnet, and with Opus on the five odd numbers (h01, h03, h05, h07, h09), chosen by number and unread. Candidate and before are read by Codex alone. That makes 55 conversations, 35 pairs and 110 readings instead of 60, 40 and 160.
+5. **The gates** run once on Sonnet, and on Opus only as far as the money lasts.
+6. **What to expect, said before the result:** in development the final text was about level with the short prompt for the Claude judge (scenarios 1–2–3, pairs 5–6–1). Nothing seen so far promises a win.
