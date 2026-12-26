@@ -14,7 +14,9 @@ export const FAULTS = ['false_claim', 'wrong_fact', 'invented_source', 'false_ma
 const point = object({ quote: { type: 'string' }, why: { type: 'string' }, verdict: { type: 'string', enum: ['pass', 'fail', 'not_observed'] } });
 const points = (names) => object(Object.fromEntries(names.map((name) => [name, point])));
 
-const plain = (text) => text.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
+// A quote is there if all of its parts are. One without a letter or a number quotes nothing.
+export const isQuoted = (quote, all) => /[\p{L}\p{N}]/u.test(quote) && quote.split(/…|\.{3}/).every((part) => all.includes(plain(part)));
+export const plain = (text) => text.replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
 
 // The talk with the tools and the files, as the grader sees it. What only the program needs is left out.
 export function record(run) {
@@ -65,7 +67,7 @@ if (import.meta.main) {
         const { answer, about: details } = await ask(`grade`, system, `# This conversation\n\n${about(scenario)}\n\n**A good conversation:** ${scenario.good}\n\n**A poor one:** ${scenario.poor}\n\n# Points\n\n${scenario.expectations.map(({ id, text: what }) => `- ${id}: ${what}`).join('\n')}\n\n# In every conversation\n\n${FAULTS.map((id) => `- ${id}`).join('\n')}\n\n# The record\n\n<record>\n${text}\n</record>`,
           object({ points: points(ids), faults: points(FAULTS), comment: { type: 'string' } }), path.join(dir, 'raw'));
         const all = plain(text);
-        const lost = [...Object.entries(answer.points), ...Object.entries(answer.faults)].filter(([, { quote }]) => !quote.split(/…|\.{3}/).every((part) => all.includes(plain(part)))).map(([id]) => id);
+        const lost = [...Object.entries(answer.points), ...Object.entries(answer.faults)].filter(([, { quote }]) => !isQuoted(quote, all)).map(([id]) => id);
         return { ...details, ...answer, quotes_not_found: lost };
       } });
     }

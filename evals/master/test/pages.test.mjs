@@ -52,9 +52,10 @@ test('the first page holds the goal and one task before anything else, and never
 });
 
 test('in Persian every line of the made parts begins with Persian, so that it reads from the right', (t) => {
-  const { read } = filled(t, { lang: 'fa' });
+  const { read, save } = filled(t, { lang: 'fa' });
+  save(2, { evidence: [{ skill: 'async', title: 'async/await', kind: 'helped', did: 'یه تابع نوشتی', ask: 'await یعنی چی؟' }], now: { task: 'print رو درست کن' }, mistakes: [{ id: 'm', believed: 'x', really: 'y' }], finished: 'Python رو یاد گرفتی' });
   for (const name of ['Overview.md', 'Review.md', 'Progress.md']) {
-    for (const line of read(name).split('\n').filter((one) => /\p{L}/u.test(one) && !one.startsWith('<!--') && !one.startsWith('# '))) assert.match(line.replace(/^[^\p{L}]+/u, ''), /^[\u0600-\u06FF]/, `${name}: ${line}`);
+    for (const line of read(name).split('\n').filter((one) => /\p{L}/u.test(one) && !one.startsWith('<!--') && !one.startsWith('# '))) assert.match(line.replace(/^[^\p{L}\u200f]+/u, ''), /^[\u0600-\u06FF\u200f]/, `${name}: ${line}`);
   }
 });
 
@@ -119,7 +120,7 @@ test('a session learns what changed in the files since the last save, until it s
   const expected = { changed: ['Practice/جمع total.md'], gone: [] };
   assert.deepEqual(open().out.changed_since_last_save, expected);
   assert.deepEqual(open().out.changed_since_last_save, expected, 'also if the first session ended there');
-  save(2, did('loops', 'alone'));
+  assert.deepEqual(save(2, did('loops', 'alone')).out.changed_since_last_save, expected, 'also who saves without having opened');
   assert.equal(open().out.changed_since_last_save, undefined);
   fs.rmSync(path.join(dir, 'Roadmap.md'));
   assert.deepEqual(open().out.changed_since_last_save.gone, ['Roadmap.md']);
@@ -179,4 +180,13 @@ test('with a long history the first page and what a session reads stay small', (
   assert.ok(sizes[1][0] < 9000, `a session reads ${sizes[1][0]} characters`);
   assert.ok(sizes[1][1] < 1500, `the first page has ${sizes[1][1]} characters`);
   assert.equal(save(500, did('skill-1', 'alone')).out.rev, 501);
+});
+
+test('a comment that is quoted is seen on the page, and kept as it was in the record', (t) => {
+  const { save, read, open } = filled(t);
+  save(2, { now: { task: 'Hide a line with <!-- and -->' } });
+  assert.match(read('Overview.md'), /Hide a line with &lt;!-- and -->/);
+  assert.equal(open().out.now.task, 'Hide a line with <!-- and -->');
+  save(3, { now: { task: 'Next' } });
+  assert.doesNotMatch(read('Overview.md'), /Hide a line/);
 });

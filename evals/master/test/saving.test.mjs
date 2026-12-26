@@ -79,6 +79,9 @@ test('what is not allowed is refused before anything is written', (t) => {
   start();
   const wrong = [
     [{}, /nothing to save/], [{ points: 5 }, /unknown field/], [did('loops', 'mastered'), /'kind' must be/], [{ evidence: [{ skill: 'loops', kind: 'alone' }] }, /what the learner 'did'/],
+    [did('loops', 'alone', { result: 'failed' }), /no 'result'/], [did('loops', 'seen', { note: '../x.md' }), /inside the notebook/], [did('loops', 'seen', { ref: '/Users/me/a.py' }), /inside the notebook/],
+    [did('loops', 'seen', { note: 'A sentence. '.repeat(40) }), /inside the notebook/], [{ now: { task: 'x', help: [{ hint: 'y' }] } }, /list of texts/], [{ now: 'x' }, /now must be an object or null/], [{ labels: { updated: null } }, /labels are texts/],
+    [{ finished: { can: 'x' } }, /finished must be text or null/], [{ skills: { loops: { due: '2026-13-01' } } }, /'due' is a date/], [{ facts: Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`f${i}`, 'x'])) }, /Forget one/],
     [did('loops', 'alone', { help: ['a hint'] }), /with help it is 'helped'/], [did('loops', 'later'), /real delay/], [{ now: { link: 'a.md' } }, /needs a 'task'/],
     [{ now: { task: 'x', link: '../../etc/passwd' } }, /inside the notebook/], [{ now: { task: 'x', link: '/tmp/a.md' } }, /inside the notebook/], [{ now: { task: 'x', link: 'C:\\a.md' } }, /inside the notebook/],
     [{ mistakes: [{ id: 'm' }] }, /needs what was 'believed'/], [{ retract: [{ evidence: '9.1', why: 'x' }] }, /needs the id/],
@@ -109,7 +112,7 @@ test('somebody who worked from an older state is told so, and nothing is overwri
 test('of eight writers at the same time on the same state one wins, and the log stays whole', async (t) => {
   const { start, later, lines, open } = box(t);
   start();
-  const results = await Promise.all(Array.from({ length: 8 }, (_, i) => later(['save', '--rev', '1'], did(`skill-${i}`, 'helped'))));
+  const results = await Promise.all(Array.from({ length: 8 }, (_, i) => later(['save', '--rev', '1'], did(`skill-${i}`, 'helped'), { fail: 'slow' })));  // Slow, or they might miss each other by luck.
   assert.deepEqual(results.map(({ status }) => status).sort(), [0, 3, 3, 3, 3, 3, 3, 3]);
   assert.equal(lines().length, 2);
   for (const line of lines()) JSON.parse(line);
@@ -227,4 +230,108 @@ test('the whole folder can be moved, and holds no trace of where it was', (t) =>
   assert.equal(out.fix, undefined);
   assert.equal(out.changed_since_last_save, undefined);
   for (const name of at(moved).list()) assert.ok(!fs.readFileSync(path.join(moved, name), 'utf8').includes(path.dirname(first.dir)), name);
+});
+
+test('a damaged line takes nothing from the lines after it', (t) => {
+  const { start, save, open, skill, read, write } = box(t);
+  start();
+  save(1, { ...did('s1', 'alone'), mistakes: [{ id: 'm', believed: 'a', really: 'b' }] });
+  save(2, did('s2', 'alone'));
+  save(3, did('s3', 'alone'));
+  save(4, { ...did('s4', 'helped'), mistakes: [{ id: 'm', state: 'back' }], retract: [{ evidence: skill('s2').evidence[0].id, why: 'wrong example' }] });
+  const lines = read('.master/events.jsonl').split('\n');
+  lines[1] = lines[1].slice(0, 40);
+  write('.master/events.jsonl', lines.join('\n'));
+  const { out } = open();
+  assert.equal(out.problems.length, 1);
+  assert.deepEqual(out.skills, { helped: ['s4'], alone: ['s3'], unknown: ['s2'] }, 'and s2 is still the one that was taken back');
+  assert.equal(out.pages_not_updated, undefined);
+});
+
+test('a line that stands there twice, or was written by hand with a date in words, does no harm', (t) => {
+  const { start, save, open, read, write } = box(t);
+  start();
+  save(1, did('loops', 'helped'));
+  const [first, second] = read('.master/events.jsonl').split('\n');
+  write('.master/events.jsonl', `${first}\n${second}\n${second}\n${JSON.stringify({ v: 1, id: 'hand', at: '26 December 2026', data: { title: 'x' } })}\n${JSON.stringify({ v: 1, id: 'hand2', at: '2026-12-26', data: did('sums', 'alone', { place: 'unknown to us' }) })}\n`);
+  const { status, out } = open();
+  assert.deepEqual([status, out.rev, out.title, out.problems.length], [0, 3, 'Learn loops', 1]);
+  assert.deepEqual(out.skills, { helped: ['loops'], alone: ['sums'] });
+});
+
+test('odd files in the folder keep nobody from saving and opening', (t) => {
+  const { start, save, open, dir, write, file, read } = box(t);
+  start();
+  fs.symlinkSync('me@host.123', path.join(dir, '.#Overview.md'));
+  fs.symlinkSync('nowhere', path.join(dir, 'gone.md'));
+  write('locked.md', 'x');
+  fs.chmodSync(file('locked.md'), 0);
+  fs.writeFileSync(file('latin.md'), Buffer.from([0x23, 0x20, 0xe9, 0x0a]));
+  const { status, out } = save(1, { ...did('loops', 'helped'), decisions: ['half a \ud83d sign'] });
+  assert.deepEqual([status, out.saved, out.pages_not_updated], [0, true, undefined]);
+  assert.equal(open().out.rev, 2);
+  assert.match(read('Progress.md'), /helped loops/);
+});
+
+test('a page in another encoding, or one that is a link to elsewhere, is left alone, and the rest goes on', (t) => {
+  const { start, save, open, dir, file, read } = box(t);
+  start();
+  const page = Buffer.concat([fs.readFileSync(file('Overview.md')), Buffer.from([0xe9, 0x0a])]);
+  fs.writeFileSync(file('Overview.md'), page);
+  const { out } = save(1, did('loops', 'helped'));
+  assert.equal(out.saved, true);
+  assert.match(out.pages_not_updated, /Overview\.md is not UTF-8.*Progress itself is saved/);
+  assert.ok(fs.readFileSync(file('Overview.md')).equals(page));
+  assert.match(read('Progress.md'), /helped loops/);
+  assert.equal(open().status, 0);
+
+  const elsewhere = path.join(path.dirname(dir), 'elsewhere.txt');
+  fs.writeFileSync(elsewhere, 'mine');
+  fs.rmSync(file('Overview.md'));
+  fs.symlinkSync(elsewhere, file('Overview.md'));
+  assert.match(save(2, did('loops', 'helped')).out.pages_not_updated, /link to another place/);
+  assert.equal(fs.readFileSync(elsewhere, 'utf8'), 'mine');
+});
+
+test('a second notebook inside the first is not mixed up with it', (t) => {
+  const { dir, start, save, open, run, read } = box(t);
+  start();
+  run(['start', '--in', 'Piano'], { title: 'Piano' });
+  assert.match(save(1, did('scale', 'helped')).out.error, /name one with --in: \., Piano/);
+  assert.deepEqual(open().out.notebooks.map((one) => one.title), ['Learn loops', 'Piano']);
+  assert.equal(run(['save', '--rev', '1', '--in', '.'], did('loops', 'helped')).out.folder, dir);
+  assert.equal(run(['save', '--rev', '1', '--in', 'Piano'], did('scale', 'helped')).out.folder, path.join(dir, 'Piano'));
+  assert.doesNotMatch(read('Progress.md'), /scale/);
+  assert.equal(at(path.join(dir, 'Notes')).open().out.title, 'Learn loops', 'found from a folder inside it');
+});
+
+test('a folder nobody may look into does not hide the notebook beside it', (t) => {
+  const { dir, write, start, open, file } = box(t);
+  write('todo.txt', 'x');
+  start();
+  fs.mkdirSync(path.join(dir, 'private'));
+  fs.chmodSync(file('private'), 0);
+  const { status, out } = open();
+  fs.chmodSync(file('private'), 0o755);
+  assert.deepEqual([status, out.title], [0, 'Learn loops']);
+});
+
+test('opening while another saves does not put old pages back', async (t) => {
+  const { start, later, save, read } = box(t);
+  start();
+  const looking = later(['open'], undefined, { fail: 'slow-look' });
+  await new Promise((done) => { setTimeout(done, 300); });
+  assert.equal(save(1, { now: { task: 'The new task' } }).status, 0);
+  await looking;
+  assert.match(read('Overview.md'), /The new task/);
+  assert.equal(JSON.parse(read('.master/state.json')).rev, 2);
+});
+
+test('a fact can be forgotten, and whoever is done has nothing open', (t) => {
+  const { start, save, open } = box(t);
+  start({ facts: { time: 'evenings', place: 'home' }, now: { task: 'The old exercise' } });
+  save(1, { facts: { place: null } });
+  assert.deepEqual(open().out.facts, { time: 'evenings' });
+  save(2, { finished: 'You can do it.' });
+  assert.equal(open().out.now, null);
 });

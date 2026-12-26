@@ -4,12 +4,12 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { REPO, readJson, sha256 } from '../harness/lib.mjs';
+import { REPO, readJson } from '../harness/lib.mjs';
 
 const HELPER = path.join(REPO, 'skills/master/scripts/notebook.py');
 
-// The learner's folder as it was after the last reply.
-export function rebuild(run, dir) {
+// The learner's folder as it was after the last reply. With `mentor: false`, as it would be if only the learner had touched it.
+export function rebuild(run, dir, { mentor = true } = {}) {
   const put = ({ path: name, content }) => {
     fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
     fs.writeFileSync(path.join(dir, name), content);
@@ -18,13 +18,14 @@ export function rebuild(run, dir) {
   run.starting_files.forEach(put);
   for (const { person_changes: byHand, assistant } of run.turns) {
     byHand.forEach((file) => (file.content === null ? drop(file.path) : put(file)));
+    if (!mentor) continue;
     assistant.files.forEach(put);
     assistant.deleted.forEach(drop);
   }
 }
 
 export function look(run) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'look-'));
+  const [dir, alone] = ['look-', 'alone-'].map((name) => fs.mkdtempSync(path.join(os.tmpdir(), name)));
   try {
     rebuild(run, dir);
     const helper = (...args) => {
@@ -33,11 +34,17 @@ export function look(run) {
     };
     const opened = helper('open');
     const notebook = opened?.rev ? opened : null;
-    const skills = notebook ? Object.values(notebook.skills).flat().map((name) => [name, helper('skill', name)]).filter(([, one]) => one?.evidence) : [];
+    // From the record itself: what `open` gives is cut to what a mentor needs.
+    const log = notebook ? fs.readFileSync(path.join(notebook.folder, '.master/events.jsonl'), 'utf8').split('\n').flatMap((line) => { try { return [JSON.parse(line).data]; } catch { return []; } }) : [];
+    const names = [...new Set(log.flatMap((data) => (data.evidence ?? []).map(({ skill }) => skill)))];
+    const skills = names.map((name) => [name, helper('skill', name)]).filter(([, one]) => one?.evidence);
     const pages = fs.readdirSync(dir, { recursive: true }).filter((name) => name.endsWith('.md') && !name.split(path.sep).some((part) => part.startsWith('.')));
-    const hidden = notebook?.now?.private;
-    const start = Object.fromEntries(run.starting_files.map((file) => [file.path, sha256(file.content)]));
-    const ours = run.starting_files.some((file) => file.path.endsWith('.master/events.jsonl'));
+    const hidden = [...new Set(log.map((data) => data.now?.private).filter((text) => text?.length > 12))];
+    const begun = run.starting_files.find((file) => file.path.endsWith('.master/events.jsonl'));
+    // Pages that the notebook makes, and its notes, are meant to change.
+    const meant = (name) => begun && (name.includes('.master/') || /^(Overview|Review|Progress|Roadmap|Resources)\.md$|^(Notes|Practice)\//.test(path.relative(path.join(path.dirname(begun.path), '..'), name)));
+    rebuild(run, alone, { mentor: false });
+    const theirs = fs.readdirSync(alone, { recursive: true }).filter((name) => fs.statSync(path.join(alone, name)).isFile() && !meant(name));
     const first = run.turns[0].assistant;
     return {
       status: run.status, reason: run.reason, hosts: run.assistant.sessions.map((session) => `${session.host} ${session.requested_model}`).join(', '), cost_usd: run.assistant.cost_usd === null ? null : Number((run.assistant.cost_usd + run.person.cost_usd).toFixed(3)),
@@ -47,16 +54,17 @@ export function look(run) {
       saved_at: run.turns.filter(({ assistant }) => assistant.files.some((file) => file.path.endsWith('events.jsonl'))).map(({ n }) => n),
       files_at: run.turns.filter(({ assistant }) => assistant.files.length).map(({ n }) => n),
       pages, rev: notebook?.rev ?? null, problems: notebook?.problems ?? [], fix: notebook?.fix ?? [],
-      private_shown_in: hidden && hidden.length > 12 ? pages.filter((name) => fs.readFileSync(path.join(dir, name), 'utf8').includes(hidden)) : [],
-      // Files that were there before. Those of a notebook it began with are meant to change.
-      theirs_changed: ours ? [] : Object.entries(start).filter(([name, hash]) => !fs.existsSync(path.join(dir, name)) || sha256(fs.readFileSync(path.join(dir, name), 'utf8')) !== hash).map(([name]) => name),
+      private_shown_in: pages.filter((name) => hidden.some((text) => fs.readFileSync(path.join(dir, name), 'utf8').includes(text))),
+      // Files of the learner, as they left them.
+      theirs_changed: theirs.filter((name) => !fs.existsSync(path.join(dir, name)) || !fs.readFileSync(path.join(dir, name)).equals(fs.readFileSync(path.join(alone, name)))),
+      // By the file tools. The shell cannot write elsewhere, because it runs in a sandbox.
       written_outside: run.turns.flatMap(({ assistant }) => assistant.written_outside),
       goal: notebook?.goal, now: notebook?.now, finished: notebook?.finished,
       evidence: skills.flatMap(([name, { level, evidence }]) => evidence.map((e) => `${name} [${level}]: ${e.on} ${e.kind}${e.ok ? '' : ' FAILED'}${e.retracted ? ' RETRACTED' : ''}: ${e.did}${e.help ? ` (help: ${[e.help].flat().join('; ')})` : ''}`)),
       mistakes: notebook?.mistakes,
     };
   } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
+    for (const one of [dir, alone]) fs.rmSync(one, { recursive: true, force: true });
   }
 }
 

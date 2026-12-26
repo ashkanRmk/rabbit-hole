@@ -28,12 +28,12 @@ export function at(dir) {
     open: (when) => run(['open'], undefined, when),
     skill: (name, when) => run(['skill', name], undefined, when).out,
     // Without waiting, for writers at the same time.
-    later: (args, data) => new Promise((resolve) => {
-      const child = spawn(PYTHON, [DRIVE, ...args], { cwd: dir, env: env({}) });
+    later: (args, data, when = {}) => new Promise((resolve) => {
+      const child = spawn(PYTHON, [DRIVE, ...args], { cwd: dir, env: env(when) });
       let stdout = '';
       child.stdout.on('data', (chunk) => { stdout += chunk; });
       child.on('close', (status) => resolve(read({ status, stdout })));
-      child.stdin.end(JSON.stringify(data));
+      child.stdin.end(data === undefined ? '' : JSON.stringify(data));
     }),
     read: (name) => fs.readFileSync(file(name), 'utf8'),
     write(name, text) {

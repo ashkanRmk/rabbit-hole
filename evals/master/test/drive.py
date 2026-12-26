@@ -2,11 +2,13 @@
 
 DRIVE_NOW    the time it is, ISO with an offset
 DRIVE_FAIL   where the process dies or the disk fails: before-log, half-log, after-log, disk-full, replace:<file>, fail-replace:<file>
+             slow: waits between looking and writing, and slow-look: between reading the record and making the pages, so that others get in
 """
 import datetime
 import importlib.util
 import os
 import sys
+import time
 
 sys.dont_write_bytecode = True
 spec = importlib.util.spec_from_file_location("notebook", os.path.join(os.path.dirname(__file__), "../../../skills/master/scripts/notebook.py"))
@@ -21,6 +23,8 @@ real_write, real_replace = os.write, os.replace
 
 
 def write(handle, data):
+    if fail == "slow":
+        time.sleep(0.3)
     if fail == "before-log":
         os._exit(9)
     if fail in ("half-log", "disk-full"):
@@ -43,4 +47,7 @@ def replace(source, target):
 
 
 os.write, os.replace = write, replace
+if fail == "slow-look":
+    real_answer = notebook.Notebook.answer
+    notebook.Notebook.answer = lambda *args, **more: (time.sleep(0.6), real_answer(*args, **more))[1]
 sys.exit(notebook.main())

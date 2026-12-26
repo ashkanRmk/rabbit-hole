@@ -39,7 +39,7 @@ test('forgetting takes the level down, and the way back up needs new proof', (t)
 
 test('evidence that was judged wrongly stays on record and stops counting, for the level and for the review', (t) => {
   const { save, skill, open } = history(t, ['2026-01-01', 'helped'], ['2026-01-04', 'alone'], ['2026-01-10', 'later']);
-  assert.equal(save(4, { retract: [{ evidence: '4.1', why: 'My example was wrong' }] }, day('2026-01-11')).status, 0);
+  assert.equal(save(4, { retract: [{ evidence: skill('loops').evidence[2].id, why: 'My example was wrong' }] }, day('2026-01-11')).status, 0);
   const { level, due, evidence } = skill('loops');
   assert.deepEqual([level, due], ['alone', '2026-01-07']);
   assert.equal(evidence[2].retracted, 'My example was wrong');
@@ -99,4 +99,22 @@ test('the page says of one\'s own word that nobody has checked it, and not that 
   const page = history(t, ['2026-01-01', 'self', { title: 'First line' }]).read('Progress.md');
   assert.match(page, /## You said you can do these; not checked yet\n\n- First line/);
   assert.doesNotMatch(page, /not tried/);
+});
+
+test('what was taken back leaves the pages too, also when it was all there was', (t) => {
+  const { save, skill, read, open } = history(t, ['2026-01-01', 'alone']);
+  save(2, { retract: [{ evidence: skill('loops').evidence[0].id, why: 'I had shown it' }] }, day('2026-01-02'));
+  for (const name of ['Progress.md', 'Review.md']) assert.doesNotMatch(read(name), /alone loops|\*\*from/, name);
+  assert.deepEqual(open(day('2026-01-02')).out.skills, { unknown: ['loops'] });
+});
+
+test('"later" needs a real success before it, and two on one day are one', (t) => {
+  for (const [kind, more] of [['self'], ['seen'], ['alone', { ok: false }]]) {
+    const b = box(t);
+    b.start({}, day('2026-01-01'));
+    b.save(1, did('loops', kind, more), day('2026-01-01'));
+    assert.match(b.save(2, did('loops', 'later'), day('2026-01-05')).out.error, /no success on record/, kind);
+  }
+  assert.equal(history(t, ['2026-01-01', 'helped'], ['2026-01-05', 'later'], ['2026-01-05', 'later', { allowed: ['AI'] }]).level, 'alone');
+  assert.equal(history(t, ['2026-01-01', 'alone'], ['2026-01-05', 'alone']).level, 'solid', 'whatever the word, it was a later day');
 });

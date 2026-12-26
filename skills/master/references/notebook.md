@@ -6,7 +6,7 @@ Read this when you need something the skill does not say. `NB` is the command gi
 
 | | |
 | --- | --- |
-| `NB open [--in FOLDER]` | Where things stand. Several notebooks: it lists them, and you name one with `--in` |
+| `NB open [--in FOLDER]` | Where things stand. Several notebooks, here and directly below: it lists them, and you name one with `--in`, also when you save |
 | `NB start [--in FOLDER] 'JSON'` | A new notebook, in the folder if nothing but the page of its first task is there, otherwise in a new folder inside it. The answer says where |
 | `NB save --rev N [--in FOLDER] 'JSON'` | Adds one step |
 | `NB skill NAME [--in FOLDER]` | Everything known about one skill, with the ids of the evidence |
@@ -20,14 +20,14 @@ The JSON may also come on standard input, for a shell that breaks the quotes. Cl
 | `title`, `lang` | In the learner's language; `fa`, `en`, … |
 | `labels` | Words of the made pages, for a language other than English and Persian. The names are under `LABELS` in `scripts/notebook.py` |
 | `goal` | `text`, `done_when`, and what else matters. Only the parts you send change |
-| `now` | The one open task: `task`, `link`, `done_when`, `why`, `minutes`, `left_off`, `help` (a list), `private`. It replaces the last one whole. `null` when nothing is open |
+| `now` | The one open task: `task`, `link`, `done_when`, `why`, `minutes`, `left_off`, `help` (a list), `private`. It replaces the last one whole. `null` when nothing is open, which `finished` does by itself |
 | `evidence` | A list: `skill` (a short name that stays the same), `kind`, `did`, `ok`, `help` (a list), `allowed` (what they could use: documentation, AI), `ref` (their file), and `title`, `note`, `ask`, `important` for the skill itself |
 | `skills` | The same last four by skill name, and `due` (a date) when they want a review later |
 | `mistakes` | A list: `id`, `believed`, `really`, `state` (`open`, `fixed`, `back`), `note` |
-| `facts` | What to remember about them, by name: time, equipment, wishes. `null` forgets one |
+| `facts` | What to remember about them, by name: time, equipment, wishes. At most 20; `null` forgets one |
 | `decisions` | A list of what was decided and why |
 | `retract` | A list of `evidence` (its id) and `why`. It stays on record and no longer counts |
-| `finished` | What they can do now, what you saw of it, what is thin, and how to keep it. This is the first page from then on. `null` if they take the goal up again |
+| `finished` | One text: what they can do now, what you saw of it, what is thin, and how to keep it. This is the first page from then on. `null` if they take the goal up again |
 
 `help` written in `now` is what this task has already had: keep adding to it, so that the next mentor does not begin again. Put into `private` what the next mentor must know and the learner should not read yet, such as where the error is.
 
@@ -37,11 +37,11 @@ The JSON may also come on standard input, for a shell that breaks the quotes. Cl
 
 - **"somebody saved in the meantime"**: `open`, compare, and save again what still holds.
 - **"NOT saved"**: tell them once, plainly. Name the last step that was saved. Offer goal, open task, help given and what they can do as a short Markdown text to keep.
-- **`pages_not_updated`**: the progress is safe. The pages follow at the next `open`.
+- **`pages_not_updated`**: the progress is safe, and the pages follow at the next `open`. If it names a page that is a link or not UTF-8, tell them: that one stays as it is until they change it.
 - **`problems`**: a damaged line or a newer version. Nothing was deleted. Say what is missing and ask about it if it matters; never repair the log by guessing.
 - **`fix`**: a page that is not there yet, a link that leads nowhere, or a page without a way home. Mend it in the pages, or save the new path if something was renamed. `open` puts a new page on `Overview.md`.
 - **`learner_edits_moved_below_in`**: they wrote in a part that is made anew each time. Their lines now stand below it. Work them in or leave them.
-- **`changed_since_last_save`**: they, or a mentor who was cut off, changed these files. Read those that matter now. An answer they worked out on their own is `self` until you have seen how they do it.
+- **`changed_since_last_save`**: these files are not as they were: you changed them, they did, or a mentor who was cut off. Read what is not from you. An answer they worked out on their own is `self` until you have seen how they do it.
 
 ## Without Python 3
 
