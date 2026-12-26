@@ -1,7 +1,9 @@
 # Programming from scratch
 
-<!-- mentor:413afd92 -->
+<!-- mentor:59928c59 -->
 **What you're working towards:** Use Python to automate the monthly adding up of columns and copying of numbers between Excel files
+
+**You're there when:** Your own program adds up the columns of a new Excel file correctly, and you can change it for a different file without help
 
 **Where you left off:** The column of five was added up correctly. Now it is time to read an error.
 

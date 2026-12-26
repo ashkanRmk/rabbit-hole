@@ -237,3 +237,15 @@ test('news of an edit survives opening, also of a page that is made anew, and co
   write('Practice/loop.py', 'print(1)');
   for (let i = 0; i < 2; i++) assert.deepEqual(open().out.changed_since_last_save.changed.sort(), ['Overview.md', 'Practice/loop.py']);
 });
+
+// The sample in the docs is the record of a run. Its pages are what the shipped helper makes of that record, and not what somebody wrote by hand.
+test('the sample notebook in the docs is what this helper makes of its record', (t) => {
+  const sample = path.join(import.meta.dirname, '../../../docs/sample-notebook');
+  const { dir, open, read, list } = box(t, 'sample');
+  fs.cpSync(sample, dir, { recursive: true });
+  const before = Object.fromEntries(list().map((name) => [name, read(name)]));
+  for (const name of ['Overview.md', 'Progress.md', 'Review.md']) fs.rmSync(path.join(dir, name));
+  const { out } = open(day('2026-12-26'));
+  assert.deepEqual([out.problems, out.fix, out.rev], [undefined, undefined, before['.master/events.jsonl'].trim().split('\n').length]);
+  for (const [name, text] of Object.entries(before)) assert.equal(read(name), text, name);
+});
