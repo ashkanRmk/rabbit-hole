@@ -3,6 +3,9 @@
 #
 #   curl -fsSL https://skills.rahmani.dev/install.sh | sh
 #   curl -fsSL https://skills.rahmani.dev/install.sh | sh -s -- --both
+#   git -c "alias.dig=! curl -fsSL https://skills.rahmani.dev/install.sh | sh" dig
+#
+# The last one is the same in every terminal, also on Windows: Git runs it in the shell that it brings along.
 #
 # It only runs the plugin commands of the agents you have. Running it again updates.
 # Everything is in functions and main is called on the last line, so half a download does nothing.
@@ -94,7 +97,7 @@ version_in_claude() {
 }
 
 # Codex names the folder that it installed to, and the folder is called after the version.
-version_in_codex() { sed -n 's|.*/rabbit-hole/rabbit-hole/\([^/[:space:]]*\).*|\1|p' "$log" | tail -n 1; }
+version_in_codex() { tr '\\' / <"$log" | sed -n 's|.*/rabbit-hole/rabbit-hole/\([^/[:space:]]*\).*|\1|p' | tail -n 1; }
 
 # install_in <label> <function that installs> <function that tells the version>
 install_in() {
@@ -141,6 +144,9 @@ rabbit() {
 
 main() {
   colours
+  # Started through a git alias inside somebody's repository, git says where that repository is.
+  # The agents call git too, and must not take it for the folder of the plugin.
+  unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX GIT_CONFIG_PARAMETERS
   target=''
   for arg in "$@"; do
     case $arg in

@@ -45,6 +45,7 @@ function machine(t, agents, { known = false, broken = [], says = {} } = {}) {
   const python = spawnSync(PYTHON, ['-c', 'import sys; print(sys.executable)'], { encoding: 'utf8' }).stdout.trim();
   return {
     home,
+    env,
     // "detached" takes the terminal away, as in a build job.
     run: (...args) => result(spawnSync('sh', ['-s', '--', ...args], { input: fs.readFileSync(SCRIPT), env, encoding: 'utf8', detached: true })),
     type: (...lines) => result(spawnSync(python, ['-c', TERMINAL, SCRIPT, ...lines], { env, encoding: 'utf8', timeout: 20000 })),
@@ -145,6 +146,23 @@ test('it says which version each agent has now, and only what the agent stated',
   const silent = machine(t, ['claude', 'codex']).run('--both').text;
   assert.match(silent, /Claude Code \.\.\. done$/m);
   assert.match(silent, /Codex \.\.\. done$/m);
+});
+
+test('through a git alias it leaves the repository that it was started in alone', (t) => {
+  const { home, env } = machine(t, ['claude']);
+  const seen = path.join(home, 'seen');
+  fs.rmSync(path.join(home, 'bin/git'));
+  fs.writeFileSync(path.join(home, 'bin/claude'), `#!/bin/sh\nenv | grep '^GIT_[DWIPC]' >> "${seen}"\necho called >> "${seen}"\n`, { mode: 0o755 });
+  const git = (cwd, ...args) => { const { status, stdout, stderr } = spawnSync('git', ['-c', 'user.name=x', '-c', 'user.email=x', ...args], { cwd, env, encoding: 'utf8' }); assert.equal(status, 0, stdout + stderr); return stdout; };
+  const repo = path.join(home, 'repo'), linked = path.join(home, 'linked');
+  fs.mkdirSync(repo);
+  git(repo, 'init', '-q');
+  git(repo, 'commit', '-q', '--allow-empty', '-m', 'x');
+  git(repo, 'worktree', 'add', '-q', linked);
+  // A linked worktree is where git hands on GIT_DIR.
+  assert.match(git(linked, '-c', 'alias.dig=! env', 'dig'), /^GIT_DIR=/m);
+  git(linked, '-c', `alias.dig=! cat '${SCRIPT}' | sh -s -- --claude`, 'dig');
+  assert.deepEqual([...new Set(fs.readFileSync(seen, 'utf8').trim().split('\n'))], ['called']);
 });
 
 test('an old copy of the skill is pointed out and left alone', (t) => {
