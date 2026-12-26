@@ -40,7 +40,7 @@ test('when it got its new name, Explore differed from the original skill by two 
 const SHIPPED = {
   '.claude-plugin': ['plugin.json'],
   explore: ['SKILL.md', 'references/notes.md', 'references/survey.md'],
-  master: ['SKILL.md', 'references/notebook.md', 'scripts/notebook.py'],
+  master: ['SKILL.md', 'references/notebook.md', 'references/teaching.md', 'scripts/notebook.py'],
 };
 const filesIn = (dir) => fs.readdirSync(dir, { recursive: true }).filter((name) => fs.statSync(path.join(dir, name)).isFile() && !name.includes('__pycache__')).sort();
 
@@ -86,7 +86,7 @@ test('each skill is named like its folder, and says when it is for and when not'
 });
 
 test('neither skill needs the other', () => {
-  for (const name of ['SKILL.md', 'references/notebook.md', 'scripts/notebook.py']) assert.doesNotMatch(read(SKILLS, 'master', name), /IDEA\.md|\.rabbit-hole|skills\/explore|\/explore\b/, name);
+  for (const name of SHIPPED.master) assert.doesNotMatch(read(SKILLS, 'master', name), /IDEA\.md|\.rabbit-hole|skills\/explore|\/explore\b/, name);
   for (const name of SHIPPED.explore) assert.doesNotMatch(read(SKILLS, 'explore', name), /Overview\.md|\.master\b|notebook\.py|skills\/master|\/master\b/, name);
 });
 

@@ -162,11 +162,19 @@ test('settings of Obsidian and files that are no notes stay as they are', (t) =>
   assert.deepEqual(list(), before, 'and nothing new appears');
 });
 
-test('when the goal is reached the first page says so', (t) => {
+// Until 0.2.0 any text made the page say "You got there". Now the page says it when something they did alone stands behind it, and names that.
+test('when the goal is reached the first page says so, and by what', (t) => {
+  const { save, read } = filled(t);
+  save(2, { goal: { done_when: 'it runs from an empty file' }, ...did('loops', 'alone'), finished: { outcome: 'achieved', text: 'You wrote it from an empty file.', proof: ['.1'] } }, day('2027-02-01'));
+  assert.match(read('Overview.md'), /You got there:\*\* Add up a list[\s\S]*from an empty file[\s\S]*What showed it:\*\* alone loops \(2027-02-01\)[\s\S]*nothing has to follow/);
+  assert.doesNotMatch(read('Overview.md'), /Nothing is waiting/);
+});
+
+test('an end in words alone is shown as an end, in their words, and not as something reached', (t) => {
   const { save, read } = filled(t);
   save(2, { finished: 'You wrote it from an empty file.', now: null }, day('2027-02-01'));
-  assert.match(read('Overview.md'), /You got there:\*\* Add up a list[\s\S]*from an empty file[\s\S]*nothing has to follow/);
-  assert.doesNotMatch(read('Overview.md'), /Nothing is waiting/);
+  assert.match(read('Overview.md'), /You wrapped this up:\*\* Add up a list[\s\S]*from an empty file[\s\S]*nothing has to follow/);
+  assert.doesNotMatch(read('Overview.md'), /You got there|Nothing is waiting/);
 });
 
 test('with a long history the first page and what a session reads stay small', (t) => {

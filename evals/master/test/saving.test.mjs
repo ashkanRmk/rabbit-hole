@@ -82,7 +82,7 @@ test('what is not allowed is refused before anything is written', (t) => {
     [did('loops', 'alone', { result: 'failed' }), /no 'result'/], [did('loops', 'seen', { note: '../x.md' }), /inside the notebook/], [did('loops', 'seen', { ref: '/Users/me/a.py' }), /seen from the notebook/],
     [{ now: { task: 'What does it print?\n```\nfor i in x:\n    print(i)\n```' } }, /belongs on a page/], [{ finished: 'x'.repeat(1201) }, /under 1200/],
     [did('loops', 'seen', { note: 'A sentence. '.repeat(40) }), /inside the notebook/], [{ now: { task: 'x', help: [{ hint: 'y' }] } }, /list of texts/], [{ now: 'x' }, /now must be an object or null/], [{ labels: { updated: null } }, /labels are texts/],
-    [{ finished: { can: 'x' } }, /finished must be text or null/], [{ skills: { loops: { due: '2026-13-01' } } }, /'due' is a date/], [{ facts: Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`f${i}`, 'x'])) }, /Forget one/],
+    [{ finished: { can: 'x' } }, /finished has no 'can'/], [{ finished: 5 }, /finished must be text or an object or null/], [{ skills: { loops: { due: '2026-13-01' } } }, /loops\.due must be a date/], [{ facts: Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`f${i}`, 'x'])) }, /Forget one/],
     [did('loops', 'alone', { help: ['a hint'] }), /with help it is 'helped'/], [did('loops', 'later'), /real delay/], [{ now: { link: 'a.md' } }, /needs a 'task'/],
     [{ now: { task: 'x', link: '../../etc/passwd' } }, /inside the notebook/], [{ now: { task: 'x', link: '/tmp/a.md' } }, /inside the notebook/], [{ now: { task: 'x', link: 'C:\\a.md' } }, /inside the notebook/],
     [{ mistakes: [{ id: 'm' }] }, /needs what was 'believed'/], [{ retract: [{ evidence: '9.1', why: 'x' }] }, /needs the id/],
@@ -198,7 +198,7 @@ test('a damaged line is reported each time, kept, and costs only itself', (t) =>
 test('a log from a newer version is read as far as possible and not written to', (t) => {
   const { start, save, open, read, write } = box(t);
   start();
-  write('.master/events.jsonl', `${read('.master/events.jsonl')}{"v":2,"id":"z","at":"2027-01-01T00:00:00+00:00","data":{}}\n`);
+  write('.master/events.jsonl', `${read('.master/events.jsonl')}{"v":3,"id":"z","at":"2027-01-01T00:00:00+00:00","data":{}}\n`);
   const before = read('.master/events.jsonl');
   assert.match(open().out.problems[0], /newer version/);
   const { status, out } = save(1, did('loops', 'helped'));
@@ -378,13 +378,13 @@ test('a broken memory of the files, or one notebook that cannot be read, stops n
 test('a new goal after the end begins anew, and what was reached stays', (t) => {
   const { start, save, open, read } = box(t);
   start({ goal: { text: 'Add up a list', done_when: 'the sum is right' } });
-  save(1, { finished: 'You can add up a list, seen twice. '.repeat(20) });
+  save(1, { ...did('sums', 'alone'), finished: { outcome: 'achieved', text: 'You can add up a list, seen twice. '.repeat(20), proof: ['.1'] } });
   save(2, { title: 'Web servers', goal: { text: 'Write a web server' }, now: { task: 'Say hello from a server' } });
   const { out } = open();
-  assert.deepEqual([out.finished, out.goal, out.reached], [null, { text: 'Write a web server' }, ['Add up a list']]);
+  assert.deepEqual([out.finished, out.goal, out.earlier_goals], [null, { text: 'Write a web server' }, [{ goal: 'Add up a list', outcome: 'achieved', on: '2026-12-26' }]]);
   assert.match(read('Overview.md'), /^# Web servers\n[\s\S]*working towards:\*\* Write a web server/);
   assert.doesNotMatch(read('Overview.md'), /You got there/);
-  assert.match(read('Progress.md'), /## You got there\n\n- \*\*Add up a list\*\* \(2026-12-26\): You can add up a list/);
+  assert.match(read('Progress.md'), /## Goals before this one\n\n- \*\*Add up a list\*\*: You got there \(2026-12-26\)\. You can add up a list/);
 });
 
 test('every open mistake can be named by the next mentor', (t) => {
