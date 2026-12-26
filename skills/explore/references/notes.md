@@ -1,6 +1,6 @@
 # When the notes need more than a line
 
-**They break off.** The last talk was cut short. What they said last stands in the file, and your answer to it may be missing: do not act as if they had heard one, and do not guess what it was. Take their last point up again.
+**They break off.** The last talk was cut short. If a line "Said last, perhaps unread" is there, say that thought again in a sentence and go on from it. If there is none, your answer may be missing: say so, do not guess what it was, and take up their last point again. Then put right what the file left half done.
 
 **The file changed since you read it.** Somebody has written in it. Read it again, make your change to what stands there now, and keep theirs. If that contradicts something you noted, theirs holds; move yours to what was thought earlier.
 
