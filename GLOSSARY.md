@@ -138,7 +138,7 @@ Master as the **Learner** meets it.
 _Avoid_: Tutor, teacher, coach, partner (Explore's word)
 
 **Journey**:
-All the work towards one goal, across as many sessions and agents as it takes. It has one **Notebook**.
+All the work of one **Learner** in one **Notebook**, across as many sessions and agents as it takes. It has one goal at a time. Another goal sets the earlier one aside with its task, date and reviews, and keeps what was learned.
 _Avoid_: Course, exploration
 
 **Notebook**:
@@ -146,16 +146,35 @@ The folder with the pages of a **Journey** and its **Record**. It belongs to the
 _Avoid_: Vault, workspace, saved notes (Explore's word)
 
 **Record**:
-`.master/events.jsonl`, to which lines are only added. Everything else that the helper writes is made from it.
+`.master/events.jsonl`, to which lines are only added. Everything else that the helper writes is made from it. So taking something out of use is not deleting it.
 _Avoid_: Database, state
 
 **Evidence**:
-One thing the **Learner** did, and of what kind it was: `seen`, `repeated`, `helped`, `alone`, `later`, `elsewhere`, or `self` when only they say so.
+One thing the **Learner** did, and of what kind the **Mentor** saw it to be: `seen`, `repeated`, `helped`, `alone`, `later`, `elsewhere`, or `self` when only they say so. A failure is evidence too. What is taken back stays in the **Record** and no longer counts.
 _Avoid_: Score, progress
 
+**Alone, lasting, carried over**:
+Three separate things that **Evidence** can show: done without help, done without help at least 24 hours after an earlier success, and done without help in a new kind of case. None follows from another.
+_Avoid_: Independence, retention, transfer (outside of plans and research)
+
 **Level**:
-What the **Evidence** for a skill bears, worked out by the helper and never set by the **Mentor**: unknown, self, seen, repeated, helped, alone, solid, shaky.
+What the **Evidence** for a skill bears, worked out by the helper and never set by the **Mentor**: unknown, self, seen, repeated, helped, alone, later, elsewhere, solid, shaky. `solid` needs two different successes alone, and that it lasted and carried over.
 _Avoid_: Mastery, percentage
+
+**Slip**:
+A failure that says nothing about what the **Learner** knows, such as a typo they mend themselves. It is written down and lowers no **Level**.
+_Avoid_: Mistake (that is a wrong picture worth remembering)
+
+**Hunch**:
+What the **Mentor** suspects and has not seen, with what would show it to be wrong. It is for the next mentor and never reaches a page.
+_Avoid_: Diagnosis, learning style
+
+**Outcome**:
+How a goal ended: `achieved`, `partly`, `paused`, `stopped`, or `told` when only the **Learner** says so. `achieved` needs its **Proof**.
+_Avoid_: Completion, passed
+
+**Proof**:
+The **Evidence** that an `achieved` goal names. When it is taken back, the pages stop saying that the goal was reached.
 
 **Made part**:
 The part of `Overview.md`, `Review.md` and `Progress.md` between the `mentor` marks, made anew from the **Record**. The rest of a page is never touched by the helper.

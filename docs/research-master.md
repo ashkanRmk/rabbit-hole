@@ -46,7 +46,19 @@ Not checked, and therefore not claimed: when worked examples stop helping people
 
 **One log, everything else made from it.** `.master/events.jsonl` only grows. The state and the marked parts of the pages can be made again. The alternative, a set of Markdown files that the model edits by hand, was refused because a cut-off reply leaves them contradicting each other, and nobody can tell which is right.
 
-**A program counts, the model judges.** The model says what it saw and of what kind it was. The program refuses the impossible, such as "later" on the first day or "alone" with help, and derives level and date. So a friendly mood cannot turn into "mastered".
+**A program counts, the model judges.** The model says what it saw and of what kind it was. The program refuses the impossible, such as "alone" with help, and derives level and date. So a friendly mood cannot turn into "mastered".
+
+**Alone, lasting and carried over are three things** (0.3.0). Until 0.2.0 one label, `solid`, could be reached by two successes on either side of midnight, or by a new case five minutes later. Now `solid` needs two different successes alone, one after a delay and one in a new kind of case. One new task days later may be both of the last two, so nobody has to sit three exams.
+
+**A day is 24 hours that have passed**, counted with the offset of the clock and not by the calendar. The number is a product choice: long enough for a night, short enough for somebody who practises daily at about the same hour. No study is behind it. A time without an offset, as an old or hand-written line may have, proves no delay.
+
+**A closing text claims nothing.** That a goal was reached is a claim, so it names its evidence, and is qualified on every page if that evidence is taken back. Stopping, pausing and "I say I can" are outcomes of their own and need none. A narrow goal ends by its own measure and need not be `solid`.
+
+**A learner's latest word on a review holds until the next attempt.** The order of events decides and not the date, because both can happen on one day.
+
+**Forgetting is a copy.** A log that only grows is what makes a cut-off session harmless, and it contradicts deleting. Rewriting it on request was refused: it would put the only copy at risk at the moment of the change, and look like a promise that backups and chats cannot keep. So the helper makes a second notebook without the words, checks it, says what it could not check, and leaves the first one to its owner.
+
+**What the mentor suspects is kept small.** At most six hunches, each with what would refute it, and none on a page. A profile of the learner was refused, because no decision in teaching needed it.
 
 **The learner's pages are Markdown.** They can be read in any editor and in Obsidian, printed and moved. The program changes only a marked part, and moves what the learner wrote inside it below instead of deleting it.
 

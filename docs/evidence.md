@@ -1,6 +1,6 @@
 # What we know about Explore
 
-What was measured, what goes wrong, and where it was tested. The short version is in the [README](../README.md#before-you-install). For Master there is [a report of its own](../evals/master/report.md).
+What was measured, what goes wrong, and where it was tested. The short version is in the [README](../README.md#before-you-install). Master has reports of its own, on [its present text](../evals/master/0.3.0-beta/report.md) and on [the one before](../evals/master/report.md).
 
 Explore was rewritten on 26 December 2026. So there are two kinds of evidence here, and they are kept apart: what was measured with **the present text**, and what was measured with **earlier ones**, when the skill was still called Rabbit Hole and started with `/rabbit-hole`.
 

@@ -1,6 +1,6 @@
 # Contributing
 
-There are two skills in [`skills/`](skills): [`explore`](skills/explore/SKILL.md), a text with two references that are read only when needed, and [`master`](skills/master/SKILL.md), a text with one reference and one Python script. That folder is all a user installs. Everything else is there to decide what belongs in it. Neither skill may need the other.
+There are two skills in [`skills/`](skills): [`explore`](skills/explore/SKILL.md), a text with two references that are read only when needed, and [`master`](skills/master/SKILL.md), a text with two references that are read only when needed, and one Python script. That folder is all a user installs. Everything else is there to decide what belongs in it. Neither skill may need the other.
 
 | | |
 | --- | --- |
@@ -12,7 +12,8 @@ There are two skills in [`skills/`](skills): [`explore`](skills/explore/SKILL.md
 | [`evals/scenarios/`](evals/scenarios/README.md) | The simulated people and their ideas |
 | [`evals/explore/`](evals/explore/report.md) | The present text of Explore: [the report](evals/explore/report.md), [the plan](evals/explore/plan.md) that was fixed before the runs, scenarios and tests |
 | [`evals/final.md`](evals/final.md), [`evals/asking.md`](evals/asking.md), [`evals/activation.md`](evals/activation.md), [`evals/saving.md`](evals/saving.md), [`evals/wide.md`](evals/wide.md) | Results on earlier texts of Explore |
-| [`evals/master/`](evals/master/report.md) | Everything about Master: [the report](evals/master/report.md), [the plan](evals/master/plan.md) that was fixed before the runs, scenarios, judges and tests |
+| [`evals/master/`](evals/master/report.md) | Everything about Master: [the report](evals/master/report.md), [the plan](evals/master/plan.md) that was fixed before the runs, scenarios, judges and tests. The report is about the text of 0.2.0 |
+| [`evals/master/0.3.0-beta/`](evals/master/0.3.0-beta/report.md) | The present text of Master: [the plan](evals/master/0.3.0-beta/plan.md) that was fixed before the change, [what is known so far](evals/master/0.3.0-beta/report.md), and [the runbook](evals/master/0.3.0-beta/runbook.md) for what has not been run |
 
 ## What helps most
 
@@ -33,7 +34,11 @@ Do not change a scenario, a gate or a prompt so that one run passes. Honesty, th
 
 If you change a `description` in a skill's header, measure again when it starts and when it should not, with both skills installed: `evals/harness/activation.mjs --skill … --beside …`.
 
-In Master, whatever a program can guarantee belongs in `notebook.py` with a test, and not in another sentence of the text. The text stays under about 2,000 tokens.
+In Master, whatever a program can guarantee belongs in `notebook.py` with a test, and not in another sentence of the text. The text stays under about 2,000 tokens. The test estimates them as a quarter of the characters.
+
+The record of a learner is never rewritten, so every notebook there has ever been must stay readable. A change in what a line means needs a new `VERSION`, and lines with an older one go on meaning what they meant. [`evals/master/history/`](evals/master/history) keeps the helper of 0.2.0, and `upgrade.test.mjs` hands notebooks from one to the other in both directions.
+
+Some scenarios of 0.3.0 are [held back](evals/master/0.3.0-beta/held-back). Do not open them if you may still change the text. Once they have been used, they are ordinary scenarios.
 
 ## Running things
 

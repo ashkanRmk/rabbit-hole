@@ -32,10 +32,14 @@ Where these choices come from, and which of them were reversed, is in [research 
 
 **You do something from the first reply on.** A beginner cannot choose a path and should not have to. The mentor chooses a small first step, says so, and changes it when you want.
 
-**It says what it saw, and no more.** Having read something, having had help and having done it alone are three different things, and are written down as such. What a mentor in a text window cannot see, it calls unseen.
+**It says what it saw, and no more.** Having read something, having had help and having done it alone are three different things, and are written down as such. So are doing it alone once, still doing it days later, and doing it somewhere new. What a mentor in a text window cannot see, it calls unseen.
 
 **The teaching is left to the model, the counting to a program.** The skill prescribes no method, no steps and no levels to pass. A small program keeps the record and refuses what cannot be true, so that a kind word does not become "mastered".
 
 **The notebook is for you and not for the agent.** You should be able to open it, know what to do next and practise, with no agent near. That another agent can go on from it follows from that.
+
+**It changes how it explains, not how loudly.** When something does not get across, the explanation is the first suspect. What did not help is written down, so that the next session does not begin with it again. It is a guess that may be dropped, never a verdict on what kind of learner you are.
+
+**The end is yours.** You can stop, pause or turn to something else at any time, and prove nothing. Only one sentence has a price: that you got there needs the piece of work that shows it.
 
 Where these choices come from is in [research and design decisions: Master](research-master.md).

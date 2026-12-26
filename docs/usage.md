@@ -111,7 +111,8 @@ rm -r .rabbit-hole   # if there is one
 - **Continue:** open the agent in the same folder, or the one above it, and say "let's go on". It takes up the open task and knows the help you had.
 - **Steer:** "just tell me", "I have ten minutes", "only quiz me", "I'd rather learn something else". It goes with you.
 - **Stop:** at any moment. It saves before it answers, so what can be lost is the reply that was cut off.
-- **Finish:** when you can do what you came for it says what you can do, what is thin and how to keep it. A new goal goes on in the same notebook, and what you reached stays on `Progress.md`.
+- **Finish:** when you can do what you came for, it asks for one task that you have not seen, without help, and then says what you can do, what is thin and how to keep it. "You got there" stands in the notebook only with the piece of work that showed it. To stop earlier, or for good, you have to prove nothing.
+- **Change the goal:** say so, in the middle or after the end. It goes on in the same notebook. The old goal is set aside with its task, date and reviews, and is there again if you return to it. What you can do stays.
 
 A quick question gets an answer and no notebook.
 
@@ -124,9 +125,10 @@ It is a folder of Markdown pages. In an empty folder it is that folder, otherwis
 | `Overview.md` | Begin here: your goal, the next task, and links to everything else |
 | `Practice/`, `Projects/` | Exercises, without the solution |
 | `Notes/` | What you understood, in your words, with a self-test |
-| `Review.md` | Questions worth answering again, with dates. Appears when there is something to review |
-| `Progress.md` | What you can do, by how you showed it, and mistakes worth remembering |
-| `.master/` | The record behind it. Leave it there; without it the mentor begins again |
+| `Review.md` | Questions worth answering again: a few to start with, more if you feel like it, and what is for a later date. Each says how to check it without the mentor. Appears when there is something to review |
+| `Progress.md` | What you can do, by how you showed it, what has not been shown yet, mistakes worth remembering and earlier goals |
+| `Roadmap.md`, `Resources.md` | The way ahead and good sources, only when a longer journey needs them |
+| `.master/` | The record behind it, with what the mentor notes for the next one. Plain text, as readable as the pages. Leave it there; without it the mentor begins again |
 
 - **In Obsidian:** "Open folder as vault", choose the folder, open `Overview.md`. It is not made for Obsidian and needs no plugin.
 - **Write in it.** Your lines stay. If you write inside the part of a page that is made anew each time, they are moved below it.
@@ -134,14 +136,33 @@ It is a folder of Markdown pages. In an empty folder it is that folder, otherwis
 - **Back it up** like any folder: copy it whole, with the hidden `.master`. With git, `git init` in it is enough; the mentor commits nothing itself.
 - **Two sessions at once** in one notebook: the second to save is told that it was late and has to look again. Nothing is overwritten.
 
-**If you want nothing kept**, say so at the start. It then writes no file, and the next session does not know you. To delete a notebook, delete its folder.
+**If you want nothing kept**, say so. It then writes no file, also not in a notebook that is there already, and the next session does not know what happened. To delete a notebook, delete its folder.
+
+### What the words on `Progress.md` need
+
+| It says | You did it |
+| --- | --- |
+| with some help | with a hint, or with something that the mentor wrote |
+| on your own | alone, with no example of it in view |
+| on your own, a day or more after the last time | alone, at least 24 hours after an earlier success, with no help in between |
+| on your own in a new kind of case | alone, in a problem unlike the ones before. Other numbers are not enough |
+| on your own, also days later and somewhere new | at least twice, and both of the last two are shown |
+
+A failed attempt brings a skill back for another look, and a typo does not. The 24 hours are a choice of ours, not a finding.
+
+### Forgetting something
+
+Ask, and the mentor stops using it. That does not delete it: the record in `.master/` only grows, so the earlier line is still there, and the mentor should tell you so.
+
+If something has to go for real, say that, and name the words, such as a person or a company. It makes a **second notebook** without them and tells you which pages it left out and which files it could not look into. The old notebook stays as it is. Look at the new one, then delete the old one yourself. Backups, synced folders, git and the conversations with your agent are out of its reach.
 
 ### When something goes wrong
 
 - **It says that something was not saved.** Then it was not. It should name the last step that was, and offer you the rest as text. Common reasons are a full disk or a folder that may only be read.
 - **A page looks old or is gone.** Say "let's go on". `Overview.md`, `Review.md` and `Progress.md` are made again from the record.
 - **A line of the record is damaged.** The rest is read, the line stays in the file, and it tells you what is missing.
-- **An older copy of the skill** meets a notebook from a newer one: it reads what it can and saves nothing until you update.
+- **An older copy of the skill** meets a notebook from a newer one: it reads what it can and saves nothing until you update. So after 0.3.0 has saved once in a notebook, 0.2.0 no longer can. Copy the folder first if you want to be able to go back.
+- **A notebook from 0.2.0** goes on as it is, and no line of its record is changed. The pages are made anew and may say less than before: two successes around midnight, or the same problem twice, no longer count as lasting. A goal that you had closed with a text shows that text and "You wrapped this up", because nothing in it says what showed it.
 
 ## What leaves your machine
 

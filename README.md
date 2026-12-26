@@ -21,7 +21,7 @@ In a terminal, on macOS or Linux:
 curl -fsSL https://skills.rahmani.dev/install.sh | sh
 ```
 
-It looks for Claude Code and Codex and asks where you want it. This is a beta, 0.2.0. You can [read the script](docs/install.sh) first, or [install by hand](docs/usage.md#as-a-plugin), also on Windows.
+It looks for Claude Code and Codex and asks where you want it. This is a beta, 0.3.0. You can [read the script](docs/install.sh) first, or [install by hand](docs/usage.md#as-a-plugin), also on Windows.
 
 Then open an empty folder and say what you want to learn or think about. By name it is `/rabbit-hole:master` and `/rabbit-hole:explore`. Master makes Claude Code ask [three questions](docs/usage.md#what-claude-code-asks-at-the-start-of-master) in a new folder; say yes for good.
 
@@ -32,12 +32,13 @@ In Codex you start it by name: `$rabbit-hole:master` or `$rabbit-hole:explore`.
 ## What Master does
 
 - **You do something in the first reply.** No questionnaire. It finds your level from what you do and skips what you know.
-- **It counts what you can do without it.** Reading along or getting help is written down as that. "You can do it" needs you alone, again after days, or in a new kind of case. What it cannot see, such as how you play the piano, it says it cannot judge.
+- **It counts what you can do without it.** Reading along or getting help is written down as that. The strongest mark needs you alone, again a day or more later, and in a new kind of case. What it cannot see, such as how you play the piano, it says it cannot judge.
 - **You can stop in the middle.** Come back to the same folder, say "let's go on", and it knows the open task and the hints you had. The folder is enough, also in the other of the two agents.
 - **The notebook is yours.** Plain Markdown, at home in Obsidian. Write in it, move it, delete it. What you add stays.
-- **It has an end.** When you can do what you came for, it says so and lets you go.
+- **It tries another way.** What did not help you is written down, so that the next session does not explain it the same way again.
+- **It has an end.** When you can do what you came for, it says so and names what showed it. You can stop or change your goal at any time.
 
-[A sample notebook](docs/sample-notebook/Overview.md), made in a test with a simulated learner and translated from Persian.
+[A sample notebook](docs/sample-notebook/Overview.md), made in a test with a simulated learner and translated from Persian. The conversation was with 0.2.0; `Overview.md`, `Review.md` and `Progress.md` are made from its record by the present program.
 
 ## A conversation with Explore
 
@@ -59,7 +60,7 @@ Philip is simulated, and `[…]` marks a cut. This is the clearest of seven pair
 - **Your words go to the model behind your agent**, as always. The skills have no tracking and send nothing anywhere themselves. Think of the notes before you share or commit the folder.
 - **Master's program needs Python 3.8 or later.** macOS and most Linux systems have it. Without it the notebook is kept by hand, less protected.
 - **You may not need Explore for the talk alone.** In blind side-by-side talks with simulated people it came out ahead of [a short prompt](docs/evidence.md#the-present-text) with Claude Opus and no better with Claude Sonnet, and only one of the two judges saw a clear difference. It is slower than the prompt, which keeps no notes.
-- **Master is new.** It has been tested with simulated learners, in Claude Code and partly in Codex, on macOS. Whether real people learn better with it, nobody has measured. In our side-by-side talks it won two and lost two against a short prompt that also keeps notes. [What was tested, and what failed](evals/master/report.md).
+- **Master is new, and its present text has not been tried in a conversation.** Its program passes its tests. The text was rewritten for 0.3.0, and the conversations that would show whether it teaches better [are prepared and not run](evals/master/0.3.0-beta/report.md). The text before it was tested with simulated learners, in Claude Code and partly in Codex, on macOS, and won two and lost two side-by-side talks against a short prompt that also keeps notes. [What was tested, and what failed](evals/master/report.md). Whether real people learn better with either, nobody has measured.
 - **Nothing enforces their instructions.** A mentor can be wrong and sound sure. [Known limits](docs/evidence.md#known-limits).
 
 ## More
