@@ -13,7 +13,7 @@ There are two skills in [`skills/`](skills): [`explore`](skills/explore/SKILL.md
 | [`evals/explore/`](evals/explore/report.md) | The present text of Explore: [the report](evals/explore/report.md), [the plan](evals/explore/plan.md) that was fixed before the runs, scenarios and tests |
 | [`evals/final.md`](evals/final.md), [`evals/asking.md`](evals/asking.md), [`evals/activation.md`](evals/activation.md), [`evals/saving.md`](evals/saving.md), [`evals/wide.md`](evals/wide.md) | Results on earlier texts of Explore |
 | [`evals/master/`](evals/master/report.md) | Everything about Master: [the report](evals/master/report.md), [the plan](evals/master/plan.md) that was fixed before the runs, scenarios, judges and tests. The report is about the text of 0.2.0 |
-| [`evals/master/0.3.0-beta/`](evals/master/0.3.0-beta/report.md) | The present text of Master: [the plan](evals/master/0.3.0-beta/plan.md) that was fixed before the change, [what is known so far](evals/master/0.3.0-beta/report.md), and [the runbook](evals/master/0.3.0-beta/runbook.md) for what has not been run |
+| [`evals/master/0.3.0-beta/`](evals/master/0.3.0-beta/report.md) | The present text of Master: [the plan](evals/master/0.3.0-beta/plan.md) that was fixed before the change, [the report](evals/master/0.3.0-beta/report.md) with its [results](evals/master/0.3.0-beta/results.json), and [the runbook](evals/master/0.3.0-beta/runbook.md) for doing it again |
 
 ## What helps most
 
@@ -38,7 +38,7 @@ In Master, whatever a program can guarantee belongs in `notebook.py` with a test
 
 The record of a learner is never rewritten, so every notebook there has ever been must stay readable. A change in what a line means needs a new `VERSION`, and lines with an older one go on meaning what they meant. [`evals/master/history/`](evals/master/history) keeps the helper of 0.2.0, and `upgrade.test.mjs` hands notebooks from one to the other in both directions.
 
-Some scenarios of 0.3.0 are [held back](evals/master/0.3.0-beta/held-back). Do not open them if you may still change the text. Once they have been used, they are ordinary scenarios.
+The scenarios that were [held back](evals/master/0.3.0-beta/held-back) for 0.3.0 have been used and are ordinary ones now. To claim that a new text teaches better, have new ones written by somebody who does not know it, and do not open them while you may still change the text.
 
 ## Running things
 
