@@ -15,16 +15,17 @@ Two skills for Claude Code and Codex. Each is a few pages of instructions, and e
 
 ## Quick start
 
-In Claude Code:
+In a terminal, on macOS or Linux:
 
+```bash
+curl -fsSL https://skills.rahmani.dev/install.sh | sh
 ```
-/plugin marketplace add ashkanRmk/rabbit-hole
-/plugin install rabbit-hole@rabbit-hole
-```
+
+It looks for Claude Code and Codex and asks where you want it. This is a beta, 0.1.0. You can [read the script](docs/install.sh) first, or [install by hand](docs/usage.md#as-a-plugin), also on Windows.
 
 Then open an empty folder and say what you want to learn or think about. By name it is `/rabbit-hole:master` and `/rabbit-hole:explore`. Master makes Claude Code ask [three questions](docs/usage.md#what-claude-code-asks-at-the-start-of-master) in a new folder; say yes for good.
 
-In Codex: `codex plugin marketplace add ashkanRmk/rabbit-hole`, then `codex plugin add rabbit-hole@rabbit-hole`. There you start it by name: `$rabbit-hole:master` or `$rabbit-hole:explore`.
+In Codex you start it by name: `$rabbit-hole:master` or `$rabbit-hole:explore`.
 
 **Do you have the old `/rabbit-hole`?** It is now Explore, with the same text and the same `IDEA.md`. [How to move](docs/usage.md#coming-from-the-old-rabbit-hole). To install one skill without the plugin, update or remove: [everything about using them](docs/usage.md).
 

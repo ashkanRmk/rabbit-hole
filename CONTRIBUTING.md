@@ -57,6 +57,12 @@ Say of every result what it is: executed, simulated, model-judged, static or unv
 - The Claude and Codex marks are drawn once, as symbols at the top of `index.html`, and the scene reads them from there. They come from [lobe-icons](https://github.com/lobehub/lobe-icons) (MIT) and stay trademarks of their owners.
 - `site/vendor/three.min.js` is [three.js](https://threejs.org) 0.188.0, cut down to the parts named in `site/vendor/entry.js`. To make it again: `npm install three@0.188.0`, then `npx esbuild entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=three.min.js`.
 
+## The installer and releases
+
+`docs/install.sh` is what the one line in the README runs. It is served from the website, so a push to `main` publishes it at once. It is plain `sh`, and `evals/master/test/installer.test.mjs` runs it with stand-ins for both agents. To try it for real without touching your own setup, point `CLAUDE_CONFIG_DIR` and `CODEX_HOME` at empty folders.
+
+People get the plugin from `main`, and the agents see an update by its version. So a change to a skill needs a new `version` in `skills/.claude-plugin/plugin.json`, and a tag and a GitHub release with that same number, such as `v0.1.0-beta`.
+
 ## Style
 
 - Plain, short English. Give a reason where it is not obvious.

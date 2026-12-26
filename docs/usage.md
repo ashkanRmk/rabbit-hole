@@ -6,7 +6,19 @@ How to install them, what they do when you use them, and what they write. The sh
 
 Two ways. The plugin brings both skills and updates them together. A skill on its own is a folder you copy. Choose one way: with both, the same skill stands in the list twice.
 
+### With one line
+
+On macOS or Linux, in a terminal:
+
+```bash
+curl -fsSL https://skills.rahmani.dev/install.sh | sh
+```
+
+It finds out whether you have Claude Code, Codex or both, asks where to install, and runs the commands in the table below for you. You need Git. Run it again to update. To skip the question, or where there is no terminal to ask in, end the line with `sh -s -- --claude`, `--codex` or `--both`. [The script](install.sh) changes nothing else, and leaves an old `/rabbit-hole` where it is.
+
 ### As a plugin
+
+What the one line does, by hand:
 
 | | Claude Code, inside a session | Codex, in the terminal |
 | --- | --- | --- |
