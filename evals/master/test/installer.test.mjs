@@ -29,7 +29,7 @@ sys.stdout.buffer.write(out)
 sys.exit(os.WEXITSTATUS(os.waitpid(pid, 0)[1]))
 `;
 
-function machine(t, agents, { known = false, broken = [] } = {}) {
+function machine(t, agents, { known = false, broken = [], says = {} } = {}) {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'installer-test-'));
   t.after(() => fs.rmSync(home, { recursive: true, force: true }));
   const bin = path.join(home, 'bin');
@@ -37,7 +37,7 @@ function machine(t, agents, { known = false, broken = [] } = {}) {
   const calls = path.join(home, 'calls');
   for (const name of ['git', ...agents]) {
     // A marketplace that is not there cannot be refreshed.
-    const body = broken.includes(name) ? 'echo "no network"; exit 1' : `case "$*" in *"marketplace up"*) exit ${known ? 0 : 1} ;; esac`;
+    const body = broken.includes(name) ? 'echo "no network"; exit 1' : `case "$*" in *"marketplace up"*) exit ${known ? 0 : 1} ;; ${(says[name] ?? []).map(([words, answer]) => `*"${words}"*) cat <<'END'\n${answer}\nEND\n;;`).join(' ')} esac`;
     fs.writeFileSync(path.join(bin, name), `#!/bin/sh\necho "${name} $*" >> "${calls}"\n${body}\n`, { mode: 0o755 });
   }
   const env = { HOME: home, PATH: `${bin}:/usr/bin:/bin`, TMPDIR: home, TERM: 'xterm' };
@@ -118,6 +118,33 @@ test('when one agent fails the other still gets it, and there is no rabbit', (t)
   assert.match(text, /Codex \.\.\. done/);
   assert.ok(calls.includes('codex plugin add rabbit-hole@rabbit-hole'));
   assert.ok(!text.includes(RABBIT));
+});
+
+test('it says which version each agent has now, and only what the agent stated', (t) => {
+  const says = {
+    claude: [['plugin list', `Installed plugins:
+
+  ❯ other@somewhere
+    Version: 9.9.9
+    Scope: user
+
+  ❯ rabbit-hole@rabbit-hole
+    Version: 0.1.0-beta
+    Scope: project
+
+  ❯ rabbit-hole@rabbit-hole
+    Version: 0.3.0-beta
+    Scope: user
+    Status: ✔ enabled`]],
+    codex: [['plugin add', 'Added plugin `rabbit-hole` from marketplace `rabbit-hole`.\nInstalled plugin root: /home/a b/.codex/plugins/cache/rabbit-hole/rabbit-hole/0.4.0']],
+  };
+  const { status, text } = machine(t, ['claude', 'codex'], { says }).run('--both');
+  assert.equal(status, 0, text);
+  assert.match(text, /Claude Code \.\.\. done, version 0\.3\.0-beta$/m);
+  assert.match(text, /Codex \.\.\. done, version 0\.4\.0$/m);
+  const silent = machine(t, ['claude', 'codex']).run('--both').text;
+  assert.match(silent, /Claude Code \.\.\. done$/m);
+  assert.match(silent, /Codex \.\.\. done$/m);
 });
 
 test('an old copy of the skill is pointed out and left alone', (t) => {

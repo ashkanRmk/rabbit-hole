@@ -84,11 +84,24 @@ for_codex() {
   codex plugin add "$PLUGIN"
 }
 
-# install_in <label> <function>
+# The version that is there now, as the agent itself states it, or nothing if it does not.
+# Claude Code may list one entry for each project too. This installs for the user.
+version_in_claude() {
+  claude plugin list </dev/null 2>/dev/null | awk -v plugin="$PLUGIN" '
+    /@/ { ours = index($0, plugin) > 0 }
+    ours && $1 == "Version:" { version = $2 }
+    ours && $1 == "Scope:" && $2 == "user" { print version; exit }'
+}
+
+# Codex names the folder that it installed to, and the folder is called after the version.
+version_in_codex() { sed -n 's|.*/rabbit-hole/rabbit-hole/\([^/[:space:]]*\).*|\1|p' "$log" | tail -n 1; }
+
+# install_in <label> <function that installs> <function that tells the version>
 install_in() {
   printf '  %s ... ' "$1"
   if "$2" </dev/null >"$log" 2>&1; then
-    say "${green}done${off}"
+    version=$("$3")
+    say "${green}done${off}${version:+, version $version}"
   else
     say "${red}failed${off}"
     sed 's/^/    /' "$log" >&2
@@ -168,8 +181,8 @@ main() {
   failed=0
 
   say 'Digging. This can take a minute.'
-  case $target in claude | both) install_in 'Claude Code' for_claude ;; esac
-  case $target in codex | both) install_in 'Codex' for_codex ;; esac
+  case $target in claude | both) install_in 'Claude Code' for_claude version_in_claude ;; esac
+  case $target in codex | both) install_in 'Codex' for_codex version_in_codex ;; esac
 
   if [ "$failed" = 1 ]; then
     say ''
