@@ -16,9 +16,9 @@ HELP=https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/usage.md
 colours() {
   if [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-dumb}" != dumb ]; then
     e=$(printf '\033')
-    bold="$e[1m" dim="$e[2m" green="$e[32m" red="$e[31m" brown="$e[33m" pink="$e[95m" off="$e[0m"
+    bold="$e[1m" dim="$e[2m" green="$e[32m" red="$e[31m" brown="$e[33m" off="$e[0m"
   else
-    bold='' dim='' green='' red='' brown='' pink='' off=''
+    bold='' dim='' green='' red='' brown='' off=''
   fi
 }
 
@@ -105,18 +105,24 @@ old_copy() {
   done
 }
 
+# A shade of the 256-colour palette, or nothing where there are no colours.
+shade() { [ -z "$off" ] || printf '\033[38;5;%sm' "$1"; }
+
+# The burrow winds down and fades into the dark.
 rabbit() {
+  ear=$(shade 211) grass=$(shade 71)
   say ''
-  say "            ${pink}(\\ (\\${off}"
-  say "            ${bold}( . .)${off}"
-  say "            ${bold}o(\")(\")${off}"
-  say "  ${green}\"^\"\"^^\"\"^\"^^\"\"^\"\"^\"${off}${brown}\\         /${green}\"^\"\"^^\"\"^\"^^\"\"^\"\"^\"${off}"
-  say "  ${brown} .    :    .     .  |       |  .     .    :    .${off}"
-  say "  ${brown}    .  _____________|       |_____________  .${off}"
-  say "  ${brown}  :   /                                   \\   :${off}"
-  say "  ${brown} .   |     ${off}${bold}Explore${off}             ${bold}Master${off}${brown}      |   .${off}"
-  say "  ${brown}  .   \\___________________________________/   .${off}"
-  say "  ${brown}    :     .    :     .     .    :     .     :${off}"
+  say "               ${bold}(${off}${ear}\\${off} ${bold}(${off}${ear}\\${off}"
+  say "               ${bold}( . .)${off}"
+  say "  ${grass},.;,.,.,;.,,${off} ${bold}o(\")(\")${off} ${grass},.;,.,.,;.,,${off}"
+  say "                $(shade 180)\\     \\${off}"
+  say "                 $(shade 180))     )${off}"
+  say "                $(shade 179)/     /${off}"
+  say "               $(shade 173)(     (${off}"
+  say "                $(shade 137)\\     \\${off}"
+  say "                 $(shade 131))     )${off}"
+  say "                $(shade 95)/     /${off}"
+  say "               $(shade 240)'     '${off}"
   say ''
 }
 
