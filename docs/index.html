@@ -67,8 +67,15 @@
       <p class="lede"><span><a href="#explore">Explore</a> possibilities.</span> <span><a href="#master">Master</a> anything.</span></p>
       <p class="pitch">A thinking partner for your ideas. A&nbsp;personal mentor for what you want to learn.</p>
       <p class="agents">Two free skills for <span><svg aria-hidden="true"><use href="#claude"/></svg>Claude Code</span> and <span><svg aria-hidden="true"><use href="#codex"/></svg>Codex</span></p>
+      <!-- Only where it can be used: a wide window with a mouse. A phone gets the button below. -->
+      <div class="grab">
+        <pre tabindex="0"><code id="quick-top">git -c "alias.dig=! curl -fsSL https://skills.rahmani.dev/install.sh | sh" dig</code></pre>
+        <button type="button" class="copy" data-copy="quick-top" hidden><span class="word">Copy</span><span class="sr"> the install line</span></button>
+      </div>
       <p class="actions">
         <a class="btn" href="#use">Install both</a>
+        <span class="fits">For macOS, Linux and Windows.</span>
+        <a class="quiet" href="#use">How to start</a>
         <a class="quiet" href="https://github.com/ashkanRmk/rabbit-hole">View on GitHub</a>
       </p>
     </div>
@@ -197,15 +204,11 @@
         <li>
           <h3>Install both skills</h3>
           <div class="code short">
-            <pre tabindex="0"><code id="quick">curl -fsSL https://skills.rahmani.dev/install.sh | sh</code></pre>
+            <pre tabindex="0"><code id="quick" data-unix="curl -fsSL https://skills.rahmani.dev/install.sh | sh" data-windows="powershell -c &quot;irm https://skills.rahmani.dev/install.ps1 | iex&quot;">git -c "alias.dig=! curl <span class="whole">-fsSL</span> https://skills.rahmani.dev/install.sh | sh" dig</code></pre>
             <button type="button" class="copy" data-copy="quick" hidden><span class="word">Copy</span><span class="sr"> the install line</span></button>
           </div>
-          <p class="small">For macOS and Linux. On Windows, in PowerShell or the Command Prompt:</p>
-          <div class="code short">
-            <pre tabindex="0"><code id="quick-windows">powershell -c "irm https://skills.rahmani.dev/install.ps1 | iex"</code></pre>
-            <button type="button" class="copy" data-copy="quick-windows" hidden><span class="word">Copy</span><span class="sr"> the install line for Windows</span></button>
-          </div>
-          <p class="small">You need Git. You always get both skills. It only asks where to put them: Claude Code, Codex or both agents. You can read the script first, for <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/install.sh">macOS and Linux</a> or <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/install.ps1">Windows</a>. The skills themselves have not been tested on Windows.</p>
+          <p class="small"><span class="fits">For macOS, Linux and Windows.</span> You need Git. <button type="button" class="link" id="other" hidden>Installing on another computer?</button></p>
+          <p class="small">You always get both skills. It only asks where to put them: Claude Code, Codex or both agents. You can read the script first, for <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/install.sh">macOS and Linux</a> or <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/install.ps1">Windows</a>. Nothing here has been tried on a real Windows computer yet.</p>
         </li>
         <li>
           <h3>Start the one you need</h3>

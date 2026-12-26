@@ -1,8 +1,37 @@
-// What works on this page without the scene: copying a command, and choosing an
-// agent. The scene in burrow.js presses the same tabs and reads which is chosen.
+// What works on this page without the scene: the install line for this computer,
+// copying a command, and choosing an agent. The scene in burrow.js presses the same tabs and reads which is chosen.
+
+// The page is written with the line that works everywhere. A computer whose system
+// is known gets the shorter one that is usual there. A phone keeps the first: the
+// install happens on some other computer. So does everything that is not known.
+const copied = document.getElementById('copied');
+const quick = document.getElementById('quick'), lines = [quick, document.getElementById('quick-top')];
+const everywhere = quick.textContent, other = document.getElementById('other');
+function systemOf({ userAgentData: data, platform = '', maxTouchPoints = 0, userAgent = '' }) {
+  const name = data?.platform || platform;
+  if (data?.mobile || /android|iphone|ipad|ipod/i.test(userAgent)) return null;
+  if (/^win/i.test(name)) return 'Windows';
+  if (/^mac/i.test(name)) return maxTouchPoints > 1 ? null : 'macOS';       // an iPad says that it is a Mac
+  return /^linux/i.test(name) ? 'Linux' : null;
+}
+function install(system) {
+  const line = system === 'Windows' ? quick.dataset.windows : system ? quick.dataset.unix : everywhere;
+  for (const code of lines) code.textContent = line;
+  for (const fits of document.querySelectorAll('.fits')) fits.textContent = `For ${system ?? 'macOS, Linux and Windows'}.`;
+}
+const system = systemOf(navigator);
+if (system) {
+  install(system);
+  other.hidden = false;
+  other.addEventListener('click', () => {
+    install(null);
+    other.hidden = true;
+    copied.textContent = 'This line works on macOS, Linux and Windows.';
+    lines[0].parentElement.focus({ preventScroll: true });
+  });
+}
 
 // Each button names the one command it copies.
-const copied = document.getElementById('copied');
 for (const button of document.querySelectorAll('[data-copy]')) {
   const code = document.getElementById(button.dataset.copy), word = button.querySelector('.word');
   let back;

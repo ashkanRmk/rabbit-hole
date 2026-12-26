@@ -9,9 +9,9 @@ const root = path.resolve(import.meta.dirname, '../../..');
 const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
 const page = read('docs/index.html'), scene = read('docs/site/burrow.js'), script = read('docs/site/page.js'), style = read('docs/site/style.css');
 const all = (text, pattern) => [...text.matchAll(pattern)].map((match) => match[1]);
-const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const ids = all(page, /\sid="([^"]+)"/g);
-const command = (id) => plain(page.match(new RegExp(`<code id="${id}">(.*?)</code>`, 's'))[1]);
+const command = (id) => plain(page.match(new RegExp(`<code id="${id}"[^>]*>(.*?)</code>`, 's'))[1]);
 
 // The anchor GitHub makes from a heading.
 const anchors = (markdown) => all(markdown, /^#+ (.+)$/gm).map((title) => title.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-'));
@@ -21,12 +21,37 @@ test('every command on the page is the documented one', () => {
   const [, , claude, codex] = row('Start');
   assert.deepEqual([command('cc-explore'), command('cc-master')], claude);
   assert.deepEqual([command('cx-explore'), command('cx-master')], codex);
-  assert.ok(usage.split('\n').includes(command('quick')) && read('README.md').split('\n').includes(command('quick')));
-  assert.ok(usage.split('\n').includes(command('quick-windows')) && read('README.md').split('\n').includes(command('quick-windows')));
   // By hand: the documented two steps, in one line for a terminal.
   const [, , byClaude, byCodex] = row('Install');
   assert.equal(command('cc-hand'), byClaude.map((step) => step.replace('/', 'claude ')).join(' && '));
   assert.equal(command('cx-hand'), byCodex.join(' && '));
+});
+
+// The page is written with the line for every system, and page.js puts the short one
+// of the visitor's system in its place.
+test('the install lines are the documented ones, and the one for every system is what a visitor gets without a script', () => {
+  const usage = read('docs/usage.md'), short = (system) => plain(page.match(new RegExp(`<code id="quick"[^>]*\\sdata-${system}="([^"]+)"`))[1]);
+  const everywhere = command('quick');
+  assert.equal(everywhere, 'git -c "alias.dig=! curl -fsSL https://skills.rahmani.dev/install.sh | sh" dig');
+  assert.equal(command('quick-top'), everywhere);
+  assert.ok(usage.split('\n').includes(everywhere) && read('README.md').split('\n').includes(everywhere));
+  assert.ok(usage.split('\n').includes(everywhere.replace('| sh"', '| sh -s -- --both"')));
+  for (const system of ['unix', 'windows']) assert.ok(usage.includes('`' + short(system).replace('|', '\\|') + '`'), system);
+  for (const name of ['install.sh', 'install.ps1']) assert.ok(fs.existsSync(path.join(root, 'docs', name)));
+});
+
+test('each computer gets the line of its own system, and a phone the one for every system', () => {
+  const systemOf = new Function(`${script.match(/^function systemOf[\s\S]*?^}/m)[0]}; return systemOf;`)();
+  const cases = [
+    [{ platform: 'MacIntel' }, 'macOS'], [{ platform: 'Win32' }, 'Windows'], [{ platform: 'Linux x86_64' }, 'Linux'],
+    [{ platform: 'Win32', userAgentData: { platform: 'Windows' } }, 'Windows'], [{ platform: 'MacIntel', userAgentData: { platform: 'macOS' } }, 'macOS'],
+    [{ platform: 'MacIntel', maxTouchPoints: 5 }, null],   // an iPad
+    [{ platform: 'iPhone', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)' }, null],
+    [{ platform: 'Linux armv8l', userAgent: 'Mozilla/5.0 (Linux; Android 16)' }, null],
+    [{ platform: 'Linux armv81', userAgentData: { platform: 'Android', mobile: true } }, null],
+    [{ platform: 'Linux x86_64', userAgentData: { platform: 'Chrome OS' } }, null], [{}, null],
+  ];
+  for (const [navigator, system] of cases) assert.equal(systemOf(navigator), system, JSON.stringify(navigator));
 });
 
 test('each Copy button names one command, and each command has one button', () => {

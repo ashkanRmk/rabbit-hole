@@ -59,14 +59,18 @@ Say of every result what it is: executed, simulated, model-judged, static or unv
 [skills.rahmani.dev](https://skills.rahmani.dev/) is `docs/index.html` with the files in `docs/site/`. GitHub Pages serves the `docs` folder of `main` as it is, so there is nothing to build. `docs/CNAME` holds the address; keep it. To see a change, run `python3 -m http.server` in `docs` and open the address it prints.
 
 - What the page says about the skills must agree with the README, with [`docs/evidence.md`](docs/evidence.md) and with [the report on Master](evals/master/0.3.0-beta/report.md). `evals/site/test/page.test.mjs` checks the commands, the links and the names that the scripts look for.
-- `site/rabbit.js` is the rabbit: its shape, fur, face and poses. `site/burrow.js` is everything around it: the ground, the carrots, scrolling and the pointer. `site/page.js` is what works without the scene: copying and the tabs.
+- `site/rabbit.js` is the rabbit: its shape, fur, face and poses. `site/burrow.js` is everything around it: the ground, the carrots, scrolling and the pointer. `site/page.js` is what works without the scene: the install line for the visitor's system, copying and the tabs.
 - The scene is measured from the page. An element with `data-step` is a place in the story, and `measure()` in `burrow.js` puts its tunnels and props next to it. So text can change length, but a step that goes takes its scene with it.
 - The Claude and Codex marks are drawn once, as symbols at the top of `index.html`, and the scene reads them from there. They come from [lobe-icons](https://github.com/lobehub/lobe-icons) (MIT) and stay trademarks of their owners.
 - `site/vendor/three.min.js` is [three.js](https://threejs.org) 0.188.0, cut down to the parts named in `site/vendor/entry.js`. To make it again: `npm install three@0.188.0`, then `npx esbuild entry.js --bundle --minify --format=esm --legal-comments=inline --outfile=three.min.js`.
 
 ## The installer and releases
 
-`docs/install.sh` is what the one line in the README runs. It is served from the website, so a push to `main` publishes it at once. It is plain `sh`, and `evals/master/test/installer.test.mjs` runs it with stand-ins for both agents. `docs/install.ps1` does the same on Windows. What changes in one changes in the other. `installer-windows.test.mjs` runs it where there is PowerShell (`PWSH=/path/to/pwsh`) and skips otherwise. To try them for real without touching your own setup, point `CLAUDE_CONFIG_DIR` and `CODEX_HOME` at empty folders.
+`docs/install.sh` is what the one line in the README runs. It is served from the website, so a push to `main` publishes it at once. It is plain `sh`, and `evals/master/test/installer.test.mjs` runs it with stand-ins for both agents.
+
+That line is the same on every system. It gives Git an alias for one command, and Git runs an alias that begins with `!` in its own shell, which it also brings to Windows. The space after the `!` keeps bash and zsh from reading it as history. Whoever writes about installing uses this line. The website is the one place that shows something shorter: `site/page.js` puts in the usual line of the visitor's system, from the `data-` attributes of `#quick`, and leaves the line for everybody on a phone, on a system it does not know, and without JavaScript.
+
+The short line for Windows runs `docs/install.ps1`, which does the same in PowerShell. What changes in one script changes in the other. `installer-windows.test.mjs` runs it where there is PowerShell (`PWSH=/path/to/pwsh`) and skips otherwise. To try them for real without touching your own setup, point `CLAUDE_CONFIG_DIR` and `CODEX_HOME` at empty folders.
 
 People get the plugin from `main`, and the agents see an update by its version. So a change to a skill needs a new `version` in `skills/.claude-plugin/plugin.json`, and a tag and a GitHub release with that same number, such as `v0.1.0-beta`.
 

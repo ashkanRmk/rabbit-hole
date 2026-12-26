@@ -8,19 +8,30 @@ Two ways. The plugin brings both skills and updates them together. A skill on it
 
 ### With one line
 
-On macOS or Linux, in a terminal:
+In any terminal, on macOS, Linux or Windows:
 
 ```bash
-curl -fsSL https://skills.rahmani.dev/install.sh | sh
+git -c "alias.dig=! curl -fsSL https://skills.rahmani.dev/install.sh | sh" dig
 ```
 
-On Windows, in PowerShell or the Command Prompt:
+It finds out whether you have Claude Code, Codex or both, asks where to install, and runs the commands in the table below for you. Run it again to update. It changes nothing else, and leaves an old `/rabbit-hole` where it is.
 
-```powershell
-powershell -c "irm https://skills.rahmani.dev/install.ps1 | iex"
+You need Git, and Git is why one line is enough: on Windows it brings the shell and the `curl` that the line uses. `dig` is a name that exists for this one command and is not saved anywhere.
+
+Two shorter lines do the same, each on its own system. [skills.rahmani.dev](https://skills.rahmani.dev/) shows the one for the computer you open it on.
+
+| System | Line | Script |
+| --- | --- | --- |
+| macOS, Linux | `curl -fsSL https://skills.rahmani.dev/install.sh \| sh` | [install.sh](install.sh) |
+| Windows, in PowerShell or the Command Prompt | `powershell -c "irm https://skills.rahmani.dev/install.ps1 \| iex"` | [install.ps1](install.ps1) |
+
+To skip the question, or where there is no terminal to ask in, name the agent: `--claude`, `--codex` or `--both`. On every system:
+
+```bash
+git -c "alias.dig=! curl -fsSL https://skills.rahmani.dev/install.sh | sh -s -- --both" dig
 ```
 
-It finds out whether you have Claude Code, Codex or both, asks where to install, and runs the commands in the table below for you. You need Git. Run it again to update. To skip the question, or where there is no terminal to ask in, end the line with `sh -s -- --claude`, `--codex` or `--both`. On Windows that is `powershell -c "& ([scriptblock]::Create((irm https://skills.rahmani.dev/install.ps1))) --both"`. The script, [for macOS and Linux](install.sh) or [for Windows](install.ps1), changes nothing else, and leaves an old `/rabbit-hole` where it is.
+Neither the installer nor the skills have been tried on a real Windows computer yet. The Windows script has been run in PowerShell on macOS, with stand-ins for both agents.
 
 ### As a plugin
 
