@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<!-- Made from docs/evidence.md by evals/site/pages.mjs. Change that file and run the script. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore: what was measured, and its limits – Rabbit Hole</title>
+<meta name="description" content="How the Explore skill did against a short prompt in blind comparisons with simulated people, on Claude Opus and Claude Sonnet, what goes wrong, and where it was tested.">
+<link rel="canonical" href="https://skills.rahmani.dev/evidence/">
+<link rel="alternate" type="text/markdown" href="/evidence.md">
+<meta property="og:title" content="Explore: what was measured, and its limits">
+<meta property="og:description" content="How the Explore skill did against a short prompt in blind comparisons with simulated people, on Claude Opus and Claude Sonnet, what goes wrong, and where it was tested.">
+<meta property="og:site_name" content="Rabbit Hole">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://skills.rahmani.dev/evidence/">
+<meta property="og:image" content="https://skills.rahmani.dev/site/hero.png">
+<meta property="og:image:alt" content="A fluffy white rabbit on the grass, next to a Claude flower and a Codex flower">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b9dbe0">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/style.css">
+<link rel="stylesheet" href="/site/docs.css">
+</head>
+<body class="doc" id="top">
+
+<a class="skip" href="#text">Skip to the text</a>
+
+<header class="top wrap">
+  <a class="mark" href="/">Rabbit Hole</a>
+  <nav aria-label="Site">
+    <a href="/usage/">Guide</a>
+    <a href="/examples/">Examples</a>
+    <a href="/evidence/" aria-current="page">Evidence</a>
+    <a href="https://github.com/ashkanRmk/rabbit-hole">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<div class="sky">
+<div class="wrap">
+<h1 id="what-we-know-about-explore">What we know about Explore</h1>
+<p>What was measured, what goes wrong, and where it was tested. The short version is in the <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/README.md#before-you-install">README</a>. Master has reports of its own, on <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/master/0.3.0-beta/report.md">its present text</a> and on <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/master/report.md">the one before</a>.</p>
+</div>
+</div>
+<div class="turf" aria-hidden="true"></div>
+
+<div class="ground wrap">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#the-present-text">The present text</a></li>
+      <li><a href="#earlier-texts">Earlier texts</a></li>
+      <li><a href="#known-limits">Known limits</a></li>
+      <li><a href="#where-it-works">Where it works</a></li>
+    </ol>
+  </nav>
+<article id="text" tabindex="-1">
+<p>Explore was rewritten on 26 December 2026. So there are two kinds of evidence here, and they are kept apart: what was measured with <strong>the present text</strong>, and what was measured with <strong>earlier ones</strong>, when the skill was still called Rabbit Hole and started with <code>/rabbit-hole</code>.</p>
+<h2 id="the-present-text">The present text</h2>
+<p>It was compared with this prompt, which keeps no notes:</p>
+<blockquote>
+<p>Be my brainstorming partner and help me think something through. Share ideas and angles I might be missing, ask me questions when you need to, and tell me honestly when something doesn&#39;t hold up. Let&#39;s keep it a conversation, so please don&#39;t jump straight to a finished plan. Here&#39;s what&#39;s on my mind:</p>
+</blockquote>
+<p>Ten conversations that nobody had used for writing the skill were run once with each, on Claude Opus 5.6 and Sonnet 5.6 at medium effort. Two judges, one from Claude and one from OpenAI, read them in pairs without knowing which was which, and without seeing the notes.</p>
+<div class="table" role="group" aria-label="Table under “The present text”" tabindex="0"><table>
+<thead><tr><th scope="col">Ideas where one side was preferred</th><th scope="col">Explore</th><th scope="col">The prompt</th><th scope="col">Neither</th></tr></thead>
+<tbody>
+<tr><td><strong>Both judges, both models</strong></td><td><strong>7</strong></td><td><strong>1</strong></td><td><strong>2</strong></td></tr>
+<tr><td>With Opus</td><td>5</td><td>0</td><td>5</td></tr>
+<tr><td>With Sonnet</td><td>3</td><td>4</td><td>3</td></tr>
+<tr><td>For the judge from Claude</td><td>6</td><td>0</td><td>4</td></tr>
+<tr><td>For the judge from OpenAI</td><td>3</td><td>3</td><td>4</td></tr>
+</tbody></table></div>
+<p><strong>With Opus it was ahead. With Sonnet it was no better than the prompt.</strong> And only the judge of Claude&#39;s own family saw a clear difference; for the one from OpenAI the two are level.</p>
+<p>More ideas won than lost is what the plan had asked for. It is a direction and not a proof. Against Explore as it was before, the judge from OpenAI preferred the present text on 5 ideas, the old one on 1, and neither on 4.</p>
+<p>The people were simulated, the ideas are ten, and each ran once per model. The <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/explore/report.md">full report</a> has every scenario, what went wrong, and what it cost. The <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/explore/plan.md">plan</a> was fixed before the first run and lists every departure.</p>
+<p><strong>You pay for it in time.</strong> A reply took about 20 seconds on Opus and 13 on Sonnet, against 10 and 8 with the prompt, and a talk cost two to two and a half times as much. Part of that is the notes.</p>
+<h2 id="earlier-texts">Earlier texts</h2>
+<p>Two Claude models read pairs of conversations and judged which one served the person better. For the first test Codex, a model of another family, <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/codex.md">read the same pairs</a>. The figures are pairs won, lost and undecided, for each judge. The ideas were new to the skill.</p>
+<div class="table" role="group" aria-label="Table under “Earlier texts”" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Against the same model without a skill</th><th scope="col">Against the prompt above</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/final.md">First test</a>, the Claude judges</th><td>13–2–1 and 11–1–4: ahead</td><td>5–9–2 and 4–8–4: slightly behind, too close to call</td></tr>
+<tr><th scope="row">First test, Codex</th><td>8–4–4: too close to call</td><td>2–11–3: <strong>behind</strong></td></tr>
+<tr><th scope="row"><a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/asking.md">Second test</a>, other people, one sentence of the skill changed, the Claude judges</th><td>5–3–0 and 5–2–1: too close to call</td><td>7–4–5 and 4–3–9: too close to call</td></tr>
+</tbody></table></div>
+<p>The text after these tests opened wider and said more, because the owner tried the skill on an idea of their own and missed that. It was <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/wide.md">run and read</a>, and compared only with the present one.</p>
+<p>The earlier text was clearly ahead of the bare model once, and only for judges of its own family. It was no better than the prompt, and for Codex worse. On the eight ideas it was developed with, the text of the first test got only 4–4–0 and 4–2–2 against the bare model. No real person took part in the comparisons: partner, people and all judges but one are Claude. The simulated people tell most when asked, which favours the prompt, as it asks most.</p>
+<h2 id="known-limits">Known limits</h2>
+<p>The model mostly follows its instructions, but nothing enforces them.</p>
+<p><strong>Seen with the present text:</strong></p>
+<ul>
+<li><strong>It can settle a question too early.</strong> The judge from OpenAI named this more than twice as often as with the prompt: a guess about you that sounds like a fact, or a test that could only come out one way.</li>
+<li><strong>It can push its own view.</strong> Both judges named this often, in the prompt&#39;s talks as well. In one talk it told a man to let a relative finish a job he was doing by hand, before it knew what the job meant to him.</li>
+<li><strong>On Sonnet the notes can lag behind.</strong> The first lines, which should say where things stand now, sometimes still hold a question that has been answered. A remark that changes nothing can land in the notes too.</li>
+<li><strong>After an interruption, tell it again what you said last.</strong> If a reply is cut off before the notes are saved, your last message is in no file. In both tests of that, the next session asked for it again, and repeated an answer that had been heard as if it had been missed. Cut off after the save, one session of two said what had been missed.</li>
+<li><strong>One line of the notes often stays English</strong> in a talk in another language.</li>
+<li><strong>Notes can hold a question it never asked you.</strong> Found in at least two of 20 conversations.</li>
+</ul>
+<p><strong>Seen with earlier texts, and not measured again:</strong></p>
+<ul>
+<li><strong>It can start when you did not mean it.</strong> With an older description, &quot;Create GitHub issues for the onboarding redesign we decided on yesterday&quot; started it, or made the model open its file, in 9 of 18 sessions; the records do not say which. With the present description, but an earlier text behind it, the skill was called in <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/activation.md">none of 44 sessions</a> that should leave it alone. In one of them, 1 of 5 with this request, the model opened the skill&#39;s file, it seems to look for notes. That counted as a start until the owner decided, after seeing the result, that only a call does. None of these sessions left a file.</li>
+<li><strong>If you are stuck and want to find the answer yourself</strong>, it may be pleasant company and little help. In the test written for that, the bare model and the prompt <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/final.md#part-4-the-development-scenarios-side-by-side">both did better</a>. With a later text the simulated writer did find it, in <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/asking.md#added-later-three-scenarios-the-shorter-text-had-not-met">both of two runs</a> that were compared with nothing.</li>
+<li><strong>It can say that it saved something it did not.</strong> An earlier text named things as saved that were not there, in <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/saving.md">three of about 90 conversations</a>. The wording after that did not pass its own strict test, but it named nothing wrongly in it. In <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/wide.md">26 later ones</a> one goodbye said &quot;It&#39;s all in <code>IDEA.md</code>&quot; when a thought was missing. Look at the file when it matters.</li>
+<li><strong>It can get a detail wrong</strong> that its own source has right. <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/wide.md#the-final-round-the-talk-holds-two-gates-fail">Once in those 26</a> it put a village in the wrong part of Germany. By our rule that fails the test for facts. Open the link when something rests on it.</li>
+<li><strong>It can link a page it could not open</strong>, against its own rule. That happened once in 45 conversations with an earlier text, and it said so.</li>
+<li><strong>Saving takes time.</strong> With an earlier wording the median reply took <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/continuation.md#what-it-costs">about 13 seconds, against 7 without notes</a>.</li>
+<li><strong>It cannot promise</strong> that a save is complete when a reply is cut off, or that two sessions in one folder will not overwrite each other.</li>
+</ul>
+<h2 id="where-it-works">Where it works</h2>
+<p><strong>Claude Code</strong> 2.1.355 on macOS. The present text went through 33 conversations there and in Codex: the 20 that were compared, and 13 that check single things, such as coming back after an abrupt end, notes you changed by hand, a folder that cannot be written to, and <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/explore/report.md#checked-separately">others that the report lists</a>. Installing was tested with earlier texts, and so was starting <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/activation.md#results">by itself</a>, in all 39 sessions that should start it. The description that decides this has not changed since.</p>
+<p><strong>Codex</strong> 0.179.0 on macOS. With the present text one scenario was run once each way: an exploration begun in Claude Code went on in Codex from the folder alone, and one begun in Codex went on in Claude Code. An earlier text did the same <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/cross-agent.md">three times each way</a>, and in one of these six Codex named something as saved that was not in the file. Whole conversations there have not been compared with anything.</p>
+<p>By its <a href="https://developers.openai.com/codex/skills">documentation</a> a skill you copy by hand goes to <code>~/.agents/skills/</code>. Start it by name, because by default Codex shows the model only the names of skills. A much earlier version started by itself in <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/activation/codex.json">20 of 30 requests</a> that should start it, and was opened in 8 of 30 that it should have left alone. Those sessions used the owner&#39;s own Codex folder, so personal instructions may have played a part.</p>
+<p><strong>The survey of what already exists</strong> was seen by the owner only, with earlier texts. Its instructions have been rewritten since, and not run.</p>
+<p><strong>Not tested:</strong> desktop apps, editor extensions, other agents, Linux, Windows, and languages other than English and Persian. The Persian of an earlier text sounded natural to the owner of this project, who read two conversations. Nobody else has judged it.</p>
+</article>
+</div>
+</main>
+
+<footer class="wrap">
+  <p class="actions">
+    <a class="btn" href="/#use">Install Rabbit Hole</a>
+    <a class="quiet" href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/evidence.md">This page on GitHub</a>
+    <a class="quiet" href="#top">Back to the surface ↑</a>
+  </p>
+  <p class="small">MIT licence, © 2026 Ashkan Rahmani. An independent project: Claude is a trademark of Anthropic, Codex of OpenAI, and neither is behind it.</p>
+</footer>
+
+<p id="copied" class="sr" role="status"></p>
+<script src="/site/copy.js"></script>
+<script src="/site/docs.js"></script>
+</body>
+</html>

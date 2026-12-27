@@ -67,7 +67,7 @@ The model mostly follows its instructions, but nothing enforces them.
 
 ## Where it works
 
-**Claude Code** 2.1.355 on macOS. The present text went through 33 conversations there and in Codex: the 20 that were compared, and 13 that check single things, such as coming back after an abrupt end, notes you changed by hand, a folder that cannot be written to, and [more](../evals/explore/report.md#checked-separately). Installing was tested with earlier texts, and so was starting [by itself](../evals/activation.md#results), in all 39 sessions that should start it. The description that decides this has not changed since.
+**Claude Code** 2.1.355 on macOS. The present text went through 33 conversations there and in Codex: the 20 that were compared, and 13 that check single things, such as coming back after an abrupt end, notes you changed by hand, a folder that cannot be written to, and [others that the report lists](../evals/explore/report.md#checked-separately). Installing was tested with earlier texts, and so was starting [by itself](../evals/activation.md#results), in all 39 sessions that should start it. The description that decides this has not changed since.
 
 **Codex** 0.179.0 on macOS. With the present text one scenario was run once each way: an exploration begun in Claude Code went on in Codex from the folder alone, and one begun in Codex went on in Claude Code. An earlier text did the same [three times each way](../evals/cross-agent.md), and in one of these six Codex named something as saved that was not in the file. Whole conversations there have not been compared with anything.
 

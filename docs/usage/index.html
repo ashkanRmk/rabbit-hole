@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<!-- Made from docs/usage.md by evals/site/pages.mjs. Change that file and run the script. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install and use Explore and Master – Rabbit Hole</title>
+<meta name="description" content="How to install, update or remove the two skills in Claude Code and Codex, what each does while you use it, which files it writes, and what leaves your machine.">
+<link rel="canonical" href="https://skills.rahmani.dev/usage/">
+<link rel="alternate" type="text/markdown" href="/usage.md">
+<meta property="og:title" content="Install and use Explore and Master">
+<meta property="og:description" content="How to install, update or remove the two skills in Claude Code and Codex, what each does while you use it, which files it writes, and what leaves your machine.">
+<meta property="og:site_name" content="Rabbit Hole">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://skills.rahmani.dev/usage/">
+<meta property="og:image" content="https://skills.rahmani.dev/site/hero.png">
+<meta property="og:image:alt" content="A fluffy white rabbit on the grass, next to a Claude flower and a Codex flower">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b9dbe0">
+<link rel="icon" href="/site/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/style.css">
+<link rel="stylesheet" href="/site/docs.css">
+</head>
+<body class="doc" id="top">
+
+<a class="skip" href="#text">Skip to the text</a>
+
+<header class="top wrap">
+  <a class="mark" href="/">Rabbit Hole</a>
+  <nav aria-label="Site">
+    <a href="/usage/" aria-current="page">Guide</a>
+    <a href="/examples/">Examples</a>
+    <a href="/evidence/">Evidence</a>
+    <a href="https://github.com/ashkanRmk/rabbit-hole">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<div class="sky">
+<div class="wrap">
+<h1 id="using-explore-and-master">Using Explore and Master</h1>
+<p>How to install them, what they do when you use them, and what they write. The short version is in the <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/README.md">README</a>.</p>
+</div>
+</div>
+<div class="turf" aria-hidden="true"></div>
+
+<div class="ground wrap">
+  <nav class="toc" aria-label="On this page">
+    <ol>
+      <li><a href="#install">Install</a>
+        <ol><li><a href="#with-one-line">With one line</a></li><li><a href="#as-a-plugin">As a plugin</a></li><li><a href="#one-skill-on-its-own">One skill on its own</a></li><li><a href="#coming-from-the-old-rabbit-hole">Coming from the old <code>/rabbit-hole</code></a></li><li><a href="#start-only-by-name">Start only by name</a></li><li><a href="#what-claude-code-asks-at-the-start-of-master">What Claude Code asks at the start of Master</a></li></ol>
+      </li>
+      <li><a href="#explore">Explore</a>
+        <ol><li><a href="#what-explore-writes">What Explore writes</a></li></ol>
+      </li>
+      <li><a href="#master">Master</a>
+        <ol><li><a href="#the-notebook">The notebook</a></li><li><a href="#what-the-words-on-progressmd-need">What the words on <code>Progress.md</code> need</a></li><li><a href="#forgetting-something">Forgetting something</a></li><li><a href="#when-something-goes-wrong">When something goes wrong</a></li></ol>
+      </li>
+      <li><a href="#what-leaves-your-machine">What leaves your machine</a></li>
+    </ol>
+  </nav>
+<article id="text" tabindex="-1">
+<h2 id="install">Install</h2>
+<p>Two ways. The plugin brings both skills and updates them together. A skill on its own is a folder you copy. Choose one way: with both, the same skill stands in the list twice.</p>
+<h3 id="with-one-line">With one line</h3>
+<p>In any terminal, on macOS, Linux or Windows:</p>
+<div class="code can-copy short"><pre tabindex="0"><code id="code-1">git -c &quot;alias.dig=! curl -fsSL https://skills.rahmani.dev/install.sh | sh&quot; dig</code></pre><button type="button" class="copy" data-copy="code-1" hidden><span class="word">Copy</span><span class="sr"> the code under “With one line”</span></button></div>
+<p>It finds out whether you have Claude Code, Codex or both, asks where to install, and runs the commands in the table below for you. Run it again to update. It changes nothing else, and leaves an old <code>/rabbit-hole</code> where it is.</p>
+<p>You need Git, and Git is why one line is enough: on Windows it brings the shell and the <code>curl</code> that the line uses. <code>dig</code> is a name that exists for this one command and is not saved anywhere.</p>
+<p>Two shorter lines do the same, each on its own system. <a href="https://skills.rahmani.dev/">skills.rahmani.dev</a> shows the one for the computer you open it on.</p>
+<div class="table" role="group" aria-label="Table under “With one line”" tabindex="0"><table>
+<thead><tr><th scope="col">System</th><th scope="col">Line</th><th scope="col">Script</th></tr></thead>
+<tbody>
+<tr><td>macOS, Linux</td><td><code>curl -fsSL https://skills.rahmani.dev/install.sh | sh</code></td><td><a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/install.sh">install.sh</a></td></tr>
+<tr><td>Windows, in PowerShell or the Command Prompt</td><td><code>powershell -c &quot;irm https://skills.rahmani.dev/install.ps1 | iex&quot;</code></td><td><a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/install.ps1">install.ps1</a></td></tr>
+</tbody></table></div>
+<p>To skip the question, or where there is no terminal to ask in, name the agent: <code>--claude</code>, <code>--codex</code> or <code>--both</code>. On every system:</p>
+<div class="code can-copy short"><pre tabindex="0"><code id="code-2">git -c &quot;alias.dig=! curl -fsSL https://skills.rahmani.dev/install.sh | sh -s -- --both&quot; dig</code></pre><button type="button" class="copy" data-copy="code-2" hidden><span class="word">Copy</span><span class="sr"> the code under “With one line”, number 2</span></button></div>
+<p>Neither the installer nor the skills have been tried on a real Windows computer yet. The Windows script has been run in PowerShell on macOS, with stand-ins for both agents.</p>
+<h3 id="as-a-plugin">As a plugin</h3>
+<p>What the one line does, by hand:</p>
+<div class="table" role="group" aria-label="Table under “As a plugin”" tabindex="0"><table>
+<thead><tr><td></td><th scope="col">Claude Code, inside a session</th><th scope="col">Codex, in the terminal</th></tr></thead>
+<tbody>
+<tr><th scope="row">Install</th><td><code>/plugin marketplace add ashkanRmk/rabbit-hole</code>, then <code>/plugin install rabbit-hole@rabbit-hole</code></td><td><code>codex plugin marketplace add ashkanRmk/rabbit-hole</code>, then <code>codex plugin add rabbit-hole@rabbit-hole</code></td></tr>
+<tr><th scope="row">Start</th><td><code>/rabbit-hole:explore</code>, <code>/rabbit-hole:master</code></td><td><code>$rabbit-hole:explore</code>, <code>$rabbit-hole:master</code></td></tr>
+<tr><th scope="row">Update</th><td><code>/plugin marketplace update rabbit-hole</code>, then <code>/plugin update rabbit-hole@rabbit-hole</code></td><td><code>codex plugin marketplace upgrade rabbit-hole</code>, then add it again</td></tr>
+<tr><th scope="row">Remove</th><td><code>/plugin uninstall rabbit-hole@rabbit-hole</code></td><td><code>codex plugin remove rabbit-hole@rabbit-hole</code></td></tr>
+</tbody></table></div>
+<p>Begin a new session afterwards. In the terminal, <code>claude plugin …</code> takes the same words as <code>/plugin …</code>.</p>
+<h3 id="one-skill-on-its-own">One skill on its own</h3>
+<p>It then has its short name: <code>/explore</code> and <code>/master</code>, in Codex <code>$explore</code> and <code>$master</code>. For both, on macOS or Linux:</p>
+<div class="code can-copy"><pre tabindex="0"><code id="code-3">git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/ashkanRmk/rabbit-hole rabbit-hole-skills
+git -C rabbit-hole-skills sparse-checkout set skills
+mkdir -p ~/.claude/skills
+cp -R rabbit-hole-skills/skills/explore rabbit-hole-skills/skills/master ~/.claude/skills/</code></pre><button type="button" class="copy" data-copy="code-3" hidden><span class="word">Copy</span><span class="sr"> the code under “One skill on its own”</span></button></div>
+<ul>
+<li><strong>For Codex</strong> use <code>~/.agents/skills</code> in the last two lines.</li>
+<li><strong>For one project</strong> use the project&#39;s own <code>.claude/skills</code> or <code>.agents/skills</code>.</li>
+<li><strong>To update</strong>, delete the folder of the skill and copy it again. <strong>To remove it</strong>, delete the folder. Your notes and notebooks are elsewhere and stay.</li>
+</ul>
+<h3 id="coming-from-the-old-rabbit-hole">Coming from the old <code>/rabbit-hole</code></h3>
+<p>The old skill is Explore now. It has a new name and a <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/research.md#what-changed-on-2026-12-26">rewritten text</a>, and it reads the <code>IDEA.md</code> and <code>.rabbit-hole/</code> you have. Nothing has to be converted.</p>
+<ol>
+<li>Install in one of the two ways above.</li>
+<li>Look into the old folder, <code>~/.claude/skills/rabbit-hole</code> (Codex: <code>~/.agents/skills/rabbit-hole</code>). If you changed the text there, keep a copy.</li>
+<li>Delete that folder. If you leave it, <code>/rabbit-hole</code> goes on working beside the new names, never updates, and may start instead of Explore.</li>
+</ol>
+<p>If you had set <code>&quot;rabbit-hole&quot;</code> under <code>skillOverrides</code>, that entry has no effect on the new names. See below.</p>
+<h3 id="start-only-by-name">Start only by name</h3>
+<p>In Claude Code both can start by themselves, Explore at &quot;help me think this through&quot;, Master at &quot;I want to learn…&quot;. For skills installed on their own, this entry in <code>~/.claude/settings.json</code> stops that. If you already have the file, merge the entry in and keep the rest:</p>
+<div class="code can-copy short"><pre tabindex="0"><code id="code-4">{ &quot;skillOverrides&quot;: { &quot;explore&quot;: &quot;user-invocable-only&quot;, &quot;master&quot;: &quot;user-invocable-only&quot; } }</code></pre><button type="button" class="copy" data-copy="code-4" hidden><span class="word">Copy</span><span class="sr"> the code under “Start only by name”</span></button></div>
+<p>For the plugin, switch it off when you don&#39;t want it: <code>/plugin disable rabbit-hole@rabbit-hole</code>. Codex shows the model only the names of skills by default, so there start them by name.</p>
+<h3 id="what-claude-code-asks-at-the-start-of-master">What Claude Code asks at the start of Master</h3>
+<p>In its default mode it asks three things in a new notebook. Each time choose the answer that says not to ask again:</p>
+<div class="table" role="group" aria-label="Table under “What Claude Code asks at the start of Master”" tabindex="0"><table>
+<thead><tr><th scope="col">It asks</th><th scope="col">Because</th><th scope="col">Your yes holds</th></tr></thead>
+<tbody>
+<tr><td>whether the skill may be used</td><td>Master brings a program of its own. Not asked if you start it by name</td><td>in this folder</td></tr>
+<tr><td>whether it may write a page</td><td>pages are files like any other</td><td>for this session, if you allow all edits</td></tr>
+<tr><td>whether <code>notebook.py</code> may <code>save</code></td><td>what a skill may do by itself ends with your next message</td><td>in this folder</td></tr>
+</tbody></table></div>
+<p>The last question shows the whole command, and in it may stand what the mentor notes for itself, such as the answer to your exercise. Look away if you want to solve it.</p>
+<p>To be asked the first and the last in no folder at all, copy the two lines that your yes left under <code>allow</code> in the folder&#39;s <code>.claude/settings.local.json</code> into <code>~/.claude/settings.json</code>. After an update of the plugin its path is a new one, and the last question comes once more.</p>
+<h2 id="explore">Explore</h2>
+<ul>
+<li><strong>Start:</strong> type its name and what is on your mind. It can also start by itself.</li>
+<li><strong>Continue:</strong> start it again in the same folder. Give each idea a folder of its own.</li>
+<li><strong>Stop:</strong> say so, and it adds what the notes still miss.</li>
+<li><strong>Closed in the middle?</strong> Nothing special to do: start it again in the same folder. It saves before it answers, and the last line of the notes says what it was about to tell you, marked as perhaps unread. What can be lost is the message you had just sent, if the reply was cut off before the save, and anything the reply added beyond that line.</li>
+<li><strong>Look something up:</strong> it may open two or three pages when the answer could turn the idea. That is quick.</li>
+<li><strong>See what already exists:</strong> ask for it, and it makes a survey with several agents. That takes time and money: 6, 7 and 18 minutes in the three we have seen with an earlier text, and $9 to $10 for the whole conversation in the two whose price we know.</li>
+<li><strong>Move on:</strong> ask for a plan, a specification or code, and you get it at once, with a line or two on what is still open. Or ask for a summary to take elsewhere. Until you ask, it leaves first versions, features and schedules alone.</li>
+<li><strong>Set the tone:</strong> &quot;just tell me what you think&quot;, &quot;I want to find it myself&quot;, &quot;enough questions&quot;. It goes with you.</li>
+</ul>
+<p>Ask for an outside view, and it puts one question to a separate agent: a second AI session that has not followed your talk. It is told to do that only when asked, because <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/evals/delegation-worth.md">our test</a> could not show that it helps.</p>
+<h3 id="what-explore-writes">What Explore writes</h3>
+<ul>
+<li><strong><code>IDEA.md</code></strong>, in the working folder. It appears without asking you first, also when the skill starts by itself inside a code repository, and it is not added to <code>.gitignore</code>. It holds where the idea started, in your words, how it stands, what was ruled out and why, and what is open. The partner&#39;s own thoughts stand apart from yours. <a href="/examples/#the-notes">An example</a>.</li>
+<li><strong><code>.rabbit-hole/</code></strong>, beside it, only if something needs a place: a page to look at, long findings, or <code>HISTORY.md</code>. When the notes have grown too long to read, the old detail moves there word for word and <code>IDEA.md</code> points to it.</li>
+</ul>
+<p>It is told to write nothing else, to commit nothing, to keep your edits, and to leave an <code>IDEA.md</code> about something else alone. If it cannot save, it should say so. These are instructions and not locks: a Markdown file cannot stop two sessions from overwriting each other, and nothing can save after the window is gone. The skill installs no hook, so nothing outside the model makes sure that a save happens. A hook could at most copy the raw conversation when a session ends, and your agent keeps that anyway. It cannot tell what was worth keeping.</p>
+<p><strong>If you want no notes</strong>, say so in the talk. In the one test where somebody did not want the file found, it emptied it and saved nothing more. No setting turns the notes off for good, so say it each time. To delete them yourself:</p>
+<div class="code can-copy"><pre tabindex="0"><code id="code-5">rm IDEA.md
+rm -r .rabbit-hole   # if there is one</code></pre><button type="button" class="copy" data-copy="code-5" hidden><span class="word">Copy</span><span class="sr"> the code under “What Explore writes”</span></button></div>
+<h2 id="master">Master</h2>
+<ul>
+<li><strong>Start:</strong> say what you want to learn, in any language. No need to know the plan: &quot;I want to learn programming, I know nothing&quot; is enough.</li>
+<li><strong>Continue:</strong> open the agent in the same folder, or the one above it, and say &quot;let&#39;s go on&quot;. It takes up the open task and knows the help you had.</li>
+<li><strong>Steer:</strong> &quot;just tell me&quot;, &quot;I have ten minutes&quot;, &quot;only quiz me&quot;, &quot;I&#39;d rather learn something else&quot;. It goes with you.</li>
+<li><strong>Stop:</strong> at any moment. It saves before it answers, so what can be lost is the reply that was cut off.</li>
+<li><strong>Finish:</strong> when you can do what you came for, it asks for one task that you have not seen, without help, and then says what you can do, what is thin and how to keep it. &quot;You got there&quot; stands in the notebook only with the piece of work that showed it. To stop earlier, or for good, you have to prove nothing.</li>
+<li><strong>Change the goal:</strong> say so, in the middle or after the end. It goes on in the same notebook. The old goal is set aside with its task, date and reviews, and is there again if you return to it. What you can do stays.</li>
+</ul>
+<p>A quick question gets an answer and no notebook.</p>
+<h3 id="the-notebook">The notebook</h3>
+<p>It is a folder of Markdown pages. In an empty folder it is that folder, otherwise a new one inside it. You can have several side by side; it asks which one you mean if it cannot tell.</p>
+<div class="table" role="group" aria-label="Table under “The notebook”" tabindex="0"><table>
+<tbody>
+<tr><th scope="row"><code>Overview.md</code></th><td>Begin here: your goal, the next task, and links to everything else</td></tr>
+<tr><th scope="row"><code>Practice/</code>, <code>Projects/</code></th><td>Exercises, without the solution</td></tr>
+<tr><th scope="row"><code>Notes/</code></th><td>What you understood, in your words, with a self-test</td></tr>
+<tr><th scope="row"><code>Review.md</code></th><td>Questions worth answering again: a few to start with, more if you feel like it, and what is for a later date. Each says how to check it without the mentor. Appears when there is something to review</td></tr>
+<tr><th scope="row"><code>Progress.md</code></th><td>What you can do, by how you showed it, what has not been shown yet, mistakes worth remembering and earlier goals</td></tr>
+<tr><th scope="row"><code>Roadmap.md</code>, <code>Resources.md</code></th><td>The way ahead and good sources, only when a longer journey needs them</td></tr>
+<tr><th scope="row"><code>.master/</code></th><td>The record behind it, with what the mentor notes for the next one. Plain text, as readable as the pages. Leave it there; without it the mentor begins again</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>In Obsidian:</strong> &quot;Open folder as vault&quot;, choose the folder, open <code>Overview.md</code>. It is not made for Obsidian and needs no plugin.</li>
+<li><strong>Write in it.</strong> Your lines stay. If you write inside the part of a page that is made anew each time, they are moved below it.</li>
+<li><strong>Move or rename the folder</strong>, or carry it to another machine: everything is inside it.</li>
+<li><strong>Back it up</strong> like any folder: copy it whole, with the hidden <code>.master</code>. With git, <code>git init</code> in it is enough; the mentor commits nothing itself.</li>
+<li><strong>Two sessions at once</strong> in one notebook: the second to save is told that it was late and has to look again. Nothing is overwritten.</li>
+</ul>
+<p><strong>If you want nothing kept</strong>, say so. It then writes no file, also not in a notebook that is there already, and the next session does not know what happened. To delete a notebook, delete its folder.</p>
+<h3 id="what-the-words-on-progressmd-need">What the words on <code>Progress.md</code> need</h3>
+<div class="table" role="group" aria-label="Table under “What the words on Progress.md need”" tabindex="0"><table>
+<thead><tr><th scope="col">It says</th><th scope="col">You did it</th></tr></thead>
+<tbody>
+<tr><td>with some help</td><td>with a hint, or with something that the mentor wrote</td></tr>
+<tr><td>on your own</td><td>alone, with no example of it in view</td></tr>
+<tr><td>on your own, a day or more after the last time</td><td>alone, at least 24 hours after an earlier success, with no help in between</td></tr>
+<tr><td>on your own in a new kind of case</td><td>alone, in a problem unlike the ones before. Other numbers are not enough</td></tr>
+<tr><td>on your own, also days later and somewhere new</td><td>at least twice, and both of the last two are shown</td></tr>
+</tbody></table></div>
+<p>A failed attempt brings a skill back for another look, and a typo does not. The 24 hours are a choice of ours, not a finding.</p>
+<h3 id="forgetting-something">Forgetting something</h3>
+<p>Ask, and the mentor stops using it. That does not delete it: the record in <code>.master/</code> only grows, so the earlier line is still there, and the mentor should tell you so.</p>
+<p>If something has to go for real, say that, and name the words, such as a person or a company. It makes a <strong>second notebook</strong> without them and tells you which pages it left out and which files it could not look into. The old notebook stays as it is. Look at the new one, then delete the old one yourself. Backups, synced folders, git and the conversations with your agent are out of its reach.</p>
+<h3 id="when-something-goes-wrong">When something goes wrong</h3>
+<ul>
+<li><strong>It says that something was not saved.</strong> Then it was not. It should name the last step that was, and offer you the rest as text. Common reasons are a full disk or a folder that may only be read.</li>
+<li><strong>A page looks old or is gone.</strong> Say &quot;let&#39;s go on&quot;. <code>Overview.md</code>, <code>Review.md</code> and <code>Progress.md</code> are made again from the record.</li>
+<li><strong>A line of the record is damaged.</strong> The rest is read, the line stays in the file, and it tells you what is missing.</li>
+<li><strong>An older copy of the skill</strong> meets a notebook from a newer one: it reads what it can and saves nothing until you update. So after 0.3.0 has saved once in a notebook, 0.2.0 no longer can. Copy the folder first if you want to be able to go back.</li>
+<li><strong>A notebook from 0.2.0</strong> goes on as it is, and no line of its record is changed. The pages are made anew and may say less than before: two successes around midnight, or the same problem twice, no longer count as lasting. A goal that you had closed with a text shows that text and &quot;You wrapped this up&quot;, because nothing in it says what showed it.</li>
+</ul>
+<h2 id="what-leaves-your-machine">What leaves your machine</h2>
+<p>Your words and the notes go to the model behind your agent, as always. Both skills may search the web. They are told to keep passwords out of the notes, and Explore to give neither a search nor a separate agent anything that points to you. Neither has any tracking. Master&#39;s program works only in the notebook&#39;s folder and uses no network. It refuses to save what looks like a key, but that is a net with holes, not a guarantee. Remember the notes before you run <code>git add .</code> or share the folder.</p>
+</article>
+</div>
+</main>
+
+<footer class="wrap">
+  <p class="actions">
+    <a class="btn" href="/#use">Install Rabbit Hole</a>
+    <a class="quiet" href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/usage.md">This page on GitHub</a>
+    <a class="quiet" href="#top">Back to the surface ↑</a>
+  </p>
+  <p class="small">MIT licence, © 2026 Ashkan Rahmani. An independent project: Claude is a trademark of Anthropic, Codex of OpenAI, and neither is behind it.</p>
+</footer>
+
+<p id="copied" class="sr" role="status"></p>
+<script src="/site/copy.js"></script>
+<script src="/site/docs.js"></script>
+</body>
+</html>

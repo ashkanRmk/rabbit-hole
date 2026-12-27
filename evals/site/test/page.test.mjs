@@ -7,7 +7,7 @@ import { test } from 'node:test';
 
 const root = path.resolve(import.meta.dirname, '../../..');
 const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
-const page = read('docs/index.html'), scene = read('docs/site/burrow.js'), script = read('docs/site/page.js'), style = read('docs/site/style.css');
+const page = read('docs/index.html'), scene = read('docs/site/burrow.js'), script = read('docs/site/copy.js') + read('docs/site/page.js'), style = read('docs/site/style.css');
 const all = (text, pattern) => [...text.matchAll(pattern)].map((match) => match[1]);
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const ids = all(page, /\sid="([^"]+)"/g);
@@ -68,11 +68,19 @@ test('every link on the page leads somewhere', () => {
   // Old addresses that people may have kept.
   for (const old of ['top', 'why', 'need', 'what', 'use']) assert.ok(ids.includes(old), `#${old}`);
   const files = all(page, /href="https:\/\/github\.com\/ashkanRmk\/rabbit-hole\/blob\/main\/([^"]+)"/g);
-  assert.ok(files.length >= 5);
+  assert.ok(files.length >= 4);
   for (const link of files) {
     const [name, anchor] = link.split('#');
     assert.ok(fs.existsSync(path.join(root, name)), name);
     if (anchor) assert.ok(anchors(read(name)).includes(anchor), link);
+  }
+  // The documents that have a page of their own: pages.test.mjs looks at those.
+  const pages = all(page, /href="\/([^"]+)"/g);
+  assert.ok(pages.length >= 4);
+  for (const link of pages) {
+    const [name, anchor] = link.split('#');
+    const text = read(`docs/${name}index.html`);
+    if (anchor) assert.ok(text.includes(` id="${anchor}"`), link);
   }
   for (const file of all(page, /(?:src|href)="(site\/[^"]+)"/g)) assert.ok(fs.existsSync(path.join(root, 'docs', file)), file);
 });
@@ -106,7 +114,7 @@ test('the page says which version there is, the one that the plugin has', () => 
 test('search engines are given one address, and programs that read the page the name in one piece', () => {
   const site = `https://${read('docs/CNAME').trim()}/`;
   assert.deepEqual(all(page, /<link rel="canonical" href="([^"]+)">/g), [site]);
-  assert.deepEqual(all(read('docs/sitemap.xml'), /<loc>([^<]+)<\/loc>/g), [site]);
+  assert.equal(all(read('docs/sitemap.xml'), /<loc>([^<]+)<\/loc>/g)[0], site);
   assert.ok(read('docs/robots.txt').split('\n').includes(`Sitemap: ${site}sitemap.xml`));
   // Emphasis on single letters comes out as "_H__o__l__e_" where HTML is turned into Markdown.
   const name = page.match(/<h1[^>]*>(.*?)<\/h1>/s)[1];

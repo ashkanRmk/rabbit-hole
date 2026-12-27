@@ -1,0 +1,95 @@
+/* A document on its own page, on top of style.css. The same place as the landing page,
+   for reading: sky and grass at the top, then soil, and it gets darker further down. */
+
+.doc { background: linear-gradient(180deg, #3b281e 0, #4a3024 14%, #503528 34%, #41332f 56%, #2f2a3a 78%, #17142a 100%); }
+.doc h1, .doc h2, .doc h3 { text-wrap: balance; overflow-wrap: break-word; }
+
+.skip { position: absolute; z-index: 4; left: 1rem; top: -4rem; padding: 0.5em 1em; border-radius: 999px; background: var(--fur); color: var(--umber); font-weight: 800; }
+.skip:focus { top: 0.7rem; }
+
+.top nav [aria-current="page"] { text-decoration: underline; text-decoration-color: var(--radish); }
+
+/* The page in the sky. It lies over the tunnel, which so begins under the grass. */
+.doc .top { z-index: 3; }
+.sky { position: relative; z-index: 2; padding-block: clamp(6rem, 15vh, 8.5rem) 3.6rem; color: var(--umber); background: linear-gradient(180deg, #a6d2dc 0, #cfe6e0 48%, #f0f1d8 100%); }
+.sky h1 { max-width: 13em; margin-bottom: 0.3em; font-size: clamp(2.6rem, 1.4rem + 4.6vw, 5rem); line-height: 1; letter-spacing: -0.01em; color: #482d24; text-shadow: 0 0.025em #fff5dc, 0 0.065em 0.12em rgb(97 62 32 / 12%); }
+.sky p { max-width: 38em; margin: 0; text-wrap: pretty; }
+.turf { position: relative; z-index: 2; height: 60px; margin-top: -36px; background: url("turf.svg") 50% 0 repeat-x; }
+
+.ground { display: grid; gap: 2.5rem clamp(2.5rem, 6vw, 5.5rem); padding-top: 3rem; }
+
+/* What is on the page. In a wide window it stays beside the text, and the tunnel with it:
+   the tunnel comes down from the grass and ends at the part that is being read. */
+.toc { font-size: 0.92rem; line-height: 1.35; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: block; padding-block: 0.32em; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.toc > ol > li > a { font-weight: 800; }
+.toc > ol > li + li { margin-top: 0.55em; }
+.toc ol ol { padding-left: 0.9em; }
+.toc ol ol a { opacity: 0.86; }
+.toc a[aria-current] { opacity: 1; color: #ffb3c6; }
+.toc code { background: none; padding: 0; font-size: 0.92em; }
+
+@media (max-width: 899px) {
+  .toc ol ol { display: none; }
+  .toc a { padding-block: 0.6em; }
+  .toc > ol > li + li { margin-top: 0; }
+  .doc .top { flex-wrap: wrap; gap: 0 1rem; }
+  .doc .top nav { gap: 0 1.1rem; }
+  .doc .top nav a:not(:last-child) { display: inline; }
+}
+@media (min-width: 900px) {
+  .ground { grid-template-columns: 15.5rem minmax(0, 43rem); align-items: start; }
+  .toc { --hole: 2.9rem; position: sticky; top: 2.5rem; padding-left: calc(var(--hole) + 1.1rem); }
+  .toc::before, .toc::after { content: ""; position: absolute; left: 0; width: var(--hole); transition: height 0.45s cubic-bezier(0.3, 0.7, 0.3, 1), top 0.45s cubic-bezier(0.3, 0.7, 0.3, 1); }
+  .toc::before {
+    top: -14rem;
+    height: calc(14rem + max(2.6rem, var(--dug, 0px) + 2.1rem));
+    border-radius: 0 0 1.5rem 1.3rem;
+    background: linear-gradient(90deg, #0e0809, #1d1210 45%, #120b0c);
+    box-shadow: inset 0 -0.5rem 0.9rem #6b46308c, 0 0 0 0.22rem #2a1a1370, 0 1px 0 0.24rem #ffefd91f;
+  }
+  .toc::after { top: max(-0.9rem, var(--dug, 0px) - 1.4rem); height: 3.2rem; background: url("digger.svg") 50% 100% / 2.3rem auto no-repeat; }
+}
+/* Too low for the whole list: it scrolls away with the text. */
+@media (min-width: 900px) and (max-height: 620px) { .toc { position: relative; top: 0; } }
+
+article { min-width: 0; max-width: 43rem; }
+article:focus { outline: none; }
+article > :first-child { margin-top: 0; }
+article h2, article h3 { scroll-margin-top: 1.5rem; }
+article h2 { margin: 2.1em 0 0.5em; font-size: clamp(1.9rem, 1.4rem + 1.7vw, 2.7rem); line-height: 1.08; }
+article h3 { margin: 2.2em 0 0.5em; font-size: 1.28em; }
+article h2 + h3 { margin-top: 1.2em; }
+article p, article ul, article ol, article blockquote, .doc .code, .table { margin: 0 0 1.15em; }
+article ul, article ol { padding-left: 1.25em; }
+article li { margin-bottom: 0.5em; }
+article li::marker { color: var(--radish); }
+article a { overflow-wrap: anywhere; }
+article code { overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Something that was said: a conversation, or the prompt that was used. */
+article blockquote { padding: 1.1rem 1.3rem; border-radius: 1.35rem; background: rgb(26 15 25 / 40%); }
+article blockquote > :last-child { margin-bottom: 0; }
+article blockquote strong { color: var(--radish); }
+
+.doc .code pre { padding-bottom: 1rem; font-size: 0.82rem; }
+.doc .can-copy pre { padding-bottom: 3.6rem; }
+@media (min-width: 900px) { .doc .code.short pre { padding: 1.05rem 6.4rem 1.05rem 1.1rem; font-size: 0.82rem; } }
+
+/* A table is as wide as the text and scrolls where the window is narrower than its words. */
+.table { overflow-x: auto; font-size: 0.93em; line-height: 1.45; }
+.table table { width: 100%; min-width: 34rem; border-collapse: collapse; }
+.table th, .table td { padding: 0.7em 1.1em 0.7em 0; text-align: left; vertical-align: top; border-bottom: 1px solid rgb(245 239 228 / 0.16); }
+.table thead th { font-weight: 800; vertical-align: bottom; }
+.table tbody th { font-weight: 600; }
+.table tr > :last-child { padding-right: 0; }
+.table tbody tr:last-child > * { border-bottom: 0; }
+
+.doc footer { padding-block: 5rem 30vh; }
+.doc footer .btn { color: var(--umber); background: linear-gradient(#fff9e8, #f3debf); box-shadow: inset 0 2px 3px #fff9, 0 3px 0 #c7a582, 0 7px 16px #10081245; }
+.doc footer .small { max-width: 43rem; margin-top: 2rem; }
+@media (min-width: 900px) { .doc footer > * { margin-left: calc(15.5rem + clamp(2.5rem, 6vw, 5.5rem)); } }
+
+@media (prefers-reduced-motion: reduce) { .toc::before, .toc::after { transition: none; } }

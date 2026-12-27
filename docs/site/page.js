@@ -1,10 +1,10 @@
-// What works on this page without the scene: the install line for this computer,
-// copying a command, and choosing an agent. The scene in burrow.js presses the same tabs and reads which is chosen.
+// What works on this page without the scene: the install line for this computer
+// and choosing an agent. copy.js, which comes first, has the Copy buttons and #copied.
+// The scene in burrow.js presses the same tabs and reads which is chosen.
 
 // The page is written with the line that works everywhere. A computer whose system
 // is known gets the shorter one that is usual there. A phone keeps the first: the
 // install happens on some other computer. So does everything that is not known.
-const copied = document.getElementById('copied');
 const quick = document.getElementById('quick'), lines = [quick, document.getElementById('quick-top')];
 const everywhere = quick.textContent, other = document.getElementById('other');
 function systemOf({ userAgentData: data, platform = '', maxTouchPoints = 0, userAgent = '' }) {
@@ -28,23 +28,6 @@ if (system) {
     other.hidden = true;
     copied.textContent = 'This line works on macOS, Linux and Windows.';
     lines[0].parentElement.focus({ preventScroll: true });
-  });
-}
-
-// Each button names the one command it copies.
-for (const button of document.querySelectorAll('[data-copy]')) {
-  const code = document.getElementById(button.dataset.copy), word = button.querySelector('.word');
-  let back;
-  button.hidden = false;
-  button.addEventListener('click', async () => {
-    let ok = true;
-    try { await navigator.clipboard.writeText(code.textContent); } catch { ok = false; }
-    // Refused: select the command, so that it takes one more keystroke or tap.
-    if (!ok) getSelection().selectAllChildren(code);
-    word.textContent = ok ? 'Copied' : 'Selected';
-    copied.textContent = ok ? 'Copied.' : 'Copying was not allowed. The command is selected, so you can copy it yourself.';
-    clearTimeout(back);
-    back = setTimeout(() => { word.textContent = 'Copy'; copied.textContent = ''; }, 2600);
   });
 }
 
