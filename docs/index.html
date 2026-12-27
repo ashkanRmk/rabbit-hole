@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rabbit Hole: Explore possibilities. Master anything.</title>
+<title>Rabbit Hole: Explore and Master skills for Claude Code and Codex</title>
 <meta name="description" content="Two free skills for Claude Code and Codex. Explore is a thinking partner for ideas that aren't ready to be built. Master is a personal mentor for what you want to learn. Both keep their notes in plain Markdown.">
+<link rel="canonical" href="https://skills.rahmani.dev/">
 <meta property="og:title" content="Rabbit Hole: Explore possibilities. Master anything.">
 <meta property="og:description" content="A thinking partner for your ideas. A personal mentor for what you want to learn. Two free skills for Claude Code and Codex.">
 <meta property="og:type" content="website">
@@ -62,7 +63,7 @@
     <div class="col">
       <h1 aria-label="Rabbit Hole">
         <span aria-hidden="true">Rabbit</span>
-        <span class="fall" aria-hidden="true"><i>H</i><i>o</i><i>l</i><i>e</i></span>
+        <span class="fall" aria-hidden="true"><span>H</span><span>o</span><span>l</span><span>e</span></span>
       </h1>
       <p class="lede"><span><a href="#explore">Explore</a> possibilities.</span> <span><a href="#master">Master</a> anything.</span></p>
       <p class="pitch">A thinking partner for your ideas. A&nbsp;personal mentor for what you want to learn.</p>
@@ -209,6 +210,15 @@
           </div>
           <p class="small"><span class="fits">For macOS, Linux and Windows.</span> You need Git. <button type="button" class="link" id="other" hidden>Installing on another computer?</button></p>
           <p class="small">You always get both skills. It only asks where to put them: Claude Code, Codex or both agents. You can read the script first, for <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/install.sh">macOS and Linux</a> or <a href="https://github.com/ashkanRmk/rabbit-hole/blob/main/docs/install.ps1">Windows</a>. Nothing here has been tried on a real Windows computer yet.</p>
+          <details>
+            <summary>Is an agent installing it for you?</summary>
+            <p class="small">An agent has no terminal to answer the question in. This line answers it:</p>
+            <div class="code short">
+              <pre tabindex="0"><code id="quick-agent">git -c "alias.dig=! curl <span class="whole">-fsSL</span> https://skills.rahmani.dev/install.sh | sh -s -- <span class="whole">--both</span>" dig</code></pre>
+              <button type="button" class="copy" data-copy="quick-agent" hidden><span class="word">Copy</span><span class="sr"> the install line for an agent</span></button>
+            </div>
+            <p class="small"><code>--both</code> needs Claude Code and Codex. If you have only one of them, put <code>--claude</code> or <code>--codex</code> there.</p>
+          </details>
         </li>
         <li>
           <h3>Start the one you need</h3>
@@ -277,7 +287,7 @@
       <h2>Good to know</h2>
       <ul class="plain">
         <li><b>Both write files without asking.</b> Explore writes <code>IDEA.md</code>, Master a notebook. Say you want nothing kept, and they keep nothing. Read the notes before you share the folder.</li>
-        <li><b>This is a beta, tested with simulated people.</b> Master is not shown to teach better than a good short prompt, and nobody has measured it with real people.</li>
+        <li><b>This is a beta, tested with simulated people.</b> It is version <a href="https://github.com/ashkanRmk/rabbit-hole/releases">0.3.0</a>, released in <time datetime="2026-12">December 2026</time>. Master is not shown to teach better than a good short prompt, and nobody has measured it with real people.</li>
         <li><b>Master’s helper needs Python 3.8 or later.</b> Without it the notebook is kept by hand, less protected.</li>
       </ul>
       <details>

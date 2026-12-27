@@ -35,7 +35,10 @@ test('the install lines are the documented ones, and the one for every system is
   assert.equal(everywhere, 'git -c "alias.dig=! curl -fsSL https://skills.rahmani.dev/install.sh | sh" dig');
   assert.equal(command('quick-top'), everywhere);
   assert.ok(usage.split('\n').includes(everywhere) && read('README.md').split('\n').includes(everywhere));
-  assert.ok(usage.split('\n').includes(everywhere.replace('| sh"', '| sh -s -- --both"')));
+  // An agent cannot answer the installer's question, so its line does.
+  const forAgents = everywhere.replace('| sh"', '| sh -s -- --both"');
+  assert.equal(command('quick-agent'), forAgents);
+  assert.ok(usage.split('\n').includes(forAgents));
   for (const system of ['unix', 'windows']) assert.ok(usage.includes('`' + short(system).replace('|', '\\|') + '`'), system);
   for (const name of ['install.sh', 'install.ps1']) assert.ok(fs.existsSync(path.join(root, 'docs', name)));
 });
@@ -57,7 +60,7 @@ test('each computer gets the line of its own system, and a phone the one for eve
 test('each Copy button names one command, and each command has one button', () => {
   const buttons = all(page, /data-copy="([^"]+)"/g), commands = all(page, /<code id="([^"]+)"/g);
   assert.deepEqual([...buttons].sort(), [...commands].sort());
-  assert.equal(new Set(buttons).size, 8);
+  assert.equal(new Set(buttons).size, 9);
 });
 
 test('every link on the page leads somewhere', () => {
@@ -91,6 +94,24 @@ test('one title, no heading level left out, and nothing that only a script can s
   // Without a script both agents are readable; the buttons, which need one, are hidden.
   assert.doesNotMatch(page, /class="agent"[^>]*hidden/);
   for (const button of page.match(/<button[^>]*(?:data-copy|id="rabbit")[^>]*>/g)) assert.match(button, /\shidden/);
+});
+
+test('the page says which version there is, the one that the plugin has', () => {
+  const { version } = JSON.parse(read('skills/.claude-plugin/plugin.json'));
+  const [number, stage] = version.split('-');
+  assert.equal(page.match(/rabbit-hole\/releases">([^<]+)<\/a>, released in <time datetime="\d{4}-\d\d">/)?.[1], number);
+  if (stage) assert.ok(plain(page).includes(`This is a ${stage}`), stage);
+});
+
+test('search engines are given one address, and programs that read the page the name in one piece', () => {
+  const site = `https://${read('docs/CNAME').trim()}/`;
+  assert.deepEqual(all(page, /<link rel="canonical" href="([^"]+)">/g), [site]);
+  assert.deepEqual(all(read('docs/sitemap.xml'), /<loc>([^<]+)<\/loc>/g), [site]);
+  assert.ok(read('docs/robots.txt').split('\n').includes(`Sitemap: ${site}sitemap.xml`));
+  // Emphasis on single letters comes out as "_H__o__l__e_" where HTML is turned into Markdown.
+  const name = page.match(/<h1[^>]*>(.*?)<\/h1>/s)[1];
+  assert.equal(plain(name), 'Rabbit Hole');
+  assert.doesNotMatch(name, /<(?:i|em|b|strong)\b/);
 });
 
 test('the page and the scene split at the same width and use the same unit', () => {
