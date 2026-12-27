@@ -14,7 +14,59 @@
   $labels = @{ claude = 'Claude Code'; codex = 'Codex' }
   $windows = $env:OS -eq 'Windows_NT'
 
+  # What the terminal can do. "Wide" has room for the tunnel, and "Live" can also be drawn on again.
+  # "Row" is how deep the tunnel is.
+  $size = $Host.UI.RawUI.WindowSize
+  $screen = @{ Row = 0; Wide = $true; Live = $false; Colour = $false; Height = $size.Height; Digger = $null }
+  if (-not [Console]::IsOutputRedirected) {
+    $screen.Wide = $size.Width -ge 80
+    $screen.Colour = $Host.UI.SupportsVirtualTerminal -and -not $env:NO_COLOR
+    # Where a company has locked PowerShell down, a script cannot start a thread, and then it only prints.
+    $screen.Live = $screen.Wide -and $Host.UI.SupportsVirtualTerminal -and $ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage'
+  }
+
+  # The rabbit digs in a thread of its own, which knows only $screen and what is in this block.
+  $drawing = {
+    $e = [char]27
+    $bold = '1'; $dim = '2'; $red = '31'; $green = '32'; $brown = '33'; $pink = '38;5;211'; $grass = '38;5;71'
+    function Paint($style, $text) { if ($screen.Colour) { "${e}[${style}m$text${e}[0m" } else { $text } }
+    $ears = (Paint $bold '(') + (Paint $pink '\') + ' ' + (Paint $bold '(') + (Paint $pink '\')
+
+    # The tunnel is the left margin of everything from the grass to the end. This is the next row of it.
+    function Beside($text) {
+      if (-not $screen.Wide) { return $text }
+      $row = $screen.Row++
+      $shade = if ($row -lt 12) { (180, 180, 179, 179, 173, 173, 137, 137, 137, 131, 131, 131)[$row] } else { 95 }
+      $wall = ('::::\         \::::::', ':::::)         ):::::', '::::/         /::::::', ':::(         (:::::::')[$row % 4]
+      (Paint "38;5;$shade" $wall) + $(if ($screen.Live) { "${e}[K" }) + $(if ($text) { "   $text" })
+    }
+
+    # Digs until $screen.Done is set, and is gone then.
+    function Invoke-Digging($label) {
+      $beat = 0
+      do {
+        $frame = if ($beat) { "${e}[3A" } else { '' }
+        if ($beat % 6 -eq 5 -and $beat -lt 18) { $frame += (Beside) + "`r`n" }
+        $row = $screen.Row
+        $dots = '.' * ([Math]::Floor($beat / 4) % 3 + 1)
+        $eyes = if ($beat % 12 -eq 10) { '- -' } else { '. .' }
+        $paws = ('o(")(")', '.(")(")', 'o(")(")', 'o(")(".')[$beat % 4]
+        $frame += (Beside "  $label $dots") + "`r${e}[7C$ears`r`n"
+        $frame += (Beside) + "`r${e}[7C$(Paint $bold "( $eyes)")`r`n"
+        $frame += (Beside) + "`r${e}[6C$(Paint $bold $paws)`r`n"
+        $screen.Row = $row
+        [Console]::Write($frame)
+        $beat++
+      } until ($screen.Done.WaitOne(250))
+      [Console]::Write("`r${e}[3A${e}[J")
+    }
+  }
+  . $drawing
+
   function Say($text = '') { Write-Host $text }
+  function Dig($text) { Say (Beside $text) }
+  # Where the digging ends without a rabbit.
+  function Show-DeadEnd { if ($screen.Wide) { Say (Paint '38;5;60' "::::'-----------'::::") } }
   # "exit" would close the window of somebody who pasted the line, so a stop is thrown and caught below.
   function Stop-With($text) { throw [OperationCanceledException]::new($text) }
 
@@ -58,17 +110,24 @@
     }
   }
 
+  function Ask($question) {
+    Write-Host (Beside $question) -NoNewline
+    $answer = "$(Read-Host)"
+    # A long answer may have taken a second line, and then the rows no longer count.
+    if ($answer.Length -gt 8) { $screen.Height = 0 }
+    $answer.Trim()
+  }
+
   function Select-Agents {
     if ([Console]::IsInputRedirected) { Stop-With 'There is no terminal to ask in. Add --claude, --codex or --both.' }
+    Dig
     if ($found.Count -eq 2) {
-      Say 'You have Claude Code and Codex. Where do you want Rabbit Hole?'
-      Say
-      Say '  1  Claude Code'
-      Say '  2  Codex'
-      Say '  3  Both'
-      Say
+      Dig 'You have Claude Code and Codex. Where do you want it?'
+      Dig "  $(Paint $bold 1)  Claude Code"
+      Dig "  $(Paint $bold 2)  Codex"
+      Dig "  $(Paint $bold 3)  Both"
       while ($true) {
-        switch ((Read-Host 'Choose 1, 2 or 3 [3]').Trim()) {
+        switch (Ask 'Choose 1, 2 or 3 [3]: ') {
           '1' { return 'claude' }
           '2' { return 'codex' }
           { $_ -in '3', '' } { return 'claude', 'codex' }
@@ -76,33 +135,90 @@
       }
     }
     while ($true) {
-      $answer = (Read-Host "You have $($labels[$found[0]]). Install Rabbit Hole there? [Y/n]").Trim()
+      $answer = Ask "You have $($labels[$found[0]]). Install it there? [Y/n]: "
       if ($answer -in 'y', 'yes', '') { return $found }
       if ($answer -in 'n', 'no') { return }
     }
   }
 
-  function Show-Rabbit {
+  # The rabbit on the grass, before there is a hole.
+  function Show-Header {
     Say
-    Say '               (\ (\'
-    Say '               ( . .)'
-    Say '  ,.;,.,.,;.,, o(")(") ,.;,.,.,;.,,'
-    Say '                \     \'
-    Say '                 )     )'
-    Say '                /     /'
-    Say '               (     ('
-    Say '                \     \'
-    Say '                 )     )'
-    Say '                /     /'
-    Say "               '     '"
-    Say
+    if (-not $screen.Wide) {
+      Say (Paint $bold 'Rabbit Hole')
+      Say (Paint $dim 'Explore possibilities. Master anything.')
+      return
+    }
+    Say "       $ears            $(Paint $bold 'Rabbit Hole')"
+    Say "       $(Paint $bold '( . .)')           $(Paint $dim 'Explore possibilities. Master anything.')"
+    Say "$(Paint $grass ',..,;') $(Paint $bold 'o(")(")') $(Paint $grass ',;,,...')"
+  }
+
+  # It leaves the grass, so that there is only one of it.
+  function Hide-Rabbit {
+    if (-not $screen.Live) { return }
+    [Console]::Write("${e}[?25l")
+    $row = $screen.Row
+    if (-not $row) { Start-Sleep 1 }    # Nothing was asked, so it has hardly been seen.
+    if ($row + 4 -ge $screen.Height) { return }
+    [Console]::Write("${e}[$($row + 3)A" + "${e}[6C       `r`n" * 3 + $(if ($row) { "${e}[${row}B" }))
+  }
+
+  function Start-Digging($label) {
+    $screen.Done = [Threading.ManualResetEvent]::new($false)
+    $screen.Digger = [PowerShell]::Create().AddScript("param(`$screen, `$label)`n$drawing`nInvoke-Digging `$label").AddArgument($screen).AddArgument($label)
+    $screen.Work = $screen.Digger.BeginInvoke()
+  }
+
+  function Stop-Digging {
+    if (-not $screen.Digger) { return }
+    [void]$screen.Done.Set()
+    [void]$screen.Digger.EndInvoke($screen.Work)
+    $screen.Digger.Dispose()
+    $screen.Digger = $null
+  }
+
+  # One line of the two rooms, each text in the middle of its own.
+  function Show-Rooms($style, $explore, $master) {
+    $rooms = foreach ($text in $explore, $master) { $free = 35 - $text.Length; ' ' * (($free - $free % 2) / 2) + $text }
+    Say ((Paint $deep '::') + (Paint $style $rooms[0].PadRight(35)) + (Paint $deep '::::') + (Paint $style $rooms[1].PadRight(35)) + (Paint $deep '::'))
+  }
+
+  # The tunnel ends where it splits: one way to Explore, the other to Master.
+  function Show-Fork {
+    $signs = @{ claude = '/'; codex = '$' }
+    $commands = @(foreach ($name in $target) { $(if ($target.Count -eq 2) { $labels[$name].PadRight(13) }) + $signs[$name] + 'rabbit-hole:' })
+    if (-not $screen.Wide) {
+      foreach ($room in ('explore', 'I have an idea'), ('master', 'I want to learn something')) {
+        Say
+        Say "$($room[1]):"
+        foreach ($command in $commands) { Say "  $(Paint $bold ($command + $room[0]))" }
+      }
+      return
+    }
+    $deep = '38;5;95'
+    Say (Paint $deep ':::::            :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::')
+    Say "$(Paint $deep ':::::')    $ears                       $(Paint $deep ':::::::::::::::::::::::::::::::::::::::::')"
+    Say "$(Paint $deep ':::::')    $(Paint $bold '( ^ ^)')                             $(Paint $deep '::::::::::::::::::::::::::::::::::')"
+    Say "$(Paint $deep ':::::')   $(Paint $bold 'o(")(")')                                   $(Paint $deep '::::::::::::::::::::::::::::')"
+    $deep = '38;5;60'
+    Say (Paint $deep ':::::::              :::::::::::::::                     :::::::::::::::::::::')
+    Say (Paint $deep '::::::::             ::::::::::::::::::::                   ::::::::::::::::::')
+    Say (Paint $deep ':::::                             ::::::::::                             :::::')
+    $deep = '38;5;240'
+    Show-Rooms "$bold;$pink" EXPLORE MASTER
+    Show-Rooms $dim 'I have an idea' 'I want to learn something'
+    foreach ($command in $commands) { Show-Rooms $bold "${command}explore" "${command}master" }
+    $deep = '38;5;239'
+    Say (Paint $deep ':::                                 ::::::                                 :::')
+    Say (Paint $deep '::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::')
   }
 
   function Show-OldCopy {
     $settings = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { "$HOME/.claude" }
     foreach ($old in "$settings/skills/rabbit-hole", "$HOME/.agents/skills/rabbit-hole") {
       if (-not (Test-Path -LiteralPath "$old/SKILL.md")) { continue }
-      Write-Host "The old skill is still in $old." -ForegroundColor Yellow
+      Say (Paint $brown "The old skill is still in $old.")
       Say "It is called Explore now, and the old one can start in its place. How to move: $help#coming-from-the-old-rabbit-hole"
       Say
     }
@@ -128,14 +244,12 @@
     $env:PATH += [IO.Path]::PathSeparator + (Join-Path (Join-Path $HOME '.local') 'bin')
     $env:GIT_TERMINAL_PROMPT = '0'
 
-    Say
-    Write-Host 'Rabbit Hole' -ForegroundColor Green -NoNewline
-    Say ' Explore possibilities. Master anything.'
-    Say
+    Show-Header
 
     foreach ($name in 'claude', 'codex') { $programs[$name] = Find-Program $name }
     $found = @('claude', 'codex' | Where-Object { $programs[$_] })
     if (-not $found) {
+      Say
       Say 'Rabbit Hole lives in Claude Code or Codex, and neither was found. Install one, then run this again:'
       Say
       Say '  Claude Code  https://code.claude.com/docs/en/setup'
@@ -146,38 +260,45 @@
 
     if (-not $target) {
       $target = @(Select-Agents)
-      if (-not $target) { Say 'Nothing was installed.'; return }
+      if (-not $target) { Dig 'Nothing was installed.'; Show-DeadEnd; return }
     }
     foreach ($name in $target) { if ($name -notin $found) { Stop-With "$($labels[$name]) was not found, so nothing was installed." } }
 
-    Say 'Digging. This can take a minute.'
-    $failed = $false
+    Hide-Rabbit
+    Dig
+    Dig 'Digging. This can take a minute.'
+    $failed = @()
     foreach ($name in $target) {
-      Write-Host "  $($labels[$name]) ... " -NoNewline
+      $label = $labels[$name]
       $run.Log = @()
+      if ($screen.Live) { Start-Digging $label } else { Write-Host (Beside "  $label ... ") -NoNewline }
       if (Install-In $name) {
         $version = Get-InstalledVersion $name
-        Write-Host 'done' -ForegroundColor Green -NoNewline
-        Say $(if ($version) { ", version $version" })
+        $result = (Paint $green 'done') + $(if ($version) { ", version $version" })
       } else {
-        $failed = $true
-        Write-Host 'failed' -ForegroundColor Red
-        foreach ($line in $run.Log) { Say "    $line" }
+        $result = Paint $red 'failed'
+        $failed += '', "$label said:" + ($run.Log | ForEach-Object { "  $_" })
       }
+      if ($screen.Live) { Stop-Digging; Write-Host (Beside "  $label ... ") -NoNewline }
+      Say $result
     }
-    if ($failed) { Say; Stop-With "Not everything was installed. To do it by hand: $help#install" }
+    if ($failed) {
+      Show-DeadEnd
+      foreach ($line in $failed) { Say $line }
+      Stop-With "Not everything was installed. To do it by hand: $help#install"
+    }
 
-    Show-Rabbit
-    Say 'Open a new session in an empty folder and say what is on your mind:'
-    Say
-    if ('claude' -in $target) { Say '  Claude Code  /rabbit-hole:explore  or  /rabbit-hole:master' }
-    if ('codex' -in $target) { Say '  Codex        $rabbit-hole:explore  or  $rabbit-hole:master' }
+    Dig
+    Dig 'Open a new session in an empty folder and choose:'
+    Show-Fork
     Say
     Show-OldCopy
   } catch [OperationCanceledException] {
     $stopped = $true
-    if ($_.Exception.Message) { Write-Host $_.Exception.Message -ForegroundColor Red }
+    if ($_.Exception.Message) { Say; Say (Paint $red $_.Exception.Message) }
   } finally {
+    # Also after Ctrl+C: stop the rabbit and give the cursor back.
+    if ($screen.Live) { Stop-Digging; [Console]::Write("${e}[?25h") }
     $env:PATH, $env:GIT_TERMINAL_PROMPT = $before
     # Only for a script that asks how it went. The window stays open.
     $global:LASTEXITCODE = [int]$stopped
